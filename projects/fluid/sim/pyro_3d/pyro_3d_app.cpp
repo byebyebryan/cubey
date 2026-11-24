@@ -144,6 +144,10 @@ pyro_3d_static_environment_lighting(float exposure) {
         return "Rolling burner";
     case FireBurner::CompactDraft:
         return "Compact + passing draft";
+    case FireBurner::SpiralTight:
+        return "Tight spiral";
+    case FireBurner::SpiralWide:
+        return "Wide spiral";
     case FireBurner::Classic:
         return "Classic";
     }
@@ -268,6 +272,7 @@ class Pyro3DApp {
 
         if (pyro_config_.mode == Pyro3DMode::Fire) {
             constexpr std::array burners{FireBurner::Rolling, FireBurner::CompactDraft,
+                                         FireBurner::SpiralTight, FireBurner::SpiralWide,
                                          FireBurner::Classic};
             auto burner = pyro_config_.fire_burner;
             if (cubey::host::imgui_enum_combo("Burner", burner, burners, fire_burner_label,

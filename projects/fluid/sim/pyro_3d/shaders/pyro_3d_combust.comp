@@ -97,6 +97,8 @@ bool inside_obstacle(vec3 uv) {
 // Values match FireBurner in pyro_3d_config.h. Classic also serves Explosion.
 const uint CLASSIC = 0u;
 const uint COMPACT_DRAFT = 2u;
+const uint SPIRAL_TIGHT = 3u;
+const uint SPIRAL_WIDE = 4u;
 
 void shape_burner(vec3 offset, float strength, inout float falloff, inout vec3 velocity) {
     bool compact = params.fire_burner == COMPACT_DRAFT;
@@ -229,7 +231,46 @@ vec2 apply_passing_draft(vec2 lateral, float height, float wall) {
     return lateral + direction * (0.52 * wall - dot(lateral, direction)) * response;
 }
 
-vec4 combust_cell(ivec3 coord, ivec3 size, vec3 velocity) {
+vec2 apply_spiral(vec2 velocity, vec3 position, float wall, float flame) {
+    bool tight = params.fire_burner == SPIRAL_TIGHT;
+    if ((!tight && params.fire_burner != SPIRAL_WIDE) ||
+        int(params.shadow_options.w + 0.5) != 0) {
+        return velocity;
+    }
+
+    // Two pulses on the solver clock. The flow carries the turn after release.
+    float time = params.options.w;
+    float first = smoothstep(3.35, 4.12, time) * (1.0 - smoothstep(4.76, 5.36, time));
+    float second = smoothstep(7.02, 7.82, time) * (1.0 - smoothstep(9.10, 9.82, time));
+    float pulse = 0.62 * first + second;
+    float height = position.y;
+    float lift_band = tight
+        ? smoothstep(0.15, 0.35, height) * (1.0 - smoothstep(0.62, 1.02, height))
+        : smoothstep(0.15, 0.40, height) * (1.0 - smoothstep(0.90, 1.36, height));
+    // Tight couples the force to the burning tongues. The flow carries nearby soot.
+    float flame_weight = tight ? smoothstep(0.008, 0.13, flame) : 1.0;
+    if (pulse * lift_band * flame_weight * wall <= 0.0) {
+        return velocity;
+    }
+
+    // The off-center axis lets the turn catch one tongue first.
+    vec2 phase = vec2(sin(1.1 * time), cos(1.1 * time));
+    vec2 axis = tight
+        ? vec2(0.548, 0.468) + smoothstep(0.22, 0.82, height) * (vec2(0.016, 0.012) * phase)
+        : vec2(0.562, 0.456) + smoothstep(0.22, 0.98, height) * (vec2(0.044, 0.040) * phase);
+    vec2 radial = position.xz - axis;
+    float radius = length(radial);
+    vec2 tangent = vec2(-radial.y, radial.x) / max(radius, 0.00001);
+    float radial_band = tight ? 1.0 - smoothstep(0.125, 0.235, radius)
+                              : 1.0 - smoothstep(0.165, 0.34, radius);
+    float target_speed = 1.72 * radius / sqrt(radius * radius + 0.11 * 0.11);
+    float response =
+        1.0 - exp(-8.0 * params.grid_dt_time.w * pulse * lift_band * radial_band * flame_weight);
+    return velocity + tangent * (target_speed * wall - dot(velocity, tangent)) * response;
+}
+
+vec4 combust_cell(ivec3 coord, ivec3 size, vec3 velocity, out float flame) {
+    flame = 0.0;
     float dt = params.grid_dt_time.w;
     vec3 uv = (vec3(coord) + vec3(0.5)) / vec3(size);
     uv *= pyro_domain_size();
@@ -270,6 +311,7 @@ vec4 combust_cell(ivec3 coord, ivec3 size, vec3 velocity) {
                               min(pyro_wall_y(uv.y), min(uv.z, 1.0 - uv.z)));
     float wall = smoothstep(0.0, 0.040, edge_distance);
     material *= wall;
+    flame = material.b;
 
     imageStore(material_out, coord, vec4(clamp(material.rgb, vec3(0.0), vec3(8.0)),
                                          clamp(material.a, 0.0, 8.0)));
@@ -278,6 +320,7 @@ vec4 combust_cell(ivec3 coord, ivec3 size, vec3 velocity) {
 
 // Workgroups are 4³ fine cells. Each even lane owns the matching 2³ fine-cell block.
 shared vec4 fine_impulse_and_wall[gl_WorkGroupSize.x * gl_WorkGroupSize.y * gl_WorkGroupSize.z];
+shared float fine_flame[gl_WorkGroupSize.x * gl_WorkGroupSize.y * gl_WorkGroupSize.z];
 
 uint local_index(uvec3 id) {
     return id.x + gl_WorkGroupSize.x * (id.y + gl_WorkGroupSize.y * id.z);
@@ -289,19 +332,27 @@ void main() {
     // In full-resolution mode the material cell owns its velocity directly.
     if (all(equal(fine_size, imageSize(velocity_out)))) {
         if (all(lessThan(coord, fine_size))) {
-            vec4 effect = combust_cell(coord, fine_size, imageLoad(velocity_in, coord).xyz);
+            float flame;
+            vec4 effect = combust_cell(coord, fine_size, imageLoad(velocity_in, coord).xyz, flame);
             vec3 velocity = effect.xyz;
             float height = (float(coord.y) + 0.5) * pyro_domain_size().y / float(fine_size.y);
+            vec3 position = ((vec3(coord) + vec3(0.5)) / vec3(fine_size)) * pyro_domain_size();
             velocity.xz = apply_passing_draft(velocity.xz, height, effect.w);
+            velocity.xz = apply_spiral(velocity.xz, position, effect.w, flame);
             imageStore(velocity_out, coord, vec4(clamp(velocity, vec3(-6.0), vec3(6.0)), 0.0));
         }
         return;
     }
     vec4 fine_effect = vec4(0.0);
+    float flame = 0.0;
     if (all(lessThan(coord, fine_size))) {
-        fine_effect = combust_cell(coord, fine_size, vec3(0.0));
+        fine_effect = combust_cell(coord, fine_size, vec3(0.0), flame);
     }
     fine_impulse_and_wall[gl_LocalInvocationIndex] = fine_effect;
+    bool tight = params.fire_burner == SPIRAL_TIGHT;
+    if (tight) {
+        fine_flame[gl_LocalInvocationIndex] = flame;
+    }
     barrier();
 
     uvec3 local_id = gl_LocalInvocationID;
@@ -321,15 +372,21 @@ void main() {
 
     // Average the fine force and wall weight after applying nonlinear local chemistry.
     vec4 effect = vec4(0.0);
+    float block_flame = 0.0;
     for (uint z = 0; z < 2; ++z) {
         for (uint y = 0; y < 2; ++y) {
             for (uint x = 0; x < 2; ++x) {
-                effect += fine_impulse_and_wall[local_index(local_id + uvec3(x, y, z))];
+                uint index = local_index(local_id + uvec3(x, y, z));
+                effect += fine_impulse_and_wall[index];
+                if (tight) {
+                    block_flame += fine_flame[index];
+                }
             }
         }
     }
     effect *= 0.125;
     vec3 velocity = imageLoad(velocity_in, flow_coord).xyz * effect.w + effect.xyz;
     velocity.xz = apply_passing_draft(velocity.xz, flow_pos.y, effect.w);
+    velocity.xz = apply_spiral(velocity.xz, flow_pos, effect.w, block_flame * 0.125);
     imageStore(velocity_out, flow_coord, vec4(clamp(velocity, vec3(-6.0), vec3(6.0)), 0.0));
 }

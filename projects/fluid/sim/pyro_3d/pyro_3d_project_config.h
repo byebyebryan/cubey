@@ -116,12 +116,14 @@ pyro_3d_project_config_schema(Pyro3DProjectConfig& config, Pyro3DMode mode = Pyr
 
     if (mode == Pyro3DMode::Fire) {
         builder.bind(option("pyro.fire_burner", "--fire-burner", "Burner", "Fire 3D",
-                            "Choose the rolling burner (default), compact burner with a passing "
-                            "draft, or the classic single feed.",
-                            ValueType::Enum, {}, {"classic", "rolling", "compact-draft"}),
+                            "Choose Rolling (default), Compact with a passing draft, Tight Spiral, "
+                            "Wide Spiral, or Classic.",
+                            ValueType::Enum, {},
+                            {"classic", "rolling", "compact-draft", "spiral-tight", "spiral-wide"}),
                      config.pyro.fire_burner);
         builder.bind(option("pyro.firelight", "--pyro-firelight", "Flame lights smoke", "Fire 3D",
-                            "Scatter nearby flame light into smoke for Rolling and Compact.",
+                            "Scatter nearby flame light into smoke for Rolling, Compact and the "
+                            "spiral burners.",
                             ValueType::Bool),
                      config.pyro.firelight);
     }

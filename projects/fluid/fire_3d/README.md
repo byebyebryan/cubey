@@ -38,20 +38,26 @@ available as `--fire-burner` or `pyro.fire_burner` in a config file.
 | --- | --- |
 | `rolling` (default) | Two overlapping feeds trade height. Fuel-rich pockets survive longer and the amber raymarch brings out their edges. |
 | `compact-draft` | A tighter burner feeds a passing draft above the flame from 4.0 to 6.1 seconds of simulation time. Pausing holds the draft. |
+| `spiral-tight` | The Rolling burner with two brief turns concentrated in the burning tongues. The smoke follows the turn as it rises. |
+| `spiral-wide` | The same beats apply across a wider part of the plume, producing a stronger corkscrew and wider smoke spread. |
 | `classic` | The original single feed, emission curve and ball obstacle. |
 
-The burner menu keeps the current grid and camera. At startup, Rolling and
-Compact use an open-top 128 × 256 × 128 domain. Classic starts in the original
-128³ cube. Individual startup options override the preset. For example,
+The burner menu keeps the current grid and camera. Rolling, Compact and the
+spiral presets start in an open-top 128 × 256 × 128 domain. Classic starts in
+the original 128³ cube. Individual startup options override the preset. For example,
 `--set pyro.tall_domain=false` runs Rolling in the cube.
 
-Rolling and Compact follow solver time. A headless video takes one simulation
-step per output frame, capped at 1/60 second. At 30 fps, four seconds of
+Both spiral presets build and release their turns at 3.35–5.36 and 7.02–9.82
+seconds after reset. The larger second turn carries through the smoke after the
+force fades. Press `R` or use **Reset** to replay the sequence.
+
+Rolling, Compact and the spiral presets follow solver time. A headless video
+takes one simulation step per output frame, capped at 1/60 second. At 30 fps, four seconds of
 simulation therefore span eight seconds of video. The showcase records at
 60 fps and keeps alternate frames to deliver the motion at its original speed.
 The solar clock follows video time independently.
 
-For Rolling and Compact, enable **Rendering → Flame lights smoke** or launch
+For Rolling, Compact and the spiral presets, enable **Rendering → Flame lights smoke** or launch
 with `--pyro-firelight` to see the underside of the plume catch light from the
 flame. The renderer samples nearby emissive cells below each smoke sample and
 attenuates their light through intervening soot. The checkbox also works while

@@ -30,6 +30,8 @@ enum class FireBurner : std::uint32_t {
     Classic = 0,
     Rolling = 1,
     CompactDraft = 2,
+    SpiralTight = 3,
+    SpiralWide = 4,
 };
 
 inline constexpr std::uint32_t kMaxPyro3DSourceCount = 16;

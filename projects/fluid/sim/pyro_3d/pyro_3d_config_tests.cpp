@@ -723,6 +723,17 @@ int main() {
                     !compact.tall_domain && compact.source_smoke_amount == 8.0F &&
                     compact.source_radius == 0.11F,
                 "explicit options must override the compact burner defaults");
+        const auto tight =
+            parse_project({"fire_3d", "--fire-burner", "spiral-tight"}, pyro::Pyro3DMode::Fire)
+                .simulation;
+        const auto wide = parse_project({"fire_3d", "--set", "pyro.fire_burner=spiral-wide"},
+                                        pyro::Pyro3DMode::Fire)
+                              .simulation;
+        require(tight.fire_burner == pyro::FireBurner::SpiralTight &&
+                    wide.fire_burner == pyro::FireBurner::SpiralWide && tight.tall_domain &&
+                    wide.tall_domain && pyro::pyro_3d_uses_solver_time_clock(tight) &&
+                    pyro::pyro_3d_uses_solver_time_clock(wide),
+                "spiral burners should select distinct presets with tall domains and solver time");
         require(skipping.fire_burner == pyro::FireBurner::Classic &&
                     skipping.obstacle_radius == pyro::kDefaultFire3DObstacleRadius &&
                     default_fire_config.tall_domain && !default_explosion_config.tall_domain,
