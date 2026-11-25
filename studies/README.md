@@ -6,6 +6,7 @@ script/result is not a supported startup path, a current default or a fresh-chec
 asset promise. No study runs as an implicit build/setup step.
 
 - [Fluid 2.5D / Terrain Water lineage](fluid_25d/README.md).
+- [Explosion 3D sparse CPU replay](explosion_3d/sparse_cpu/README.md).
 - [Terrain landscape, material and wider-water studies](terrain/landscapes/README.md).
 - [glTF saved-water / depth / cinematic auditions](gltf_viewer/README.md).
 - [Cloud reference](cloud/README.md): explicit opt-in TerrainEngine comparison,

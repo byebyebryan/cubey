@@ -1,0 +1,186 @@
+{
+  "label": "archived_state_reconstruction_not_live_end_to_end",
+  "candidate_grouping_strategy": "sort",
+  "comparison": "current chunk-bitset planner vs exact merged velocity-wake spans",
+  "timing_scope": "planner_only and planner+air_prepare+fine_prepare+source_flatten; matched inputs; alternating call order",
+  "warmups": 2,
+  "samples": 7,
+  "fixtures": {
+    "floor_clipped": true,
+    "signed_negative_present": true,
+    "distant_island_present": true,
+    "source_order_preserved": true,
+    "signed_overflow_error_equal": true,
+    "generated_capacity_error_equal": true,
+    "topology_capacity_rejected_without_commit": true,
+    "topology_retry_admitted": true
+  },
+  "span_contract_fixtures": {
+    "signed_order_overlap_odd_radius_floor": true,
+    "finite_clipping": true,
+    "capacity_and_error_precedence": true
+  },
+  "derived_velocity_wake_work": {
+    "5": {
+      "seeds": 447,
+      "radii": {
+        "1": 261,
+        "2": 69,
+        "3": 29,
+        "4": 38,
+        "5": 37,
+        "6": 13
+      },
+      "raw_candidates": 122451,
+      "raw_row_calls": 14335,
+      "merged_row_calls": 6398,
+      "raw_chunk_lookups": 26285,
+      "merged_chunk_lookups": 11884
+    },
+    "30": {
+      "seeds": 10945,
+      "radii": {
+        "1": 6868,
+        "2": 3077,
+        "3": 995,
+        "4": 5
+      },
+      "raw_candidates": 911527,
+      "raw_row_calls": 187029,
+      "merged_row_calls": 24685,
+      "raw_chunk_lookups": 274441,
+      "merged_chunk_lookups": 57083
+    },
+    "68": {
+      "seeds": 65917,
+      "radii": {
+        "1": 56805,
+        "2": 7031,
+        "3": 2007,
+        "4": 74
+      },
+      "raw_candidates": 3150763,
+      "raw_row_calls": 790229,
+      "merged_row_calls": 63922,
+      "raw_chunk_lookups": 1085784,
+      "merged_chunk_lookups": 189873
+    }
+  },
+  "derived_work_note": "Row and chunk lookup counts are derived from the archived keys and velocities by the existing CPU design analyzer; they are not runtime counters.",
+  "frames": [
+    {
+      "snapshot_frame": 5,
+      "profile_frame": 6,
+      "current_fine": 2156,
+      "current_air": 2350,
+      "current_fine_hot_keys": 401,
+      "approx_quiet_age_count": 920,
+      "source_snapshot_count": 9,
+      "source_profile_count": 9,
+      "requested_fine": 2483,
+      "requested_air": 2868,
+      "candidate_source_bins": 952,
+      "source_memberships": 2974,
+      "plan_parity_checks": 9,
+      "sink": 123084,
+      "bitset_plan": {
+        "median_us": 1781.526,
+        "p10_us": 1766.746,
+        "p90_us": 1825.926
+      },
+      "merged_span_plan": {
+        "median_us": 1777.256,
+        "p10_us": 1760.116,
+        "p90_us": 1836.156
+      },
+      "bitset_prepare_flatten_scope": {
+        "median_us": 4043.284,
+        "p10_us": 3975.074,
+        "p90_us": 4110.334
+      },
+      "merged_span_prepare_flatten_scope": {
+        "median_us": 4011.374,
+        "p10_us": 3983.453,
+        "p90_us": 4049.973
+      },
+      "bitset_over_span_plan_ratio": 1.00240258,
+      "bitset_over_span_prepare_flatten_ratio": 1.00795488
+    },
+    {
+      "snapshot_frame": 30,
+      "profile_frame": 31,
+      "current_fine": 8860,
+      "current_air": 13981,
+      "current_fine_hot_keys": 5129,
+      "approx_quiet_age_count": 5653,
+      "source_snapshot_count": 9,
+      "source_profile_count": 0,
+      "requested_fine": 9306,
+      "requested_air": 14833,
+      "candidate_source_bins": 0,
+      "source_memberships": 0,
+      "plan_parity_checks": 9,
+      "sink": 434502,
+      "bitset_plan": {
+        "median_us": 11622.5,
+        "p10_us": 11467.689,
+        "p90_us": 11793.48
+      },
+      "merged_span_plan": {
+        "median_us": 11599.449,
+        "p10_us": 11543.319,
+        "p90_us": 11694.06
+      },
+      "bitset_prepare_flatten_scope": {
+        "median_us": 22637.507,
+        "p10_us": 22294.036,
+        "p90_us": 23028.768
+      },
+      "merged_span_prepare_flatten_scope": {
+        "median_us": 22629.827,
+        "p10_us": 22378.247,
+        "p90_us": 23090.849
+      },
+      "bitset_over_span_plan_ratio": 1.00198725,
+      "bitset_over_span_prepare_flatten_ratio": 1.000339375
+    },
+    {
+      "snapshot_frame": 68,
+      "profile_frame": 69,
+      "current_fine": 25290,
+      "current_air": 77695,
+      "current_fine_hot_keys": 18715,
+      "approx_quiet_age_count": 19355,
+      "source_snapshot_count": 9,
+      "source_profile_count": 9,
+      "requested_fine": 25580,
+      "requested_air": 80164,
+      "candidate_source_bins": 2354,
+      "source_memberships": 7299,
+      "plan_parity_checks": 9,
+      "sink": 1969083,
+      "bitset_plan": {
+        "median_us": 46883.789,
+        "p10_us": 46459.188,
+        "p90_us": 48314.724
+      },
+      "merged_span_plan": {
+        "median_us": 48549.315,
+        "p10_us": 45963.896,
+        "p90_us": 48649.165
+      },
+      "bitset_prepare_flatten_scope": {
+        "median_us": 105373.058,
+        "p10_us": 102660.308,
+        "p90_us": 107786.555
+      },
+      "merged_span_prepare_flatten_scope": {
+        "median_us": 106220.521,
+        "p10_us": 101014.643,
+        "p90_us": 107408.634
+      },
+      "bitset_over_span_plan_ratio": 0.9656941401,
+      "bitset_over_span_prepare_flatten_ratio": 0.9920216641
+    }
+  ]
+}

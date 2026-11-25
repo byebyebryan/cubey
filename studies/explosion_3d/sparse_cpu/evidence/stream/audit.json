@@ -1,0 +1,136 @@
+{
+  "authored": {
+    "variants": [
+      "control",
+      "topology",
+      "spans",
+      "combined"
+    ],
+    "steps_per_variant": 68,
+    "checkpoint_files": [
+      "step-30-air-keys.bin",
+      "step-30-air.bin",
+      "step-30-fine-keys.bin",
+      "step-30-fine.bin",
+      "step-5-air-keys.bin",
+      "step-5-air.bin",
+      "step-5-fine-keys.bin",
+      "step-5-fine.bin",
+      "step-68-air-keys.bin",
+      "step-68-air.bin",
+      "step-68-fine-keys.bin",
+      "step-68-fine.bin"
+    ],
+    "checkpoint_sha256": {
+      "step-30-air-keys.bin": "8ad9249d3ac6bc1e4861a281f4a3c3d9d2c73b98ac46ad15cf970faaf86b663c",
+      "step-30-air.bin": "76769c4ac789d39c7799121427fadc2aad51fd855d4e583c5c61729093dd145f",
+      "step-30-fine-keys.bin": "45dd1ef84e9887a12604883d747a1a482ce4d8d499d20b97d8cf9ad04f08a1ad",
+      "step-30-fine.bin": "669115101e1140cf40b462f765ca6a74b46e651bf2de185b4e5a43da0dbc2364",
+      "step-5-air-keys.bin": "97c17a8a8360e6cb2c4a7673baf57451ee513854a5a5361eb6fe3a63c708c1bf",
+      "step-5-air.bin": "01aaac25d6fea22902a0d21b9925953cd65c9d0566d66817bbde3cff9c1b6831",
+      "step-5-fine-keys.bin": "355c9a987208a2c04c76d1d9523009df6648c971ca372f57d6fb1d50480a4cf2",
+      "step-5-fine.bin": "4e78835f0af1a4c19617f8d3be5e8d307b08b74b4c31a1555eb597a8303cddd1",
+      "step-68-air-keys.bin": "52d91642747f6624165b98632a6d73835e6549c402bf3a7c56e394fdea135654",
+      "step-68-air.bin": "95016a51f6d6ff282859874606807180bf9e93f235f823e30933323c0e82e46f",
+      "step-68-fine-keys.bin": "4269eee140fabdec32715af7b19c06c43ece5a5eebc6b5d7684411c1f8659667",
+      "step-68-fine.bin": "cc767cd5d59fdffa712094a2cdb12351088adbb271f31cb8fb5c30864a9268d6"
+    },
+    "rejections": [],
+    "sync_validation": false
+  },
+  "distance-far": {
+    "variants": [
+      "control",
+      "combined"
+    ],
+    "steps_per_variant": 6,
+    "checkpoint_files": [
+      "step-2-air-keys.bin",
+      "step-2-air.bin",
+      "step-2-fine-keys.bin",
+      "step-2-fine.bin",
+      "step-4-air-keys.bin",
+      "step-4-air.bin",
+      "step-4-fine-keys.bin",
+      "step-4-fine.bin",
+      "step-6-air-keys.bin",
+      "step-6-air.bin",
+      "step-6-fine-keys.bin",
+      "step-6-fine.bin"
+    ],
+    "checkpoint_sha256": {
+      "step-2-air-keys.bin": "82dcbdd6f2cb84094941803df5e61bc2c3ccad6284fb37598458b43dea620fe0",
+      "step-2-air.bin": "081bbf3ca345e79a0b4cc9655d058651bb9af628b1d8d042366be80d156cb620",
+      "step-2-fine-keys.bin": "82dcbdd6f2cb84094941803df5e61bc2c3ccad6284fb37598458b43dea620fe0",
+      "step-2-fine.bin": "009b99991720c546eb12029f06cb12627e9f8c420f674305776b35602f56ba64",
+      "step-4-air-keys.bin": "59e6d775028b4465054880f05ed7c16fc6b33f2b2a28a77239f1813d18c7d6bf",
+      "step-4-air.bin": "bb2f5beb0b9d477abed962c004243cad6022a25c90e4b8f303c8453937825cc8",
+      "step-4-fine-keys.bin": "59e6d775028b4465054880f05ed7c16fc6b33f2b2a28a77239f1813d18c7d6bf",
+      "step-4-fine.bin": "c14c7baf2860342047dd0859abfd4ed13ab004bfb63b62b845a7bd52a599896b",
+      "step-6-air-keys.bin": "25b5e38a6e09c7163421477720da611d46417169ab7aa749eb115c6c42bd7382",
+      "step-6-air.bin": "ccf501a974b1f33c57c1ab92a70323971da64dc076bda7e9d611b6ee6d669fd6",
+      "step-6-fine-keys.bin": "25b5e38a6e09c7163421477720da611d46417169ab7aa749eb115c6c42bd7382",
+      "step-6-fine.bin": "c3247fcb3514fbe715db4d8ebccf16c6b4867402903d7177f922fd176f1d2643"
+    },
+    "rejections": [],
+    "sync_validation": true
+  },
+  "stress-retry": {
+    "variants": [
+      "control",
+      "combined"
+    ],
+    "steps_per_variant": 8,
+    "checkpoint_files": [
+      "step-3-air-keys.bin",
+      "step-3-air.bin",
+      "step-3-fine-keys.bin",
+      "step-3-fine.bin",
+      "step-4-air-keys.bin",
+      "step-4-air.bin",
+      "step-4-fine-keys.bin",
+      "step-4-fine.bin",
+      "step-7-air-keys.bin",
+      "step-7-air.bin",
+      "step-7-fine-keys.bin",
+      "step-7-fine.bin",
+      "step-8-air-keys.bin",
+      "step-8-air.bin",
+      "step-8-fine-keys.bin",
+      "step-8-fine.bin"
+    ],
+    "checkpoint_sha256": {
+      "step-3-air-keys.bin": "290515bdb8af6c7018b7a9faba08ca6fa2b56214eea85471aeb2218c40d0be24",
+      "step-3-air.bin": "4e167b580eb40373d36634f50132db0aeab87873228574e7ee996226792a5246",
+      "step-3-fine-keys.bin": "290515bdb8af6c7018b7a9faba08ca6fa2b56214eea85471aeb2218c40d0be24",
+      "step-3-fine.bin": "1b5b788803890d259e8bb8acebeace5a70cc046d3962ab294692cea32f1a377e",
+      "step-4-air-keys.bin": "8a12c9d9c87c4ed8e248b4da9efdf57b99e449469bfb507da8983de00ca55124",
+      "step-4-air.bin": "77dc433acfd6959b1689ea394f0f45a7a95bb20884be29aaf11924456b6dc2e2",
+      "step-4-fine-keys.bin": "8a12c9d9c87c4ed8e248b4da9efdf57b99e449469bfb507da8983de00ca55124",
+      "step-4-fine.bin": "84d26bfe9cdc1ba2c17c1781bbe17f05153efe066877c04ad73e13f2ebc42d4e",
+      "step-7-air-keys.bin": "290515bdb8af6c7018b7a9faba08ca6fa2b56214eea85471aeb2218c40d0be24",
+      "step-7-air.bin": "f8597168a1603f3dd7e0321311c7647a6f52838f365fbe4977e787b1a0f24079",
+      "step-7-fine-keys.bin": "290515bdb8af6c7018b7a9faba08ca6fa2b56214eea85471aeb2218c40d0be24",
+      "step-7-fine.bin": "7f9a1c04bbd0aa4a9e1aa3921810ffce03dc617dbdadfbacda1186e14c4a0f6f",
+      "step-8-air-keys.bin": "7af1c5d99ddd2172963647b804f6a3b60ca192250dbef490e77e00a7ea4e30c3",
+      "step-8-air.bin": "80aa13ed5688b5d3f1d0e36e505f56001287e8f68be84911b724f2e886ca63a9",
+      "step-8-fine-keys.bin": "7af1c5d99ddd2172963647b804f6a3b60ca192250dbef490e77e00a7ea4e30c3",
+      "step-8-fine.bin": "da987f647a649e8ff1b0e87f6ebcbd60adb3b86b598102b8c969a67a79a43dbb"
+    },
+    "rejections": [
+      {
+        "air_error": "old/new union exceeds pool",
+        "epoch": [
+          3,
+          3
+        ],
+        "fine_error": "old/new union exceeds pool",
+        "frame": 4,
+        "identical_live_bytes": true,
+        "requested_air_union": 44730,
+        "requested_fine_union": 44730
+      }
+    ],
+    "sync_validation": true
+  }
+}

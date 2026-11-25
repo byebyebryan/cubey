@@ -1,0 +1,3 @@
+NVIDIA GeForce RTX 5070 Ti
+1843200-byte storage buffer, compatible types 0x1f | type 2: uncached (current first match) | type 3: cached | type 4: uncached
+1622016-byte storage buffer, compatible types 0x1f | type 2: uncached (current first match) | type 3: cached | type 4: uncached
