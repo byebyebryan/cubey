@@ -58,8 +58,8 @@ struct Pyro3DStartupOptions {
     FireBurner fire_burner = FireBurner::Rolling;
     bool firelight = false;
     bool coarse_flow = false;
-    bool ray_skipping = false;
-    bool refined_optics = false;
+    std::optional<bool> ray_skipping{};
+    std::optional<bool> refined_optics{};
     std::optional<bool> tall_domain{};
     std::optional<std::uint32_t> shadow_grid_width{};
     std::optional<std::uint32_t> shadow_grid_height{};
@@ -280,7 +280,11 @@ pyro_3d_config_from_options(const common::FluidGridOptions& grid,
     result.headless = common_config.headless;
 
     result.coarse_flow = options.coarse_flow;
-    result.ray_skipping = options.ray_skipping;
+    result.refined_optics = options.refined_optics.value_or(mode == Pyro3DMode::Explosion);
+    if (result.refined_optics && mode != Pyro3DMode::Explosion) {
+        throw std::runtime_error("refined optics are only available for Explosion");
+    }
+    result.ray_skipping = options.ray_skipping.value_or(result.refined_optics);
     result.tall_domain = options.tall_domain.value_or(result.fire_burner != FireBurner::Classic);
     if (result.tall_domain) {
         result.grid_height *= 2;
@@ -300,11 +304,7 @@ pyro_3d_config_from_options(const common::FluidGridOptions& grid,
         ((result.grid_width | result.grid_height | result.grid_depth) & 1U) != 0U) {
         throw std::runtime_error("coarse pyro flow requires even material grid dimensions");
     }
-    if (options.refined_optics) {
-        if (mode != Pyro3DMode::Explosion) {
-            throw std::runtime_error("refined optics are only available for Explosion");
-        }
-        result.refined_optics = true;
+    if (result.refined_optics) {
         result.shadow_grid_width = result.grid_width;
         result.shadow_grid_height = result.grid_height;
         result.shadow_grid_depth = result.grid_depth;

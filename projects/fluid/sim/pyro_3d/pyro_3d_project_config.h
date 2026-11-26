@@ -129,24 +129,27 @@ pyro_3d_project_config_schema(Pyro3DProjectConfig& config, Pyro3DMode mode = Pyr
     }
 
     if (mode == Pyro3DMode::Explosion) {
-        builder.bind(option("pyro.refined_optics", "--explosion-refined-optics", "Refined optics",
-                            "Explosion 3D",
-                            "Match the shadow grid to the smoke grid and use fixed world-space "
-                            "camera and light sampling.",
-                            ValueType::Bool),
-                     config.pyro.refined_optics);
+        auto refined_optics = option("pyro.refined_optics", "--explosion-refined-optics",
+                                     "Refined optics", "Explosion 3D",
+                                     "Match the shadow grid to the smoke grid and use fixed world-space "
+                                     "camera and light sampling (enabled by default).",
+                                     ValueType::Bool);
+        refined_optics.negative_cli_name = "--no-explosion-refined-optics";
+        builder.bind(std::move(refined_optics), config.pyro.refined_optics);
     }
 
+    auto ray_skipping = option("pyro.ray_skipping", "--pyro-ray-skipping", "Ray skipping",
+                               "Pyro 3D", "Skip optically empty volume bricks on camera and shadow "
+                               "rays (enabled by default with refined optics).",
+                               ValueType::Bool);
+    ray_skipping.negative_cli_name = "--no-pyro-ray-skipping";
     builder
         .bind(option("pyro.coarse_flow", "--pyro-coarse-flow", "Coarse flow", "Pyro 3D",
                      "Use half-resolution velocity, pressure and divergence on even material grid "
                      "dimensions.",
                      ValueType::Bool),
               config.pyro.coarse_flow)
-        .bind(option("pyro.ray_skipping", "--pyro-ray-skipping", "Ray skipping", "Pyro 3D",
-                     "Skip optically empty volume bricks on camera and shadow rays.",
-                     ValueType::Bool),
-              config.pyro.ray_skipping)
+        .bind(std::move(ray_skipping), config.pyro.ray_skipping)
         .bind(option("pyro.tall_domain", "--pyro-tall-domain", "Tall open domain", "Pyro 3D",
                      "Double the physical domain height and open its upper boundary.",
                      ValueType::Bool),

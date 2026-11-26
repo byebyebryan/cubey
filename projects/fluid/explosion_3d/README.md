@@ -43,17 +43,18 @@ Useful commands:
 ./build/dev/projects/fluid/explosion_3d/explosion_3d --terrain-heightfield cache/terrain/sources/v1/default
 ```
 
-Use `--explosion-refined-optics --pyro-ray-skipping` for the smoke rendering
-settings evaluated on the fitted two-burst shot. Refined optics matches the
-shadow grid to the material grid and uses fixed steps of 1/256 world unit for
-camera rays and 1/96 for light rays. The camera marches until transmittance drops
-below 0.0001 to reduce sky leakage through dense smoke. With the atmosphere
+Explosion 3D defaults to the refined optics and ray skipping evaluated on the
+fitted two-burst shot. Refined optics matches the shadow grid to the material grid
+and uses fixed steps of 1/256 world unit for camera rays and 1/96 for light rays.
+The camera marches until transmittance drops below 0.0001 to reduce sky leakage
+through dense smoke. With the atmosphere
 backdrop, an obstacle-free scene, and a shadow refresh every frame, ray skipping
 also avoids tracing shadows for texels outside the occupied material's
 trilinear sampling footprint. Explicit shadow dimensions still take
-precedence. Use `--shadow-steps 192` for finer light sampling. The option
-changes rendering quality only and works with both the GUI and headless
-capture.
+precedence. Use `--shadow-steps 192` for finer light sampling,
+`--no-pyro-ray-skipping` to disable empty-space skipping, or
+`--no-explosion-refined-optics` to reproduce the legacy camera and shadow
+settings. The same defaults apply to the GUI and headless capture.
 
 For headless video, `--capture-video-orbit-degrees N` authors an eased bounded
 move over the complete frame range; use `0` for a fixed camera or omit the

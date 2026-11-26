@@ -624,17 +624,29 @@ int main() {
         require(parsed_explosion_defaults.simulation.mode == pyro::Pyro3DMode::Explosion,
                 "explosion parser should bind explosion mode into the shared runtime product");
         require(!parsed_fire_defaults.simulation.refined_optics &&
-                    !parsed_explosion_defaults.simulation.refined_optics &&
-                    parsed_explosion_defaults.simulation.shadow_grid_width == 64U,
-                "refined Explosion optics should be opt-in");
+                    !parsed_fire_defaults.simulation.ray_skipping,
+                "Fire should retain its original rendering defaults");
         const auto refined = parse_project(
-            {"explosion_3d", "--explosion-refined-optics", "--pyro-tall-domain", "--pyro-ray-skipping",
-             "--grid-width", "160", "--grid-height", "208", "--grid-depth", "200"},
+            {"explosion_3d", "--pyro-tall-domain", "--grid-width", "160", "--grid-height", "208",
+             "--grid-depth", "200"},
             pyro::Pyro3DMode::Explosion).simulation;
         require(refined.refined_optics && refined.ray_skipping && refined.raymarch_steps == 256U &&
                     refined.shadow_steps == 96U && refined.shadow_grid_width == 160U &&
                     refined.shadow_grid_height == 208U && refined.shadow_grid_depth == 200U,
                 "refined optics should match the resolved material grid and set independent rates");
+        const auto legacy = parse_project(
+            {"explosion_3d", "--no-explosion-refined-optics"}, pyro::Pyro3DMode::Explosion).simulation;
+        require(!legacy.refined_optics && !legacy.ray_skipping && legacy.raymarch_steps == 128U &&
+                    legacy.shadow_steps == 64U && legacy.shadow_grid_width == 64U,
+                "legacy optics should restore the previous rendering defaults");
+        const auto legacy_with_skipping = parse_project(
+            {"explosion_3d", "--no-explosion-refined-optics", "--pyro-ray-skipping"},
+            pyro::Pyro3DMode::Explosion).simulation;
+        const auto refined_without_skipping = parse_project(
+            {"explosion_3d", "--no-pyro-ray-skipping"}, pyro::Pyro3DMode::Explosion).simulation;
+        require(!legacy_with_skipping.refined_optics && legacy_with_skipping.ray_skipping &&
+                    refined_without_skipping.refined_optics && !refined_without_skipping.ray_skipping,
+                "explicit ray skipping controls should override each optics default");
         const auto refined_override = parse_project(
             {"explosion_3d", "--explosion-refined-optics", "--pyro-tall-domain", "--shadow-grid-depth",
              "96", "--shadow-steps", "192"},
