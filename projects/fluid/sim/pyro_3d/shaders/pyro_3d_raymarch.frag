@@ -337,11 +337,29 @@ void main() {
     int steps = max(int(params.camera_position_steps.w + 0.5), 1);
     float path_length = far_t - near_t;
     float step_length = path_length / float(steps);
+    const int refined_optics_flag = 1 << 13;
+    bool refined_optics = (int(params.color_options.w) & refined_optics_flag) != 0;
+    float lattice_start = near_t;
+    if (refined_optics) {
+        step_length = 1.0 / float(steps);
+        lattice_start = floor(near_t / step_length) * step_length;
+        steps = int(ceil((far_t - lattice_start) / step_length));
+    }
     vec3 accumulated = vec3(0.0);
     float transmittance = 1.0;
+    // Dense smoke can still show a bright sky through a 1% residual.
+    float transmittance_cutoff = refined_optics ? 1.0e-4 : 0.01;
     bool occupancy_skip_enabled = (int(params.color_options.w) & 2) != 0 && external_background;
     for (int i = 0; i < steps;) {
-        float t = near_t + (float(i) + 0.5) * step_length;
+        float t = lattice_start + (float(i) + 0.5) * step_length;
+        float segment_length = step_length;
+        bool clipped_segment = refined_optics && (i == 0 || i == steps - 1);
+        if (clipped_segment) {
+            float begin = max(near_t, lattice_start + float(i) * step_length);
+            float end = min(far_t, lattice_start + float(i + 1) * step_length);
+            segment_length = max(end - begin, 0.0);
+            t = 0.5 * (begin + end);
+        }
         if (obstacle_hit && obstacle_t >= near_t && obstacle_t <= far_t && t >= obstacle_t) {
             vec3 hit_position = origin + direction * obstacle_t;
             vec3 normal = normalize(hit_position - obstacle_center());
@@ -356,12 +374,12 @@ void main() {
             break;
         }
         vec3 position = origin + direction * t;
-        if (occupancy_skip_enabled) {
+        if (occupancy_skip_enabled && !clipped_segment) {
             ivec3 cell;
             ivec3 cell_count;
             if (occupancy_is_empty(position, cell, cell_count)) {
                 i += samples_to_next_occupancy_cell(
-                    origin, direction, near_t, step_length, i, steps,
+                    origin, direction, lattice_start, step_length, i, refined_optics ? steps - 1 : steps,
                     position, cell, cell_count);
                 continue;
             }
@@ -371,8 +389,8 @@ void main() {
         float smoke_extinction = smoke_density_value * params.render_options.x;
         float base_extinction =
             external_background ? 0.0 : base_volume_extinction(position);
-        float smoke_alpha = 1.0 - exp(-smoke_extinction * step_length);
-        float base_alpha = 1.0 - exp(-base_extinction * step_length);
+        float smoke_alpha = 1.0 - exp(-smoke_extinction * segment_length);
+        float base_alpha = 1.0 - exp(-base_extinction * segment_length);
         float shadow = texture(shadow_volume, clamp(position / pyro_domain_size(), vec3(0.0), vec3(1.0))).r;
         float shadowed_light = pow(clamp(shadow, 0.0, 1.0), 1.35);
         float ambient_shadow = mix(0.24, 1.0, shadowed_light);
@@ -389,10 +407,10 @@ void main() {
         vec3 base_color = (sky_color * 0.58 + light_color * 0.16) * ambient_shadow;
         accumulated += transmittance * base_color * base_alpha;
         accumulated += transmittance * smoke_albedo(density) * lighting * smoke_alpha;
-        accumulated += transmittance * flame_emission(density, position) * step_length;
+        accumulated += transmittance * flame_emission(density, position) * segment_length;
         transmittance *= exp(-(base_extinction + smoke_extinction + max(density.b, 0.0) * 0.12) *
-                              step_length);
-        if (transmittance < 0.01) {
+                              segment_length);
+        if (transmittance < transmittance_cutoff) {
             break;
         }
         ++i;

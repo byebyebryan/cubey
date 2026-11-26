@@ -623,6 +623,26 @@ int main() {
                 "fire parser should bind fire mode into the shared runtime product");
         require(parsed_explosion_defaults.simulation.mode == pyro::Pyro3DMode::Explosion,
                 "explosion parser should bind explosion mode into the shared runtime product");
+        require(!parsed_fire_defaults.simulation.refined_optics &&
+                    !parsed_explosion_defaults.simulation.refined_optics &&
+                    parsed_explosion_defaults.simulation.shadow_grid_width == 64U,
+                "refined Explosion optics should be opt-in");
+        const auto refined = parse_project(
+            {"explosion_3d", "--explosion-refined-optics", "--pyro-tall-domain", "--pyro-ray-skipping",
+             "--grid-width", "160", "--grid-height", "208", "--grid-depth", "200"},
+            pyro::Pyro3DMode::Explosion).simulation;
+        require(refined.refined_optics && refined.ray_skipping && refined.raymarch_steps == 256U &&
+                    refined.shadow_steps == 96U && refined.shadow_grid_width == 160U &&
+                    refined.shadow_grid_height == 208U && refined.shadow_grid_depth == 200U,
+                "refined optics should match the resolved material grid and set independent rates");
+        const auto refined_override = parse_project(
+            {"explosion_3d", "--explosion-refined-optics", "--pyro-tall-domain", "--shadow-grid-depth",
+             "96", "--shadow-steps", "192"},
+            pyro::Pyro3DMode::Explosion).simulation;
+        require(refined_override.shadow_grid_height == refined_override.grid_height &&
+                    refined_override.shadow_grid_depth == 96U &&
+                    refined_override.shadow_steps == 192U,
+                "refined optics should respect explicit shadow dimensions and rates");
         require(parsed_fire_defaults.simulation.source_count == 1U &&
                     parsed_explosion_defaults.simulation.source_count ==
                         pyro::kDefaultExplosion3DSourceCount,
@@ -704,9 +724,15 @@ int main() {
         require(fire_schema.find("pyro.firelight") && !explosion_schema.find("pyro.firelight") &&
                     !default_fire_config.firelight && !default_explosion_config.firelight,
                 "local firelight should be opt-in and available only in Fire");
-        require(fire_schema.options().size() == explosion_schema.options().size() + 2U,
-                "the burner and firelight should be the only Fire-specific options");
+        constexpr std::string_view refined_optics_path = "pyro.refined_optics";
+        require(explosion_schema.find(refined_optics_path) && !fire_schema.find(refined_optics_path),
+                "refined optics should only appear in Explosion");
+        require(fire_schema.options().size() - 2U == explosion_schema.options().size() - 1U,
+                "Fire and Explosion should expose the same shared option count");
         for (const auto& explosion_option : explosion_schema.options()) {
+            if (explosion_option.path == refined_optics_path) {
+                continue;
+            }
             const auto* fire_option = fire_schema.find(explosion_option.path);
             require(fire_option && fire_option->cli_name == explosion_option.cli_name &&
                         fire_option->negative_cli_name == explosion_option.negative_cli_name &&

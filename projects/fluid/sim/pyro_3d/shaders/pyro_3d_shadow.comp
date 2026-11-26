@@ -16,6 +16,11 @@ layout(set = 1, binding = 0) uniform EnvironmentLightingBlock {
     CubeyEnvironmentLighting environment_lighting;
 };
 
+// Mirrors the host flags packed in SimulationPushConstants::obstacle_options.z.
+const uint skip_empty_shadow_samples = 1u;
+const uint fixed_shadow_pitch = 2u;
+const uint cull_unused_shadow_receivers = 4u;
+
 float rand_float(vec3 value) {
     return fract(sin(dot(value, vec3(12.9898, 78.233, 56.8346))) * 43758.5453);
 }
@@ -51,7 +56,7 @@ float soot_density_at(vec3 uv) {
 
 #include "pyro_3d_brick_traversal.glsl"
 
-float light_transmittance(vec3 uv) {
+float light_transmittance(vec3 uv, uint shadow_flags) {
     vec3 light_direction = cubey_env_primary_light_direction(environment_lighting);
     float distance_to_exit = ray_box_exit_distance(uv / pyro_domain_size(), light_direction / pyro_domain_size());
     if (distance_to_exit <= 0.0) {
@@ -60,35 +65,66 @@ float light_transmittance(vec3 uv) {
 
     float step_count = max(params.shadow_options.y, 1.0);
     float step_length = distance_to_exit / step_count;
-    float jitter = rand_float(uv) * step_length;
+    bool fixed_pitch = (shadow_flags & fixed_shadow_pitch) != 0u;
+    float jitter = fixed_pitch ? 0.0 : rand_float(uv) * step_length;
     float optical_depth = 0.0;
     float absorption = max(params.shadow_options.x, 0.0);
 
-    int sample_count = min(int(step_count + 0.5), 256);
-    bool occupancy_skip_enabled = params.obstacle_options.z > 0.5;
+    int sample_count = int(min(step_count + 0.5, 256.0));
+    if (fixed_pitch) {
+        step_length = 1.0 / min(step_count, 256.0);
+        sample_count = int(ceil(distance_to_exit / step_length));
+    }
+    bool occupancy_skip_enabled = (shadow_flags & skip_empty_shadow_samples) != 0u;
     for (int i = 0; i < sample_count;) {
         float traveled = jitter + (float(i) + 0.5) * step_length;
+        float segment_length = step_length;
+        bool clipped_segment = fixed_pitch && i == sample_count - 1;
+        if (clipped_segment) {
+            float begin = float(i) * step_length;
+            segment_length = max(distance_to_exit - begin, 0.0);
+            traveled = begin + 0.5 * segment_length;
+        }
         if (traveled >= distance_to_exit) {
             break;
         }
         vec3 sample_position = uv + light_direction * traveled;
-        if (occupancy_skip_enabled) {
+        if (occupancy_skip_enabled && !clipped_segment) {
             ivec3 cell;
             ivec3 cell_count;
             if (occupancy_is_empty(sample_position, cell, cell_count)) {
                 i += samples_to_next_occupancy_cell(
-                    uv, light_direction, jitter, step_length, i, sample_count,
+                    uv, light_direction, jitter, step_length, i,
+                    fixed_pitch ? sample_count - 1 : sample_count,
                     sample_position, cell, cell_count);
                 continue;
             }
         }
-        optical_depth += soot_density_at(sample_position) * step_length;
+        optical_depth += soot_density_at(sample_position) * segment_length;
         if (optical_depth * absorption > 7.0) {
             return 0.0;
         }
         ++i;
     }
     return exp(-optical_depth * absorption);
+}
+
+bool shadow_receiver_is_used(ivec3 coord, ivec3 size) {
+    // The matching shadow texel can contribute to trilinear lookups within one
+    // smoke cell on each axis. The occupancy bricks already include the density
+    // reconstruction halo.
+    ivec3 first = max(coord - 1, ivec3(0)) / 8;
+    ivec3 last = min(coord + 1, size - 1) / 8;
+    for (int z = first.z; z <= last.z; ++z) {
+        for (int y = first.y; y <= last.y; ++y) {
+            for (int x = first.x; x <= last.x; ++x) {
+                if (texelFetch(occupancy_volume, ivec3(x, y, z), 0).r > 0.5) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
 }
 
 void main() {
@@ -98,6 +134,11 @@ void main() {
         return;
     }
 
+    uint shadow_flags = uint(params.obstacle_options.z);
+    if ((shadow_flags & cull_unused_shadow_receivers) != 0u && !shadow_receiver_is_used(coord, size)) {
+        imageStore(shadow_volume, coord, vec4(1.0));
+        return;
+    }
     vec3 uv = (vec3(coord) + vec3(0.5)) / vec3(size);
-    imageStore(shadow_volume, coord, vec4(light_transmittance(uv * pyro_domain_size())));
+    imageStore(shadow_volume, coord, vec4(light_transmittance(uv * pyro_domain_size(), shadow_flags)));
 }

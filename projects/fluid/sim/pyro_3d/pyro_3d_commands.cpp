@@ -20,6 +20,11 @@ namespace {
 
 using cubey::vulkan::ImageLayoutTransition;
 
+constexpr std::uint32_t kSkipEmptyShadowSamples = 1U;
+constexpr std::uint32_t kFixedShadowPitch = 2U;
+constexpr std::uint32_t kCullUnusedShadowReceivers = 4U;
+constexpr std::uint32_t kRefinedOpticsRenderFlag = 1U << 13U;
+
 struct SimulationPushConstants {
     std::array<float, 4> grid_dt_time{};
     std::array<float, 4> decay_force{};
@@ -111,9 +116,13 @@ void record_initial_volume_layouts(VkCommandBuffer command_buffer,
 }
 
 [[nodiscard]] SimulationPushConstants simulation_push_constants(const Pyro3DConfig& config,
-                                                                const ProjectFrame& frame) {
+                                                                const ProjectFrame& frame,
+                                                                bool cull_shadow_receivers) {
     const float time = static_cast<float>(frame.elapsed_seconds);
     const float dt = static_cast<float>(std::min(frame.delta_seconds, config.fixed_delta_seconds));
+    const std::uint32_t shadow_flags = (config.ray_skipping ? kSkipEmptyShadowSamples : 0U) |
+                                       (config.refined_optics ? kFixedShadowPitch : 0U) |
+                                       (cull_shadow_receivers ? kCullUnusedShadowReceivers : 0U);
     return {
         .grid_dt_time =
             {
@@ -161,7 +170,7 @@ void record_initial_volume_layouts(VkCommandBuffer command_buffer,
             {
                 config.obstacle_center_height,
                 config.obstacle_radius,
-                config.ray_skipping ? 1.0F : 0.0F,
+                static_cast<float>(shadow_flags),
                 config.tall_domain ? 2.0F : 1.0F,
             },
         .fire_burner = static_cast<std::uint32_t>(config.fire_burner),
@@ -179,7 +188,8 @@ void record_initial_volume_layouts(VkCommandBuffer command_buffer,
     const bool amber_burner = config.fire_burner != FireBurner::Classic;
     const auto render_flags = (atmosphere_background_enabled ? 1U : 0U) |
                               (config.ray_skipping ? 2U : 0U) | (amber_burner ? 4U : 0U) |
-                              (amber_burner && config.firelight ? 8U : 0U);
+                              (amber_burner && config.firelight ? 8U : 0U) |
+                              (config.refined_optics ? kRefinedOpticsRenderFlag : 0U);
     return {
         .camera_position_steps =
             {
@@ -264,7 +274,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
                             const ProjectFrame& frame, std::span<const Pyro3DSourceGpu> sources,
                             Pyro3DFrameState& frame_state, bool include_render_visibility_barrier,
                             cubey::vulkan::GpuTimestampProfiler* profiler,
-                            std::uint32_t frame_slot_index) {
+                            std::uint32_t frame_slot_index, bool atmosphere_background_enabled) {
     const cubey::vulkan::CommandRecorder recorder(command_buffer);
     if (!frame_state.volumes_initialized) {
         record_initial_volume_layouts(command_buffer, resources);
@@ -272,7 +282,17 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
         reset_requested = true;
     }
 
-    const SimulationPushConstants push_constants = simulation_push_constants(config, frame);
+    // A cache built from the current smoke footprint is valid only for that frame.
+    // Rendering with the synthetic haze instead would also sample empty material.
+    const std::uint32_t shadow_interval = std::max(config.shadow_update_interval, 1U);
+    const bool cull_shadow_receivers = config.refined_optics && config.ray_skipping &&
+                                      atmosphere_background_enabled && shadow_interval == 1U &&
+                                      config.obstacle_radius <= 0.0F &&
+                                      config.shadow_grid_width == config.grid_width &&
+                                      config.shadow_grid_height == config.grid_height &&
+                                      config.shadow_grid_depth == config.grid_depth;
+    const SimulationPushConstants push_constants =
+        simulation_push_constants(config, frame, cull_shadow_receivers);
     const DispatchGroups groups =
         compute_dispatch_groups(solver_extent(config), kPyro3DComputeGroupSize);
     const DispatchGroups flow_groups =
@@ -313,6 +333,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
         frame_state.velocity_a_current = true;
         frame_state.occupancy_current = false;
         frame_state.shadow_initialized = false;
+        frame_state.shadow_receivers_culled = false;
         frame_state.frames_since_shadow_update = 0;
         reset_requested = false;
         record_render_visibility_barrier(command_buffer);
@@ -387,8 +408,8 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
     if (config.ray_skipping) {
         build_occupancy();
     }
-    const std::uint32_t shadow_interval = std::max(config.shadow_update_interval, 1U);
     const bool update_shadow = !frame_state.shadow_initialized ||
+                               (frame_state.shadow_receivers_culled && !cull_shadow_receivers) ||
                                frame_state.frames_since_shadow_update >= shadow_interval - 1U;
     if (update_shadow) {
         const cubey::render::ComputePipelineResource& shadow_pipeline = resources.shadow_pipeline();
@@ -406,6 +427,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
         recorder.dispatch(shadow_groups.x, shadow_groups.y, shadow_groups.z);
         shadow_scope.end();
         frame_state.shadow_initialized = true;
+        frame_state.shadow_receivers_culled = cull_shadow_receivers;
         frame_state.frames_since_shadow_update = 0;
     } else {
         ++frame_state.frames_since_shadow_update;

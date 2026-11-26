@@ -128,6 +128,15 @@ pyro_3d_project_config_schema(Pyro3DProjectConfig& config, Pyro3DMode mode = Pyr
                      config.pyro.firelight);
     }
 
+    if (mode == Pyro3DMode::Explosion) {
+        builder.bind(option("pyro.refined_optics", "--explosion-refined-optics", "Refined optics",
+                            "Explosion 3D",
+                            "Match the shadow grid to the smoke grid and use fixed world-space "
+                            "camera and light sampling.",
+                            ValueType::Bool),
+                     config.pyro.refined_optics);
+    }
+
     builder
         .bind(option("pyro.coarse_flow", "--pyro-coarse-flow", "Coarse flow", "Pyro 3D",
                      "Use half-resolution velocity, pressure and divergence on even material grid "

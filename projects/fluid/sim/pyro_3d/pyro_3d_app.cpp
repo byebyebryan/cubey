@@ -400,8 +400,9 @@ class Pyro3DApp {
                  .help = "Raymarch, exposure, flame, smoke, and backdrop controls."}};
             group) {
             const cubey::host::ScopedImGuiId section_id("Rendering");
-            cubey::host::imgui_slider_uint32("Raymarch steps", &pyro_config_.raymarch_steps, 24U,
-                                             192U);
+            cubey::host::imgui_slider_uint32(
+                pyro_config_.refined_optics ? "Camera samples/unit" : "Raymarch steps",
+                &pyro_config_.raymarch_steps, 24U, pyro_config_.refined_optics ? 384U : 192U);
             cubey::host::imgui_slider_float("Exposure", &pyro_config_.render_exposure, -2.0F, 2.0F,
                                             "%.2f");
             cubey::host::imgui_slider_float("Backdrop", &pyro_config_.render_background_lift, 0.0F,
@@ -472,7 +473,9 @@ class Pyro3DApp {
             const cubey::host::ScopedImGuiId section_id("Shadows");
             cubey::host::imgui_slider_float("Shadow", &pyro_config_.shadow_absorption, 0.0F, 96.0F,
                                             "%.2f");
-            cubey::host::imgui_slider_uint32("Shadow steps", &pyro_config_.shadow_steps, 8U, 192U);
+            cubey::host::imgui_slider_uint32(
+                pyro_config_.refined_optics ? "Light samples/unit" : "Shadow steps",
+                &pyro_config_.shadow_steps, 8U, 192U);
             cubey::host::imgui_slider_uint32("Shadow interval",
                                              &pyro_config_.shadow_update_interval, 1U, 8U);
         }
@@ -939,7 +942,7 @@ class Pyro3DApp {
         }
         record_pyro_3d_compute(render_frame.command_buffer, resources_, draw_config, paused_,
                                reset_requested_, simulation_frame, source_gpu_, frame_state_, true,
-                               profiler, render_frame.frame_slot.index);
+                               profiler, render_frame.frame_slot.index, atmosphere_background_enabled);
         record_pyro_3d_draw(render_frame.command_buffer, context.device(), render_graph_executor_,
                             resources_, draw_config, debug_view_, camera, render_frame.color_target,
                             Pyro3DRenderTargetMode::Present, frame_state_,
@@ -987,7 +990,8 @@ class Pyro3DApp {
                     resources_.upload_environment_lighting(0, environment_lighting_uniforms());
                     record_pyro_3d_compute(commands.command_buffer(), resources_, draw_config,
                                            paused_, reset_requested_, simulation_frame, source_gpu_,
-                                           frame_state_);
+                                           frame_state_, true, nullptr, 0,
+                                           atmosphere_background_bindings().has_value());
                     commands.submit_and_wait();
                 },
         }));

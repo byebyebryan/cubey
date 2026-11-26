@@ -26,6 +26,7 @@ struct Pyro3DFrameState {
     bool velocity_a_current = true;
     bool volumes_initialized = false;
     bool shadow_initialized = false;
+    bool shadow_receivers_culled = false;
     bool occupancy_current = false;
     std::uint32_t frames_since_shadow_update = 0;
 };
@@ -52,7 +53,8 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
                             Pyro3DFrameState& frame_state,
                             bool include_render_visibility_barrier = true,
                             cubey::vulkan::GpuTimestampProfiler* profiler = nullptr,
-                            std::uint32_t frame_slot_index = 0);
+                            std::uint32_t frame_slot_index = 0,
+                            bool atmosphere_background_enabled = false);
 
 void record_pyro_3d_draw(
     VkCommandBuffer command_buffer, const cubey::vulkan::Device& device,

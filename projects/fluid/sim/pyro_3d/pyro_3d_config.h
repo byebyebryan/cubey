@@ -59,6 +59,7 @@ struct Pyro3DStartupOptions {
     bool firelight = false;
     bool coarse_flow = false;
     bool ray_skipping = false;
+    bool refined_optics = false;
     std::optional<bool> tall_domain{};
     std::optional<std::uint32_t> shadow_grid_width{};
     std::optional<std::uint32_t> shadow_grid_height{};
@@ -93,6 +94,7 @@ struct Pyro3DConfig {
     bool firelight = false;
     bool coarse_flow = false;
     bool ray_skipping = false;
+    bool refined_optics = false;
     bool tall_domain = false;
     std::uint32_t grid_width = 128;
     std::uint32_t grid_height = 128;
@@ -297,6 +299,17 @@ pyro_3d_config_from_options(const common::FluidGridOptions& grid,
     if (result.coarse_flow &&
         ((result.grid_width | result.grid_height | result.grid_depth) & 1U) != 0U) {
         throw std::runtime_error("coarse pyro flow requires even material grid dimensions");
+    }
+    if (options.refined_optics) {
+        if (mode != Pyro3DMode::Explosion) {
+            throw std::runtime_error("refined optics are only available for Explosion");
+        }
+        result.refined_optics = true;
+        result.shadow_grid_width = result.grid_width;
+        result.shadow_grid_height = result.grid_height;
+        result.shadow_grid_depth = result.grid_depth;
+        result.raymarch_steps = 256;
+        result.shadow_steps = 96;
     }
     if (options.shadow_grid_width) {
         result.shadow_grid_width = *options.shadow_grid_width;
