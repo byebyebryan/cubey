@@ -1,0 +1,242 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "verdict": "Carry forward the dedicated manual predictor",
+  "summary": "Whole-solve GPU mean went from 20.13 to 18.99 ms (-5.7%). Fine prediction went from 2.61 to 1.34 ms.",
+  "baseline_context": "The earlier matched dense comparison averaged 17.45 ms for a fully instrumented dense GPU solve. It is context from a separate run.",
+  "method": "Each run advances the same 660 ticks on the existing fitted mask stream and Rolling Fire sources. Each tick dispatches fine prediction once and passes that output into correction. Both arms keep the same generic bridge, dedicated corrector, and seam-optimized Jacobi. Four checkpoints interrupt only the validation runs. Timing runs are counterbalanced, screened by host and GPU telemetry, and aggregated over the same retained ticks. The table averages the mean and p95 of each qualified run.",
+  "scope": "GPU solver time for headless Rolling Fire with contiguous Replay2 storage and fixed activity masks. Rendering, adaptive activation, packed storage, and Explosion performance are outside this comparison. The implementation and binaries are experimental outputs.",
+  "arms": {
+    "generic": {
+      "whole": {
+        "mean": 20.13094806818182,
+        "p95": 26.02965
+      },
+      "early": {
+        "mean": 23.448830479452056,
+        "p95": 26.3212
+      },
+      "late": {
+        "mean": 17.043974675324677,
+        "p95": 19.29155
+      },
+      "predict": {
+        "mean": 2.6067364090909093,
+        "p95": 3.67883
+      }
+    },
+    "dedicated": {
+      "whole": {
+        "mean": 18.9926925,
+        "p95": 24.1747
+      },
+      "early": {
+        "mean": 21.889269520547945,
+        "p95": 24.4048
+      },
+      "late": {
+        "mean": 16.017544805194806,
+        "p95": 18.24945
+      },
+      "predict": {
+        "mean": 1.339411275,
+        "p95": 1.8832149999999999
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "matched/01-generic",
+      "arm": "generic",
+      "order": 1,
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 19.955939772727273,
+      "predict": 2.609016068181818,
+      "early": 23.403128767123288
+    },
+    {
+      "id": "matched/02-dedicated",
+      "arm": "dedicated",
+      "order": 2,
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 18.71153431818182,
+      "predict": 1.3309787954545456,
+      "early": 21.894139726027397
+    },
+    {
+      "id": "matched/03-dedicated",
+      "arm": "dedicated",
+      "order": 3,
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 19.273850681818182,
+      "predict": 1.3478437545454545,
+      "early": 21.884399315068492
+    },
+    {
+      "id": "matched/04-generic",
+      "arm": "generic",
+      "order": 4,
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 20.305956363636366,
+      "predict": 2.60445675,
+      "early": 23.494532191780824
+    }
+  ],
+  "pairs": [
+    {
+      "ids": [
+        "matched/01-generic",
+        "matched/02-dedicated"
+      ],
+      "order": [
+        "generic",
+        "dedicated"
+      ],
+      "whole_gain_ms": 1.2444054545454541,
+      "predict_gain_ms": 1.2780372727272724,
+      "early_gain_ms": 1.5089890410958908
+    },
+    {
+      "ids": [
+        "matched/03-dedicated",
+        "matched/04-generic"
+      ],
+      "order": [
+        "dedicated",
+        "generic"
+      ],
+      "whole_gain_ms": 1.0321056818181837,
+      "predict_gain_ms": 1.2566129954545457,
+      "early_gain_ms": 1.6101328767123313
+    }
+  ],
+  "parity": {
+    "exact": true,
+    "checkpoints": [
+      {
+        "tick": 24,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true,
+        "generic_digests": [
+          31382,
+          14572,
+          8377784264696857905,
+          12106716633921748408,
+          8198120682130209638,
+          14419491815894854408
+        ],
+        "dedicated_digests": [
+          31382,
+          14572,
+          8377784264696857905,
+          12106716633921748408,
+          8198120682130209638,
+          14419491815894854408
+        ]
+      },
+      {
+        "tick": 178,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true,
+        "generic_digests": [
+          135633,
+          71018,
+          17517978966261293498,
+          8880353032816708092,
+          1151754151281163576,
+          6018564275802757571
+        ],
+        "dedicated_digests": [
+          135633,
+          71018,
+          17517978966261293498,
+          8880353032816708092,
+          1151754151281163576,
+          6018564275802757571
+        ]
+      },
+      {
+        "tick": 478,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true,
+        "generic_digests": [
+          119245,
+          53459,
+          15229333421550185575,
+          2513111561015581290,
+          10778275747215307936,
+          16448803599166517391
+        ],
+        "dedicated_digests": [
+          119245,
+          53459,
+          15229333421550185575,
+          2513111561015581290,
+          10778275747215307936,
+          16448803599166517391
+        ]
+      },
+      {
+        "tick": 646,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true,
+        "generic_digests": [
+          104480,
+          41654,
+          1179997035886659319,
+          4576611212346788810,
+          8656188532366526336,
+          2792235515811250232
+        ],
+        "dedicated_digests": [
+          104480,
+          41654,
+          1179997035886659319,
+          4576611212346788810,
+          8656188532366526336,
+          2792235515811250232
+        ]
+      },
+      {
+        "tick": 660,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true,
+        "generic_digests": [
+          99425,
+          39406,
+          16198530648708340106,
+          2399130008927030503,
+          10867991144020061620,
+          12367717950126839332
+        ],
+        "dedicated_digests": [
+          99425,
+          39406,
+          16198530648708340106,
+          2399130008927030503,
+          10867991144020061620,
+          12367717950126839332
+        ]
+      }
+    ],
+    "note": "Raw digests cover world keys, complete airflow payloads and complete material payloads. The generic arm also matches the retained four reference checkpoint digests."
+  },
+  "validation": {
+    "passed": true,
+    "note": "Both arms completed the full 660-tick Rolling Fire replay with Vulkan synchronization validation enabled. The 24-tick smoke checks used the same validation setup."
+  },
+  "gain_ms": {
+    "whole": 1.138255568181819,
+    "predict": 1.2673251340909093
+  },
+  "scored_ticks": 440,
+  "early_ticks": 146
+}

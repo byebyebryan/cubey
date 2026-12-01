@@ -1,0 +1,51 @@
+--- a/host/sparse_pyro_solver.cpp
++++ b/host/sparse_pyro_solver.cpp
+@@ -23,2 +23,3 @@
+ #include <cstring>
++#include <iostream>
+ #include <limits>
+@@ -1433,2 +1434,11 @@
+             controls.skip_zero_weight_cleanup && !controls.compact_transport_lookup);
++        constexpr std::string_view predictor_shader = "sparse_transport_gpu_planned_predictor.comp.spv";
++        if (controls.gpu_activation == GpuActivationMode::Replay) {
++            if (std::filesystem::is_regular_file(shader_directory_ / predictor_shader)) {
++                predictor_pipeline_ = make_transport_pipeline(
++                    device, predictor_shader,
++                    controls.skip_zero_weight_cleanup && !controls.compact_transport_lookup);
++            }
++            std::cerr << "predictor=" << (predictor_pipeline_ ? "dedicated" : "generic") << '\n';
++        }
+         constexpr std::string_view corrector_shader = "sparse_transport_gpu_planned_corrector.comp.spv";
+@@ -2064,3 +2074,3 @@
+         }
+-        bind(*transport);
++        bind(predictor_pipeline_ ? *predictor_pipeline_ : *transport);
+         time_stage("transport_predict", 0, true);
+@@ -2490,2 +2500,3 @@
+     std::unique_ptr<vk::ComputePipeline> transport_pipeline_;
++    std::unique_ptr<vk::ComputePipeline> predictor_pipeline_;
+     std::unique_ptr<vk::ComputePipeline> corrector_pipeline_;
+--- a/host/rolling_driver.cpp
++++ b/host/rolling_driver.cpp
+@@ -13,2 +13,3 @@
+ #include <cmath>
++#include <cstdlib>
+ #include <fstream>
+@@ -369,6 +370,8 @@
+         validate_inputs(arguments);
++        const bool validation = std::getenv("CUBEY_VALIDATE_PREDICTOR") != nullptr;
++        if (validation) std::cerr << "Vulkan validation required\n";
+         const vk::Instance instance({.application_name = "Cubey GPU activation benchmark",
+                                      .required_extensions = {},
+-                                     .validation = false,
+-                                     .require_validation = false});
++                                     .validation = validation,
++                                     .require_validation = validation});
+         vk::Device device(instance, {.required_queue_flags = VK_QUEUE_COMPUTE_BIT,
+--- a/shader/sparse_transport_body.glsl
++++ b/shader/sparse_transport_body.glsl
+@@ -208,3 +208,3 @@
+ void main() {
+-    int stage = pc.box_max_stage.w;
++    const int stage = 0;
+     uint index = work_index();
