@@ -1,0 +1,896 @@
+{
+  "title": "Live sparse Rolling Fire",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "verdict": "Carry core into the next live sparse pass",
+  "summary": "The core profile changed the live GPU solve from 61.11 to 30.38 ms (50.3% saving). The dedicated predictor changed the core whole-solve mean by -0.65 ms.",
+  "method": "Each native-solver run advances 660 Rolling Fire ticks with adaptive layout-2 activation. The planner, fixed bounds, source clock and remaining shader hashes are shared. Native clock and source filtering are retained in the headless recorder. GPU control words are copied after each GPU timing interval and collected at the existing batch fence. Outer repeats score ticks 193\u2013478 and 493\u2013646. Split diagnostics use the same cohort with extra timestamp scopes. Numerical and synchronization checks are separate.",
+  "scope": "Headless timing covers solver GPU intervals and separate host batch throughput. The native window comparison measures rendering and the solver together at matched settings. The experiment uses the fitted contiguous images and manual samplers.",
+  "arms": {
+    "legacy": {
+      "whole": {
+        "mean": 61.10820193181818,
+        "p95": 84.94975
+      },
+      "early": {
+        "mean": 77.14168424657534,
+        "p95": 91.8666
+      },
+      "late": {
+        "mean": 50.77165941558442,
+        "p95": 62.555350000000004
+      },
+      "split_solve": {
+        "mean": 68.67057681818183,
+        "p95": 84.8526
+      },
+      "predict": {
+        "mean": 9.733832068181819,
+        "p95": 12.8112
+      },
+      "correct": {
+        "mean": 39.05446159090909,
+        "p95": 50.9881
+      },
+      "jacobi": {
+        "mean": 6.4517185227272735,
+        "p95": 6.71568
+      },
+      "activation": {
+        "mean": 0.11586967272727272,
+        "p95": 0.130912
+      },
+      "air_mean": 167933.0909090909,
+      "material_mean": 101664.4,
+      "record": {
+        "mean": 1.239697465909091,
+        "p95": 1.7831299999999999
+      },
+      "batch_wall": {
+        "mean": 62.396102272727276,
+        "p95": 86.3254
+      },
+      "submit_wait": {
+        "mean": 61.14877863636363,
+        "p95": 84.89835
+      },
+      "ms_per_million_cell_updates": {
+        "predict": 0.18700145535868617,
+        "correct": 0.7502945504497576,
+        "jacobi": 0.05002394176350133
+      }
+    },
+    "core": {
+      "whole": {
+        "mean": 30.377874204545456,
+        "p95": 45.2469
+      },
+      "early": {
+        "mean": 38.443203767123286,
+        "p95": 56.19625
+      },
+      "late": {
+        "mean": 25.035505844155843,
+        "p95": 27.76795
+      },
+      "split_solve": {
+        "mean": 32.75061568181818,
+        "p95": 42.3761
+      },
+      "predict": {
+        "mean": 4.8081469318181815,
+        "p95": 5.8569
+      },
+      "correct": {
+        "mean": 9.877601204545453,
+        "p95": 12.7715
+      },
+      "jacobi": {
+        "mean": 4.225907636363636,
+        "p95": 7.75267
+      },
+      "activation": {
+        "mean": 0.11455556363636364,
+        "p95": 0.12592
+      },
+      "air_mean": 167933.0909090909,
+      "material_mean": 101664.4,
+      "record": {
+        "mean": 1.1944510863636364,
+        "p95": 1.561445
+      },
+      "batch_wall": {
+        "mean": 31.618134318181816,
+        "p95": 46.74315
+      },
+      "submit_wait": {
+        "mean": 30.415798181818182,
+        "p95": 45.5322
+      },
+      "ms_per_million_cell_updates": {
+        "predict": 0.0923716854297806,
+        "correct": 0.18976347524431206,
+        "jacobi": 0.03276593000062073
+      }
+    },
+    "predictor": {
+      "whole": {
+        "mean": 29.724186136363635,
+        "p95": 39.75045
+      },
+      "early": {
+        "mean": 35.999334246575344,
+        "p95": 50.11665000000001
+      },
+      "late": {
+        "mean": 25.70895876623377,
+        "p95": 30.9321
+      },
+      "split_solve": {
+        "mean": 30.044875454545455,
+        "p95": 43.6432
+      },
+      "predict": {
+        "mean": 2.3542680454545457,
+        "p95": 3.1721
+      },
+      "correct": {
+        "mean": 10.002618386363636,
+        "p95": 12.7853
+      },
+      "jacobi": {
+        "mean": 4.113347477272727,
+        "p95": 8.12426
+      },
+      "activation": {
+        "mean": 0.11834967272727273,
+        "p95": 0.131552
+      },
+      "air_mean": 167933.0909090909,
+      "material_mean": 101664.4,
+      "record": {
+        "mean": 1.1452060147727272,
+        "p95": 1.483125
+      },
+      "batch_wall": {
+        "mean": 30.91112659090909,
+        "p95": 40.94865
+      },
+      "submit_wait": {
+        "mean": 29.758745227272726,
+        "p95": 39.659000000000006
+      },
+      "ms_per_million_cell_updates": {
+        "predict": 0.045229006183859936,
+        "correct": 0.1921652420696574,
+        "jacobi": 0.0318931853476389
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "balanced/01-legacy",
+      "arm": "legacy",
+      "kind": "outer",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 53.57188659090909,
+      "early": 75.61481438356164,
+      "predict": null
+    },
+    {
+      "id": "balanced/02-core",
+      "arm": "core",
+      "kind": "outer",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 30.8092325,
+      "early": 39.2265,
+      "predict": null
+    },
+    {
+      "id": "balanced/03-predictor",
+      "arm": "predictor",
+      "kind": "outer",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 29.3862275,
+      "early": 36.429346575342464,
+      "predict": null
+    },
+    {
+      "id": "balanced/04-predictor",
+      "arm": "predictor",
+      "kind": "outer",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 30.062144772727272,
+      "early": 35.56932191780822,
+      "predict": null
+    },
+    {
+      "id": "balanced/05-core",
+      "arm": "core",
+      "kind": "outer",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 29.94651590909091,
+      "early": 37.65990753424657,
+      "predict": null
+    },
+    {
+      "id": "balanced/06-legacy",
+      "arm": "legacy",
+      "kind": "outer",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 68.64451727272727,
+      "early": 78.66855410958904,
+      "predict": null
+    },
+    {
+      "id": "diagnostics/01-legacy",
+      "arm": "legacy",
+      "kind": "split",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 68.67057681818183,
+      "early": 78.58380890410959,
+      "predict": 9.733832068181819
+    },
+    {
+      "id": "diagnostics/02-core",
+      "arm": "core",
+      "kind": "split",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 32.75061568181818,
+      "early": 36.270332191780824,
+      "predict": 4.8081469318181815
+    },
+    {
+      "id": "diagnostics/03-predictor",
+      "arm": "predictor",
+      "kind": "split",
+      "accepted": true,
+      "status": "quiet observed",
+      "whole": 30.044875454545455,
+      "early": 37.26953493150685,
+      "predict": 2.3542680454545457
+    }
+  ],
+  "parity": {
+    "replay": "Historical Replay2 exact",
+    "live": "All 660 masks and five checkpoints match",
+    "sync": "Vulkan synchronization validation passed",
+    "checkpoints": [
+      {
+        "tick": 24,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true
+      },
+      {
+        "tick": 178,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true
+      },
+      {
+        "tick": 478,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true
+      },
+      {
+        "tick": 646,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true
+      },
+      {
+        "tick": 660,
+        "keys_match": true,
+        "airflow_match": true,
+        "material_match": true
+      }
+    ],
+    "gate": {
+      "missing_module_rejected": true,
+      "all_binding_pairs_exact_at_24": true
+    },
+    "masks_equal": true,
+    "counts_equal": true,
+    "live_exact": true,
+    "checkpoints_by_arm": {
+      "legacy": {
+        "24": [
+          61440,
+          30016,
+          5681206531805568805,
+          15155311723981120741,
+          337549307436865209,
+          14585087569773931272
+        ],
+        "178": [
+          156672,
+          117952,
+          9050035742993063973,
+          17355047904354021925,
+          5092909975285678931,
+          2431294779576273371
+        ],
+        "478": [
+          163328,
+          97200,
+          13361316253153581861,
+          12733195690846424869,
+          5502589285006979363,
+          1261031064495278866
+        ],
+        "646": [
+          153856,
+          86544,
+          4389189136840060709,
+          14387139364547172965,
+          16632364016515550405,
+          5826443262366359921
+        ],
+        "660": [
+          150656,
+          82144,
+          15121527486034817829,
+          14596372652979250085,
+          13006429685984438033,
+          1521760117868945589
+        ]
+      },
+      "core": {
+        "24": [
+          61440,
+          30016,
+          5681206531805568805,
+          15155311723981120741,
+          337549307436865209,
+          14585087569773931272
+        ],
+        "178": [
+          156672,
+          117952,
+          9050035742993063973,
+          17355047904354021925,
+          5092909975285678931,
+          2431294779576273371
+        ],
+        "478": [
+          163328,
+          97200,
+          13361316253153581861,
+          12733195690846424869,
+          5502589285006979363,
+          1261031064495278866
+        ],
+        "646": [
+          153856,
+          86544,
+          4389189136840060709,
+          14387139364547172965,
+          16632364016515550405,
+          5826443262366359921
+        ],
+        "660": [
+          150656,
+          82144,
+          15121527486034817829,
+          14596372652979250085,
+          13006429685984438033,
+          1521760117868945589
+        ]
+      },
+      "predictor": {
+        "24": [
+          61440,
+          30016,
+          5681206531805568805,
+          15155311723981120741,
+          337549307436865209,
+          14585087569773931272
+        ],
+        "178": [
+          156672,
+          117952,
+          9050035742993063973,
+          17355047904354021925,
+          5092909975285678931,
+          2431294779576273371
+        ],
+        "478": [
+          163328,
+          97200,
+          13361316253153581861,
+          12733195690846424869,
+          5502589285006979363,
+          1261031064495278866
+        ],
+        "646": [
+          153856,
+          86544,
+          4389189136840060709,
+          14387139364547172965,
+          16632364016515550405,
+          5826443262366359921
+        ],
+        "660": [
+          150656,
+          82144,
+          15121527486034817829,
+          14596372652979250085,
+          13006429685984438033,
+          1521760117868945589
+        ]
+      }
+    },
+    "mask_sha256_by_arm": {
+      "legacy": "64e1e127f842fce4d6babfd5859a0cfe79ddf86fb83caf377f637ce9f7644766",
+      "core": "64e1e127f842fce4d6babfd5859a0cfe79ddf86fb83caf377f637ce9f7644766",
+      "predictor": "64e1e127f842fce4d6babfd5859a0cfe79ddf86fb83caf377f637ce9f7644766"
+    },
+    "note": "The four bind combinations matched the retained short checkpoint and an explicitly missing module failed setup. Live audit compared bit-packed world masks and dispatch counts every tick. Raw field digests and finite-value checks cover five checkpoints. Replaying the captured live legacy schedule also matched its work counts and raw checkpoints. The signed Rolling fixture covered holes, floor, seam reads and re-entry for 16 synchronized ticks.",
+    "signed_rolling_ticks": 16
+  },
+  "window": {
+    "summary": "Core vs legacy, 4/4 matched repeats, 360 frames per run at 1280x1432.",
+    "profiles": [
+      {
+        "arm": "legacy",
+        "fps": 9.42,
+        "solve_ms": 41.38292777777778,
+        "shadow_ms": 48.640766666666664,
+        "draw_ms": 14.423783333333333,
+        "frame_ms": 106.26461780609418
+      },
+      {
+        "arm": "core",
+        "fps": 8.3655,
+        "solve_ms": 27.12260277777778,
+        "shadow_ms": 76.37946944444445,
+        "draw_ms": 15.230479166666667,
+        "frame_ms": 120.57282657063712
+      }
+    ],
+    "note": "Launch arguments requested 1280x720; all four runs rendered at stable 1280x1432 and therefore remain comparable. Report fields are full-window means over qualified repeats only. Raw results retain the ticks 193\u2013338 cohort, per-run p95 values, issued tick checks, and telemetry qualification. Background CPU work was observed. GPU stage times are a matched diagnostic. FPS and host frame time describe the observed runs under that host load. The original shadow and draw queries span top-to-bottom timestamps. Those labels can include waiting for earlier GPU work. The separate pinned-input pair used completion-to-completion timestamps. Solve was 55.87 \u2192 28.19 ms, shadow was 74.63 \u2192 87.34 ms, and draw was 17.69 \u2192 16.86 ms. Observed FPS was 6.66 \u2192 7.46. The pinned-input pair used a separate timing binary and also ran under background CPU load. The two comparisons give opposite FPS results. A separate eight-frame core window smoke passed Vulkan synchronization validation.",
+    "runs": [
+      {
+        "id": "matched-window-diagnostic/01-legacy",
+        "arm": "legacy",
+        "qualification": "GPU diagnostic",
+        "resolution": [
+          {
+            "width": 1280,
+            "height": 1432
+          }
+        ],
+        "gpu_stage_timings": {
+          "solve": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 41.23723888888889,
+              "p95_ms": 72.998
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 44.533013698630135,
+              "p95_ms": 73.39
+            }
+          },
+          "shadow": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 47.88706111111111,
+              "p95_ms": 104.82
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 38.27043150684931,
+              "p95_ms": 101.396
+            }
+          },
+          "draw": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 14.357980555555555,
+              "p95_ms": 22.341
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 12.721986301369864,
+              "p95_ms": 21.538
+            }
+          }
+        },
+        "host_frame_timing": {
+          "whole_window": {
+            "count": 361,
+            "mean_ms": 105.27935700831024,
+            "p95_ms": 197.622052
+          },
+          "ticks_193_338": {
+            "count": 146,
+            "mean_ms": 97.62848508219179,
+            "p95_ms": 196.993797
+          }
+        },
+        "fps": 9.508
+      },
+      {
+        "id": "matched-window-diagnostic/02-core",
+        "arm": "core",
+        "qualification": "GPU diagnostic",
+        "resolution": [
+          {
+            "width": 1280,
+            "height": 1432
+          }
+        ],
+        "gpu_stage_timings": {
+          "solve": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 28.246166666666667,
+              "p95_ms": 39.257
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 36.49960273972603,
+              "p95_ms": 41.161
+            }
+          },
+          "shadow": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 86.584025,
+              "p95_ms": 124.546
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 112.53839726027397,
+              "p95_ms": 130.423
+            }
+          },
+          "draw": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 14.461316666666667,
+              "p95_ms": 24.203
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 15.258904109589041,
+              "p95_ms": 24.361
+            }
+          }
+        },
+        "host_frame_timing": {
+          "whole_window": {
+            "count": 361,
+            "mean_ms": 131.17049433518005,
+            "p95_ms": 186.74438
+          },
+          "ticks_193_338": {
+            "count": 146,
+            "mean_ms": 166.4931500821918,
+            "p95_ms": 191.174419
+          }
+        },
+        "fps": 7.635
+      },
+      {
+        "id": "matched-window-diagnostic/03-core",
+        "arm": "core",
+        "qualification": "GPU diagnostic",
+        "resolution": [
+          {
+            "width": 1280,
+            "height": 1432
+          }
+        ],
+        "gpu_stage_timings": {
+          "solve": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 25.99903888888889,
+              "p95_ms": 38.616
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 31.097294520547944,
+              "p95_ms": 38.738
+            }
+          },
+          "shadow": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 66.1749138888889,
+              "p95_ms": 122.605
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 70.2483493150685,
+              "p95_ms": 124.997
+            }
+          },
+          "draw": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 15.999641666666667,
+              "p95_ms": 24.186
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 15.882623287671233,
+              "p95_ms": 24.336
+            }
+          }
+        },
+        "host_frame_timing": {
+          "whole_window": {
+            "count": 361,
+            "mean_ms": 109.97515880609419,
+            "p95_ms": 187.415438
+          },
+          "ticks_193_338": {
+            "count": 146,
+            "mean_ms": 119.45343603424658,
+            "p95_ms": 189.12226500000003
+          }
+        },
+        "fps": 9.096
+      },
+      {
+        "id": "matched-window-diagnostic/04-legacy",
+        "arm": "legacy",
+        "qualification": "GPU diagnostic",
+        "resolution": [
+          {
+            "width": 1280,
+            "height": 1432
+          }
+        ],
+        "gpu_stage_timings": {
+          "solve": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 41.528616666666665,
+              "p95_ms": 72.614
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 44.72283561643836,
+              "p95_ms": 73.427
+            }
+          },
+          "shadow": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 49.39447222222222,
+              "p95_ms": 106.194
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 39.51858904109589,
+              "p95_ms": 106.042
+            }
+          },
+          "draw": {
+            "whole_window": {
+              "count": 360,
+              "mean_ms": 14.48958611111111,
+              "p95_ms": 22.206
+            },
+            "ticks_193_338": {
+              "count": 146,
+              "mean_ms": 12.814116438356164,
+              "p95_ms": 21.419
+            }
+          }
+        },
+        "host_frame_timing": {
+          "whole_window": {
+            "count": 361,
+            "mean_ms": 107.24987860387812,
+            "p95_ms": 198.919171
+          },
+          "ticks_193_338": {
+            "count": 146,
+            "mean_ms": 99.24667636986301,
+            "p95_ms": 198.50629999999998
+          }
+        },
+        "fps": 9.332
+      }
+    ],
+    "completion_diagnostic": {
+      "summary": "Core vs legacy, 2/2 matched runs, 360 frames per run at 1280x1432.",
+      "profiles": [
+        {
+          "arm": "legacy",
+          "fps": 6.663,
+          "solve_ms": 55.866475,
+          "shadow_ms": 74.6321138888889,
+          "draw_ms": 17.691233333333333,
+          "frame_ms": 150.08460541274238
+        },
+        {
+          "arm": "core",
+          "fps": 7.459,
+          "solve_ms": 28.190638888888888,
+          "shadow_ms": 87.34126666666667,
+          "draw_ms": 16.859094444444445,
+          "frame_ms": 134.26774840443213
+        }
+      ],
+      "note": "Launch arguments requested 1280x720; the runs rendered at stable 1280x1432 and therefore remain comparable. Report fields are full-window means over qualified repeats only. Raw results retain the ticks 193\u2013338 cohort, per-run p95 values, issued tick checks, and telemetry qualification. Background CPU work was observed. GPU stage times are a matched diagnostic. FPS and host frame time describe the observed runs under that host load.",
+      "runs": [
+        {
+          "id": "completion-pinned/01-legacy",
+          "arm": "legacy",
+          "qualification": "GPU diagnostic",
+          "resolution": [
+            {
+              "width": 1280,
+              "height": 1432
+            }
+          ],
+          "gpu_stage_timings": {
+            "solve": {
+              "whole_window": {
+                "count": 360,
+                "mean_ms": 55.866475,
+                "p95_ms": 86.822
+              },
+              "ticks_193_338": {
+                "count": 146,
+                "mean_ms": 67.25208904109589,
+                "p95_ms": 87.572
+              }
+            },
+            "shadow": {
+              "whole_window": {
+                "count": 360,
+                "mean_ms": 74.6321138888889,
+                "p95_ms": 123.739
+              },
+              "ticks_193_338": {
+                "count": 146,
+                "mean_ms": 87.94108219178082,
+                "p95_ms": 125.234
+              }
+            },
+            "draw": {
+              "whole_window": {
+                "count": 360,
+                "mean_ms": 17.691233333333333,
+                "p95_ms": 24.211
+              },
+              "ticks_193_338": {
+                "count": 146,
+                "mean_ms": 20.04654109589041,
+                "p95_ms": 24.414
+              }
+            }
+          },
+          "fps": 6.663
+        },
+        {
+          "id": "completion-pinned/02-core",
+          "arm": "core",
+          "qualification": "quiet host",
+          "resolution": [
+            {
+              "width": 1280,
+              "height": 1432
+            }
+          ],
+          "gpu_stage_timings": {
+            "solve": {
+              "whole_window": {
+                "count": 360,
+                "mean_ms": 28.190638888888888,
+                "p95_ms": 39.129
+              },
+              "ticks_193_338": {
+                "count": 146,
+                "mean_ms": 36.27411643835617,
+                "p95_ms": 39.599
+              }
+            },
+            "shadow": {
+              "whole_window": {
+                "count": 360,
+                "mean_ms": 87.34126666666667,
+                "p95_ms": 126.638
+              },
+              "ticks_193_338": {
+                "count": 146,
+                "mean_ms": 115.97101369863013,
+                "p95_ms": 132.042
+              }
+            },
+            "draw": {
+              "whole_window": {
+                "count": 360,
+                "mean_ms": 16.859094444444445,
+                "p95_ms": 23.918
+              },
+              "ticks_193_338": {
+                "count": 146,
+                "mean_ms": 17.23836301369863,
+                "p95_ms": 24.186
+              }
+            }
+          },
+          "fps": 7.459
+        }
+      ]
+    }
+  },
+  "scored_ticks": 440,
+  "replay_workload": {
+    "air": 119004.3159090909,
+    "material": 52170.68863636364
+  },
+  "subtile_capacity": 184320,
+  "selection": {
+    "arm": "core",
+    "repeatable": true,
+    "whole_gain_ms": 30.730327727272723,
+    "predictor_gain_ms": 0.6536880681818218,
+    "control_spread_ms": 15.072630681818183,
+    "conservative_gain_ms": 22.762654090909088,
+    "predictor_runs_separate_from_core": false,
+    "qualified_outer_run_means": {
+      "legacy": [
+        53.57188659090909,
+        68.64451727272727
+      ],
+      "core": [
+        30.8092325,
+        29.94651590909091
+      ],
+      "predictor": [
+        29.3862275,
+        30.062144772727272
+      ]
+    }
+  },
+  "notes": [
+    "Across the scored cohort the live run processes 167,933 airflow and 101,664 material subtiles on average. The same historical Replay2 cohort uses 119,004 and 52,171. Airflow occupies 91% of its fitted capacity. These are workload counts. Historical replay timings use a different benchmark route.",
+    "Each active airflow subtile contains 64 cells. Each material subtile contains 512 cells. Per-cell rates use the matching field count and account for 12 Jacobi iterations.",
+    "Legacy is the original native shader bank. Core adds guarded transport and Jacobi seams and the dedicated manual corrector. Predictor adds the dedicated manual fine predictor.",
+    "Whole-solve timings for core and dedicated prediction overlap. The window comparison uses core, which has the qualified improvement over legacy. The dedicated predictor still reduced the split predictor pass from 4.81 to 2.35 ms and improved the early whole-solve interval in both recorded orders.",
+    "The two legacy means were 53.57 and 68.64 ms. The slowest core repeat still beat the fastest legacy run by 22.76 ms. No cause was assigned to the legacy spread.",
+    "Fine material correction was the largest measured change in the split run, 39.05 to 9.88 ms. The legacy split run resembled the slower outer repeat. The split compares the combined changes and cannot assign independent savings to the seam and corrector edits.",
+    "Rebuilding the four-tile material collar and rounding it to airflow groups accounts for 160,677 of 167,933 active airflow subtiles. 4.3% lie outside required support on this trajectory. That is a coverage measurement. A changed policy may alter the next trajectory.",
+    "The material guard stayed at 3 legacy tiles throughout the live audit. The current minimum speed is already enough to reach that radius. Further work should measure fine support growth and rounding."
+  ],
+  "coverage_analysis": {
+    "means": {
+      "material": 101664.4,
+      "air": 167933.0909090909,
+      "collar": 149395.41818181818,
+      "protected_air": 160676.94545454546,
+      "air_only_vs_replay": 49082.17954545454,
+      "material_only_vs_replay": 49594.08409090909,
+      "replay_air_missing": 153.40454545454546,
+      "replay_material_missing": 100.37272727272727,
+      "replay_air_rounded": 150408.43636363637,
+      "replay_material_rounded": 63509.30909090909
+    },
+    "outside_protected_mean": 7256.145454545447,
+    "scored_ticks": 440,
+    "guard_radii": [
+      3
+    ],
+    "peak_prev_air_speed": 2.56674,
+    "method": "Canonical unpacked masks, exact four-tile separable dilation clipped to the fitted box, then complete intersecting true-large air groups."
+  }
+}

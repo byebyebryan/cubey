@@ -4,6 +4,9 @@ This directory retains compact review artifacts for promoted foundation
 milestones and source-pinned investigations. These files complement executable tests and ignored local review
 packs; they are not golden-image tests.
 
+- [Pyro 3D checkpoint](pyro-3d-2026-12/README.md) records the Fire and Explosion
+  trials, useful negative results, retained replay evidence, and the boundary
+  between the dense demos and sparse development.
 - [Authored SDF content audition](../notes/sdf-content-audition-2026-11.md): three
   early subjects, nine selected native stills, retained source/input fingerprints
   and explicit static-capture and visual-acceptance boundaries.

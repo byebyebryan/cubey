@@ -1,0 +1,859 @@
+{
+  "stills": {
+    "front-55": {
+      "litPixels": 319727,
+      "variants": {
+        "current": {
+          "beauty": {
+            "peak": 11,
+            "mean": 0.6660557287936271,
+            "overFour": 3805
+          },
+          "direct": {
+            "peak": 11,
+            "mean": 0.862507701883169,
+            "overFour": 5554
+          },
+          "ambient": {
+            "peak": 2,
+            "mean": 0.2189461634456896,
+            "overFour": 0
+          }
+        },
+        "no-shadow": {
+          "beauty": {
+            "peak": 116,
+            "mean": 64.94159079464669,
+            "overFour": 310126
+          },
+          "direct": {
+            "peak": 129,
+            "mean": 72.59494819017475,
+            "overFour": 318489
+          },
+          "ambient": {
+            "peak": 23,
+            "mean": 16.19151964019304,
+            "overFour": 307157
+          }
+        },
+        "light-jitter": {
+          "beauty": {
+            "peak": 13,
+            "mean": 0.9500949247326625,
+            "overFour": 4469
+          },
+          "direct": {
+            "peak": 15,
+            "mean": 1.1808699296587402,
+            "overFour": 6548
+          }
+        },
+        "light-fine": {
+          "beauty": {
+            "peak": 10,
+            "mean": 0.6228407360029025,
+            "overFour": 2375
+          },
+          "direct": {
+            "peak": 10,
+            "mean": 0.8157709545956394,
+            "overFour": 3872
+          }
+        },
+        "light-combined": {
+          "beauty": {
+            "peak": 9,
+            "mean": 0.7346517497740259,
+            "overFour": 2495
+          },
+          "direct": {
+            "peak": 10,
+            "mean": 0.9369868669208419,
+            "overFour": 4055
+          },
+          "ambient": {
+            "peak": 2,
+            "mean": 0.25487994445261114,
+            "overFour": 0
+          }
+        },
+        "view-jitter": {
+          "beauty": {
+            "peak": 12,
+            "mean": 0.6683545649882556,
+            "overFour": 3843
+          },
+          "direct": {
+            "peak": 12,
+            "mean": 0.864121578721847,
+            "overFour": 5581
+          }
+        },
+        "cache-local": {
+          "beauty": {
+            "peak": 3,
+            "mean": 0.30050011415989264,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 3,
+            "mean": 0.39180613460858793,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.08634866620585688,
+            "overFour": 0
+          }
+        },
+        "full-light-jitter": {
+          "beauty": {
+            "peak": 7,
+            "mean": 0.4335573786386511,
+            "overFour": 83
+          },
+          "direct": {
+            "peak": 8,
+            "mean": 0.5388597146940984,
+            "overFour": 117
+          }
+        },
+        "full-view-jitter": {
+          "beauty": {
+            "peak": 4,
+            "mean": 0.3057201925392601,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 3,
+            "mean": 0.39452095068605403,
+            "overFour": 0
+          }
+        },
+        "reference": {
+          "beauty": {
+            "peak": 3,
+            "mean": 0.16801834064686436,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 3,
+            "mean": 0.24225980289434423,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.051112355228053935,
+            "overFour": 0
+          }
+        },
+        "full-fine": {
+          "beauty": {
+            "peak": 3,
+            "mean": 0.19343690085604281,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 3,
+            "mean": 0.2703744131712367,
+            "overFour": 0
+          }
+        },
+        "double-grid-reference": {
+          "beauty": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          }
+        }
+      }
+    },
+    "front-73": {
+      "litPixels": 409732,
+      "variants": {
+        "current": {
+          "beauty": {
+            "peak": 19,
+            "mean": 0.953049798404811,
+            "overFour": 18784
+          },
+          "direct": {
+            "peak": 20,
+            "mean": 1.146466470766257,
+            "overFour": 20929
+          },
+          "ambient": {
+            "peak": 4,
+            "mean": 0.26764568059121574,
+            "overFour": 0
+          }
+        },
+        "no-shadow": {
+          "beauty": {
+            "peak": 131,
+            "mean": 62.21915300733162,
+            "overFour": 397041
+          },
+          "direct": {
+            "peak": 134,
+            "mean": 71.20910741655521,
+            "overFour": 408207
+          },
+          "ambient": {
+            "peak": 23,
+            "mean": 16.064439682524185,
+            "overFour": 393529
+          }
+        },
+        "light-jitter": {
+          "beauty": {
+            "peak": 31,
+            "mean": 1.2440814971737624,
+            "overFour": 19952
+          },
+          "direct": {
+            "peak": 32,
+            "mean": 1.459373444104927,
+            "overFour": 22707
+          }
+        },
+        "light-fine": {
+          "beauty": {
+            "peak": 19,
+            "mean": 0.8092045532201536,
+            "overFour": 13125
+          },
+          "direct": {
+            "peak": 19,
+            "mean": 0.9981158415744926,
+            "overFour": 15535
+          }
+        },
+        "light-combined": {
+          "beauty": {
+            "peak": 23,
+            "mean": 0.9426820458250759,
+            "overFour": 15163
+          },
+          "direct": {
+            "peak": 23,
+            "mean": 1.1389835306981149,
+            "overFour": 17462
+          },
+          "ambient": {
+            "peak": 4,
+            "mean": 0.2758534847168393,
+            "overFour": 0
+          }
+        },
+        "view-jitter": {
+          "beauty": {
+            "peak": 20,
+            "mean": 0.9563275506916716,
+            "overFour": 18755
+          },
+          "direct": {
+            "peak": 20,
+            "mean": 1.1492585397284079,
+            "overFour": 20943
+          }
+        },
+        "cache-local": {
+          "beauty": {
+            "peak": 5,
+            "mean": 0.32913221325158887,
+            "overFour": 34
+          },
+          "direct": {
+            "peak": 7,
+            "mean": 0.4100070289847998,
+            "overFour": 104
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.09658996612419826,
+            "overFour": 0
+          }
+        },
+        "full-light-jitter": {
+          "beauty": {
+            "peak": 11,
+            "mean": 0.47794411957084143,
+            "overFour": 2598
+          },
+          "direct": {
+            "peak": 11,
+            "mean": 0.5697553522790507,
+            "overFour": 2779
+          }
+        },
+        "full-view-jitter": {
+          "beauty": {
+            "peak": 6,
+            "mean": 0.3376255698847051,
+            "overFour": 81
+          },
+          "direct": {
+            "peak": 7,
+            "mean": 0.41680903615045933,
+            "overFour": 152
+          }
+        },
+        "reference": {
+          "beauty": {
+            "peak": 5,
+            "mean": 0.21501371628283855,
+            "overFour": 3
+          },
+          "direct": {
+            "peak": 6,
+            "mean": 0.2871974851854383,
+            "overFour": 45
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.06727812326105845,
+            "overFour": 0
+          }
+        },
+        "full-fine": {
+          "beauty": {
+            "peak": 5,
+            "mean": 0.24492595159762967,
+            "overFour": 4
+          },
+          "direct": {
+            "peak": 6,
+            "mean": 0.31859605791102474,
+            "overFour": 54
+          }
+        },
+        "double-grid-reference": {
+          "beauty": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          }
+        }
+      }
+    },
+    "oblique-front-55": {
+      "litPixels": 283719,
+      "variants": {
+        "current": {
+          "beauty": {
+            "peak": 9,
+            "mean": 0.5795593527398588,
+            "overFour": 1801
+          },
+          "direct": {
+            "peak": 9,
+            "mean": 0.755874650622623,
+            "overFour": 2977
+          },
+          "ambient": {
+            "peak": 2,
+            "mean": 0.18987801310451538,
+            "overFour": 0
+          }
+        },
+        "no-shadow": {
+          "beauty": {
+            "peak": 114,
+            "mean": 61.12962120971807,
+            "overFour": 276919
+          },
+          "direct": {
+            "peak": 131,
+            "mean": 68.27395415886846,
+            "overFour": 282627
+          },
+          "ambient": {
+            "peak": 23,
+            "mean": 15.793905237224156,
+            "overFour": 273267
+          }
+        },
+        "light-jitter": {
+          "beauty": {
+            "peak": 10,
+            "mean": 0.7815091692836926,
+            "overFour": 1762
+          },
+          "direct": {
+            "peak": 11,
+            "mean": 0.9742209721590729,
+            "overFour": 3290
+          }
+        },
+        "light-fine": {
+          "beauty": {
+            "peak": 6,
+            "mean": 0.5405912187763244,
+            "overFour": 424
+          },
+          "direct": {
+            "peak": 8,
+            "mean": 0.7118522199782179,
+            "overFour": 1384
+          }
+        },
+        "light-combined": {
+          "beauty": {
+            "peak": 8,
+            "mean": 0.6294044459482798,
+            "overFour": 745
+          },
+          "direct": {
+            "peak": 10,
+            "mean": 0.8036120245736098,
+            "overFour": 1695
+          },
+          "ambient": {
+            "peak": 2,
+            "mean": 0.21566056555958538,
+            "overFour": 0
+          }
+        },
+        "view-jitter": {
+          "beauty": {
+            "peak": 10,
+            "mean": 0.5834223298404407,
+            "overFour": 1806
+          },
+          "direct": {
+            "peak": 10,
+            "mean": 0.7560473567156235,
+            "overFour": 2973
+          }
+        },
+        "cache-local": {
+          "beauty": {
+            "peak": 2,
+            "mean": 0.22049281154945563,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 2,
+            "mean": 0.29392462260194063,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.05910425456173186,
+            "overFour": 0
+          }
+        },
+        "full-light-jitter": {
+          "beauty": {
+            "peak": 5,
+            "mean": 0.34329389290107465,
+            "overFour": 4
+          },
+          "direct": {
+            "peak": 5,
+            "mean": 0.42944603639516565,
+            "overFour": 4
+          }
+        },
+        "full-view-jitter": {
+          "beauty": {
+            "peak": 6,
+            "mean": 0.22992115438162408,
+            "overFour": 3
+          },
+          "direct": {
+            "peak": 3,
+            "mean": 0.29855244097152467,
+            "overFour": 0
+          }
+        },
+        "reference": {
+          "beauty": {
+            "peak": 2,
+            "mean": 0.14631378229868286,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 2,
+            "mean": 0.2095700323207117,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.04237643583968645,
+            "overFour": 0
+          }
+        },
+        "full-fine": {
+          "beauty": {
+            "peak": 2,
+            "mean": 0.16514932027816254,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 2,
+            "mean": 0.23095034171134116,
+            "overFour": 0
+          }
+        },
+        "double-grid-reference": {
+          "beauty": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          }
+        }
+      }
+    },
+    "oblique-front-73": {
+      "litPixels": 371014,
+      "variants": {
+        "current": {
+          "beauty": {
+            "peak": 17,
+            "mean": 0.794120976566922,
+            "overFour": 13090
+          },
+          "direct": {
+            "peak": 17,
+            "mean": 0.9521204051599131,
+            "overFour": 14700
+          },
+          "ambient": {
+            "peak": 4,
+            "mean": 0.23382945117973986,
+            "overFour": 0
+          }
+        },
+        "no-shadow": {
+          "beauty": {
+            "peak": 105,
+            "mean": 58.953977477938835,
+            "overFour": 361263
+          },
+          "direct": {
+            "peak": 130,
+            "mean": 66.50459551391592,
+            "overFour": 369722
+          },
+          "ambient": {
+            "peak": 22,
+            "mean": 15.568989310376427,
+            "overFour": 356611
+          }
+        },
+        "light-jitter": {
+          "beauty": {
+            "peak": 19,
+            "mean": 0.9379080034715671,
+            "overFour": 11385
+          },
+          "direct": {
+            "peak": 20,
+            "mean": 1.1140091748559353,
+            "overFour": 13293
+          }
+        },
+        "light-fine": {
+          "beauty": {
+            "peak": 14,
+            "mean": 0.6550561434339405,
+            "overFour": 6825
+          },
+          "direct": {
+            "peak": 15,
+            "mean": 0.8134032678012151,
+            "overFour": 8509
+          }
+        },
+        "light-combined": {
+          "beauty": {
+            "peak": 15,
+            "mean": 0.7428911038397473,
+            "overFour": 8900
+          },
+          "direct": {
+            "peak": 16,
+            "mean": 0.9069738608246589,
+            "overFour": 10570
+          },
+          "ambient": {
+            "peak": 3,
+            "mean": 0.2331259736829338,
+            "overFour": 0
+          }
+        },
+        "view-jitter": {
+          "beauty": {
+            "peak": 18,
+            "mean": 0.7973122308053066,
+            "overFour": 13178
+          },
+          "direct": {
+            "peak": 18,
+            "mean": 0.9536836884861488,
+            "overFour": 14697
+          }
+        },
+        "cache-local": {
+          "beauty": {
+            "peak": 4,
+            "mean": 0.21453907399720765,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 4,
+            "mean": 0.27786013465799136,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.0635312953150016,
+            "overFour": 0
+          }
+        },
+        "full-light-jitter": {
+          "beauty": {
+            "peak": 8,
+            "mean": 0.357905631593417,
+            "overFour": 707
+          },
+          "direct": {
+            "peak": 8,
+            "mean": 0.43460354595783446,
+            "overFour": 770
+          }
+        },
+        "full-view-jitter": {
+          "beauty": {
+            "peak": 4,
+            "mean": 0.22765717735718868,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 4,
+            "mean": 0.2885255003854302,
+            "overFour": 0
+          }
+        },
+        "reference": {
+          "beauty": {
+            "peak": 4,
+            "mean": 0.17547585805387397,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 4,
+            "mean": 0.23211253483696034,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 1,
+            "mean": 0.053493938234136715,
+            "overFour": 0
+          }
+        },
+        "full-fine": {
+          "beauty": {
+            "peak": 4,
+            "mean": 0.18406043976777156,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 4,
+            "mean": 0.24193157131536816,
+            "overFour": 0
+          }
+        },
+        "double-grid-reference": {
+          "beauty": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "direct": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          },
+          "ambient": {
+            "peak": 0,
+            "mean": 0.0,
+            "overFour": 0
+          }
+        }
+      }
+    }
+  },
+  "clips": {
+    "front": {
+      "current": {
+        "solver_p50": 3.113888,
+        "solver_p95": 3.7459967999999995,
+        "render_p95": 3.2003712,
+        "paired_p95": 6.2128512,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 0.243552
+      },
+      "cache-local": {
+        "solver_p50": 3.40032,
+        "solver_p95": 4.6550592,
+        "render_p95": 3.2192576,
+        "paired_p95": 7.1387328,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 1.125792
+      },
+      "full-light-jitter": {
+        "solver_p50": 3.274304,
+        "solver_p95": 4.8777408,
+        "render_p95": 3.1809728,
+        "paired_p95": 7.6732928000000005,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 1.536288
+      },
+      "reference": {
+        "solver_p50": 5.02448,
+        "solver_p95": 6.4900864,
+        "render_p95": 3.1705216,
+        "paired_p95": 9.1779968,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 3.871264
+      },
+      "full-fine": {
+        "solver_p50": 3.770688,
+        "solver_p95": 5.4447232,
+        "render_p95": 3.2067135999999996,
+        "paired_p95": 8.132441600000002,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 1.91536
+      }
+    },
+    "oblique-front": {
+      "current": {
+        "solver_p50": 3.015136,
+        "solver_p95": 3.3465536,
+        "render_p95": 3.1604992000000003,
+        "paired_p95": 6.103136000000001,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 0.210752
+      },
+      "cache-local": {
+        "solver_p50": 3.331424,
+        "solver_p95": 4.5147264,
+        "render_p95": 3.197312,
+        "paired_p95": 7.262796800000001,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 0.920128
+      },
+      "full-light-jitter": {
+        "solver_p50": 3.366016,
+        "solver_p95": 4.7963456,
+        "render_p95": 3.158176,
+        "paired_p95": 7.520819200000001,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 1.69744
+      },
+      "reference": {
+        "solver_p50": 5.085824,
+        "solver_p95": 7.573702399999999,
+        "render_p95": 3.1823487999999998,
+        "paired_p95": 10.412051199999999,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 4.307328
+      },
+      "full-fine": {
+        "solver_p50": 3.557216,
+        "solver_p95": 4.9364352,
+        "render_p95": 3.1770112,
+        "paired_p95": 7.636224,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 1.855616
+      }
+    },
+    "original-orbit": {
+      "current": {
+        "solver_p50": 3.221408,
+        "solver_p95": 4.17616,
+        "render_p95": 3.1767552,
+        "paired_p95": 6.652550400000001,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 0.227904
+      },
+      "cache-local": {
+        "solver_p50": 3.503808,
+        "solver_p95": 5.5730688,
+        "render_p95": 3.1854208,
+        "paired_p95": 8.3775936,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 1.404992
+      },
+      "reference": {
+        "solver_p50": 5.392576,
+        "solver_p95": 7.9594112,
+        "render_p95": 3.1726272,
+        "paired_p95": 10.900198399999999,
+        "samples": 77,
+        "warmup": 1,
+        "shadow_p95": 4.907392
+      }
+    }
+  },
+  "names": {
+    "current": "Current fitted preview",
+    "no-shadow": "Self-shadow bypass",
+    "light-jitter": "Stable light-ray jitter",
+    "light-fine": "Finer light-ray sampling",
+    "light-combined": "Finer light rays with jitter",
+    "view-jitter": "Stable camera-ray jitter",
+    "cache-local": "Full-resolution cache with support culling",
+    "full-light-jitter": "Full cache with finer jittered light rays",
+    "full-view-jitter": "Full cache with camera-ray jitter",
+    "reference": "Fine shadow reference",
+    "full-fine": "Full cache with finer midpoint light rays",
+    "double-grid-reference": "Doubled shadow-grid reference"
+  }
+}

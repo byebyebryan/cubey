@@ -1,0 +1,30 @@
+{
+  "selected": {
+    "fire": "smaller-air",
+    "explosion": "smaller-air"
+  },
+  "debug_arms": {
+    "fire": [
+      "smaller-air",
+      "dense-fit"
+    ],
+    "explosion": [
+      "smaller-air",
+      "dense-fit"
+    ]
+  },
+  "findings": [
+    "Explosion is the stronger fit. The tighter dense boxes retained 98.6% median overlap with the oversized reference during the second-burst tail. Solver p95 fell from 14.12 to 3.32 ms, roughly the starting box’s 3.35 ms. The starting box had 94.0% tail overlap. A small increase in airflow padding gave 99.3% overlap at 3.49 ms.",
+    "Rolling is a useful fit for a roomier capture. The tighter fit retained 101% of the reference’s median smoke width and 104% of its height. Solver p95 fell from 42.15 to 20.51 ms. Draw and readback brought the measured GPU step p95 to 24.27 ms. The published-size box remains the better live budget at this pitch."
+  ],
+  "method": [
+    "All arms advance from reset with the native coarse-flow solver, a fixed floor and a vented top. Fire uses the published Rolling settings at 256 material cells per world unit, including its 3-second preroll and 8-second delivery window. Explosion uses 128 material cells per unit, hot-smoke expansion at 6/s, and two bursts 0.65 seconds apart over 78 steps. Airflow cell edges are twice as long as material cell edges.",
+    "The wide reference reads 8³-cell material bricks after simulation damping. The fit sweeps a 98% soot mass envelope and the heat, flame and fuel support over 44 Fire samples and all 78 Explosion steps. It adds the preset’s optical fade width plus two material cells and rounds outward to the brick lattice. Fire’s tighter trial raises the diagnostic hot/fuel threshold from 0.02 to 0.08 while keeping the same soot envelope. This threshold changes the box selection only.",
+    "Airflow has its own box and keeps solving outside the material volume. The trials add world-space padding to each lateral face and the upper face. The tighter trial starts at 5% of the corresponding material span and rounds outward to at least one fine brick on each added face. The larger trials use 12.5% or 25%, capped to the reference box. These are test inputs, with final extents determined by the measured plume and grid alignment.",
+    "Fire’s reference was extended again on +Z after a weak hot fringe reached the previous reference wall. Both wider runs retained comparable main motion and had different individual eddies. Fire comparisons use distributions of projected width, height and area rather than exact frame overlap. Explosion comparisons use aligned silhouettes through both bursts. The capture comparisons hold optical sampling pitch fixed, with a separate original-geometry test using the ordinary Fire optics.",
+    "The selected Fire fit placed at most 0.020% of sampled soot in its outer lateral brick strips and 0.036% in the top brick strip. The Explosion fit had zero measured soot above the 0.002 cutoff in those strips. These edge checks sample material after damping. Repeat runs of both tighter fits and both starting boxes reproduced their original MP4 bytes.",
+    "Ordinary-mode PNGs matched the previous native baselines for both demos. Rolling with the new fit shaders at its original dimensions matched the ordinary image at step 270. Both tested fits completed their full event with Vulkan synchronization validation. All 14 selected repository checks passed.",
+    "The table shows the first timed take for each arm. Solver p95 on repeat was 20.69 ms for tighter Fire and 7.41 ms for its starting box. Explosion repeated at 3.33 ms for the tighter fit and 3.38 ms for its starting box.",
+    "This pilot used an oversized dense prepass and rectangular dense compute for every run. It qualifies these two authored windows. Native sparse parity, live parameter edits, and the wake after later repeats need separate evidence."
+  ]
+}

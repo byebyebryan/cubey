@@ -1,0 +1,560 @@
+{
+  "all_comparisons_complete": true,
+  "analysis_is_offline": true,
+  "archived_inputs": {
+    "explosion_empty": {
+      "exists": true,
+      "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/explosion/wider/empty/capture.mp4",
+      "provenance_note": "archived pilot artifact, outside this clean-00591003/new-binary capture pair",
+      "receipt_matches_file": false,
+      "receipt_path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/explosion/wider/render/receipt.json",
+      "recorded_sha256": "e97257918b6bb95422a264af02f80354da127948b7599a4eef0426dd6dbc9662",
+      "sha256": "f90a8d3154549524b9713fd980c9a72b627a224fe6b8135186c68cfe1492728b"
+    },
+    "explosion_render": {
+      "exists": true,
+      "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/explosion/wider/render/capture.mp4",
+      "provenance_note": "archived pilot artifact, outside this clean-00591003/new-binary capture pair",
+      "receipt_matches_file": true,
+      "receipt_path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/explosion/wider/render/receipt.json",
+      "recorded_sha256": "e97257918b6bb95422a264af02f80354da127948b7599a4eef0426dd6dbc9662",
+      "sha256": "e97257918b6bb95422a264af02f80354da127948b7599a4eef0426dd6dbc9662"
+    },
+    "fire_empty": {
+      "exists": true,
+      "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/fire/wider/empty/capture.mp4",
+      "provenance_note": "archived pilot artifact, outside this clean-00591003/new-binary capture pair",
+      "receipt_matches_file": false,
+      "receipt_path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/fire/wider/render/receipt.json",
+      "recorded_sha256": "0288ed2a583d59fc5f8025c97afbe5f780bea371532e1791dd3952da178cfd0d",
+      "sha256": "5c4a4336392b4d897261ae902e8b70b60a3ee09a8d608cf320ebae3ce96b7ed9"
+    },
+    "fire_render": {
+      "exists": true,
+      "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/fire/wider/render/capture.mp4",
+      "provenance_note": "archived pilot artifact, outside this clean-00591003/new-binary capture pair",
+      "receipt_matches_file": true,
+      "receipt_path": "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/fire/wider/render/receipt.json",
+      "recorded_sha256": "0288ed2a583d59fc5f8025c97afbe5f780bea371532e1791dd3952da178cfd0d",
+      "sha256": "0288ed2a583d59fc5f8025c97afbe5f780bea371532e1791dd3952da178cfd0d"
+    }
+  },
+  "complete": true,
+  "diagnostic_limits": [
+    "Fire masks and phase distributions do not establish eddy identity or time-resolved velocity fidelity.",
+    "Frame indices are paired; the analyzer does not inspect per-frame presentation timestamps.",
+    "Archived pilot references were produced outside the clean-baseline/new-binary paired session.",
+    "A missing timestamp layer leaves process wall and native profile files available, but no GPU timing claim."
+  ],
+  "gpu_used_by_analysis": false,
+  "legacy_png_parity": {
+    "explosion": {
+      "baseline_vs_explicit_legacy": {
+        "baseline": {
+          "decoded_rgba_sha256": "3d58935cefb030665701703a5911df9eade04a27e97eb3ef3143dd9df555d8e6",
+          "file_sha256": "867b005848e853dfdf165fb9be56df85a0b0274b19f5cd7f9e13c37b415d3551",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-explosion-baseline-default/capture.png"
+        },
+        "candidate": {
+          "decoded_rgba_sha256": "3d58935cefb030665701703a5911df9eade04a27e97eb3ef3143dd9df555d8e6",
+          "file_sha256": "867b005848e853dfdf165fb9be56df85a0b0274b19f5cd7f9e13c37b415d3551",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-explosion-candidate-explicit-legacy/capture.png"
+        },
+        "comparison": "software FFmpeg decode to RGBA8 followed by exact byte comparison",
+        "decoded_rgba_bytes": 518400,
+        "decoded_rgba_bytes_match": true,
+        "dimensions_match": true
+      },
+      "baseline_vs_omitted_profile": {
+        "baseline": {
+          "decoded_rgba_sha256": "3d58935cefb030665701703a5911df9eade04a27e97eb3ef3143dd9df555d8e6",
+          "file_sha256": "867b005848e853dfdf165fb9be56df85a0b0274b19f5cd7f9e13c37b415d3551",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-explosion-baseline-default/capture.png"
+        },
+        "candidate": {
+          "decoded_rgba_sha256": "3d58935cefb030665701703a5911df9eade04a27e97eb3ef3143dd9df555d8e6",
+          "file_sha256": "867b005848e853dfdf165fb9be56df85a0b0274b19f5cd7f9e13c37b415d3551",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-explosion-candidate-omitted-profile/capture.png"
+        },
+        "comparison": "software FFmpeg decode to RGBA8 followed by exact byte comparison",
+        "decoded_rgba_bytes": 518400,
+        "decoded_rgba_bytes_match": true,
+        "dimensions_match": true
+      },
+      "explicit_vs_omitted_profile": {
+        "baseline": {
+          "decoded_rgba_sha256": "3d58935cefb030665701703a5911df9eade04a27e97eb3ef3143dd9df555d8e6",
+          "file_sha256": "867b005848e853dfdf165fb9be56df85a0b0274b19f5cd7f9e13c37b415d3551",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-explosion-candidate-explicit-legacy/capture.png"
+        },
+        "candidate": {
+          "decoded_rgba_sha256": "3d58935cefb030665701703a5911df9eade04a27e97eb3ef3143dd9df555d8e6",
+          "file_sha256": "867b005848e853dfdf165fb9be56df85a0b0274b19f5cd7f9e13c37b415d3551",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-explosion-candidate-omitted-profile/capture.png"
+        },
+        "comparison": "software FFmpeg decode to RGBA8 followed by exact byte comparison",
+        "decoded_rgba_bytes": 518400,
+        "decoded_rgba_bytes_match": true,
+        "dimensions_match": true
+      }
+    },
+    "fire": {
+      "baseline_vs_explicit_legacy": {
+        "baseline": {
+          "decoded_rgba_sha256": "b13c732d067d1f8426450352a540f28539318e48a7eb6b28094c7a0ce7bcd4fc",
+          "file_sha256": "5439c8eda3b73363b58e85db2b07d82e5313dd62bf849e5f4708c9553979461f",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-fire-baseline-default/capture.png"
+        },
+        "candidate": {
+          "decoded_rgba_sha256": "b13c732d067d1f8426450352a540f28539318e48a7eb6b28094c7a0ce7bcd4fc",
+          "file_sha256": "5439c8eda3b73363b58e85db2b07d82e5313dd62bf849e5f4708c9553979461f",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-fire-candidate-explicit-legacy/capture.png"
+        },
+        "comparison": "software FFmpeg decode to RGBA8 followed by exact byte comparison",
+        "decoded_rgba_bytes": 518400,
+        "decoded_rgba_bytes_match": true,
+        "dimensions_match": true
+      },
+      "baseline_vs_omitted_profile": {
+        "baseline": {
+          "decoded_rgba_sha256": "b13c732d067d1f8426450352a540f28539318e48a7eb6b28094c7a0ce7bcd4fc",
+          "file_sha256": "5439c8eda3b73363b58e85db2b07d82e5313dd62bf849e5f4708c9553979461f",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-fire-baseline-default/capture.png"
+        },
+        "candidate": {
+          "decoded_rgba_sha256": "b13c732d067d1f8426450352a540f28539318e48a7eb6b28094c7a0ce7bcd4fc",
+          "file_sha256": "5439c8eda3b73363b58e85db2b07d82e5313dd62bf849e5f4708c9553979461f",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-fire-candidate-omitted-profile/capture.png"
+        },
+        "comparison": "software FFmpeg decode to RGBA8 followed by exact byte comparison",
+        "decoded_rgba_bytes": 518400,
+        "decoded_rgba_bytes_match": true,
+        "dimensions_match": true
+      },
+      "explicit_vs_omitted_profile": {
+        "baseline": {
+          "decoded_rgba_sha256": "b13c732d067d1f8426450352a540f28539318e48a7eb6b28094c7a0ce7bcd4fc",
+          "file_sha256": "5439c8eda3b73363b58e85db2b07d82e5313dd62bf849e5f4708c9553979461f",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-fire-candidate-explicit-legacy/capture.png"
+        },
+        "candidate": {
+          "decoded_rgba_sha256": "b13c732d067d1f8426450352a540f28539318e48a7eb6b28094c7a0ce7bcd4fc",
+          "file_sha256": "5439c8eda3b73363b58e85db2b07d82e5313dd62bf849e5f4708c9553979461f",
+          "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/legacy-parity-fire-candidate-omitted-profile/capture.png"
+        },
+        "comparison": "software FFmpeg decode to RGBA8 followed by exact byte comparison",
+        "decoded_rgba_bytes": 518400,
+        "decoded_rgba_bytes_match": true,
+        "dimensions_match": true
+      }
+    }
+  },
+  "output_root": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification",
+  "parity_pass": true,
+  "pending_files": [],
+  "published_fire_decoded_parity": {
+    "baseline": {
+      "avg_frame_rate": "60/1",
+      "decoded_frames": 660,
+      "file_sha256": "d66e213d9587d85c49db98fb2141fbdd9d608a030646a0ee38e4d4a521b5bdc0",
+      "height": 1080,
+      "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-published-fire-baseline/capture.mp4",
+      "width": 1920
+    },
+    "candidate": {
+      "avg_frame_rate": "60/1",
+      "decoded_frames": 660,
+      "file_sha256": "d66e213d9587d85c49db98fb2141fbdd9d608a030646a0ee38e4d4a521b5bdc0",
+      "height": 1080,
+      "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-published-fire-candidate-legacy/capture.mp4",
+      "width": 1920
+    },
+    "comparison": "software FFmpeg frame MD5s from decoded frame planes; timestamps/container bytes are not compared",
+    "decoded_frame_hashes_match": true,
+    "matching_frame_count": 660
+  },
+  "render_comparisons": {
+    "published_fire_clean_baseline_vs_roomy": {
+      "command": [
+        "rtk",
+        "proxy",
+        "python3",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/evaluate/compare_render.py",
+        "--case",
+        "clean-00591003 published Rolling baseline vs rolling-roomy profile",
+        "--protocol",
+        "fire3d",
+        "--reference",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-published-fire-baseline/capture.mp4",
+        "--tested",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-published-fire-candidate-roomy/capture.mp4",
+        "--reference-sky",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-published-fire-baseline-empty/capture.mp4",
+        "--tested-sky",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-published-fire-candidate-roomy-empty/capture.mp4",
+        "--phase",
+        "startup-120-135=120:136",
+        "--phase",
+        "startup-135-150=135:151",
+        "--phase",
+        "turn-210=204:217",
+        "--phase",
+        "late-turn-480=472:489",
+        "--phase",
+        "delivered=180:660",
+        "--roi",
+        "480,20,960,800",
+        "--smoke-delta",
+        "16",
+        "--min-union",
+        "50",
+        "--min-reference-width",
+        "10",
+        "--flame-delta",
+        "24",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/published-fire-baseline-vs-roomy.json"
+      ],
+      "output": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/published-fire-baseline-vs-roomy.json",
+      "status": "complete",
+      "stdout": "{\n  \"case\": \"clean-00591003 published Rolling baseline vs rolling-roomy profile\",\n  \"output\": \"/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/published-fire-baseline-vs-roomy.json\",\n  \"frame_count\": 660,\n  \"phase_names\": [\n    \"startup-120-135\",\n    \"startup-135-150\",\n    \"turn-210\",\n    \"late-turn-480\",\n    \"delivered\"\n  ]\n}"
+    },
+    "rolling_roomy_480_vs_archived_wider": {
+      "command": [
+        "rtk",
+        "proxy",
+        "python3",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/evaluate/compare_render.py",
+        "--case",
+        "rolling-roomy 480x270 native candidate vs archived wider same-pitch Fire",
+        "--protocol",
+        "fire3d",
+        "--reference",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/fire/wider/render/capture.mp4",
+        "--tested",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-480-roomy-candidate/capture.mp4",
+        "--reference-sky",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/fire/wider/empty/capture.mp4",
+        "--tested-sky",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/rolling-480-roomy-candidate-empty/capture.mp4",
+        "--phase",
+        "startup-120-135=120:136",
+        "--phase",
+        "startup-135-150=135:151",
+        "--phase",
+        "turn-210=204:217",
+        "--phase",
+        "late-turn-480=472:489",
+        "--phase",
+        "delivered=180:660",
+        "--roi",
+        "120,5,240,200",
+        "--smoke-delta",
+        "16",
+        "--min-union",
+        "50",
+        "--min-reference-width",
+        "10",
+        "--flame-delta",
+        "24",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/rolling-roomy-vs-archived-wider.json"
+      ],
+      "output": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/rolling-roomy-vs-archived-wider.json",
+      "status": "complete",
+      "stdout": "{\n  \"case\": \"rolling-roomy 480x270 native candidate vs archived wider same-pitch Fire\",\n  \"output\": \"/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/rolling-roomy-vs-archived-wider.json\",\n  \"frame_count\": 660,\n  \"phase_names\": [\n    \"startup-120-135\",\n    \"startup-135-150\",\n    \"turn-210\",\n    \"late-turn-480\",\n    \"delivered\"\n  ]\n}"
+    },
+    "two_burst_fit_vs_archived_wider": {
+      "command": [
+        "rtk",
+        "proxy",
+        "python3",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/evaluate/compare_render.py",
+        "--case",
+        "two-burst-fit native 78-step Explosion candidate vs archived wider same-pitch reference",
+        "--protocol",
+        "explosion",
+        "--reference",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/explosion/wider/render/capture.mp4",
+        "--tested",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/explosion-78-two-burst-fit-candidate/capture.mp4",
+        "--reference-sky",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-fit-pilot/captures/explosion/wider/empty/capture.mp4",
+        "--tested-sky",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/captures/explosion-78-two-burst-fit-candidate-empty/capture.mp4",
+        "--phase",
+        "first=12:39",
+        "--phase",
+        "second=39:78",
+        "--phase",
+        "tail=54:78",
+        "--roi",
+        "88,0,304,270",
+        "--smoke-delta",
+        "20",
+        "--min-union",
+        "50",
+        "--min-reference-width",
+        "10",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/two-burst-fit-vs-archived-wider.json"
+      ],
+      "output": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/two-burst-fit-vs-archived-wider.json",
+      "status": "complete",
+      "stdout": "{\n  \"case\": \"two-burst-fit native 78-step Explosion candidate vs archived wider same-pitch reference\",\n  \"output\": \"/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/analysis/two-burst-fit-vs-archived-wider.json\",\n  \"frame_count\": 78,\n  \"phase_names\": [\n    \"first\",\n    \"second\",\n    \"tail\"\n  ]\n}"
+    }
+  },
+  "schema": "cubey-pyro-dense-domain-analysis-v1",
+  "supplemental_instrumented_720_frame_rolling": {
+    "argv": [
+      "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/fire_3d",
+      "--headless",
+      "--capture",
+      "video",
+      "--fps",
+      "60",
+      "--frames",
+      "720",
+      "--width",
+      "480",
+      "--height",
+      "270",
+      "--anti-aliasing",
+      "off",
+      "--fire-burner",
+      "rolling",
+      "--pyro-tall-domain",
+      "--pyro-coarse-flow",
+      "--pyro-ray-skipping",
+      "--capture-camera-distance",
+      "2.04",
+      "--capture-video-orbit-degrees",
+      "0",
+      "--time-of-day-mode",
+      "solar",
+      "--time-hours",
+      "18",
+      "--time-speed-hours-per-second",
+      "0",
+      "--pyro-firelight",
+      "--capture-target-height",
+      "1.03",
+      "--require-validation",
+      "--output",
+      "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/capture.mp4",
+      "--pyro-domain-profile",
+      "rolling-roomy"
+    ],
+    "binary": {
+      "path": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/fire_3d",
+      "sha256": "cb40ac5ec963c52863e1f267eb71af5e42e0f3e89e40a669c571b4807b4ce59d"
+    },
+    "capture_bytes": 439669,
+    "capture_class": "instrumented diagnostic; separate from stock profiled captures",
+    "capture_sha256": "6263507153321691ee551eca32db0e5d254cca9e1469598dbfc299d2d84cc2d2",
+    "counts_as_legacy_parity": false,
+    "counts_as_stock_profiled_timing": false,
+    "device_line": "headless_video: NVIDIA GeForce RTX 5070 Ti wrote /home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/capture.mp4 at 480x270, 720 frames @ 60 fps via libav h264",
+    "field_audit": {
+      "bytes": 186034,
+      "contents_included": false,
+      "sha256": "c7a4f400363e0ddea140087858761854dba3ab5fc8250c00b5eacf95f9e8f8fa"
+    },
+    "gpu_profile_clocks": "absent by design; do not combine with native stock capture timing rows",
+    "interpretation": "The 720-frame rolling-roomy instrumented render and its projected-silhouette review are useful visual diagnostics. They do not prove stock native timing, clean legacy parity, or the matched 660-frame published capture gate.",
+    "log_sha256": "054e39c190c15c0e27b2d03b10c947def7b67a79dfdaee8e38b00621adece2e1",
+    "missing": [],
+    "paths": {
+      "capture": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/capture.mp4",
+      "command": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/command.json",
+      "field_analysis": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/analysis.json",
+      "log": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/capture.log",
+      "render_compare": "/home/bryan/code/cubey/outputs/site/pyro-dense-domains-qualification/field/fire-material/render-compare.json"
+    },
+    "profile_argument": "rolling-roomy",
+    "projected_silhouette_summary": {
+      "case": "Native Rolling vs archived roomy reference",
+      "comparison_contract": {
+        "capture_duration_seconds": 11.0,
+        "decode": "FFmpeg software decode to gray8; one decoder thread; no hardware acceleration requested",
+        "dimension_match": true,
+        "dimensions": {
+          "height": 270,
+          "width": 480
+        },
+        "fps": "60",
+        "frame_count": 660,
+        "frame_rate_match": true,
+        "frame_timestamps": "not inspected; frame-index alignment and matched frame rate are required",
+        "index_alignment": "reference and tested frames are paired by decoded frame index",
+        "roi_xywh": [
+          120,
+          5,
+          240,
+          200
+        ],
+        "same_camera_and_capture_sync": "assumed from the supplied captures; not inferred from pixels"
+      },
+      "mask_definition": {
+        "bright_flame": null,
+        "centroid_origin": "top-left of ROI; pixel centers use integer coordinates",
+        "eligibility": {
+          "applies_to": "smoke and optional flame channels; each channel uses the same eligible frame set for both geometries",
+          "minimum_reference_width_pixels": 10,
+          "minimum_union_pixels": 50
+        },
+        "luma": "FFmpeg gray8 conversion",
+        "smoke": "background_luma - rendered_luma >= 16",
+        "spatial_filtering": "none; every threshold-positive pixel is retained"
+      },
+      "phases": {
+        "delivered": {
+          "channels": {
+            "smoke": {
+              "area_ratio_percent": {
+                "median": 102.17347721933501,
+                "p10": 88.09879165796147,
+                "p90": 111.28595866077868,
+                "samples": 480
+              },
+              "height_ratio_percent": {
+                "median": 100.8130081300813,
+                "p10": 87.34685219752248,
+                "p90": 116.67883211678833,
+                "samples": 480
+              },
+              "iou_percent": {
+                "median": 70.9765573585519,
+                "p10": 63.15709874905186,
+                "p90": 80.6723921771275,
+                "samples": 480
+              },
+              "reference_area_pixels": {
+                "median": 7801.5,
+                "p10": 5369.9,
+                "p90": 12528.400000000001,
+                "samples": 480
+              },
+              "width_ratio_percent": {
+                "median": 100.6896551724138,
+                "p10": 91.95484901277584,
+                "p90": 109.56785345717236,
+                "samples": 480
+              }
+            }
+          },
+          "timeline": {
+            "capture_seconds": [
+              3.0,
+              11.0
+            ],
+            "preroll_frames": 180,
+            "simulation_seconds_after_preroll": [
+              0.0,
+              8.0
+            ],
+            "video_frame_span": [
+              180,
+              660
+            ]
+          }
+        }
+      },
+      "protocol": {
+        "guidance": "Fire 3D captures use 60 fps with 180 preroll frames (the current pilot is 660 frames). Frame-by-frame eddy identity is not a stable target because Fire turbulence changes individual eddies; compare phase distributions, extent, centroid, and mask overlap instead.",
+        "id": "fire3d",
+        "preroll_frames": 180,
+        "solver_hz": 60
+      }
+    },
+    "raw_per_frame_field_data_bundled": false,
+    "status": "present",
+    "validation_argument": "--require-validation",
+    "video_stream": {
+      "avg_frame_rate": "60/1",
+      "height": 270,
+      "nb_frames": "720",
+      "nb_read_frames": "720",
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "60/1",
+      "width": 480
+    }
+  },
+  "timings": {
+    "explosion-78-two-burst-fit-candidate": {
+      "definitions": {
+        "draw": "GPU render command buffer start to the pre-readback timestamp; no CPU encoding time",
+        "not_included": "process wall, video encoding, host scheduling, and readback tail after the pre-readback timestamp",
+        "paired_compute_draw": "per-frame solver GPU elapsed plus render/draw GPU elapsed, paired by command-buffer order",
+        "solver": "GPU primary-command-buffer top-of-pipe to bottom-of-pipe around dispatch work"
+      },
+      "draw_gpu_p95_ms": 0.2129216,
+      "paired_compute_draw_gpu_p95_ms": 3.7892736,
+      "sample_count": 77,
+      "solver_gpu_p50_ms": 3.279072,
+      "solver_gpu_p95_ms": 3.6076032,
+      "status": "gpu-timestamps-available",
+      "warmup_frames_excluded": 1
+    },
+    "rolling-480-roomy-candidate": {
+      "definitions": {
+        "draw": "GPU render command buffer start to the pre-readback timestamp; no CPU encoding time",
+        "not_included": "process wall, video encoding, host scheduling, and readback tail after the pre-readback timestamp",
+        "paired_compute_draw": "per-frame solver GPU elapsed plus render/draw GPU elapsed, paired by command-buffer order",
+        "solver": "GPU primary-command-buffer top-of-pipe to bottom-of-pipe around dispatch work"
+      },
+      "draw_gpu_p95_ms": 6.728926400000001,
+      "paired_compute_draw_gpu_p95_ms": 26.4621824,
+      "sample_count": 480,
+      "solver_gpu_p50_ms": 18.718432,
+      "solver_gpu_p95_ms": 23.083414400000002,
+      "status": "gpu-timestamps-available",
+      "warmup_frames_excluded": 180
+    },
+    "rolling-published-fire-baseline": {
+      "definitions": {
+        "draw": "GPU render command buffer start to the pre-readback timestamp; no CPU encoding time",
+        "not_included": "process wall, video encoding, host scheduling, and readback tail after the pre-readback timestamp",
+        "paired_compute_draw": "per-frame solver GPU elapsed plus render/draw GPU elapsed, paired by command-buffer order",
+        "solver": "GPU primary-command-buffer top-of-pipe to bottom-of-pipe around dispatch work"
+      },
+      "draw_gpu_p95_ms": 5.419851199999999,
+      "paired_compute_draw_gpu_p95_ms": 12.740815999999999,
+      "sample_count": 480,
+      "solver_gpu_p50_ms": 6.826352,
+      "solver_gpu_p95_ms": 7.934755200000001,
+      "status": "gpu-timestamps-available",
+      "warmup_frames_excluded": 180
+    },
+    "rolling-published-fire-candidate-legacy": {
+      "definitions": {
+        "draw": "GPU render command buffer start to the pre-readback timestamp; no CPU encoding time",
+        "not_included": "process wall, video encoding, host scheduling, and readback tail after the pre-readback timestamp",
+        "paired_compute_draw": "per-frame solver GPU elapsed plus render/draw GPU elapsed, paired by command-buffer order",
+        "solver": "GPU primary-command-buffer top-of-pipe to bottom-of-pipe around dispatch work"
+      },
+      "draw_gpu_p95_ms": 5.535334399999999,
+      "paired_compute_draw_gpu_p95_ms": 12.914787200000001,
+      "sample_count": 480,
+      "solver_gpu_p50_ms": 7.022208,
+      "solver_gpu_p95_ms": 8.221944,
+      "status": "gpu-timestamps-available",
+      "warmup_frames_excluded": 180
+    },
+    "rolling-published-fire-candidate-roomy": {
+      "definitions": {
+        "draw": "GPU render command buffer start to the pre-readback timestamp; no CPU encoding time",
+        "not_included": "process wall, video encoding, host scheduling, and readback tail after the pre-readback timestamp",
+        "paired_compute_draw": "per-frame solver GPU elapsed plus render/draw GPU elapsed, paired by command-buffer order",
+        "solver": "GPU primary-command-buffer top-of-pipe to bottom-of-pipe around dispatch work"
+      },
+      "draw_gpu_p95_ms": 6.4578368,
+      "paired_compute_draw_gpu_p95_ms": 27.847761600000002,
+      "sample_count": 480,
+      "solver_gpu_p50_ms": 17.890895999999998,
+      "solver_gpu_p95_ms": 21.618312,
+      "status": "gpu-timestamps-available",
+      "warmup_frames_excluded": 180
+    }
+  }
+}

@@ -21,6 +21,9 @@ Current projects:
 - `fire_3d`: 3D dense-grid pyro fire simulation.
 - `explosion_3d`: 3D dense-grid pyro explosion simulation.
 
+The [Pyro 3D checkpoint](../../docs/evidence/pyro-3d-2026-12/README.md) records
+the shared volume, sparse solver, and rendering experiments behind these demos.
+
 Shared 3D pyro code lives under `sim/pyro_3d`; the 3D liquid foundation lives
 under `sim/water_3d`. The 2D smoke and water solvers remain separate because
 smoke uses collocated dye/velocity fields while water uses particles for liquid

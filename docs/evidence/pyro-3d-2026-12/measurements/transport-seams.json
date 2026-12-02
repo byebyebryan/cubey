@@ -1,0 +1,1091 @@
+{
+  "timing_tick_ranges": [
+    [
+      193,
+      478
+    ],
+    [
+      493,
+      646
+    ]
+  ],
+  "outer": {
+    "masks": "1b564be03e6379ac46ff1a599268ccfb708d7081bda3649fd8aa30fe267287ea",
+    "shader_banks": {
+      "off": {
+        "atmosphere.frag.spv": "401d45d1911126aaadda18b947a5945c0e945a2a1ecf8539875e5b71df31296b",
+        "atmosphere.vert.spv": "fee566ef6aacd7241a9ae2e3adf916d82650abf59c00074f5fbe7d989aae6b87",
+        "celestial_body.frag.spv": "40f595ef01ca2561dd45c91266f5fdd80338abd1caa7f87ce72d30cad433490b",
+        "celestial_body.vert.spv": "47dbb0aa6c728135f1238f6a320f72e854194f9239d529c0a16f461660f16664",
+        "pyro_3d.vert.spv": "b341fb6518a55e8eb119c5fe66e97a531bc1ac0159ecae6dd7647599b3672405",
+        "pyro_3d_advect.comp.spv": "a97311e86a218a5c7265905eb1a3e5fa1ca196b68b395b45a96fb0cf50767f4f",
+        "pyro_3d_advect_coarse.comp.spv": "81742edcbee99ec4f6b03f4e3c78808088d25886c1a9c5c9fbb478d07dbb343d",
+        "pyro_3d_advect_correct.comp.spv": "b78551338cfaa8f010dd5bbc205fe4e26fb391bbbabe73822b70b85a47df43b3",
+        "pyro_3d_advect_correct_coarse.comp.spv": "d4dbac2c7780ae791c74e509bcbb0a27302f9529185c780804c7e4f2b714851a",
+        "pyro_3d_combust.comp.spv": "0997d20fe746e5fb073ab846d5e6366c27afa572c008dc4307c978a59a213266",
+        "pyro_3d_divergence.comp.spv": "8f64ecbd3e720189c364aa2f3bc7a54b0b6a83debb30bcc4fa47210939593a15",
+        "pyro_3d_occupancy.comp.spv": "17afa51df86b60d00f304f4f8a72034be9f613fa32c0b007a12e10e95c1e97e3",
+        "pyro_3d_pressure.comp.spv": "c6add682b0f791d549e1c80d7b95bac4b4fad4f80fd8800b70ec2e958b937e10",
+        "pyro_3d_projection.comp.spv": "5b1366d14c7bf68192e5bd2738f143a7dfdfa366584405cb9175a76f3c6e2e49",
+        "pyro_3d_raymarch.frag.spv": "977604aad0979b2a0e84e2f659c1bcbd81accf2ab7fd0b8d4d2beaeea59dba47",
+        "pyro_3d_reset.comp.spv": "1073cb6ad926a40896b7b409bf95764a21f586d50fa18840d5138cf6f9b4893a",
+        "pyro_3d_shadow.comp.spv": "cba68a2662a0af7bb6f6eaa2ac11befc42cedce9a65bdadded61e370126a3434",
+        "sparse_bricks.frag.spv": "f3064be50c24b5f249c6fe4b1e55d0d7d9d8ed0cbac62db2ed1c598394a79039",
+        "sparse_bricks.vert.spv": "5178cd4dc7cb1ee9fb3c9798957840ab4ba445211078daa0bfac60b9d2fffefc",
+        "sparse_bricks_gpu.vert.spv": "afca7173cefed0f440379c23756d1acc417b90e259e75acc2e86cf5350c72c7c",
+        "sparse_chemistry_direct.comp.spv": "f2f41570110d03fc7e78b623dfe9eccb2268c9577bf4f995b637a5dbd8d782fb",
+        "sparse_chemistry_gpu_planned.comp.spv": "18beb8d0f56f97ea2e63ffdb35b9a90f4f4d21d2758aedaf54b77e85b282d6d0",
+        "sparse_chemistry_packed.comp.spv": "ac40dbdd9d7a33bc61d34f546c49c543d02dac300a88c902b1a53b4c6a6940f6",
+        "sparse_clear_air.comp.spv": "6c0207686eb883751707fa42cddd667df390ebc83121b33afa95ebc64526b8fa",
+        "sparse_clear_gpu_planned.comp.spv": "9ee5ac593ec925e2a387b7a4dd89263497ec265ea4c3326a576944cf016d47a0",
+        "sparse_clear_material.comp.spv": "a28a0d6df9d5fbbcb1c505ffaa955474da2d87e4323b8b4f56df0dfe401f1c77",
+        "sparse_flow_direct.comp.spv": "040c1bec15b5c8d0ac51ef7bc097eaf911a6df839ab8d2c9485a86e04848acaa",
+        "sparse_flow_gpu_planned.comp.spv": "6d36a932fc02bc760c9f714602019210951e94b88ae97d355c4918ec210aa112",
+        "sparse_flow_packed.comp.spv": "551eb252d2a30528993629e37f2cb0ccbfe53a301a75a7e46fa1f19dc6a498d7",
+        "sparse_gpu_activate.comp.spv": "1a5779b48f91ec7fc4d554c8d94c1a46ec6dae5dad5146b5a132d4993edc9a43",
+        "sparse_optics_probe.comp.spv": "08a44d5b1a9a915d4759b863d6937e8d5e43e7c437dedb31f4733c513227876f",
+        "sparse_rolling_chemistry_direct.comp.spv": "05bf976127bc2484a3fd4187b9824fcdafd98efcacb8b7aaaf85792b3a7a3d69",
+        "sparse_rolling_chemistry_gpu_planned.comp.spv": "0faefe9086f276acd477eca7886df9b08ab6b13b267a2abfa0f2d56d7391d766",
+        "sparse_rolling_chemistry_packed.comp.spv": "2869e015d3da13c6ecd890dfd316ee6678ac2de411e648081571976459b150b6",
+        "sparse_shadow.comp.spv": "fe765de29469d8d048bc5ef8491db67c5efa756960d43b73df9f176e2f1f9490",
+        "sparse_summary_direct.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_summary_gpu_planned.comp.spv": "67f68dc0022818d84e60bd50463e4b246ca657ff54334121bdbb464904754e63",
+        "sparse_summary_packed.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_transport_compact_only.comp.spv": "26177498d363f74b3039c5b8d07080edd88d440254235b5ac5742c7dd8f7d7d6",
+        "sparse_transport_direct.comp.spv": "496155077aa7dd58a576717d6ef462262203faa73df4e189347200c2b764a9a3",
+        "sparse_transport_gpu_planned.comp.spv": "c3940dda1d9c0a8326ec7ee7bc25f36ced0375c9a2c234c6c45df4cfc29946bf",
+        "sparse_transport_packed.comp.spv": "cc4cc1ebdc54c332e075327de8cf8a7f8f6b60e817d211082ba427aed1ceceb8",
+        "sparse_transport_window.comp.spv": "759d70c69890c53e49df9e3e3f29f602f0eafaa311c55d52a91176775f71a158",
+        "sparse_volume.frag.spv": "e185b93423732991780c9467a6927a79e098e323c0c707feed53ba46f668a6cf",
+        "terrain_backdrop.vert.spv": "d1f533bd85064290942b768aab1b98bae43ff962d27ee4255364021ab601a40d",
+        "terrain_backdrop_detail.frag.spv": "219c63bc6c615eb5c984fe468dab87d3b456792e22dc68df8d862b33e237d7e6",
+        "terrain_backdrop_material.comp.spv": "fdeb545b2ac7082e504a407dff7edd2eb45da290342927a87fa393c6154f40f4",
+        "terrain_shadow_depth.vert.spv": "d1ab5224690c3ae36443fa2d5df48eead1d39ff58b4c18b84be0a3eb37a0cf3d"
+      },
+      "on": {
+        "atmosphere.frag.spv": "401d45d1911126aaadda18b947a5945c0e945a2a1ecf8539875e5b71df31296b",
+        "atmosphere.vert.spv": "fee566ef6aacd7241a9ae2e3adf916d82650abf59c00074f5fbe7d989aae6b87",
+        "celestial_body.frag.spv": "40f595ef01ca2561dd45c91266f5fdd80338abd1caa7f87ce72d30cad433490b",
+        "celestial_body.vert.spv": "47dbb0aa6c728135f1238f6a320f72e854194f9239d529c0a16f461660f16664",
+        "pyro_3d.vert.spv": "b341fb6518a55e8eb119c5fe66e97a531bc1ac0159ecae6dd7647599b3672405",
+        "pyro_3d_advect.comp.spv": "a97311e86a218a5c7265905eb1a3e5fa1ca196b68b395b45a96fb0cf50767f4f",
+        "pyro_3d_advect_coarse.comp.spv": "81742edcbee99ec4f6b03f4e3c78808088d25886c1a9c5c9fbb478d07dbb343d",
+        "pyro_3d_advect_correct.comp.spv": "b78551338cfaa8f010dd5bbc205fe4e26fb391bbbabe73822b70b85a47df43b3",
+        "pyro_3d_advect_correct_coarse.comp.spv": "d4dbac2c7780ae791c74e509bcbb0a27302f9529185c780804c7e4f2b714851a",
+        "pyro_3d_combust.comp.spv": "0997d20fe746e5fb073ab846d5e6366c27afa572c008dc4307c978a59a213266",
+        "pyro_3d_divergence.comp.spv": "8f64ecbd3e720189c364aa2f3bc7a54b0b6a83debb30bcc4fa47210939593a15",
+        "pyro_3d_occupancy.comp.spv": "17afa51df86b60d00f304f4f8a72034be9f613fa32c0b007a12e10e95c1e97e3",
+        "pyro_3d_pressure.comp.spv": "c6add682b0f791d549e1c80d7b95bac4b4fad4f80fd8800b70ec2e958b937e10",
+        "pyro_3d_projection.comp.spv": "5b1366d14c7bf68192e5bd2738f143a7dfdfa366584405cb9175a76f3c6e2e49",
+        "pyro_3d_raymarch.frag.spv": "977604aad0979b2a0e84e2f659c1bcbd81accf2ab7fd0b8d4d2beaeea59dba47",
+        "pyro_3d_reset.comp.spv": "1073cb6ad926a40896b7b409bf95764a21f586d50fa18840d5138cf6f9b4893a",
+        "pyro_3d_shadow.comp.spv": "cba68a2662a0af7bb6f6eaa2ac11befc42cedce9a65bdadded61e370126a3434",
+        "sparse_bricks.frag.spv": "f3064be50c24b5f249c6fe4b1e55d0d7d9d8ed0cbac62db2ed1c598394a79039",
+        "sparse_bricks.vert.spv": "5178cd4dc7cb1ee9fb3c9798957840ab4ba445211078daa0bfac60b9d2fffefc",
+        "sparse_bricks_gpu.vert.spv": "afca7173cefed0f440379c23756d1acc417b90e259e75acc2e86cf5350c72c7c",
+        "sparse_chemistry_direct.comp.spv": "f2f41570110d03fc7e78b623dfe9eccb2268c9577bf4f995b637a5dbd8d782fb",
+        "sparse_chemistry_gpu_planned.comp.spv": "18beb8d0f56f97ea2e63ffdb35b9a90f4f4d21d2758aedaf54b77e85b282d6d0",
+        "sparse_chemistry_packed.comp.spv": "ac40dbdd9d7a33bc61d34f546c49c543d02dac300a88c902b1a53b4c6a6940f6",
+        "sparse_clear_air.comp.spv": "6c0207686eb883751707fa42cddd667df390ebc83121b33afa95ebc64526b8fa",
+        "sparse_clear_gpu_planned.comp.spv": "9ee5ac593ec925e2a387b7a4dd89263497ec265ea4c3326a576944cf016d47a0",
+        "sparse_clear_material.comp.spv": "a28a0d6df9d5fbbcb1c505ffaa955474da2d87e4323b8b4f56df0dfe401f1c77",
+        "sparse_flow_direct.comp.spv": "040c1bec15b5c8d0ac51ef7bc097eaf911a6df839ab8d2c9485a86e04848acaa",
+        "sparse_flow_gpu_planned.comp.spv": "6d36a932fc02bc760c9f714602019210951e94b88ae97d355c4918ec210aa112",
+        "sparse_flow_packed.comp.spv": "551eb252d2a30528993629e37f2cb0ccbfe53a301a75a7e46fa1f19dc6a498d7",
+        "sparse_gpu_activate.comp.spv": "1a5779b48f91ec7fc4d554c8d94c1a46ec6dae5dad5146b5a132d4993edc9a43",
+        "sparse_optics_probe.comp.spv": "08a44d5b1a9a915d4759b863d6937e8d5e43e7c437dedb31f4733c513227876f",
+        "sparse_rolling_chemistry_direct.comp.spv": "05bf976127bc2484a3fd4187b9824fcdafd98efcacb8b7aaaf85792b3a7a3d69",
+        "sparse_rolling_chemistry_gpu_planned.comp.spv": "0faefe9086f276acd477eca7886df9b08ab6b13b267a2abfa0f2d56d7391d766",
+        "sparse_rolling_chemistry_packed.comp.spv": "2869e015d3da13c6ecd890dfd316ee6678ac2de411e648081571976459b150b6",
+        "sparse_shadow.comp.spv": "fe765de29469d8d048bc5ef8491db67c5efa756960d43b73df9f176e2f1f9490",
+        "sparse_summary_direct.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_summary_gpu_planned.comp.spv": "67f68dc0022818d84e60bd50463e4b246ca657ff54334121bdbb464904754e63",
+        "sparse_summary_packed.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_transport_compact_only.comp.spv": "26177498d363f74b3039c5b8d07080edd88d440254235b5ac5742c7dd8f7d7d6",
+        "sparse_transport_direct.comp.spv": "496155077aa7dd58a576717d6ef462262203faa73df4e189347200c2b764a9a3",
+        "sparse_transport_gpu_planned.comp.spv": "54dac6fc07b948322cd29ee2e3fec134c68fc84d850d5203256301352af80509",
+        "sparse_transport_packed.comp.spv": "cc4cc1ebdc54c332e075327de8cf8a7f8f6b60e817d211082ba427aed1ceceb8",
+        "sparse_transport_window.comp.spv": "759d70c69890c53e49df9e3e3f29f602f0eafaa311c55d52a91176775f71a158",
+        "sparse_volume.frag.spv": "e185b93423732991780c9467a6927a79e098e323c0c707feed53ba46f668a6cf",
+        "terrain_backdrop.vert.spv": "d1f533bd85064290942b768aab1b98bae43ff962d27ee4255364021ab601a40d",
+        "terrain_backdrop_detail.frag.spv": "219c63bc6c615eb5c984fe468dab87d3b456792e22dc68df8d862b33e237d7e6",
+        "terrain_backdrop_material.comp.spv": "fdeb545b2ac7082e504a407dff7edd2eb45da290342927a87fa393c6154f40f4",
+        "terrain_shadow_depth.vert.spv": "d1ab5224690c3ae36443fa2d5df48eead1d39ff58b4c18b84be0a3eb37a0cf3d"
+      }
+    },
+    "mode": "outer",
+    "attempts": [
+      {
+        "order": [
+          "off",
+          "on"
+        ],
+        "accepted": true,
+        "runs": [
+          {
+            "arm": "off",
+            "path": "runs/outer-first/pair-01/01-off",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 29.418840227272725,
+                "p50": 27.325850000000003,
+                "p95": 53.0806
+              },
+              "record_ms": {
+                "mean": 1.6087107727272727,
+                "p50": 1.5709,
+                "p95": 1.95658
+              },
+              "batch_ms_per_tick": {
+                "mean": 31.57608227272727,
+                "p50": 29.5609,
+                "p95": 55.4315
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 21.27,
+              "gpu_sample_count": 21,
+              "host_sample_count": 22,
+              "gpu_process_sample_count": 24,
+              "own_gpu_engine_activity_sample_count": 20,
+              "benchmark_gpu_active_engine_median_pct": 92.0,
+              "benchmark_cpu_median_one_core_pct": 36.085,
+              "device_gpu_utilization_median_pct": 92.0,
+              "desktop_gpu_activity_sample_count": 0,
+              "pre_cpu_idle_median_pct": 98.625,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                43.79,
+                69.98
+              ],
+              "gpu_core_clock_mhz_range": [
+                2827.0,
+                2880.0
+              ],
+              "exit_code": 0
+            }
+          },
+          {
+            "arm": "on",
+            "path": "runs/outer-first/pair-01/02-on",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 22.01403818181818,
+                "p50": 19.0977,
+                "p95": 34.0924
+              },
+              "record_ms": {
+                "mean": 1.5587259318181819,
+                "p50": 1.5309849999999998,
+                "p95": 1.82263
+              },
+              "batch_ms_per_tick": {
+                "mean": 24.10552318181818,
+                "p50": 21.1729,
+                "p95": 36.2208
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 15.22,
+              "gpu_sample_count": 15,
+              "host_sample_count": 16,
+              "gpu_process_sample_count": 17,
+              "own_gpu_engine_activity_sample_count": 14,
+              "benchmark_gpu_active_engine_median_pct": 90.0,
+              "benchmark_cpu_median_one_core_pct": 41.0,
+              "device_gpu_utilization_median_pct": 91.0,
+              "desktop_gpu_activity_sample_count": 0,
+              "pre_cpu_idle_median_pct": 98.66499999999999,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                49.13,
+                68.12
+              ],
+              "gpu_core_clock_mhz_range": [
+                2827.0,
+                2880.0
+              ],
+              "exit_code": 0
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "on",
+          "off"
+        ],
+        "accepted": true,
+        "runs": [
+          {
+            "arm": "on",
+            "path": "runs/outer-first/pair-02/01-on",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 22.286708636363635,
+                "p50": 19.116799999999998,
+                "p95": 33.606
+              },
+              "record_ms": {
+                "mean": 1.5580718409090908,
+                "p50": 1.54265,
+                "p95": 1.78333
+              },
+              "batch_ms_per_tick": {
+                "mean": 24.38961409090909,
+                "p50": 21.1225,
+                "p95": 35.8158
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 15.35,
+              "gpu_sample_count": 15,
+              "host_sample_count": 16,
+              "gpu_process_sample_count": 17,
+              "own_gpu_engine_activity_sample_count": 14,
+              "benchmark_gpu_active_engine_median_pct": 89.5,
+              "benchmark_cpu_median_one_core_pct": 50.855000000000004,
+              "device_gpu_utilization_median_pct": 91.0,
+              "desktop_gpu_activity_sample_count": 2,
+              "pre_cpu_idle_median_pct": 96.73,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                49.02,
+                67.38
+              ],
+              "gpu_core_clock_mhz_range": [
+                2827.0,
+                2872.0
+              ],
+              "exit_code": 0
+            }
+          },
+          {
+            "arm": "off",
+            "path": "runs/outer-first/pair-02/02-off",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 29.53446090909091,
+                "p50": 27.69155,
+                "p95": 52.6873
+              },
+              "record_ms": {
+                "mean": 1.556860590909091,
+                "p50": 1.5391599999999999,
+                "p95": 1.78841
+              },
+              "batch_ms_per_tick": {
+                "mean": 31.628334090909092,
+                "p50": 29.666,
+                "p95": 54.894
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 21.26,
+              "gpu_sample_count": 21,
+              "host_sample_count": 22,
+              "gpu_process_sample_count": 23,
+              "own_gpu_engine_activity_sample_count": 20,
+              "benchmark_gpu_active_engine_median_pct": 92.0,
+              "benchmark_cpu_median_one_core_pct": 54.365,
+              "device_gpu_utilization_median_pct": 92.0,
+              "desktop_gpu_activity_sample_count": 0,
+              "pre_cpu_idle_median_pct": 98.54499999999999,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                50.96,
+                71.01
+              ],
+              "gpu_core_clock_mhz_range": [
+                2782.0,
+                2872.0
+              ],
+              "exit_code": 0
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "off",
+          "on"
+        ],
+        "accepted": true,
+        "runs": [
+          {
+            "arm": "off",
+            "path": "runs/outer-first/pair-03/01-off",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 29.496189545454545,
+                "p50": 27.4898,
+                "p95": 53.1253
+              },
+              "record_ms": {
+                "mean": 1.5459322045454544,
+                "p50": 1.54283,
+                "p95": 1.74178
+              },
+              "batch_ms_per_tick": {
+                "mean": 31.57817272727273,
+                "p50": 29.3937,
+                "p95": 55.4777
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 21.28,
+              "gpu_sample_count": 21,
+              "host_sample_count": 22,
+              "gpu_process_sample_count": 22,
+              "own_gpu_engine_activity_sample_count": 20,
+              "benchmark_gpu_active_engine_median_pct": 92.0,
+              "benchmark_cpu_median_one_core_pct": 53.375,
+              "device_gpu_utilization_median_pct": 92.0,
+              "desktop_gpu_activity_sample_count": 0,
+              "pre_cpu_idle_median_pct": 98.99000000000001,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                50.45,
+                71.24
+              ],
+              "gpu_core_clock_mhz_range": [
+                2812.0,
+                2880.0
+              ],
+              "exit_code": 0
+            }
+          },
+          {
+            "arm": "on",
+            "path": "runs/outer-first/pair-03/02-on",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 21.76027068181818,
+                "p50": 19.1426,
+                "p95": 34.0839
+              },
+              "record_ms": {
+                "mean": 1.553962568181818,
+                "p50": 1.5502449999999999,
+                "p95": 1.74349
+              },
+              "batch_ms_per_tick": {
+                "mean": 23.865944545454546,
+                "p50": 21.1165,
+                "p95": 36.282
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 15.14,
+              "gpu_sample_count": 15,
+              "host_sample_count": 15,
+              "gpu_process_sample_count": 18,
+              "own_gpu_engine_activity_sample_count": 14,
+              "benchmark_gpu_active_engine_median_pct": 89.5,
+              "benchmark_cpu_median_one_core_pct": 49.35,
+              "device_gpu_utilization_median_pct": 92.0,
+              "desktop_gpu_activity_sample_count": 2,
+              "pre_cpu_idle_median_pct": 99.055,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                51.21,
+                69.47
+              ],
+              "gpu_core_clock_mhz_range": [
+                2827.0,
+                2872.0
+              ],
+              "exit_code": 0
+            }
+          }
+        ]
+      },
+      {
+        "order": [
+          "on",
+          "off"
+        ],
+        "accepted": true,
+        "runs": [
+          {
+            "arm": "on",
+            "path": "runs/outer-first/pair-04/01-on",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 21.78074090909091,
+                "p50": 19.0833,
+                "p95": 33.7389
+              },
+              "record_ms": {
+                "mean": 1.5369988181818182,
+                "p50": 1.5236049999999999,
+                "p95": 1.78161
+              },
+              "batch_ms_per_tick": {
+                "mean": 23.86027590909091,
+                "p50": 20.9895,
+                "p95": 35.7986
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 15.15,
+              "gpu_sample_count": 15,
+              "host_sample_count": 15,
+              "gpu_process_sample_count": 17,
+              "own_gpu_engine_activity_sample_count": 14,
+              "benchmark_gpu_active_engine_median_pct": 89.5,
+              "benchmark_cpu_median_one_core_pct": 49.38,
+              "device_gpu_utilization_median_pct": 91.0,
+              "desktop_gpu_activity_sample_count": 2,
+              "pre_cpu_idle_median_pct": 98.875,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                49.27,
+                70.1
+              ],
+              "gpu_core_clock_mhz_range": [
+                2827.0,
+                2880.0
+              ],
+              "exit_code": 0
+            }
+          },
+          {
+            "arm": "off",
+            "path": "runs/outer-first/pair-04/02-off",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 29.48256318181818,
+                "p50": 27.43365,
+                "p95": 53.1706
+              },
+              "record_ms": {
+                "mean": 1.5280114545454546,
+                "p50": 1.5198749999999999,
+                "p95": 1.72341
+              },
+              "batch_ms_per_tick": {
+                "mean": 31.539865454545456,
+                "p50": 29.5078,
+                "p95": 55.368
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 21.26,
+              "gpu_sample_count": 21,
+              "host_sample_count": 22,
+              "gpu_process_sample_count": 22,
+              "own_gpu_engine_activity_sample_count": 20,
+              "benchmark_gpu_active_engine_median_pct": 92.0,
+              "benchmark_cpu_median_one_core_pct": 52.900000000000006,
+              "device_gpu_utilization_median_pct": 92.0,
+              "desktop_gpu_activity_sample_count": 1,
+              "pre_cpu_idle_median_pct": 98.78999999999999,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                48.76,
+                71.15
+              ],
+              "gpu_core_clock_mhz_range": [
+                2812.0,
+                2872.0
+              ],
+              "exit_code": 0
+            }
+          }
+        ]
+      }
+    ],
+    "complete": true
+  },
+  "diagnostic": {
+    "masks": "1b564be03e6379ac46ff1a599268ccfb708d7081bda3649fd8aa30fe267287ea",
+    "shader_banks": {
+      "off": {
+        "atmosphere.frag.spv": "401d45d1911126aaadda18b947a5945c0e945a2a1ecf8539875e5b71df31296b",
+        "atmosphere.vert.spv": "fee566ef6aacd7241a9ae2e3adf916d82650abf59c00074f5fbe7d989aae6b87",
+        "celestial_body.frag.spv": "40f595ef01ca2561dd45c91266f5fdd80338abd1caa7f87ce72d30cad433490b",
+        "celestial_body.vert.spv": "47dbb0aa6c728135f1238f6a320f72e854194f9239d529c0a16f461660f16664",
+        "pyro_3d.vert.spv": "b341fb6518a55e8eb119c5fe66e97a531bc1ac0159ecae6dd7647599b3672405",
+        "pyro_3d_advect.comp.spv": "a97311e86a218a5c7265905eb1a3e5fa1ca196b68b395b45a96fb0cf50767f4f",
+        "pyro_3d_advect_coarse.comp.spv": "81742edcbee99ec4f6b03f4e3c78808088d25886c1a9c5c9fbb478d07dbb343d",
+        "pyro_3d_advect_correct.comp.spv": "b78551338cfaa8f010dd5bbc205fe4e26fb391bbbabe73822b70b85a47df43b3",
+        "pyro_3d_advect_correct_coarse.comp.spv": "d4dbac2c7780ae791c74e509bcbb0a27302f9529185c780804c7e4f2b714851a",
+        "pyro_3d_combust.comp.spv": "0997d20fe746e5fb073ab846d5e6366c27afa572c008dc4307c978a59a213266",
+        "pyro_3d_divergence.comp.spv": "8f64ecbd3e720189c364aa2f3bc7a54b0b6a83debb30bcc4fa47210939593a15",
+        "pyro_3d_occupancy.comp.spv": "17afa51df86b60d00f304f4f8a72034be9f613fa32c0b007a12e10e95c1e97e3",
+        "pyro_3d_pressure.comp.spv": "c6add682b0f791d549e1c80d7b95bac4b4fad4f80fd8800b70ec2e958b937e10",
+        "pyro_3d_projection.comp.spv": "5b1366d14c7bf68192e5bd2738f143a7dfdfa366584405cb9175a76f3c6e2e49",
+        "pyro_3d_raymarch.frag.spv": "977604aad0979b2a0e84e2f659c1bcbd81accf2ab7fd0b8d4d2beaeea59dba47",
+        "pyro_3d_reset.comp.spv": "1073cb6ad926a40896b7b409bf95764a21f586d50fa18840d5138cf6f9b4893a",
+        "pyro_3d_shadow.comp.spv": "cba68a2662a0af7bb6f6eaa2ac11befc42cedce9a65bdadded61e370126a3434",
+        "sparse_bricks.frag.spv": "f3064be50c24b5f249c6fe4b1e55d0d7d9d8ed0cbac62db2ed1c598394a79039",
+        "sparse_bricks.vert.spv": "5178cd4dc7cb1ee9fb3c9798957840ab4ba445211078daa0bfac60b9d2fffefc",
+        "sparse_bricks_gpu.vert.spv": "afca7173cefed0f440379c23756d1acc417b90e259e75acc2e86cf5350c72c7c",
+        "sparse_chemistry_direct.comp.spv": "f2f41570110d03fc7e78b623dfe9eccb2268c9577bf4f995b637a5dbd8d782fb",
+        "sparse_chemistry_gpu_planned.comp.spv": "18beb8d0f56f97ea2e63ffdb35b9a90f4f4d21d2758aedaf54b77e85b282d6d0",
+        "sparse_chemistry_packed.comp.spv": "ac40dbdd9d7a33bc61d34f546c49c543d02dac300a88c902b1a53b4c6a6940f6",
+        "sparse_clear_air.comp.spv": "6c0207686eb883751707fa42cddd667df390ebc83121b33afa95ebc64526b8fa",
+        "sparse_clear_gpu_planned.comp.spv": "9ee5ac593ec925e2a387b7a4dd89263497ec265ea4c3326a576944cf016d47a0",
+        "sparse_clear_material.comp.spv": "a28a0d6df9d5fbbcb1c505ffaa955474da2d87e4323b8b4f56df0dfe401f1c77",
+        "sparse_flow_direct.comp.spv": "040c1bec15b5c8d0ac51ef7bc097eaf911a6df839ab8d2c9485a86e04848acaa",
+        "sparse_flow_gpu_planned.comp.spv": "6d36a932fc02bc760c9f714602019210951e94b88ae97d355c4918ec210aa112",
+        "sparse_flow_packed.comp.spv": "551eb252d2a30528993629e37f2cb0ccbfe53a301a75a7e46fa1f19dc6a498d7",
+        "sparse_gpu_activate.comp.spv": "1a5779b48f91ec7fc4d554c8d94c1a46ec6dae5dad5146b5a132d4993edc9a43",
+        "sparse_optics_probe.comp.spv": "08a44d5b1a9a915d4759b863d6937e8d5e43e7c437dedb31f4733c513227876f",
+        "sparse_rolling_chemistry_direct.comp.spv": "05bf976127bc2484a3fd4187b9824fcdafd98efcacb8b7aaaf85792b3a7a3d69",
+        "sparse_rolling_chemistry_gpu_planned.comp.spv": "0faefe9086f276acd477eca7886df9b08ab6b13b267a2abfa0f2d56d7391d766",
+        "sparse_rolling_chemistry_packed.comp.spv": "2869e015d3da13c6ecd890dfd316ee6678ac2de411e648081571976459b150b6",
+        "sparse_shadow.comp.spv": "fe765de29469d8d048bc5ef8491db67c5efa756960d43b73df9f176e2f1f9490",
+        "sparse_summary_direct.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_summary_gpu_planned.comp.spv": "67f68dc0022818d84e60bd50463e4b246ca657ff54334121bdbb464904754e63",
+        "sparse_summary_packed.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_transport_compact_only.comp.spv": "26177498d363f74b3039c5b8d07080edd88d440254235b5ac5742c7dd8f7d7d6",
+        "sparse_transport_direct.comp.spv": "496155077aa7dd58a576717d6ef462262203faa73df4e189347200c2b764a9a3",
+        "sparse_transport_gpu_planned.comp.spv": "c3940dda1d9c0a8326ec7ee7bc25f36ced0375c9a2c234c6c45df4cfc29946bf",
+        "sparse_transport_packed.comp.spv": "cc4cc1ebdc54c332e075327de8cf8a7f8f6b60e817d211082ba427aed1ceceb8",
+        "sparse_transport_window.comp.spv": "759d70c69890c53e49df9e3e3f29f602f0eafaa311c55d52a91176775f71a158",
+        "sparse_volume.frag.spv": "e185b93423732991780c9467a6927a79e098e323c0c707feed53ba46f668a6cf",
+        "terrain_backdrop.vert.spv": "d1f533bd85064290942b768aab1b98bae43ff962d27ee4255364021ab601a40d",
+        "terrain_backdrop_detail.frag.spv": "219c63bc6c615eb5c984fe468dab87d3b456792e22dc68df8d862b33e237d7e6",
+        "terrain_backdrop_material.comp.spv": "fdeb545b2ac7082e504a407dff7edd2eb45da290342927a87fa393c6154f40f4",
+        "terrain_shadow_depth.vert.spv": "d1ab5224690c3ae36443fa2d5df48eead1d39ff58b4c18b84be0a3eb37a0cf3d"
+      },
+      "on": {
+        "atmosphere.frag.spv": "401d45d1911126aaadda18b947a5945c0e945a2a1ecf8539875e5b71df31296b",
+        "atmosphere.vert.spv": "fee566ef6aacd7241a9ae2e3adf916d82650abf59c00074f5fbe7d989aae6b87",
+        "celestial_body.frag.spv": "40f595ef01ca2561dd45c91266f5fdd80338abd1caa7f87ce72d30cad433490b",
+        "celestial_body.vert.spv": "47dbb0aa6c728135f1238f6a320f72e854194f9239d529c0a16f461660f16664",
+        "pyro_3d.vert.spv": "b341fb6518a55e8eb119c5fe66e97a531bc1ac0159ecae6dd7647599b3672405",
+        "pyro_3d_advect.comp.spv": "a97311e86a218a5c7265905eb1a3e5fa1ca196b68b395b45a96fb0cf50767f4f",
+        "pyro_3d_advect_coarse.comp.spv": "81742edcbee99ec4f6b03f4e3c78808088d25886c1a9c5c9fbb478d07dbb343d",
+        "pyro_3d_advect_correct.comp.spv": "b78551338cfaa8f010dd5bbc205fe4e26fb391bbbabe73822b70b85a47df43b3",
+        "pyro_3d_advect_correct_coarse.comp.spv": "d4dbac2c7780ae791c74e509bcbb0a27302f9529185c780804c7e4f2b714851a",
+        "pyro_3d_combust.comp.spv": "0997d20fe746e5fb073ab846d5e6366c27afa572c008dc4307c978a59a213266",
+        "pyro_3d_divergence.comp.spv": "8f64ecbd3e720189c364aa2f3bc7a54b0b6a83debb30bcc4fa47210939593a15",
+        "pyro_3d_occupancy.comp.spv": "17afa51df86b60d00f304f4f8a72034be9f613fa32c0b007a12e10e95c1e97e3",
+        "pyro_3d_pressure.comp.spv": "c6add682b0f791d549e1c80d7b95bac4b4fad4f80fd8800b70ec2e958b937e10",
+        "pyro_3d_projection.comp.spv": "5b1366d14c7bf68192e5bd2738f143a7dfdfa366584405cb9175a76f3c6e2e49",
+        "pyro_3d_raymarch.frag.spv": "977604aad0979b2a0e84e2f659c1bcbd81accf2ab7fd0b8d4d2beaeea59dba47",
+        "pyro_3d_reset.comp.spv": "1073cb6ad926a40896b7b409bf95764a21f586d50fa18840d5138cf6f9b4893a",
+        "pyro_3d_shadow.comp.spv": "cba68a2662a0af7bb6f6eaa2ac11befc42cedce9a65bdadded61e370126a3434",
+        "sparse_bricks.frag.spv": "f3064be50c24b5f249c6fe4b1e55d0d7d9d8ed0cbac62db2ed1c598394a79039",
+        "sparse_bricks.vert.spv": "5178cd4dc7cb1ee9fb3c9798957840ab4ba445211078daa0bfac60b9d2fffefc",
+        "sparse_bricks_gpu.vert.spv": "afca7173cefed0f440379c23756d1acc417b90e259e75acc2e86cf5350c72c7c",
+        "sparse_chemistry_direct.comp.spv": "f2f41570110d03fc7e78b623dfe9eccb2268c9577bf4f995b637a5dbd8d782fb",
+        "sparse_chemistry_gpu_planned.comp.spv": "18beb8d0f56f97ea2e63ffdb35b9a90f4f4d21d2758aedaf54b77e85b282d6d0",
+        "sparse_chemistry_packed.comp.spv": "ac40dbdd9d7a33bc61d34f546c49c543d02dac300a88c902b1a53b4c6a6940f6",
+        "sparse_clear_air.comp.spv": "6c0207686eb883751707fa42cddd667df390ebc83121b33afa95ebc64526b8fa",
+        "sparse_clear_gpu_planned.comp.spv": "9ee5ac593ec925e2a387b7a4dd89263497ec265ea4c3326a576944cf016d47a0",
+        "sparse_clear_material.comp.spv": "a28a0d6df9d5fbbcb1c505ffaa955474da2d87e4323b8b4f56df0dfe401f1c77",
+        "sparse_flow_direct.comp.spv": "040c1bec15b5c8d0ac51ef7bc097eaf911a6df839ab8d2c9485a86e04848acaa",
+        "sparse_flow_gpu_planned.comp.spv": "6d36a932fc02bc760c9f714602019210951e94b88ae97d355c4918ec210aa112",
+        "sparse_flow_packed.comp.spv": "551eb252d2a30528993629e37f2cb0ccbfe53a301a75a7e46fa1f19dc6a498d7",
+        "sparse_gpu_activate.comp.spv": "1a5779b48f91ec7fc4d554c8d94c1a46ec6dae5dad5146b5a132d4993edc9a43",
+        "sparse_optics_probe.comp.spv": "08a44d5b1a9a915d4759b863d6937e8d5e43e7c437dedb31f4733c513227876f",
+        "sparse_rolling_chemistry_direct.comp.spv": "05bf976127bc2484a3fd4187b9824fcdafd98efcacb8b7aaaf85792b3a7a3d69",
+        "sparse_rolling_chemistry_gpu_planned.comp.spv": "0faefe9086f276acd477eca7886df9b08ab6b13b267a2abfa0f2d56d7391d766",
+        "sparse_rolling_chemistry_packed.comp.spv": "2869e015d3da13c6ecd890dfd316ee6678ac2de411e648081571976459b150b6",
+        "sparse_shadow.comp.spv": "fe765de29469d8d048bc5ef8491db67c5efa756960d43b73df9f176e2f1f9490",
+        "sparse_summary_direct.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_summary_gpu_planned.comp.spv": "67f68dc0022818d84e60bd50463e4b246ca657ff54334121bdbb464904754e63",
+        "sparse_summary_packed.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_transport_compact_only.comp.spv": "26177498d363f74b3039c5b8d07080edd88d440254235b5ac5742c7dd8f7d7d6",
+        "sparse_transport_direct.comp.spv": "496155077aa7dd58a576717d6ef462262203faa73df4e189347200c2b764a9a3",
+        "sparse_transport_gpu_planned.comp.spv": "54dac6fc07b948322cd29ee2e3fec134c68fc84d850d5203256301352af80509",
+        "sparse_transport_packed.comp.spv": "cc4cc1ebdc54c332e075327de8cf8a7f8f6b60e817d211082ba427aed1ceceb8",
+        "sparse_transport_window.comp.spv": "759d70c69890c53e49df9e3e3f29f602f0eafaa311c55d52a91176775f71a158",
+        "sparse_volume.frag.spv": "e185b93423732991780c9467a6927a79e098e323c0c707feed53ba46f668a6cf",
+        "terrain_backdrop.vert.spv": "d1f533bd85064290942b768aab1b98bae43ff962d27ee4255364021ab601a40d",
+        "terrain_backdrop_detail.frag.spv": "219c63bc6c615eb5c984fe468dab87d3b456792e22dc68df8d862b33e237d7e6",
+        "terrain_backdrop_material.comp.spv": "fdeb545b2ac7082e504a407dff7edd2eb45da290342927a87fa393c6154f40f4",
+        "terrain_shadow_depth.vert.spv": "d1ab5224690c3ae36443fa2d5df48eead1d39ff58b4c18b84be0a3eb37a0cf3d"
+      }
+    },
+    "mode": "split",
+    "attempts": [
+      {
+        "order": [
+          "off",
+          "on"
+        ],
+        "accepted": true,
+        "runs": [
+          {
+            "arm": "off",
+            "path": "runs/split-first/pair-01/01-off",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 29.51144409090909,
+                "p50": 27.6712,
+                "p95": 52.8533
+              },
+              "record_ms": {
+                "mean": 1.5680554318181819,
+                "p50": 1.548365,
+                "p95": 1.82638
+              },
+              "batch_ms_per_tick": {
+                "mean": 31.637923636363638,
+                "p50": 29.8324,
+                "p95": 55.0025
+              },
+              "activation_ms": {
+                "mean": 0.01901490909090909,
+                "p50": 0.018512,
+                "p95": 0.020288
+              },
+              "transport_predict_ms": {
+                "mean": 2.8973732045454543,
+                "p50": 2.60323,
+                "p95": 7.06397
+              },
+              "transport_correct_ms": {
+                "mean": 12.820329068181817,
+                "p50": 11.85915,
+                "p95": 27.6789
+              },
+              "transport_bridge_ms": {
+                "mean": 0.49527916363636365,
+                "p50": 0.46024,
+                "p95": 1.02685
+              },
+              "pressure_projection_ms": {
+                "mean": 6.877156022727272,
+                "p50": 6.511615,
+                "p95": 8.08749
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 21.28,
+              "gpu_sample_count": 21,
+              "host_sample_count": 22,
+              "gpu_process_sample_count": 23,
+              "own_gpu_engine_activity_sample_count": 21,
+              "benchmark_gpu_active_engine_median_pct": 92,
+              "benchmark_cpu_median_one_core_pct": 53.870000000000005,
+              "device_gpu_utilization_median_pct": 92.0,
+              "desktop_gpu_activity_sample_count": 4,
+              "pre_cpu_idle_median_pct": 99.08,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                50.53,
+                71.07
+              ],
+              "gpu_core_clock_mhz_range": [
+                2775.0,
+                2872.0
+              ],
+              "exit_code": 0
+            }
+          },
+          {
+            "arm": "on",
+            "path": "runs/split-first/pair-01/02-on",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 22.006843863636362,
+                "p50": 19.09205,
+                "p95": 33.6943
+              },
+              "record_ms": {
+                "mean": 1.5633556136363638,
+                "p50": 1.5402049999999998,
+                "p95": 1.77339
+              },
+              "batch_ms_per_tick": {
+                "mean": 24.119559545454546,
+                "p50": 21.2562,
+                "p95": 35.7893
+              },
+              "activation_ms": {
+                "mean": 0.01907061818181818,
+                "p50": 0.01944,
+                "p95": 0.020288
+              },
+              "transport_predict_ms": {
+                "mean": 1.890029,
+                "p50": 1.44149,
+                "p95": 3.53094
+              },
+              "transport_correct_ms": {
+                "mean": 5.9670772272727275,
+                "p50": 4.665775,
+                "p95": 10.1555
+              },
+              "transport_bridge_ms": {
+                "mean": 0.5835126318181818,
+                "p50": 0.459424,
+                "p95": 0.9968
+              },
+              "pressure_projection_ms": {
+                "mean": 7.146899795454545,
+                "p50": 6.486225,
+                "p95": 13.2377
+              }
+            },
+            "telemetry": {
+              "status": "quiet observed",
+              "accepted_telemetry": true,
+              "observed_wall_span_seconds": 15.26,
+              "gpu_sample_count": 15,
+              "host_sample_count": 16,
+              "gpu_process_sample_count": 16,
+              "own_gpu_engine_activity_sample_count": 15,
+              "benchmark_gpu_active_engine_median_pct": 89,
+              "benchmark_cpu_median_one_core_pct": 45.93,
+              "device_gpu_utilization_median_pct": 91.0,
+              "desktop_gpu_activity_sample_count": 0,
+              "pre_cpu_idle_median_pct": 99.22,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                47.42,
+                69.98
+              ],
+              "gpu_core_clock_mhz_range": [
+                2760.0,
+                2872.0
+              ],
+              "exit_code": 0
+            }
+          }
+        ]
+      }
+    ],
+    "complete": true
+  },
+  "field_audit": {
+    "masks": "1b564be03e6379ac46ff1a599268ccfb708d7081bda3649fd8aa30fe267287ea",
+    "shader_banks": {
+      "off": {
+        "atmosphere.frag.spv": "401d45d1911126aaadda18b947a5945c0e945a2a1ecf8539875e5b71df31296b",
+        "atmosphere.vert.spv": "fee566ef6aacd7241a9ae2e3adf916d82650abf59c00074f5fbe7d989aae6b87",
+        "celestial_body.frag.spv": "40f595ef01ca2561dd45c91266f5fdd80338abd1caa7f87ce72d30cad433490b",
+        "celestial_body.vert.spv": "47dbb0aa6c728135f1238f6a320f72e854194f9239d529c0a16f461660f16664",
+        "pyro_3d.vert.spv": "b341fb6518a55e8eb119c5fe66e97a531bc1ac0159ecae6dd7647599b3672405",
+        "pyro_3d_advect.comp.spv": "a97311e86a218a5c7265905eb1a3e5fa1ca196b68b395b45a96fb0cf50767f4f",
+        "pyro_3d_advect_coarse.comp.spv": "81742edcbee99ec4f6b03f4e3c78808088d25886c1a9c5c9fbb478d07dbb343d",
+        "pyro_3d_advect_correct.comp.spv": "b78551338cfaa8f010dd5bbc205fe4e26fb391bbbabe73822b70b85a47df43b3",
+        "pyro_3d_advect_correct_coarse.comp.spv": "d4dbac2c7780ae791c74e509bcbb0a27302f9529185c780804c7e4f2b714851a",
+        "pyro_3d_combust.comp.spv": "0997d20fe746e5fb073ab846d5e6366c27afa572c008dc4307c978a59a213266",
+        "pyro_3d_divergence.comp.spv": "8f64ecbd3e720189c364aa2f3bc7a54b0b6a83debb30bcc4fa47210939593a15",
+        "pyro_3d_occupancy.comp.spv": "17afa51df86b60d00f304f4f8a72034be9f613fa32c0b007a12e10e95c1e97e3",
+        "pyro_3d_pressure.comp.spv": "c6add682b0f791d549e1c80d7b95bac4b4fad4f80fd8800b70ec2e958b937e10",
+        "pyro_3d_projection.comp.spv": "5b1366d14c7bf68192e5bd2738f143a7dfdfa366584405cb9175a76f3c6e2e49",
+        "pyro_3d_raymarch.frag.spv": "977604aad0979b2a0e84e2f659c1bcbd81accf2ab7fd0b8d4d2beaeea59dba47",
+        "pyro_3d_reset.comp.spv": "1073cb6ad926a40896b7b409bf95764a21f586d50fa18840d5138cf6f9b4893a",
+        "pyro_3d_shadow.comp.spv": "cba68a2662a0af7bb6f6eaa2ac11befc42cedce9a65bdadded61e370126a3434",
+        "sparse_bricks.frag.spv": "f3064be50c24b5f249c6fe4b1e55d0d7d9d8ed0cbac62db2ed1c598394a79039",
+        "sparse_bricks.vert.spv": "5178cd4dc7cb1ee9fb3c9798957840ab4ba445211078daa0bfac60b9d2fffefc",
+        "sparse_bricks_gpu.vert.spv": "afca7173cefed0f440379c23756d1acc417b90e259e75acc2e86cf5350c72c7c",
+        "sparse_chemistry_direct.comp.spv": "f2f41570110d03fc7e78b623dfe9eccb2268c9577bf4f995b637a5dbd8d782fb",
+        "sparse_chemistry_gpu_planned.comp.spv": "18beb8d0f56f97ea2e63ffdb35b9a90f4f4d21d2758aedaf54b77e85b282d6d0",
+        "sparse_chemistry_packed.comp.spv": "ac40dbdd9d7a33bc61d34f546c49c543d02dac300a88c902b1a53b4c6a6940f6",
+        "sparse_clear_air.comp.spv": "6c0207686eb883751707fa42cddd667df390ebc83121b33afa95ebc64526b8fa",
+        "sparse_clear_gpu_planned.comp.spv": "9ee5ac593ec925e2a387b7a4dd89263497ec265ea4c3326a576944cf016d47a0",
+        "sparse_clear_material.comp.spv": "a28a0d6df9d5fbbcb1c505ffaa955474da2d87e4323b8b4f56df0dfe401f1c77",
+        "sparse_flow_direct.comp.spv": "040c1bec15b5c8d0ac51ef7bc097eaf911a6df839ab8d2c9485a86e04848acaa",
+        "sparse_flow_gpu_planned.comp.spv": "6d36a932fc02bc760c9f714602019210951e94b88ae97d355c4918ec210aa112",
+        "sparse_flow_packed.comp.spv": "551eb252d2a30528993629e37f2cb0ccbfe53a301a75a7e46fa1f19dc6a498d7",
+        "sparse_gpu_activate.comp.spv": "1a5779b48f91ec7fc4d554c8d94c1a46ec6dae5dad5146b5a132d4993edc9a43",
+        "sparse_optics_probe.comp.spv": "08a44d5b1a9a915d4759b863d6937e8d5e43e7c437dedb31f4733c513227876f",
+        "sparse_rolling_chemistry_direct.comp.spv": "05bf976127bc2484a3fd4187b9824fcdafd98efcacb8b7aaaf85792b3a7a3d69",
+        "sparse_rolling_chemistry_gpu_planned.comp.spv": "0faefe9086f276acd477eca7886df9b08ab6b13b267a2abfa0f2d56d7391d766",
+        "sparse_rolling_chemistry_packed.comp.spv": "2869e015d3da13c6ecd890dfd316ee6678ac2de411e648081571976459b150b6",
+        "sparse_shadow.comp.spv": "fe765de29469d8d048bc5ef8491db67c5efa756960d43b73df9f176e2f1f9490",
+        "sparse_summary_direct.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_summary_gpu_planned.comp.spv": "67f68dc0022818d84e60bd50463e4b246ca657ff54334121bdbb464904754e63",
+        "sparse_summary_packed.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_transport_compact_only.comp.spv": "26177498d363f74b3039c5b8d07080edd88d440254235b5ac5742c7dd8f7d7d6",
+        "sparse_transport_direct.comp.spv": "496155077aa7dd58a576717d6ef462262203faa73df4e189347200c2b764a9a3",
+        "sparse_transport_gpu_planned.comp.spv": "c3940dda1d9c0a8326ec7ee7bc25f36ced0375c9a2c234c6c45df4cfc29946bf",
+        "sparse_transport_packed.comp.spv": "cc4cc1ebdc54c332e075327de8cf8a7f8f6b60e817d211082ba427aed1ceceb8",
+        "sparse_transport_window.comp.spv": "759d70c69890c53e49df9e3e3f29f602f0eafaa311c55d52a91176775f71a158",
+        "sparse_volume.frag.spv": "e185b93423732991780c9467a6927a79e098e323c0c707feed53ba46f668a6cf",
+        "terrain_backdrop.vert.spv": "d1f533bd85064290942b768aab1b98bae43ff962d27ee4255364021ab601a40d",
+        "terrain_backdrop_detail.frag.spv": "219c63bc6c615eb5c984fe468dab87d3b456792e22dc68df8d862b33e237d7e6",
+        "terrain_backdrop_material.comp.spv": "fdeb545b2ac7082e504a407dff7edd2eb45da290342927a87fa393c6154f40f4",
+        "terrain_shadow_depth.vert.spv": "d1ab5224690c3ae36443fa2d5df48eead1d39ff58b4c18b84be0a3eb37a0cf3d"
+      },
+      "on": {
+        "atmosphere.frag.spv": "401d45d1911126aaadda18b947a5945c0e945a2a1ecf8539875e5b71df31296b",
+        "atmosphere.vert.spv": "fee566ef6aacd7241a9ae2e3adf916d82650abf59c00074f5fbe7d989aae6b87",
+        "celestial_body.frag.spv": "40f595ef01ca2561dd45c91266f5fdd80338abd1caa7f87ce72d30cad433490b",
+        "celestial_body.vert.spv": "47dbb0aa6c728135f1238f6a320f72e854194f9239d529c0a16f461660f16664",
+        "pyro_3d.vert.spv": "b341fb6518a55e8eb119c5fe66e97a531bc1ac0159ecae6dd7647599b3672405",
+        "pyro_3d_advect.comp.spv": "a97311e86a218a5c7265905eb1a3e5fa1ca196b68b395b45a96fb0cf50767f4f",
+        "pyro_3d_advect_coarse.comp.spv": "81742edcbee99ec4f6b03f4e3c78808088d25886c1a9c5c9fbb478d07dbb343d",
+        "pyro_3d_advect_correct.comp.spv": "b78551338cfaa8f010dd5bbc205fe4e26fb391bbbabe73822b70b85a47df43b3",
+        "pyro_3d_advect_correct_coarse.comp.spv": "d4dbac2c7780ae791c74e509bcbb0a27302f9529185c780804c7e4f2b714851a",
+        "pyro_3d_combust.comp.spv": "0997d20fe746e5fb073ab846d5e6366c27afa572c008dc4307c978a59a213266",
+        "pyro_3d_divergence.comp.spv": "8f64ecbd3e720189c364aa2f3bc7a54b0b6a83debb30bcc4fa47210939593a15",
+        "pyro_3d_occupancy.comp.spv": "17afa51df86b60d00f304f4f8a72034be9f613fa32c0b007a12e10e95c1e97e3",
+        "pyro_3d_pressure.comp.spv": "c6add682b0f791d549e1c80d7b95bac4b4fad4f80fd8800b70ec2e958b937e10",
+        "pyro_3d_projection.comp.spv": "5b1366d14c7bf68192e5bd2738f143a7dfdfa366584405cb9175a76f3c6e2e49",
+        "pyro_3d_raymarch.frag.spv": "977604aad0979b2a0e84e2f659c1bcbd81accf2ab7fd0b8d4d2beaeea59dba47",
+        "pyro_3d_reset.comp.spv": "1073cb6ad926a40896b7b409bf95764a21f586d50fa18840d5138cf6f9b4893a",
+        "pyro_3d_shadow.comp.spv": "cba68a2662a0af7bb6f6eaa2ac11befc42cedce9a65bdadded61e370126a3434",
+        "sparse_bricks.frag.spv": "f3064be50c24b5f249c6fe4b1e55d0d7d9d8ed0cbac62db2ed1c598394a79039",
+        "sparse_bricks.vert.spv": "5178cd4dc7cb1ee9fb3c9798957840ab4ba445211078daa0bfac60b9d2fffefc",
+        "sparse_bricks_gpu.vert.spv": "afca7173cefed0f440379c23756d1acc417b90e259e75acc2e86cf5350c72c7c",
+        "sparse_chemistry_direct.comp.spv": "f2f41570110d03fc7e78b623dfe9eccb2268c9577bf4f995b637a5dbd8d782fb",
+        "sparse_chemistry_gpu_planned.comp.spv": "18beb8d0f56f97ea2e63ffdb35b9a90f4f4d21d2758aedaf54b77e85b282d6d0",
+        "sparse_chemistry_packed.comp.spv": "ac40dbdd9d7a33bc61d34f546c49c543d02dac300a88c902b1a53b4c6a6940f6",
+        "sparse_clear_air.comp.spv": "6c0207686eb883751707fa42cddd667df390ebc83121b33afa95ebc64526b8fa",
+        "sparse_clear_gpu_planned.comp.spv": "9ee5ac593ec925e2a387b7a4dd89263497ec265ea4c3326a576944cf016d47a0",
+        "sparse_clear_material.comp.spv": "a28a0d6df9d5fbbcb1c505ffaa955474da2d87e4323b8b4f56df0dfe401f1c77",
+        "sparse_flow_direct.comp.spv": "040c1bec15b5c8d0ac51ef7bc097eaf911a6df839ab8d2c9485a86e04848acaa",
+        "sparse_flow_gpu_planned.comp.spv": "6d36a932fc02bc760c9f714602019210951e94b88ae97d355c4918ec210aa112",
+        "sparse_flow_packed.comp.spv": "551eb252d2a30528993629e37f2cb0ccbfe53a301a75a7e46fa1f19dc6a498d7",
+        "sparse_gpu_activate.comp.spv": "1a5779b48f91ec7fc4d554c8d94c1a46ec6dae5dad5146b5a132d4993edc9a43",
+        "sparse_optics_probe.comp.spv": "08a44d5b1a9a915d4759b863d6937e8d5e43e7c437dedb31f4733c513227876f",
+        "sparse_rolling_chemistry_direct.comp.spv": "05bf976127bc2484a3fd4187b9824fcdafd98efcacb8b7aaaf85792b3a7a3d69",
+        "sparse_rolling_chemistry_gpu_planned.comp.spv": "0faefe9086f276acd477eca7886df9b08ab6b13b267a2abfa0f2d56d7391d766",
+        "sparse_rolling_chemistry_packed.comp.spv": "2869e015d3da13c6ecd890dfd316ee6678ac2de411e648081571976459b150b6",
+        "sparse_shadow.comp.spv": "fe765de29469d8d048bc5ef8491db67c5efa756960d43b73df9f176e2f1f9490",
+        "sparse_summary_direct.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_summary_gpu_planned.comp.spv": "67f68dc0022818d84e60bd50463e4b246ca657ff54334121bdbb464904754e63",
+        "sparse_summary_packed.comp.spv": "0428b6593cf102caf36dcef11de69a6a53e607fe5d3df4ef58b9b93feb5ff4e4",
+        "sparse_transport_compact_only.comp.spv": "26177498d363f74b3039c5b8d07080edd88d440254235b5ac5742c7dd8f7d7d6",
+        "sparse_transport_direct.comp.spv": "496155077aa7dd58a576717d6ef462262203faa73df4e189347200c2b764a9a3",
+        "sparse_transport_gpu_planned.comp.spv": "54dac6fc07b948322cd29ee2e3fec134c68fc84d850d5203256301352af80509",
+        "sparse_transport_packed.comp.spv": "cc4cc1ebdc54c332e075327de8cf8a7f8f6b60e817d211082ba427aed1ceceb8",
+        "sparse_transport_window.comp.spv": "759d70c69890c53e49df9e3e3f29f602f0eafaa311c55d52a91176775f71a158",
+        "sparse_volume.frag.spv": "e185b93423732991780c9467a6927a79e098e323c0c707feed53ba46f668a6cf",
+        "terrain_backdrop.vert.spv": "d1f533bd85064290942b768aab1b98bae43ff962d27ee4255364021ab601a40d",
+        "terrain_backdrop_detail.frag.spv": "219c63bc6c615eb5c984fe468dab87d3b456792e22dc68df8d862b33e237d7e6",
+        "terrain_backdrop_material.comp.spv": "fdeb545b2ac7082e504a407dff7edd2eb45da290342927a87fa393c6154f40f4",
+        "terrain_shadow_depth.vert.spv": "d1ab5224690c3ae36443fa2d5df48eead1d39ff58b4c18b84be0a3eb37a0cf3d"
+      }
+    },
+    "mode": "audit",
+    "attempts": [
+      {
+        "order": [
+          "off",
+          "on"
+        ],
+        "accepted": false,
+        "runs": [
+          {
+            "arm": "off",
+            "path": "runs/audit-first/pair-01/01-off",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 34.930685227272726,
+                "p50": 30.3358,
+                "p95": 53.6968
+              },
+              "record_ms": {
+                "mean": 1.6179932727272728,
+                "p50": 1.5820750000000001,
+                "p95": 1.85659
+              },
+              "batch_ms_per_tick": {
+                "mean": 37.09564454545455,
+                "p50": 32.3081,
+                "p95": 56.2452
+              }
+            },
+            "telemetry": {
+              "status": "incorrect preflight",
+              "accepted_telemetry": false,
+              "observed_wall_span_seconds": 38.21,
+              "gpu_sample_count": 38,
+              "host_sample_count": 38,
+              "gpu_process_sample_count": 39,
+              "own_gpu_engine_activity_sample_count": 35,
+              "benchmark_gpu_active_engine_median_pct": 89,
+              "benchmark_cpu_median_one_core_pct": 87.50999999999999,
+              "device_gpu_utilization_median_pct": 92.0,
+              "desktop_gpu_activity_sample_count": 0,
+              "pre_cpu_idle_median_pct": 89.13,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                33.34,
+                65.81
+              ],
+              "gpu_core_clock_mhz_range": [
+                532.0,
+                2895.0
+              ],
+              "exit_code": 0
+            },
+            "checkpoints": {
+              "178": [
+                135633,
+                71018,
+                17517978966261293498,
+                8880353032816708092,
+                1151754151281163576,
+                6018564275802757571
+              ],
+              "478": [
+                119245,
+                53459,
+                15229333421550185575,
+                2513111561015581290,
+                10778275747215307936,
+                16448803599166517391
+              ],
+              "646": [
+                104480,
+                41654,
+                1179997035886659319,
+                4576611212346788810,
+                8656188532366526336,
+                2792235515811250232
+              ],
+              "660": [
+                99425,
+                39406,
+                16198530648708340106,
+                2399130008927030503,
+                10867991144020061620,
+                12367717950126839332
+              ]
+            }
+          },
+          {
+            "arm": "on",
+            "path": "runs/audit-first/pair-01/02-on",
+            "metrics": {
+              "gpu_ms": {
+                "mean": 24.57080931818182,
+                "p50": 23.852899999999998,
+                "p95": 34.8962
+              },
+              "record_ms": {
+                "mean": 1.7352013636363637,
+                "p50": 1.704275,
+                "p95": 2.06287
+              },
+              "batch_ms_per_tick": {
+                "mean": 26.85358590909091,
+                "p50": 26.2204,
+                "p95": 37.1228
+              }
+            },
+            "telemetry": {
+              "status": "disturbed",
+              "accepted_telemetry": false,
+              "observed_wall_span_seconds": 32.05,
+              "gpu_sample_count": 32,
+              "host_sample_count": 32,
+              "gpu_process_sample_count": 33,
+              "own_gpu_engine_activity_sample_count": 27,
+              "benchmark_gpu_active_engine_median_pct": 64,
+              "benchmark_cpu_median_one_core_pct": 88.92,
+              "device_gpu_utilization_median_pct": 90.0,
+              "desktop_gpu_activity_sample_count": 8,
+              "pre_cpu_idle_median_pct": 97.37,
+              "pre_gpu_utilization_median_pct": 0.0,
+              "reported_llm_residency_mib": 262,
+              "peak_sampled_llm_cpu_pct": 0.99,
+              "swap_pages": 0,
+              "gpu_temperature_c_range": [
+                36.7,
+                59.55
+              ],
+              "gpu_core_clock_mhz_range": [
+                517.0,
+                2895.0
+              ],
+              "exit_code": 0
+            },
+            "checkpoints": {
+              "178": [
+                135633,
+                71018,
+                17517978966261293498,
+                8880353032816708092,
+                1151754151281163576,
+                6018564275802757571
+              ],
+              "478": [
+                119245,
+                53459,
+                15229333421550185575,
+                2513111561015581290,
+                10778275747215307936,
+                16448803599166517391
+              ],
+              "646": [
+                104480,
+                41654,
+                1179997035886659319,
+                4576611212346788810,
+                8656188532366526336,
+                2792235515811250232
+              ],
+              "660": [
+                99425,
+                39406,
+                16198530648708340106,
+                2399130008927030503,
+                10867991144020061620,
+                12367717950126839332
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "complete": true
+  },
+  "explosion_log_sha256": "2f6e93c05411ab026d4179e0b3789d0e7a76501b0eb7dfa53eb191ee41367382",
+  "opening_shader_sha256": "c3940dda1d9c0a8326ec7ee7bc25f36ced0375c9a2c234c6c45df4cfc29946bf",
+  "candidate_shader_sha256": "54dac6fc07b948322cd29ee2e3fec134c68fc84d850d5203256301352af80509",
+  "decision": "Keep the layout-2 transport seam optimization as a qualified candidate. The experiment changed one shader module and preserved the audited replay fields."
+}

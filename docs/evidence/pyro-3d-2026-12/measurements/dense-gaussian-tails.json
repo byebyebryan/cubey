@@ -1,0 +1,1812 @@
+{
+  "timings": {
+    "explosion_control_1": {
+      "scene": "explosion",
+      "arm": "control",
+      "take": 1,
+      "frames": 78,
+      "seconds": 0.7093295920058154,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/explosion_3d/explosion_3d",
+        "--headless",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--explosion-interval",
+        "0.65",
+        "--capture-camera-distance",
+        "2.1",
+        "--time-of-day-mode",
+        "manual",
+        "--sun-elevation",
+        "21",
+        "--sun-azimuth",
+        "50",
+        "--capture",
+        "video",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--fps",
+        "60",
+        "--frames",
+        "78",
+        "--pyro-domain-profile",
+        "two-burst-fit",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_control_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_control_1/timestamps.csv"
+      },
+      "binary_sha256": "4196cd1df9d9c493775cc7c5e6420eecd0862e64eed8421671705a65c3d45c04",
+      "shader_sha256": "0e5e14082a95e63417fdae11d6f30f9ae7836a6e9c705ad211f4fda85fac6454",
+      "video_sha256": "eb26960c5f15056eaa1d02ab6e0de307efaa9166b77862c8d0118c8c4d23b81d",
+      "gpu": {
+        "phases": {
+          "delivered": {
+            "solver_p50": 3.826336,
+            "solver_p95": 4.373279999999999,
+            "paired_p95": 4.5779711999999995,
+            "render_p95": 0.2131008
+          },
+          "late": {
+            "solver_p50": 4.332896,
+            "solver_p95": 4.438771200000001,
+            "paired_p95": 4.6429616,
+            "render_p95": 0.2192464
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    },
+    "explosion_control_2": {
+      "scene": "explosion",
+      "arm": "control",
+      "take": 2,
+      "frames": 78,
+      "seconds": 0.7027313410071656,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/explosion_3d/explosion_3d",
+        "--headless",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--explosion-interval",
+        "0.65",
+        "--capture-camera-distance",
+        "2.1",
+        "--time-of-day-mode",
+        "manual",
+        "--sun-elevation",
+        "21",
+        "--sun-azimuth",
+        "50",
+        "--capture",
+        "video",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--fps",
+        "60",
+        "--frames",
+        "78",
+        "--pyro-domain-profile",
+        "two-burst-fit",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_control_2/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_control_2/timestamps.csv"
+      },
+      "binary_sha256": "4196cd1df9d9c493775cc7c5e6420eecd0862e64eed8421671705a65c3d45c04",
+      "shader_sha256": "0e5e14082a95e63417fdae11d6f30f9ae7836a6e9c705ad211f4fda85fac6454",
+      "video_sha256": "eb26960c5f15056eaa1d02ab6e0de307efaa9166b77862c8d0118c8c4d23b81d",
+      "gpu": {
+        "phases": {
+          "delivered": {
+            "solver_p50": 4.014656,
+            "solver_p95": 4.4027648,
+            "paired_p95": 4.605139200000001,
+            "render_p95": 0.21764480000000003
+          },
+          "late": {
+            "solver_p50": 4.340351999999999,
+            "solver_p95": 4.4248752,
+            "paired_p95": 4.6294272,
+            "render_p95": 0.2197232
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    },
+    "explosion_tail_1": {
+      "scene": "explosion",
+      "arm": "tail",
+      "take": 1,
+      "frames": 78,
+      "seconds": 0.5801232449884992,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/explosion_3d/explosion_3d",
+        "--headless",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--explosion-interval",
+        "0.65",
+        "--capture-camera-distance",
+        "2.1",
+        "--time-of-day-mode",
+        "manual",
+        "--sun-elevation",
+        "21",
+        "--sun-azimuth",
+        "50",
+        "--capture",
+        "video",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--fps",
+        "60",
+        "--frames",
+        "78",
+        "--pyro-domain-profile",
+        "two-burst-fit",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_tail_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_tail_1/timestamps.csv"
+      },
+      "binary_sha256": "4196cd1df9d9c493775cc7c5e6420eecd0862e64eed8421671705a65c3d45c04",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "eb26960c5f15056eaa1d02ab6e0de307efaa9166b77862c8d0118c8c4d23b81d",
+      "gpu": {
+        "phases": {
+          "delivered": {
+            "solver_p50": 1.684096,
+            "solver_p95": 2.6160064,
+            "paired_p95": 2.8025728,
+            "render_p95": 0.2170304
+          },
+          "late": {
+            "solver_p50": 1.794816,
+            "solver_p95": 2.6757327999999996,
+            "paired_p95": 2.8801759999999996,
+            "render_p95": 0.2199408
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    },
+    "explosion_tail_2": {
+      "scene": "explosion",
+      "arm": "tail",
+      "take": 2,
+      "frames": 78,
+      "seconds": 0.5942142620042432,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/explosion_3d/explosion_3d",
+        "--headless",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--explosion-interval",
+        "0.65",
+        "--capture-camera-distance",
+        "2.1",
+        "--time-of-day-mode",
+        "manual",
+        "--sun-elevation",
+        "21",
+        "--sun-azimuth",
+        "50",
+        "--capture",
+        "video",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--fps",
+        "60",
+        "--frames",
+        "78",
+        "--pyro-domain-profile",
+        "two-burst-fit",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_tail_2/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/explosion_tail_2/timestamps.csv"
+      },
+      "binary_sha256": "4196cd1df9d9c493775cc7c5e6420eecd0862e64eed8421671705a65c3d45c04",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "eb26960c5f15056eaa1d02ab6e0de307efaa9166b77862c8d0118c8c4d23b81d",
+      "gpu": {
+        "phases": {
+          "delivered": {
+            "solver_p50": 1.681184,
+            "solver_p95": 2.6439616,
+            "paired_p95": 2.8155072,
+            "render_p95": 0.21889279999999997
+          },
+          "late": {
+            "solver_p50": 1.784032,
+            "solver_p95": 2.7057008000000002,
+            "paired_p95": 2.8979488000000004,
+            "render_p95": 0.2220144
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    },
+    "rolling_control_1": {
+      "scene": "rolling",
+      "arm": "control",
+      "take": 1,
+      "frames": 660,
+      "seconds": 15.82069778899313,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "660",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_control_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_control_1/timestamps.csv"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "0e5e14082a95e63417fdae11d6f30f9ae7836a6e9c705ad211f4fda85fac6454",
+      "video_sha256": "d9a4bab1f0dd9c8ce27193dd0fb7f7dbeeb904fbdebf572ea13524d146a63dac",
+      "gpu": {
+        "phases": {
+          "startup": {
+            "solver_p50": 17.887616,
+            "solver_p95": 20.261392,
+            "paired_p95": 24.9964992,
+            "render_p95": 4.6840768
+          },
+          "delivered": {
+            "solver_p50": 19.509056,
+            "solver_p95": 24.263169599999998,
+            "paired_p95": 27.252894399999995,
+            "render_p95": 5.9889296000000005
+          },
+          "late": {
+            "solver_p50": 18.846352,
+            "solver_p95": 23.523712,
+            "paired_p95": 25.331135999999997,
+            "render_p95": 3.3916671999999997
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    },
+    "rolling_control_2": {
+      "scene": "rolling",
+      "arm": "control",
+      "take": 2,
+      "frames": 660,
+      "seconds": 16.05735606700182,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "660",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_control_2/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_control_2/timestamps.csv"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "0e5e14082a95e63417fdae11d6f30f9ae7836a6e9c705ad211f4fda85fac6454",
+      "video_sha256": "9c683177eb4882d779a06e9fa6ed8cec092febd56d177d487fca941de93ff754",
+      "gpu": {
+        "phases": {
+          "startup": {
+            "solver_p50": 18.152192,
+            "solver_p95": 20.228031999999995,
+            "paired_p95": 25.0125696,
+            "render_p95": 4.743430399999999
+          },
+          "delivered": {
+            "solver_p50": 19.65192,
+            "solver_p95": 23.984731200000002,
+            "paired_p95": 27.1730912,
+            "render_p95": 5.9885696
+          },
+          "late": {
+            "solver_p50": 19.317439999999998,
+            "solver_p95": 24.1375664,
+            "paired_p95": 25.8135264,
+            "render_p95": 3.3680847999999997
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    },
+    "rolling_tail_1": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": 1,
+      "frames": 660,
+      "seconds": 15.481525399984093,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "660",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_tail_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_tail_1/timestamps.csv"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "c8319cbc1aa85e0c2191de9ef3cbee119f9275ab26419a6fbaa16fc2e34371b6",
+      "gpu": {
+        "phases": {
+          "startup": {
+            "solver_p50": 17.39872,
+            "solver_p95": 19.535321599999996,
+            "paired_p95": 24.080153600000003,
+            "render_p95": 4.6889632
+          },
+          "delivered": {
+            "solver_p50": 18.772655999999998,
+            "solver_p95": 23.674614400000003,
+            "paired_p95": 26.325990400000002,
+            "render_p95": 6.0692672
+          },
+          "late": {
+            "solver_p50": 18.090336,
+            "solver_p95": 23.748022400000004,
+            "paired_p95": 25.480278400000003,
+            "render_p95": 3.3707312000000003
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    },
+    "rolling_tail_2": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": 2,
+      "frames": 660,
+      "seconds": 15.531308165023802,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "660",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_tail_2/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "LD_PRELOAD": "/home/bryan/code/cubey/outputs/site/explosion-original-baseline/timestamps.so",
+        "CUBEY_CAPTURE_TIMESTAMPS": "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/timings/rolling_tail_2/timestamps.csv"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "2c9abb483eacf34501f40a553b2446930800b748501f6c9fa7895abbef61bd48",
+      "gpu": {
+        "phases": {
+          "startup": {
+            "solver_p50": 17.510656,
+            "solver_p95": 19.500761599999997,
+            "paired_p95": 24.0749664,
+            "render_p95": 4.695814400000001
+          },
+          "delivered": {
+            "solver_p50": 18.771856,
+            "solver_p95": 24.5034432,
+            "paired_p95": 26.7876544,
+            "render_p95": 6.02192
+          },
+          "late": {
+            "solver_p50": 18.009584,
+            "solver_p95": 23.756206400000003,
+            "paired_p95": 25.533126400000004,
+            "render_p95": 3.4333472
+          }
+        },
+        "step_1_dispatches": 21,
+        "steady_dispatches": [
+          19
+        ]
+      }
+    }
+  },
+  "passes": {
+    "explosion_control_1": {
+      "scene": "explosion",
+      "arm": "control",
+      "take": 1,
+      "frames": 78,
+      "seconds": 0.6956792759883683,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/explosion_3d/explosion_3d",
+        "--headless",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--explosion-interval",
+        "0.65",
+        "--capture-camera-distance",
+        "2.1",
+        "--time-of-day-mode",
+        "manual",
+        "--sun-elevation",
+        "21",
+        "--sun-azimuth",
+        "50",
+        "--capture",
+        "video",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--fps",
+        "60",
+        "--frames",
+        "78",
+        "--pyro-domain-profile",
+        "two-burst-fit",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/passes/explosion_control_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_PASSES": "1"
+      },
+      "binary_sha256": "4196cd1df9d9c493775cc7c5e6420eecd0862e64eed8421671705a65c3d45c04",
+      "shader_sha256": "0e5e14082a95e63417fdae11d6f30f9ae7836a6e9c705ad211f4fda85fac6454",
+      "video_sha256": "eb26960c5f15056eaa1d02ab6e0de307efaa9166b77862c8d0118c8c4d23b81d",
+      "passes": {
+        "occupancy": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.054944,
+              "p95": 0.0617664
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.050463999999999995,
+              "p95": 0.052035200000000004
+            }
+          }
+        },
+        "advect_predict": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.11664,
+              "p95": 0.12405760000000002
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.11955199999999999,
+              "p95": 0.12492160000000001
+            }
+          }
+        },
+        "advect_correct": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.203456,
+              "p95": 0.2532096
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.24491200000000002,
+              "p95": 0.257832
+            }
+          }
+        },
+        "combustion": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 2.137184,
+              "p95": 3.0630592
+            },
+            "late": {
+              "n": 24,
+              "p50": 2.139952,
+              "p95": 3.0705967999999997
+            }
+          }
+        },
+        "divergence": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.073504,
+              "p95": 0.0741184
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.07384,
+              "p95": 0.07424
+            }
+          }
+        },
+        "pressure": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.218048,
+              "p95": 0.2193472
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.21865600000000002,
+              "p95": 0.8725712
+            }
+          }
+        },
+        "projection": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.119232,
+              "p95": 0.1201408
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.119344,
+              "p95": 0.12004960000000002
+            }
+          }
+        },
+        "shadow": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.207072,
+              "p95": 0.606816
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.236592,
+              "p95": 1.004416
+            }
+          }
+        }
+      }
+    },
+    "explosion_tail_1": {
+      "scene": "explosion",
+      "arm": "tail",
+      "take": 1,
+      "frames": 78,
+      "seconds": 0.588725144014461,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/explosion_3d/explosion_3d",
+        "--headless",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--explosion-interval",
+        "0.65",
+        "--capture-camera-distance",
+        "2.1",
+        "--time-of-day-mode",
+        "manual",
+        "--sun-elevation",
+        "21",
+        "--sun-azimuth",
+        "50",
+        "--capture",
+        "video",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--fps",
+        "60",
+        "--frames",
+        "78",
+        "--pyro-domain-profile",
+        "two-burst-fit",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/passes/explosion_tail_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_PASSES": "1"
+      },
+      "binary_sha256": "4196cd1df9d9c493775cc7c5e6420eecd0862e64eed8421671705a65c3d45c04",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "eb26960c5f15056eaa1d02ab6e0de307efaa9166b77862c8d0118c8c4d23b81d",
+      "passes": {
+        "occupancy": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.05504,
+              "p95": 0.0616704
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.050336,
+              "p95": 0.051328
+            }
+          }
+        },
+        "advect_predict": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.116416,
+              "p95": 0.12359679999999999
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.12092800000000001,
+              "p95": 0.12484159999999997
+            }
+          }
+        },
+        "advect_correct": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.203008,
+              "p95": 0.2533696
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.245184,
+              "p95": 0.25757440000000004
+            }
+          }
+        },
+        "combustion": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.650048,
+              "p95": 0.7407872
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.701728,
+              "p95": 0.745608
+            }
+          }
+        },
+        "divergence": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.073472,
+              "p95": 0.23518080000000002
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.0736,
+              "p95": 0.0739152
+            }
+          }
+        },
+        "pressure": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.218272,
+              "p95": 0.6164992
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.21888,
+              "p95": 0.385904
+            }
+          }
+        },
+        "projection": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.11952,
+              "p95": 0.12227840000000001
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.119472,
+              "p95": 0.12190880000000001
+            }
+          }
+        },
+        "shadow": {
+          "phases": {
+            "delivered": {
+              "n": 77,
+              "p50": 0.206624,
+              "p95": 0.23936640000000003
+            },
+            "late": {
+              "n": 24,
+              "p50": 0.23304,
+              "p95": 0.24592639999999996
+            }
+          }
+        }
+      }
+    },
+    "rolling_control_1": {
+      "scene": "rolling",
+      "arm": "control",
+      "take": 1,
+      "frames": 660,
+      "seconds": 15.751895749010146,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "660",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/passes/rolling_control_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_PASSES": "1"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "0e5e14082a95e63417fdae11d6f30f9ae7836a6e9c705ad211f4fda85fac6454",
+      "video_sha256": "3e2bc953c218bf58ea57cefa8bc9bc83a7ddbeab7dc621eec647849143aacffc",
+      "passes": {
+        "occupancy": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 0.52616,
+              "p95": 0.7045952
+            },
+            "late": {
+              "n": 210,
+              "p50": 0.545488,
+              "p95": 0.6846591999999999
+            }
+          }
+        },
+        "advect_predict": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 1.59512,
+              "p95": 2.4438032
+            },
+            "late": {
+              "n": 210,
+              "p50": 1.443792,
+              "p95": 2.167192
+            }
+          }
+        },
+        "advect_correct": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 3.3908639999999997,
+              "p95": 4.541670399999999
+            },
+            "late": {
+              "n": 210,
+              "p50": 2.8616159999999997,
+              "p95": 6.9673872
+            }
+          }
+        },
+        "combustion": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 6.692448000000001,
+              "p95": 7.904064
+            },
+            "late": {
+              "n": 210,
+              "p50": 6.62784,
+              "p95": 7.984031999999999
+            }
+          }
+        },
+        "divergence": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 0.547808,
+              "p95": 1.3282336000000001
+            },
+            "late": {
+              "n": 210,
+              "p50": 0.547168,
+              "p95": 1.3148688
+            }
+          }
+        },
+        "pressure": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 3.615728,
+              "p95": 3.9778624000000002
+            },
+            "late": {
+              "n": 210,
+              "p50": 3.708896,
+              "p95": 3.825859199999999
+            }
+          }
+        },
+        "projection": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 1.231968,
+              "p95": 2.1570943999999996
+            },
+            "late": {
+              "n": 210,
+              "p50": 1.21064,
+              "p95": 2.0385792
+            }
+          }
+        },
+        "shadow": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 1.103952,
+              "p95": 2.1635647999999996
+            },
+            "late": {
+              "n": 210,
+              "p50": 0.865488,
+              "p95": 1.8151184
+            }
+          }
+        }
+      }
+    },
+    "rolling_tail_1": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": 1,
+      "frames": 660,
+      "seconds": 15.574253465980291,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "660",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--no-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/passes/rolling_tail_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_PASSES": "1"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "9e33e79ed51e67ba11c03b25cb6059f6128262ece30ae33d51a60630776783aa",
+      "passes": {
+        "occupancy": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 0.531136,
+              "p95": 1.4293968
+            },
+            "late": {
+              "n": 210,
+              "p50": 0.544672,
+              "p95": 0.6328592000000001
+            }
+          }
+        },
+        "advect_predict": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 1.605024,
+              "p95": 2.4896144
+            },
+            "late": {
+              "n": 210,
+              "p50": 1.5658400000000001,
+              "p95": 2.4027136000000002
+            }
+          }
+        },
+        "advect_correct": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 3.594704,
+              "p95": 4.682976
+            },
+            "late": {
+              "n": 210,
+              "p50": 3.048528,
+              "p95": 7.1417888000000005
+            }
+          }
+        },
+        "combustion": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 6.159295999999999,
+              "p95": 7.8926976
+            },
+            "late": {
+              "n": 210,
+              "p50": 6.1340959999999995,
+              "p95": 7.9628223999999985
+            }
+          }
+        },
+        "divergence": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 0.547136,
+              "p95": 1.5293392
+            },
+            "late": {
+              "n": 210,
+              "p50": 0.547168,
+              "p95": 1.5322688
+            }
+          }
+        },
+        "pressure": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 3.78856,
+              "p95": 4.0950784
+            },
+            "late": {
+              "n": 210,
+              "p50": 3.818128,
+              "p95": 4.0870896
+            }
+          }
+        },
+        "projection": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 1.243424,
+              "p95": 2.2450560000000004
+            },
+            "late": {
+              "n": 210,
+              "p50": 1.251568,
+              "p95": 2.4026544000000003
+            }
+          }
+        },
+        "shadow": {
+          "phases": {
+            "delivered": {
+              "n": 480,
+              "p50": 1.1169280000000001,
+              "p95": 2.0856432
+            },
+            "late": {
+              "n": 210,
+              "p50": 0.931648,
+              "p95": 2.0017808
+            }
+          }
+        }
+      }
+    }
+  },
+  "oracle": {
+    "explosion_tail_1": {
+      "scene": "explosion",
+      "arm": "tail",
+      "take": 1,
+      "frames": 78,
+      "seconds": 2.5376964650058653,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/explosion_3d/explosion_3d",
+        "--headless",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--explosion-interval",
+        "0.65",
+        "--capture-camera-distance",
+        "2.1",
+        "--time-of-day-mode",
+        "manual",
+        "--sun-elevation",
+        "21",
+        "--sun-azimuth",
+        "50",
+        "--capture",
+        "video",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--fps",
+        "60",
+        "--frames",
+        "78",
+        "--pyro-domain-profile",
+        "two-burst-fit",
+        "--no-pyro-ray-skipping",
+        "--require-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/oracle/explosion_tail_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_ORACLE": "1",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "binary_sha256": "4196cd1df9d9c493775cc7c5e6420eecd0862e64eed8421671705a65c3d45c04",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "eb26960c5f15056eaa1d02ab6e0de307efaa9166b77862c8d0118c8c4d23b81d",
+      "oracle": [
+        [
+          "1",
+          "68825600",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "39",
+          "68825600",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "68",
+          "68825600",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "78",
+          "68825600",
+          "BYTE-IDENTICAL"
+        ]
+      ]
+    },
+    "rolling_tail_1": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": 1,
+      "frames": 660,
+      "seconds": 63.01019491098123,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "660",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--require-validation",
+        "--pyro-material-correction-skip",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/oracle/rolling_tail_1/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_ORACLE": "1",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "b99d7e0bfc16fc62f19198f7f7395e4a78ed39f91c8e5d96c8f480fd1f34ab1b",
+      "oracle": [
+        [
+          "1",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "39",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "68",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "78",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "135",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "252",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "300",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "366",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "480",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "660",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ]
+      ]
+    }
+  },
+  "edge": {
+    "rolling_tail_draft-impulse-obstacle": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": "draft-impulse-obstacle",
+      "frames": 366,
+      "seconds": 48.765388719999464,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "366",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "compact-draft",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--no-pyro-ray-skipping",
+        "--require-validation",
+        "--pyro-source-radius",
+        "0.03",
+        "--pyro-fuel",
+        "0",
+        "--pyro-soot",
+        "0",
+        "--pyro-temperature",
+        "0",
+        "--pyro-source-force",
+        "8",
+        "--pyro-obstacle-radius",
+        "0.12",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/edge/rolling_tail_draft-impulse-obstacle/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_ORACLE": "1",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "d2195f50a02b6b154a6711524a9f2e1359e30848ca548adad8c9e195cc565d8f",
+      "oracle": [
+        [
+          "1",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "39",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "68",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "78",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "135",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "252",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "300",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "366",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ]
+      ]
+    },
+    "rolling_tail_large-radius-fallback": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": "large-radius-fallback",
+      "frames": 1,
+      "seconds": 5.3852990939922165,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "1",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--require-validation",
+        "--pyro-material-correction-skip",
+        "--pyro-source-height",
+        "0.1",
+        "--pyro-source-radius",
+        "2e+18",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/edge/rolling_tail_large-radius-fallback/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_ORACLE": "1",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "7ba58dad1cfa9a29696c922d9255df8e5c4c09d1672d22c4fb9c6e8f6b4f7e31",
+      "oracle": [
+        [
+          "1",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ]
+      ]
+    },
+    "rolling_tail_localized-source": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": "localized-source",
+      "frames": 1,
+      "seconds": 5.416188344999682,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "1",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "rolling",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--require-validation",
+        "--pyro-material-correction-skip",
+        "--pyro-source-height",
+        "0.1",
+        "--pyro-source-radius",
+        "0.002",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/edge/rolling_tail_localized-source/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_ORACLE": "1",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "7ba58dad1cfa9a29696c922d9255df8e5c4c09d1672d22c4fb9c6e8f6b4f7e31",
+      "oracle": [
+        [
+          "1",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ]
+      ]
+    },
+    "rolling_tail_spiral-wide-hot-without-fuel": {
+      "scene": "rolling",
+      "arm": "tail",
+      "take": "spiral-wide-hot-without-fuel",
+      "frames": 366,
+      "seconds": 45.67287579600816,
+      "command": [
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/prototype/apps/fire_3d/fire_3d",
+        "--headless",
+        "--capture",
+        "video",
+        "--fps",
+        "60",
+        "--frames",
+        "366",
+        "--width",
+        "480",
+        "--height",
+        "270",
+        "--anti-aliasing",
+        "off",
+        "--fire-burner",
+        "spiral-wide",
+        "--pyro-tall-domain",
+        "--pyro-coarse-flow",
+        "--capture-camera-distance",
+        "2.04",
+        "--capture-video-orbit-degrees",
+        "0",
+        "--time-of-day-mode",
+        "solar",
+        "--time-hours",
+        "18",
+        "--time-speed-hours-per-second",
+        "0",
+        "--pyro-firelight",
+        "--capture-target-height",
+        "1.03",
+        "--pyro-domain-profile",
+        "rolling-roomy",
+        "--pyro-ray-skipping",
+        "--require-validation",
+        "--pyro-material-correction-skip",
+        "--pyro-source-radius",
+        "0.08",
+        "--pyro-source-force",
+        "0",
+        "--pyro-fuel",
+        "0",
+        "--pyro-sources",
+        "2",
+        "--output",
+        "/home/bryan/code/cubey/outputs/site/pyro-combustion/qualification-retained/captures/edge/rolling_tail_spiral-wide-hot-without-fuel/capture.mp4"
+      ],
+      "overrides": {
+        "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "CUBEY_PYRO_COMBUSTION_VARIANT": "tail",
+        "CUBEY_PYRO_COMBUSTION_ORACLE": "1",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "binary_sha256": "c93851829093458195f3386eb5659a84ce917fd18c6db9bd1ea7469b6363b485",
+      "shader_sha256": "5147e24ea60ba4634436205e9021aaf663e8954ecd86d242ad977301f00606d9",
+      "video_sha256": "eed1357d368ae20ddef8b629ec282d8200a7953fcf7ae505258bf7062e2bc5c1",
+      "oracle": [
+        [
+          "1",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "39",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "68",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "78",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "135",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "252",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "300",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ],
+        [
+          "366",
+          "744474112",
+          "BYTE-IDENTICAL"
+        ]
+      ]
+    }
+  }
+}

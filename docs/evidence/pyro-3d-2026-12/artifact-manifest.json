@@ -1,0 +1,213 @@
+{
+  "measurements": [
+    {
+      "file": "measurements/native-resolution.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-resolution-matrix/report/results.json",
+      "bytes": 12631,
+      "sha256": "e6fe61aed7f90a24602fb008ae55579c09cbb5c496cbaa9a856523e97b512378"
+    },
+    {
+      "file": "measurements/stencil-fields.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-resolution-matrix/stencil-scale/measurements.json",
+      "bytes": 10139,
+      "sha256": "90eed12f3d2183261ae99b81f75e98457465171ab18cfbf82bb469930510a3c0"
+    },
+    {
+      "file": "measurements/stencil-timings.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-resolution-matrix/stencil-scale/perf/results.json",
+      "bytes": 19871,
+      "sha256": "299af83650c0b9d2bc4915044d851eb51c60d9b5b220084b4ec5d0c01f3f2450"
+    },
+    {
+      "file": "measurements/equal-work.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-equal-work/report/results.json",
+      "bytes": 131466,
+      "sha256": "c934285d20e739f25e7194bba55ca25ba3b26e295b43949c7bf4209dd793d8b7"
+    },
+    {
+      "file": "measurements/equal-work-stages.csv",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-equal-work/report/stage-summary.csv",
+      "bytes": 10430,
+      "sha256": "54933d72bd9267fc127d4c1b1789a0e7d524f76af63c08d8511a3b47d8e465c4",
+      "original_sha256": "3c18610a7c9bb8201590fc3aeef576ee32808053cb27b6c35277485786dff63f",
+      "normalization": "Converted CRLF to LF for repository text storage."
+    },
+    {
+      "file": "measurements/live-rolling.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-live-rolling-study/report/results.json",
+      "bytes": 27184,
+      "sha256": "d918c57775c57f2892d2bfffceac0afd455690eb790d1c8cb29a4cc003f7bf18"
+    },
+    {
+      "file": "measurements/dense-domain-analysis.json",
+      "original_worktree": "cubey",
+      "original_path": "outputs/site/pyro-dense-domains-qualification/analysis/summary.json",
+      "bytes": 27535,
+      "sha256": "a428933f219757cfb6408d332197c1b26267379ea53fab91c0c691fe071a5548"
+    },
+    {
+      "file": "measurements/dense-gaussian-tails.json",
+      "original_worktree": "cubey",
+      "original_path": "outputs/site/pyro-combustion/qualification-retained/summary.json",
+      "bytes": 51382,
+      "sha256": "353fb43d80b8dddb35030a0a284535e1404dd519270f4e5e30d502695438b80c"
+    },
+    {
+      "file": "measurements/fitted-domain-pilot.json",
+      "original_worktree": "cubey",
+      "original_path": "outputs/site/pyro-dense-fit-pilot/findings.json",
+      "bytes": 3907,
+      "sha256": "13f1531b718dc2a36a7a9a947c6ee18e3e959ff11057276cb79363b5359d9d7a"
+    },
+    {
+      "file": "measurements/gpu-activation.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/gpu-activation-bench/report/results.json",
+      "bytes": 35395,
+      "sha256": "af0357e3877b85b2fcd36d8643e87537a59411b3333e77733d9e7660574488a4"
+    },
+    {
+      "file": "measurements/transport-seams.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-seam-ab/report/results.json",
+      "bytes": 57156,
+      "sha256": "7459bb70fc54f0a702b94eef0bef7336439edd6558500f461cf05897d8c8b504"
+    },
+    {
+      "file": "measurements/jacobi-seams.json",
+      "original_worktree": "cubey-pyro-gpu-activation",
+      "original_path": "outputs/pyro-jacobi-ab/report/results.json",
+      "bytes": 35227,
+      "sha256": "da55717bda5c8620d935c9bd6a4b53796f6addb63efee247b3922ddcfba6a3dc"
+    },
+    {
+      "file": "measurements/explosion-single-burst.json",
+      "original_worktree": "cubey",
+      "original_path": "outputs/site/explosion-single-burst/results.json",
+      "bytes": 310,
+      "sha256": "4ce4dd2141c5365a70f064d7e8095dbd46dfdde432785c3ce40335f93aa91899"
+    },
+    {
+      "file": "measurements/explosion-coarse-cap.json",
+      "original_worktree": "cubey",
+      "original_path": "outputs/site/explosion-coarse-cap/measurements.json",
+      "bytes": 2925,
+      "sha256": "b9139623f56222fb196e86c22b85e0611401c8580d74f3d902c6b87799072117"
+    },
+    {
+      "file": "measurements/explosion-front-lit.json",
+      "original_worktree": "cubey",
+      "original_path": "outputs/site/explosion-shadow-study/front-report/measurements.json",
+      "bytes": 21048,
+      "sha256": "225bc930aca0824c8d56832644f0175b2b15341688b6eadcc79b58fbd9c7819f"
+    }
+  ],
+  "local_recovery_patches": [
+    {
+      "file": "outputs/site/pyro-checkpoint-2026-12/recovery/main-dense-working-state.patch",
+      "worktree": "cubey",
+      "base_commit": "c06d6a358d08b55d6b59e803bde8fbcb417200a3",
+      "sha256": "6de93f9e46f211d01dd58e4ee06d03388f8513d28f9d92ee5a20805b5c114f48",
+      "bytes": 112508,
+      "files_sha256": {
+        "projects/fluid/explosion_3d/CMakeLists.txt": "4f427f7ba7fef7a3da996782766050e1cf81d8aeec8658efdbae8ee277bff82f",
+        "projects/fluid/explosion_3d/README.md": "88e007551de5b4e138de7c29e76dfd9b4906c98fa5943e1c931e874a1a562cf6",
+        "projects/fluid/fire_3d/CMakeLists.txt": "6e02fbf74d45fe393c50415593a0dc0e0afcd1dfe4d9bc8274024aa2641a8025",
+        "projects/fluid/sim/pyro_3d/pyro_3d_app.cpp": "96e88662e87b86e49b636502168ecfb2df03a80c780ae50a59b81c1fb46fd47f",
+        "projects/fluid/sim/pyro_3d/pyro_3d_commands.cpp": "5cb90719939503fddfcca5dd8ab247e61206cb9dc712af7f22f428e72469fad7",
+        "projects/fluid/sim/pyro_3d/pyro_3d_config.h": "a0c21ad3f86316bcb9ba3452a160f1e30a8a6167fc2d10b5357d42303a2528c3",
+        "projects/fluid/sim/pyro_3d/pyro_3d_config_tests.cpp": "d4f6c655712ead241155493c17a7cfa46db9384844c048db4c02ff61d1790998",
+        "projects/fluid/sim/pyro_3d/pyro_3d_gpu_resources.cpp": "5d12ae569edba97c8c2f2d8a489ef199d3397c3319bd3b5bc19755924eb6b894",
+        "projects/fluid/sim/pyro_3d/pyro_3d_gpu_resources.h": "3178eef3a6d16e34336b0b9ce197bbe1e003bf62e8332b7b7581073bb92a8a3c",
+        "projects/fluid/sim/pyro_3d/pyro_3d_project_config.h": "d8d0adc02775c86b1db7968c9a13a5681f586440eef9ac94374f3f20c3e98f12",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_advect.comp": "94591ce7df28381de7becb9a4a02e73b6b861fa53ed74327ba081d7225a84792",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_advect_coarse.comp": "677b312bb6ba3d58e05ccb246a935cc9632f404509264f0eae6ab3b539518170",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_advect_correct.comp": "c7967b3b4b3f3c2b50595d7b6de09256b5d44658666757966915fca11758d247",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_advect_correct_coarse.comp": "3d0676cdc0a23d97fb2015f385dc2c806f83c4187b522f78c4dd6ce827709db1",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_brick_traversal.glsl": "ff56b7d4b6cff5051576d2fca49559a8863844bbb27004167a64334c8bb9702a",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_combust.comp": "9f9510b90c9930d4e8ef269672e3cd7939b9ad3904b8e97b8e1988135c4f9e08",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_divergence.comp": "b5563d546c95bb37ba558cfb61c6b6008c0ccf3179635702d4fc8ffde54d33ed",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_domain.glsl": "13468452c8df515be04757118f57274aa8fe055c04383e7170a86c607b6947a8",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_flow_stencil.glsl": "467629529ada614efddbab30e5950763a8789b0fed792177d5f30069be234457",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_pressure.comp": "2424dbbdc5e7f62c564002c752dd56a90fd580d269f409c9d42a1397094ad77e",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_projection.comp": "4ef22ed59a1f43130e6a4fe8598bfd828d719e08a9d7641fdea8e4ae7b7de047",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_raymarch.frag": "541b9ef176f9bd501c95bcf4364857feb492538e592eb4e2b00dee7c67b8af08",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_reset.comp": "26e59eef1d1274b78663fe6ee2b81096a0ac3730b98c4554f906264eef6d89a8",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_shadow.comp": "e14865e7227cf50a88b358dcaa071a97cee71ae0d31f06727dc6da3b683e6418",
+        "projects/fluid/sim/pyro_3d/shaders/pyro_3d_simulation.glsl": "fc6073e23d96e6f84fcb5f90421a732f2c6725716778d999757894c8ca4242e8"
+      },
+      "validation": "Reapplied to a temporary index at the base and compared every resulting blob to its workspace file."
+    },
+    {
+      "file": "outputs/site/pyro-checkpoint-2026-12/recovery/gpu-activation-working-state.patch",
+      "worktree": "cubey-pyro-gpu-activation",
+      "base_commit": "153428777c75e7ce740bc39180bd75b3156c5b11",
+      "sha256": "dc2de8343bc536de1fbb248bffff4201ca8f0010c573dbd8211e0a620a312227",
+      "bytes": 300568,
+      "files_sha256": {
+        "include/cubey/vulkan/gpu_timestamps.h": "f98d8b9a15b25dcb87aeee4fd54a8ab7519ee3ff3c3597534c3b8139f12ce24e",
+        "projects/fluid/CMakeLists.txt": "f219e7f40a7fbfb880dbfe247e48277df240396a28279a46f408adf78fdb8dd6",
+        "projects/fluid/explosion_3d/CMakeLists.txt": "cdb9919925035630b0384c80180da365fc69bf50991236d89e126697afbe91e8",
+        "projects/fluid/explosion_3d/main.cpp": "e02004ad70cd90516ac6be37cc142fd3eabf66a4669d3d9d36573216eebfbb0b",
+        "projects/fluid/fire_3d/CMakeLists.txt": "aa6b72594aa42edad0b3d857c494948d39efefaf70bb4e8dee0d2bd192dc6e1b",
+        "projects/fluid/fire_3d/main.cpp": "d6b58de9ada07364a8cdbbb82263003d059248f733fd3f295c7b4ba22039946d",
+        "projects/fluid/sim/pyro_3d/pyro_3d_config_tests.cpp": "c119f2e1a984e2733fd1af9467ae15e58b5e811a21c5b98d34da8372cd34c3e2",
+        "projects/fluid/sim/pyro_3d/pyro_3d_project_config.h": "1dd106c83ba328c8df4feb7f3b639a6e2c931db50bec81a1c16c7cecb9429527",
+        "projects/fluid/sim/pyro_3d/sparse/render_shaders/sparse_bricks.vert": "5e1c28c7e23562d19be7ef3c97b7830b65a5d1cb7575c2da443a51c222c1cf93",
+        "projects/fluid/sim/pyro_3d/sparse/render_shaders/sparse_bricks_body.glsl": "2135a1715c5e67ef5eb0b85482bbae9f8c5b5bcc37f244006f45cf561892d1be",
+        "projects/fluid/sim/pyro_3d/sparse/render_shaders/sparse_bricks_gpu.vert": "6f8254a55a90f12d7d11f35fbf10bdfbccd7518c65a9ef47942449b03228da5a",
+        "projects/fluid/sim/pyro_3d/sparse/render_shaders/sparse_shadow.comp": "52446e7cc5be94a13a375e877780a61ba7063d257a0e175cd7169db34e6f03d9",
+        "projects/fluid/sim/pyro_3d/sparse/render_shaders/sparse_volume_sampling.glsl": "f18d0139e5d44745ded7181edc2591fcb7c1626a294f70a2b7d5e912fedad4a5",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_chemistry_body.glsl": "ad9341ea84b932718b79d2204054d5c6011af92640b10052cf7ea883d1c39d2a",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_chemistry_gpu_planned.comp": "2fdc23c73ab5755e0ce1cfa9acc1d65ecef176bee3785a9220c9885265e1b903",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_clear_air.comp": "4536f2577d66f862178edc5ae9718a5ea5168fba4b339b3d846e02cc9ee5435e",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_clear_gpu_planned.comp": "f973fa2a8bdc487c9a0ce3da0c2a36b314fe045459f649dc5e2ab690421d6f05",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_clear_material.comp": "d39f401e6d150b2c390be5cf5a3817b7b99c6b6ace0152146eac38036cd28f1a",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_dense_footprint.glsl": "d6cc57d1bbd34c1d697060352e01a4b91ad867e13e6f732b8b3731a343f083e4",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_flow_body.glsl": "9d91bfd7b673e439dd19c4b07072ae1135a97e5e4e15c9d6fd31675a1db7bf57",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_flow_gpu_planned.comp": "5fd4463494d458266aa016f6cd626e0f70f1eac3c146aa545d2278866f5f7bf9",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_gpu_activate.comp": "908b9065cac83017332ecec220076803dbfd7a67f1a6dffaa1a55a244e72eca6",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_material_common.glsl": "3b1e38040a478c4f006ec5f19f6fe105332a0caf6eca7cc6536e3c2e1fce5acc",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_rolling_chemistry_direct.comp": "c1c5f65b1194b850fe3e714c24a5fa0f7671e5db7cabebba3577d4ed0e14e533",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_rolling_chemistry_gpu_planned.comp": "93bb06d966eb16405deafd62f940dadb38bf7aba3a6875cdeaaedfaf30af60b9",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_rolling_chemistry_packed.comp": "4fbb3be8361fc2c0074e92bab48870dc4696017b23f2cfe92c6009b78ef92159",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_rolling_fire.glsl": "a0c97b142022848fce09cf8aee4c5f5f454721a81a92aaf86b0cff4bd8456c96",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_summary_body.glsl": "e82456f61fb416b3f5c151905123bb4de36726d1996ffcf3fd1ba2599c6eeb17",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_summary_gpu_planned.comp": "4b818181b2c23caecad11ae2f39bcb7fb02d0a8b83158d5e4a301b577717f043",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_transport_body.glsl": "95d8f0e8bfcf76a8a7465ca1a261e9cc587832fa0f2a78408f7dc42d4004694c",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_transport_compact_only.comp": "0c79941232473b299a983c8b92c625b753546346ac062e41373af3b36005f590",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_transport_gpu_planned.comp": "e6ff590a42ee65ee4db3696e724f3d504a1eb2441665c9957aec672c4c1407fb",
+        "projects/fluid/sim/pyro_3d/sparse/shaders/sparse_transport_window.comp": "d9545aedad8b9ddc50ebbd08864be977c811e3b20d08cdddf1f4b4ddf7d1929e",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_app.cpp": "9927ade902203130bd3001f8f29718e9264677069ddbdf90b57d8b2988564f2d",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_app.h": "9fe9b2e8913d683d1042ff7430b5ee375f33cc26d098e9e43eb2b6ccc2fc18a1",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_chunk_keys.h": "c1f1747def08ebc20e5e1c2484b506a3acd2ce5d4637479d9dc87ded4c3c4473",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_renderer.cpp": "d29379e95969231f7ec4881e6eba3a7d7bb496a71019bcf3bff1f40143ba4b29",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_renderer.h": "b9c9f9c6835b4dceda325ba8864bf1f98623024494e333df0046736f7f47ee62",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_solver.cpp": "f6eff49587846c5be0e2e41252734c5423edb3efdd7c129b9a9f199491f209c7",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_solver.h": "8a7d5d049e5ba48e2b5694eb13f5ce3fd7545fe3591eba80761f73fd19f084ac",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_verify_gpu_activation.cpp": "85cb7c43544f24f103ed29917a00c13a9b491a04f7501258db7bea474786f95e",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_verify_gpu_activation.h": "01498ec5f6718ac411b8fbaa5cb7c2497baae9a07260671affed0382052e0d30",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_verify_rolling.cpp": "7292c72986e38eb23420a23a3750bab3a04e5314986419591b7c43ec0771790b",
+        "projects/fluid/sim/pyro_3d/sparse/sparse_pyro_verify_rolling.h": "d09c95e0dae4f4040fa1f8d0a1100d987587777f90cfc05f0dcff93e786ee5aa",
+        "src/cubey/vulkan/gpu_timestamps.cpp": "6403231ec0762fe469839436593415b6391041644e84ed0fcd13881bf7e5c5b5"
+      },
+      "validation": "Reapplied to a temporary index at the base and compared every resulting blob to its workspace file."
+    }
+  ],
+  "local_replay_archive": {
+    "file": "outputs/site/pyro-checkpoint-2026-12/recovery/rolling-replay-inputs.tar.gz",
+    "bytes": 18152953,
+    "sha256": "cb94b021993e9cd65bf9bdfe484ecaf2486a1a5336e10b47fed29b4706f67b7a",
+    "file_count": 2269,
+    "captured_mask_sha256": "64e1e127f842fce4d6babfd5859a0cfe79ddf86fb83caf377f637ce9f7644766",
+    "contents": "Recent Rolling Fire GPU and dense study generators, source and shader banks, small manifests and captured adaptive replay mask.",
+    "validation": "Every archive member compared byte for byte to its local original.",
+    "runtime_prerequisites": "Use the original source baselines, native Release build inputs, compiled objects, platform libraries and the additional run data referenced by the recipes."
+  }
+}
