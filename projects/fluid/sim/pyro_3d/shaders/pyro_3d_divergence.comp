@@ -15,11 +15,10 @@ bool inside_obstacle_coord(ivec3 coord) {
     if (radius <= 0.0) {
         return false;
     }
-    vec3 size = vec3(imageSize(velocity_volume));
-    vec3 uv = (vec3(clamp(coord, ivec3(0), imageSize(velocity_volume) - ivec3(1))) + vec3(0.5)) /
-              size;
+    ivec3 size = imageSize(velocity_volume);
+    vec3 position = pyro_airflow_cell_world(clamp(coord, ivec3(0), size - ivec3(1)), size);
     vec3 center = vec3(0.5, params.obstacle_options.x, 0.5);
-    return length(uv * pyro_domain_size() - center) <= radius;
+    return length(position - center) <= radius;
 }
 
 vec3 velocity_at(ivec3 coord) {
@@ -42,16 +41,34 @@ float pyro_expansion(ivec3 coord) {
     }
     vec4 material = material_at(coord);
     float flame = smoothstep(0.040, 0.55, material.b);
-    float temperature = smoothstep(params.fire_options.x * 1.4, params.fire_options.x * 4.0,
+    float temperature = smoothstep(params.reaction_options.x * 1.4, params.reaction_options.x * 4.0,
                                    material.g);
     float fuel = pyro_mode == 0 ? smoothstep(0.010, 0.18, material.a) : 1.0;
     float mode_scale = pyro_mode == 1 ? 0.135 : 0.080;
     return params.shaping_options.x * flame * temperature * max(fuel, 0.18) * mode_scale;
 }
 
+ivec3 restriction_origin(ivec3 flow_coord) {
+#ifdef PYRO_SPLIT_FLOW_DOMAIN
+    flow_coord -= pyro_material_origin_in_airflow(imageSize(material_volume),
+                                                  imageSize(velocity_volume));
+#endif
+    return flow_coord * 2;
+}
+
+bool restricts_material(ivec3 fine_origin) {
+    return all(greaterThanEqual(fine_origin, ivec3(0))) &&
+           all(lessThan(fine_origin, imageSize(material_volume)));
+}
+
 float restricted_expansion(ivec3 flow_coord) {
     // Each fine cell contributes its own nonlinear expansion signal.
-    ivec3 fine_origin = flow_coord * 2;
+    ivec3 fine_origin = restriction_origin(flow_coord);
+#ifdef PYRO_SPLIT_FLOW_DOMAIN
+    if (!restricts_material(fine_origin)) {
+        return 0.0;
+    }
+#endif
     float expansion = 0.0;
     for (int z = 0; z < 2; ++z) {
         for (int y = 0; y < 2; ++y) {
@@ -61,6 +78,37 @@ float restricted_expansion(ivec3 flow_coord) {
         }
     }
     return expansion * 0.125;
+}
+
+float hot_smoke_weight(ivec3 coord) {
+    vec4 material = material_at(coord);
+    float ignition_temperature = params.reaction_options.x;
+    // At unit soot concentration and ignition temperature, spent smoke uses the full rate.
+    // Cooling and fading soot both suppress it locally, including during a later burst.
+    float heat = max(material.g, 0.0);
+    float warmth = ignition_temperature > 0.0 ? clamp(heat / ignition_temperature, 0.0, 1.0)
+                                              : float(heat > 0.0);
+    float soot = clamp(material.r, 0.0, 1.0);
+    float flame = smoothstep(0.040, 0.55, material.b);
+    return soot * warmth * (1.0 - flame);
+}
+
+float restricted_hot_smoke_weight(ivec3 flow_coord) {
+    ivec3 fine_origin = restriction_origin(flow_coord);
+#ifdef PYRO_SPLIT_FLOW_DOMAIN
+    if (!restricts_material(fine_origin)) {
+        return 0.0;
+    }
+#endif
+    float weight = 0.0;
+    for (int z = 0; z < 2; ++z) {
+        for (int y = 0; y < 2; ++y) {
+            for (int x = 0; x < 2; ++x) {
+                weight += hot_smoke_weight(fine_origin + ivec3(x, y, z));
+            }
+        }
+    }
+    return weight * 0.125;
 }
 
 void main() {
@@ -80,5 +128,13 @@ void main() {
         velocity_at(coord + ivec3(0, 0, 1)).z - velocity_at(coord - ivec3(0, 0, 1)).z);
     divergence -= all(equal(size, imageSize(material_volume))) ? pyro_expansion(coord)
                                                             : restricted_expansion(coord);
+    if (int(params.shadow_options.w + 0.5) == 1 && params.reaction_options.y > 0.0) {
+        // The legacy stencil measures a centered difference in velocity. Multiply the
+        // world-space rate by the reference cell width and the same stencil scale.
+        float divergence_scale = pyro_stencil_scale(size) * (PYRO_AIRFLOW_WIDTH / float(size.x));
+        float weight = all(equal(size, imageSize(material_volume))) ? hot_smoke_weight(coord)
+                                                                   : restricted_hot_smoke_weight(coord);
+        divergence -= (params.reaction_options.y * divergence_scale) * weight;
+    }
     imageStore(divergence_volume, coord, vec4(divergence, 0.0, 0.0, 0.0));
 }

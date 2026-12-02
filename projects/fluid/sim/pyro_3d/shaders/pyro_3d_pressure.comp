@@ -15,11 +15,10 @@ bool inside_obstacle_coord(ivec3 coord) {
     if (radius <= 0.0) {
         return false;
     }
-    vec3 size = vec3(imageSize(pressure_in));
-    vec3 uv = (vec3(clamp(coord, ivec3(0), imageSize(pressure_in) - ivec3(1))) + vec3(0.5)) /
-              size;
+    ivec3 size = imageSize(pressure_in);
+    vec3 position = pyro_airflow_cell_world(clamp(coord, ivec3(0), size - ivec3(1)), size);
     vec3 center = vec3(0.5, params.obstacle_options.x, 0.5);
-    return length(uv * pyro_domain_size() - center) <= radius;
+    return length(position - center) <= radius;
 }
 
 float pressure_at(ivec3 coord) {

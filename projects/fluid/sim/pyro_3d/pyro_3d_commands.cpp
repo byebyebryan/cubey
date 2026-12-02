@@ -25,15 +25,35 @@ constexpr std::uint32_t kFixedShadowPitch = 2U;
 constexpr std::uint32_t kCullUnusedShadowReceivers = 4U;
 constexpr std::uint32_t kRefinedOpticsRenderFlag = 1U << 13U;
 
+constexpr std::uint32_t kExplosionDomainWidthTickFlagShift = 8U;
+
+[[nodiscard]] std::uint32_t explosion_domain_width_render_flags(float domain_width) {
+    // Keep the authored 1.5 and 2.125 flag values stable for existing captures.
+    if (domain_width == kWideExplosionDomain) {
+        return 16U;
+    }
+    if (domain_width == kWiderExplosionDomain) {
+        return 128U;
+    }
+    if (domain_width == 1.0F) {
+        return 0U;
+    }
+    const auto width_tick = static_cast<std::uint32_t>(domain_width * 16.0F);
+    return width_tick << kExplosionDomainWidthTickFlagShift;
+}
+
 struct SimulationPushConstants {
     std::array<float, 4> grid_dt_time{};
     std::array<float, 4> decay_force{};
     std::array<float, 4> options{};
     std::array<float, 4> shadow_options{};
-    std::array<float, 4> fire_options{};
+    std::array<float, 4> reaction_options{};
     std::array<float, 4> shaping_options{};
     std::array<float, 4> obstacle_options{};
     std::uint32_t fire_burner{};
+    float domain_width{};
+    std::uint32_t no_lateral_render_fade{};
+    float optical_step{};
 };
 
 struct RenderPushConstants {
@@ -50,6 +70,10 @@ struct RenderPushConstants {
 static_assert(sizeof(SimulationPushConstants) ==
               sizeof(float) * kPyro3DSimulationPushConstantFloatCount);
 static_assert(sizeof(RenderPushConstants) == sizeof(float) * kPyro3DRenderPushConstantFloatCount);
+
+static_assert(offsetof(SimulationPushConstants, domain_width) == 116);
+static_assert(offsetof(SimulationPushConstants, optical_step) == 124);
+static_assert(sizeof(SimulationPushConstants) <= 128 && sizeof(RenderPushConstants) <= 128);
 
 using DispatchGroups = cubey::render::ComputeDispatchGroups;
 
@@ -152,10 +176,11 @@ void record_initial_volume_layouts(VkCommandBuffer command_buffer,
                 config.buoyancy_strength,
                 static_cast<float>(static_cast<std::uint32_t>(config.mode)),
             },
-        .fire_options =
+        .reaction_options =
             {
                 config.fire_ignition_temperature,
-                config.fire_burn_rate,
+                config.mode == Pyro3DMode::Explosion ? config.explosion_smoke_expansion_per_second
+                                                    : config.fire_burn_rate,
                 config.fire_heat_output,
                 config.fire_soot_yield,
             },
@@ -174,6 +199,11 @@ void record_initial_volume_layouts(VkCommandBuffer command_buffer,
                 config.tall_domain ? 2.0F : 1.0F,
             },
         .fire_burner = static_cast<std::uint32_t>(config.fire_burner),
+        .domain_width = config.mode == Pyro3DMode::Fire && config.airflow_width.has_value()
+                            ? *config.airflow_width
+                            : config.domain_width,
+        .no_lateral_render_fade = config.no_lateral_render_fade ? 1U : 0U,
+        .optical_step = config.optical_step,
     };
 }
 
@@ -186,17 +216,22 @@ void record_initial_volume_layouts(VkCommandBuffer command_buffer,
                              ? 1.0F
                              : static_cast<float>(extent.width) / static_cast<float>(extent.height);
     const bool amber_burner = config.fire_burner != FireBurner::Classic;
-    const auto render_flags = (atmosphere_background_enabled ? 1U : 0U) |
-                              (config.ray_skipping ? 2U : 0U) | (amber_burner ? 4U : 0U) |
-                              (amber_burner && config.firelight ? 8U : 0U) |
-                              (config.refined_optics ? kRefinedOpticsRenderFlag : 0U);
+    const std::uint32_t domain_width_flags =
+        explosion_domain_width_render_flags(config.domain_width);
+    const auto render_flags =
+        (atmosphere_background_enabled ? 1U : 0U) | (config.ray_skipping ? 2U : 0U) |
+        (amber_burner ? 4U : 0U) | (amber_burner && config.firelight ? 8U : 0U) |
+        domain_width_flags |
+        (config.no_lateral_render_fade ? 32U : 0U) | (config.optical_step > 0.0F ? 64U : 0U) |
+        (config.refined_optics ? kRefinedOpticsRenderFlag : 0U);
     return {
         .camera_position_steps =
             {
                 camera.position.x,
                 camera.position.y,
                 camera.position.z,
-                static_cast<float>(config.raymarch_steps),
+                config.optical_step > 0.0F ? config.optical_step
+                                           : static_cast<float>(config.raymarch_steps),
             },
         .ray_right_tan =
             {
@@ -293,14 +328,27 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
                                       config.shadow_grid_depth == config.grid_depth;
     const SimulationPushConstants push_constants =
         simulation_push_constants(config, frame, cull_shadow_receivers);
-    const DispatchGroups groups =
-        compute_dispatch_groups(solver_extent(config), kPyro3DComputeGroupSize);
+    const VkExtent3D material_extent = solver_extent(config);
+    const VkExtent3D flow_extent = resources.velocity_a().extent();
+    const DispatchGroups advect_groups =
+        compute_dispatch_groups(max_extent(material_extent, flow_extent),
+                                kPyro3DComputeGroupSize);
+    const VkExtent3D combustion_extent = config.mode == Pyro3DMode::Fire &&
+                                                  config.airflow_width.has_value()
+                                              ? max_extent(material_extent,
+                                                           {flow_extent.width * 2U,
+                                                            flow_extent.height * 2U,
+                                                            flow_extent.depth * 2U})
+                                              : material_extent;
+    const DispatchGroups combustion_groups =
+        compute_dispatch_groups(combustion_extent, kPyro3DComputeGroupSize);
     const DispatchGroups flow_groups =
-        compute_dispatch_groups(resources.velocity_a().extent(), kPyro3DComputeGroupSize);
+        compute_dispatch_groups(flow_extent, kPyro3DComputeGroupSize);
     const DispatchGroups shadow_groups =
         compute_dispatch_groups(shadow_extent(config), kPyro3DComputeGroupSize);
     const DispatchGroups reset_groups = compute_dispatch_groups(
-        max_extent(solver_extent(config), shadow_extent(config)), kPyro3DComputeGroupSize);
+        max_extent(max_extent(material_extent, flow_extent), shadow_extent(config)),
+        kPyro3DComputeGroupSize);
     auto record_profiled_dispatch =
         [&](const char* label, const cubey::render::ComputePipelineResource& pipeline,
             VkDescriptorSet descriptor_set, const DispatchGroups& dispatch_groups) {
@@ -352,7 +400,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
     record_profiled_dispatch("advect_predict", advect_pipeline,
                              resources.advect_descriptor_set(frame_state.density_a_current,
                                                              frame_state.velocity_a_current),
-                             groups);
+                             advect_groups);
     record_compute_barrier(command_buffer);
 
     const cubey::render::ComputePipelineResource& advect_correct_pipeline =
@@ -360,7 +408,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
     record_profiled_dispatch("advect_correct", advect_correct_pipeline,
                              resources.advect_correct_descriptor_set(
                                  frame_state.density_a_current, frame_state.velocity_a_current),
-                             groups);
+                             advect_groups);
     frame_state.density_a_current = !frame_state.density_a_current;
     frame_state.velocity_a_current = !frame_state.velocity_a_current;
     record_compute_barrier(command_buffer);
@@ -370,7 +418,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
     record_profiled_dispatch("combustion", combustion_pipeline,
                              resources.combustion_descriptor_set(frame_state.density_a_current,
                                                                  frame_state.velocity_a_current),
-                             groups);
+                             combustion_groups);
     frame_state.density_a_current = !frame_state.density_a_current;
     frame_state.velocity_a_current = !frame_state.velocity_a_current;
     record_compute_barrier(command_buffer);

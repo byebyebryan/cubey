@@ -362,6 +362,14 @@ class Pyro3DApp {
                                                 max_duration, "%.3f");
                 cubey::host::imgui_slider_float("Explosion boost", &pyro_config_.explosion_boost,
                                                 0.0F, 40.0F, "%.2f");
+                constexpr const char* hot_smoke_label = "Hot-smoke expansion";
+                const float label_width =
+                    ImGui::CalcTextSize(hot_smoke_label).x + ImGui::GetStyle().ItemInnerSpacing.x;
+                ImGui::SetNextItemWidth(std::max(1.0F, ImGui::GetContentRegionAvail().x - label_width));
+                cubey::host::imgui_slider_float(
+                    hot_smoke_label, &pyro_config_.explosion_smoke_expansion_per_second, 0.0F,
+                    16.0F, "%.2f /s",
+                    "Volume expansion rate of warm smoke as local flame fades. Zero disables it.");
             }
             if (pyro_config_.mode == Pyro3DMode::Fire) {
                 cubey::host::imgui_slider_float("Ignition", &pyro_config_.fire_ignition_temperature,

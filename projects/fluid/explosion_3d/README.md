@@ -31,6 +31,26 @@ Useful controls:
   owns the local presentation style: exposure bias, backdrop, rim/scatter, smoke
   warmth, and flame shaping.
 
+The Explosion model group includes **Hot-smoke expansion**, a target fractional
+volume growth rate per simulation second. It acts on soot as local flame fades
+and weakens as the smoke cools or thins. The solver converts the rate to the
+current flow grid's divergence units. Zero disables the effect. The existing
+**Expansion** control shapes hot flame. Headless runs accept the same rate
+through `--explosion-smoke-expansion`.
+
+For domain studies, `--pyro-domain-width` accepts values from `1` through `1.5`
+in `1/16` steps, plus the retained `2.125` case; this setting changes only X/Z
+around the existing `(0.5, 0.5)` center. In the 1.0–1.5 study, grow the lateral
+material grid by 8 cells per width step to retain 1/128 cell spacing (for
+example, width `1.25` uses `160` cells). The separate
+`--pyro-tall-domain` control sets Y to `2`. For a 2.125 × 2 × 2.125 domain with
+isotropic smoke cells and half-resolution airflow, use
+`--pyro-tall-domain --pyro-coarse-flow --pyro-domain-width 2.125 --grid-width 272 --grid-height 256 --grid-depth 272`.
+Use `--pyro-optical-step` to set the same world-space sampling pitch for camera
+and light rays during a comparison. `--pyro-no-lateral-render-fade` bypasses
+lateral smoke fading in both passes while keeping the physical boundary
+conditions.
+
 Useful commands:
 
 ```bash
@@ -40,6 +60,7 @@ Useful commands:
 ./build/dev/projects/fluid/explosion_3d/explosion_3d --headless --debug-view velocity --frames 120 --width 640 --height 360 --output /tmp/cubey-explosion-3d-velocity.png
 ./build/dev/projects/fluid/explosion_3d/explosion_3d --headless --frames 120 --width 640 --height 360 --output /tmp/cubey-explosion-3d.png
 ./build/dev/projects/fluid/explosion_3d/explosion_3d --headless --capture video --frames 240 --fps 30 --capture-video-orbit-degrees 0 --capture-camera-distance 2.1 --output /tmp/cubey-explosion-3d.mp4
+./build/dev/projects/fluid/explosion_3d/explosion_3d --headless --capture video --frames 240 --fps 30 --capture-video-orbit-degrees 0 --capture-camera-distance 2.1 --explosion-smoke-expansion 4.0 --output /tmp/cubey-explosion-3d-hot-smoke-expansion.mp4
 ./build/dev/projects/fluid/explosion_3d/explosion_3d --terrain-heightfield cache/terrain/sources/v1/default
 ```
 

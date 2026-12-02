@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
@@ -36,8 +37,15 @@ enum class FireBurner : std::uint32_t {
 
 inline constexpr std::uint32_t kMaxPyro3DSourceCount = 16;
 inline constexpr std::uint32_t kPyro3DComputeGroupSize = 4;
-inline constexpr std::uint32_t kPyro3DSimulationPushConstantFloatCount = 29;
+inline constexpr std::uint32_t kPyro3DSimulationPushConstantFloatCount = 32;
 inline constexpr std::uint32_t kPyro3DRenderPushConstantFloatCount = 32;
+inline constexpr float kWideExplosionDomain = 1.5F;
+inline constexpr float kWiderExplosionDomain = 2.125F;
+inline constexpr float kExplosionDomainWidthStep = 1.0F / 16.0F;
+inline constexpr float kMinimumPyroAirflowWidth = 1.0F;
+inline constexpr float kMaximumPyroAirflowWidth = 2.0F;
+inline constexpr float kPyroAirflowWidthStep = 0.25F;
+inline constexpr float kMinimumPyro3DOpticalStep = 1.0F / 1024.0F;
 inline constexpr float kDefaultPyro3DSourceRadius = 0.05F;
 inline constexpr float kDefaultFire3DSourceHeight = 0.10F;
 inline constexpr float kDefaultFireSourceRadius = 0.125F;
@@ -52,6 +60,26 @@ inline constexpr float kDefaultPyro3DObstacleHeight = kDefaultFire3DObstacleHeig
 inline constexpr float kDefaultPyro3DObstacleRadius = kDefaultFire3DObstacleRadius;
 inline constexpr float kMaxPyro3DObstacleRadius = 0.5F;
 
+[[nodiscard]] inline bool is_supported_explosion_domain_width(float width) {
+    if (width == kWiderExplosionDomain) {
+        return true;
+    }
+    if (!std::isfinite(width) || width < 1.0F || width > kWideExplosionDomain) {
+        return false;
+    }
+    const float width_ticks = width / kExplosionDomainWidthStep;
+    return width_ticks == std::round(width_ticks);
+}
+
+[[nodiscard]] inline bool is_supported_pyro_airflow_width(float width) {
+    if (!std::isfinite(width) || width < kMinimumPyroAirflowWidth ||
+        width > kMaximumPyroAirflowWidth) {
+        return false;
+    }
+    const float width_steps = (width - kMinimumPyroAirflowWidth) / kPyroAirflowWidthStep;
+    return width_steps == std::round(width_steps);
+}
+
 // Startup-only values preserve omission explicitly.  The runtime product
 // below keeps concrete defaults for simulation, shaders, and UI code.
 struct Pyro3DStartupOptions {
@@ -60,6 +88,10 @@ struct Pyro3DStartupOptions {
     bool coarse_flow = false;
     std::optional<bool> ray_skipping{};
     std::optional<bool> refined_optics{};
+    std::optional<float> airflow_width{};
+    float domain_width = 1.0F;
+    bool no_lateral_render_fade = false;
+    float optical_step = 0.0F;
     std::optional<bool> tall_domain{};
     std::optional<std::uint32_t> shadow_grid_width{};
     std::optional<std::uint32_t> shadow_grid_height{};
@@ -87,6 +119,7 @@ struct Pyro3DStartupOptions {
     std::optional<float> explosion_interval_seconds{};
     std::optional<float> explosion_duration_seconds{};
     std::optional<float> explosion_boost{};
+    std::optional<float> explosion_smoke_expansion_per_second{};
 };
 
 struct Pyro3DConfig {
@@ -95,6 +128,10 @@ struct Pyro3DConfig {
     bool coarse_flow = false;
     bool ray_skipping = false;
     bool refined_optics = false;
+    std::optional<float> airflow_width{};
+    float domain_width = 1.0F;
+    bool no_lateral_render_fade = false;
+    float optical_step = 0.0F;
     bool tall_domain = false;
     std::uint32_t grid_width = 128;
     std::uint32_t grid_height = 128;
@@ -120,6 +157,7 @@ struct Pyro3DConfig {
     float explosion_interval_seconds = 3.0F;
     float explosion_duration_seconds = 0.50F;
     float explosion_boost = 20.0F;
+    float explosion_smoke_expansion_per_second = 0.0F;
     float fire_ignition_temperature = 0.22F;
     float fire_burn_rate = 4.0F;
     float fire_heat_output = 2.8F;
@@ -147,6 +185,55 @@ struct Pyro3DConfig {
     bool profile_diagnostics = false;
     bool headless = false;
 };
+
+struct Pyro3DFlowExtent {
+    std::uint32_t width{};
+    std::uint32_t height{};
+    std::uint32_t depth{};
+};
+
+// The optional Fire study extends only the X/Z flow image. Material dimensions
+// stay fixed, so centered fine-to-flow alignment requires an integral coarse-cell
+// margin on each side.
+[[nodiscard]] inline Pyro3DFlowExtent pyro_3d_flow_extent(const Pyro3DConfig& config) {
+    const std::uint32_t divisor = config.coarse_flow ? 2U : 1U;
+    Pyro3DFlowExtent extent{.width = config.grid_width / divisor,
+                            .height = config.grid_height / divisor,
+                            .depth = config.grid_depth / divisor};
+    if (!config.airflow_width.has_value()) {
+        return extent;
+    }
+    if (!is_supported_pyro_airflow_width(*config.airflow_width)) {
+        throw std::runtime_error("pyro airflow width must be 1, 1.25, 1.5, 1.75, or 2");
+    }
+    if (!config.coarse_flow) {
+        throw std::runtime_error("pyro airflow width study requires coarse flow");
+    }
+
+    const auto extend_centered_dimension = [&](std::uint32_t base_dimension) {
+        const auto width_steps = static_cast<std::uint32_t>(std::round(
+            (*config.airflow_width - kMinimumPyroAirflowWidth) / kPyroAirflowWidthStep));
+        const std::uint64_t numerator = static_cast<std::uint64_t>(base_dimension) *
+                                        (4U + width_steps);
+        if (numerator % 4U != 0U) {
+            throw std::runtime_error(
+                "pyro airflow width must produce integer coarse X/Z dimensions");
+        }
+        const std::uint64_t widened_dimension = numerator / 4U;
+        if (widened_dimension > std::numeric_limits<std::uint32_t>::max()) {
+            throw std::runtime_error("pyro airflow width exceeds supported grid dimensions");
+        }
+        if ((widened_dimension - base_dimension) % 2U != 0U) {
+            throw std::runtime_error(
+                "pyro airflow width must keep the centered coarse-cell margin integral");
+        }
+        return static_cast<std::uint32_t>(widened_dimension);
+    };
+
+    extent.width = extend_centered_dimension(extent.width);
+    extent.depth = extend_centered_dimension(extent.depth);
+    return extent;
+}
 
 // Only burner-authored controls are recalled. Grid, lighting and camera are independent.
 inline void apply_fire_burner(Pyro3DConfig& config, FireBurner burner) {
@@ -285,6 +372,37 @@ pyro_3d_config_from_options(const common::FluidGridOptions& grid,
         throw std::runtime_error("refined optics are only available for Explosion");
     }
     result.ray_skipping = options.ray_skipping.value_or(result.refined_optics);
+    result.airflow_width = options.airflow_width;
+    result.domain_width = options.domain_width;
+    result.no_lateral_render_fade = options.no_lateral_render_fade;
+    result.optical_step = options.optical_step;
+    if (!is_supported_explosion_domain_width(result.domain_width)) {
+        throw std::runtime_error(
+            "pyro 3D domain width must be 1 to 1.5 in 1/16 steps, or 2.125");
+    }
+    if (result.optical_step != 0.0F &&
+        !(result.optical_step >= kMinimumPyro3DOpticalStep && result.optical_step <= 1.0F)) {
+        throw std::runtime_error("pyro 3D optical step must be zero or in [1/1024, 1]");
+    }
+    if (mode != Pyro3DMode::Explosion &&
+        (result.domain_width != 1.0F || result.no_lateral_render_fade ||
+         result.optical_step != 0.0F)) {
+        throw std::runtime_error("experimental pyro domain and optical controls require Explosion");
+    }
+    if (result.airflow_width.has_value()) {
+        if (mode != Pyro3DMode::Fire) {
+            throw std::runtime_error("pyro airflow width study is only available for Fire");
+        }
+        if (!is_supported_pyro_airflow_width(*result.airflow_width)) {
+            throw std::runtime_error("pyro airflow width must be 1, 1.25, 1.5, 1.75, or 2");
+        }
+        if (!result.headless) {
+            throw std::runtime_error("pyro airflow width study requires --headless");
+        }
+        if (!result.coarse_flow) {
+            throw std::runtime_error("pyro airflow width study requires --pyro-coarse-flow");
+        }
+    }
     result.tall_domain = options.tall_domain.value_or(result.fire_burner != FireBurner::Classic);
     if (result.tall_domain) {
         result.grid_height *= 2;
@@ -310,6 +428,9 @@ pyro_3d_config_from_options(const common::FluidGridOptions& grid,
         result.shadow_grid_depth = result.grid_depth;
         result.raymarch_steps = 256;
         result.shadow_steps = 96;
+    }
+    if (result.airflow_width.has_value()) {
+        static_cast<void>(pyro_3d_flow_extent(result));
     }
     if (options.shadow_grid_width) {
         result.shadow_grid_width = *options.shadow_grid_width;
@@ -364,6 +485,17 @@ pyro_3d_config_from_options(const common::FluidGridOptions& grid,
     }
     if (options.explosion_boost) {
         result.explosion_boost = *options.explosion_boost;
+    }
+    if (options.explosion_smoke_expansion_per_second) {
+        result.explosion_smoke_expansion_per_second = *options.explosion_smoke_expansion_per_second;
+    }
+    if (!std::isfinite(result.explosion_smoke_expansion_per_second) ||
+        result.explosion_smoke_expansion_per_second < 0.0F) {
+        throw std::runtime_error(
+            "pyro 3D explosion smoke expansion must be finite and nonnegative");
+    }
+    if (mode != Pyro3DMode::Explosion && result.explosion_smoke_expansion_per_second != 0.0F) {
+        throw std::runtime_error("explosion smoke expansion requires Explosion mode");
     }
     if (result.explosion_interval_seconds <= 0.0F) {
         throw std::runtime_error("pyro 3D explosion interval must be positive");

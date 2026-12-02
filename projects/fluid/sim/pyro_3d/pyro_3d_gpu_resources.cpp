@@ -4,6 +4,7 @@
 #include <cubey/vulkan/buffer.h>
 
 #include <array>
+#include <bit>
 #include <cstdint>
 #include <filesystem>
 #include <optional>
@@ -22,8 +23,9 @@ namespace {
 constexpr VkFormat kFluidVectorVolumeFormat = VK_FORMAT_R16G16B16A16_SFLOAT;
 constexpr VkFormat kFluidScalarVolumeFormat = VK_FORMAT_R32_SFLOAT;
 
-std::filesystem::path shader_path(const char* filename) {
-    return std::filesystem::path(CUBEY_PYRO_3D_SHADER_DIR) / filename;
+std::filesystem::path shader_path(const char* filename, bool domain_study = false) {
+    const std::filesystem::path directory = CUBEY_PYRO_3D_SHADER_DIR;
+    return domain_study ? directory / "domain" / filename : directory / filename;
 }
 
 [[nodiscard]] VkPushConstantRange simulation_push_constant_range() {
@@ -122,23 +124,24 @@ shadow_volume_texture_config(const Pyro3DConfig& config) {
 
 void emplace_simulation_compute_pipeline(
     cubey::vulkan::Device& device, const char* filename, VkDescriptorSetLayout descriptor_layout,
-    std::optional<cubey::render::ComputePipelineResource>& destination) {
+    std::optional<cubey::render::ComputePipelineResource>& destination, bool domain_study = false) {
     const std::array<VkPushConstantRange, 1> push_constants{simulation_push_constant_range()};
     cubey::render::emplace_single_set_compute_pipeline_resource(
-        destination, device, cubey::render::compute_shader_file(shader_path(filename)),
-        descriptor_layout, push_constants);
+        destination, device,
+        cubey::render::compute_shader_file(shader_path(filename, domain_study)), descriptor_layout,
+        push_constants);
 }
 
 void emplace_shadow_compute_pipeline(
     cubey::vulkan::Device& device, VkDescriptorSetLayout shadow_descriptor_layout,
     VkDescriptorSetLayout environment_descriptor_layout,
-    std::optional<cubey::render::ComputePipelineResource>& destination) {
+    std::optional<cubey::render::ComputePipelineResource>& destination, bool domain_study = false) {
     const std::array<VkDescriptorSetLayout, 2> set_layouts{shadow_descriptor_layout,
                                                            environment_descriptor_layout};
     const std::array<VkPushConstantRange, 1> push_constants{simulation_push_constant_range()};
     destination.emplace(device, cubey::render::ComputePipelineResourceConfig{
                                     .shader_stage = cubey::render::compute_shader_file(
-                                        shader_path("pyro_3d_shadow.comp.spv")),
+                                        shader_path("pyro_3d_shadow.comp.spv", domain_study)),
                                     .descriptor_set_layouts = set_layouts,
                                     .push_constants = push_constants,
                                 });
@@ -154,12 +157,25 @@ void Pyro3DGpuResources::create_global_resources_if_needed(cubey::vulkan::Device
     if (frame_slot_count == 0)
         throw std::runtime_error("simulation resources require at least one frame slot");
     static_cast<void>(volume_cell_count(config));
-    const std::array<std::uint64_t, 10> shape{
-        frame_slot_count,         config.grid_width,
-        config.grid_height,       config.grid_depth,
-        config.shadow_grid_width, config.shadow_grid_height,
-        config.shadow_grid_depth, config.source_count,
-        config.coarse_flow,       !config.headless || config.ray_skipping};
+    const bool domain_study = config.domain_width != 1.0F;
+    const bool study_optics =
+        domain_study || config.no_lateral_render_fade || config.optical_step > 0.0F;
+    const bool airflow_study = config.airflow_width.has_value();
+    const std::array<std::uint64_t, 14> shape{frame_slot_count,
+                                              config.grid_width,
+                                              config.grid_height,
+                                              config.grid_depth,
+                                              config.shadow_grid_width,
+                                              config.shadow_grid_height,
+                                              config.shadow_grid_depth,
+                                              config.source_count,
+                                              config.coarse_flow,
+                                              !config.headless || config.ray_skipping,
+                                              std::bit_cast<std::uint32_t>(config.domain_width),
+                                              study_optics,
+                                              airflow_study,
+                                              std::bit_cast<std::uint32_t>(
+                                                  config.airflow_width.value_or(0.0F))};
     if (global_resources_created_) {
         if (resource_shape_ != shape)
             throw std::runtime_error("simulation resource shape changes require full teardown");
@@ -168,6 +184,7 @@ void Pyro3DGpuResources::create_global_resources_if_needed(cubey::vulkan::Device
     try {
         frame_slot_count_ = frame_slot_count;
         coarse_flow_ = config.coarse_flow;
+        study_optics_ = study_optics;
 
         create_volume_resources(device, gpu, config);
         create_moon_mesh_if_needed(mesh_gpu);
@@ -184,7 +201,7 @@ void Pyro3DGpuResources::create_global_resources_if_needed(cubey::vulkan::Device
                                      });
         environment_lighting_uniforms_.emplace(device, frame_slot_count_);
         create_descriptor_resources(device);
-        create_compute_pipelines(device);
+        create_compute_pipelines(device, domain_study, airflow_study);
         profiler_.emplace(device, frame_slot_count, 16);
         resource_shape_ = shape;
         global_resources_created_ = true;
@@ -201,9 +218,9 @@ void Pyro3DGpuResources::create_volume_resources(cubey::vulkan::Device& device,
                                     coarse_flow_);
     validate_volume_format_features(device, kFluidScalarVolumeFormat, "R32F volume");
     const VkExtent3D solver_extent = solver_volume_extent(config);
-    const unsigned divisor = config.coarse_flow ? 2U : 1U;
-    const VkExtent3D flow_extent{solver_extent.width / divisor, solver_extent.height / divisor,
-                                 solver_extent.depth / divisor};
+    const Pyro3DFlowExtent pyro_flow_extent = pyro_3d_flow_extent(config);
+    const VkExtent3D flow_extent{pyro_flow_extent.width, pyro_flow_extent.height,
+                                 pyro_flow_extent.depth};
     density_a_.emplace(device,
                        volume_texture_config(solver_extent, kFluidVectorVolumeFormat, true));
     density_b_.emplace(device,
@@ -658,30 +675,37 @@ void Pyro3DGpuResources::update_descriptors(cubey::vulkan::Device& device) {
     writes.update(device);
 }
 
-void Pyro3DGpuResources::create_compute_pipelines(cubey::vulkan::Device& device) {
+void Pyro3DGpuResources::create_compute_pipelines(cubey::vulkan::Device& device,
+                                                 bool domain_study, bool airflow_study) {
+    const bool flow_domain_study = domain_study || airflow_study;
     emplace_simulation_compute_pipeline(device, "pyro_3d_reset.comp.spv", reset_descriptor_layout(),
                                         reset_pipeline_);
     emplace_simulation_compute_pipeline(
         device, coarse_flow_ ? "pyro_3d_advect_coarse.comp.spv" : "pyro_3d_advect.comp.spv",
-        advect_descriptor_layout(), advect_pipeline_);
+        advect_descriptor_layout(), advect_pipeline_, flow_domain_study);
     emplace_simulation_compute_pipeline(
         device,
         coarse_flow_ ? "pyro_3d_advect_correct_coarse.comp.spv" : "pyro_3d_advect_correct.comp.spv",
-        advect_correct_descriptor_layout(), advect_correct_pipeline_);
+        advect_correct_descriptor_layout(), advect_correct_pipeline_, flow_domain_study);
     emplace_simulation_compute_pipeline(device, "pyro_3d_combust.comp.spv",
-                                        combustion_descriptor_layout(), combustion_pipeline_);
+                                        combustion_descriptor_layout(), combustion_pipeline_,
+                                        flow_domain_study);
     emplace_simulation_compute_pipeline(device, "pyro_3d_divergence.comp.spv",
-                                        divergence_descriptor_layout(), divergence_pipeline_);
+                                        divergence_descriptor_layout(), divergence_pipeline_,
+                                        flow_domain_study);
     emplace_simulation_compute_pipeline(device, "pyro_3d_pressure.comp.spv",
-                                        pressure_descriptor_layout(), pressure_pipeline_);
+                                        pressure_descriptor_layout(), pressure_pipeline_,
+                                        flow_domain_study);
     emplace_simulation_compute_pipeline(device, "pyro_3d_projection.comp.spv",
-                                        projection_descriptor_layout(), projection_pipeline_);
+                                        projection_descriptor_layout(), projection_pipeline_,
+                                        flow_domain_study);
     if (has_occupancy()) {
         emplace_simulation_compute_pipeline(device, "pyro_3d_occupancy.comp.spv",
                                             occupancy_sets_->layout(), occupancy_pipeline_);
     }
     emplace_shadow_compute_pipeline(device, shadow_descriptor_layout(),
-                                    environment_descriptor_layout(), shadow_pipeline_);
+                                    environment_descriptor_layout(), shadow_pipeline_,
+                                    study_optics_);
 }
 
 void Pyro3DGpuResources::create_render_pipeline(
@@ -700,7 +724,7 @@ void Pyro3DGpuResources::create_render_pipeline(
             },
             cubey::render::ShaderStageFile{
                 .stage = VK_SHADER_STAGE_FRAGMENT_BIT,
-                .path = shader_path("pyro_3d_raymarch.frag.spv"),
+                .path = shader_path("pyro_3d_raymarch.frag.spv", study_optics_),
             },
         };
         const std::array<cubey::render::ShaderStageFile, 2> atmosphere_shaders{

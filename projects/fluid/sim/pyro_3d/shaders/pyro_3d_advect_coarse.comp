@@ -19,9 +19,10 @@ void main() {
     float dt = params.grid_dt_time.w;
     if (all(lessThan(coord, fine_size))) {
         vec3 uv = (vec3(coord) + vec3(0.5)) / vec3(fine_size);
-        vec3 velocity = textureLod(velocity_in, uv, 0.0).xyz;
+        vec3 flow_uv = pyro_material_to_airflow_uv(uv);
+        vec3 velocity = textureLod(velocity_in, flow_uv, 0.0).xyz;
         vec4 density = sample_density(uv - velocity * dt / pyro_domain_size());
-        if (inside_obstacle(uv * pyro_domain_size())) {
+        if (inside_obstacle(pyro_cell_world(coord, fine_size))) {
             density = vec4(0.0);
         }
         imageStore(density_out, coord, clamp(density, vec4(0.0), vec4(8.0)));
@@ -31,12 +32,12 @@ void main() {
     if (all(lessThan(coord, flow_size))) {
         vec3 uv = (vec3(coord) + vec3(0.5)) / vec3(flow_size);
         vec3 velocity = texelFetch(velocity_in, coord, 0).xyz;
-        vec3 advected_velocity = textureLod(velocity_in, uv - velocity * dt / pyro_domain_size(), 0.0).xyz;
-        if (inside_obstacle(uv * pyro_domain_size())) {
+        vec3 advected_velocity = textureLod(velocity_in, uv - velocity * dt / pyro_airflow_domain_size(), 0.0).xyz;
+        vec3 position = pyro_airflow_cell_world(coord, flow_size);
+        if (inside_obstacle(position)) {
             advected_velocity = vec3(0.0);
         }
-        float edge_distance = min(min(uv.x, 1.0 - uv.x),
-                                  min(pyro_wall_y(uv.y * pyro_domain_size().y), min(uv.z, 1.0 - uv.z)));
+        float edge_distance = pyro_airflow_wall_distance(position);
         float wall = smoothstep(0.0, 0.035, edge_distance);
         imageStore(velocity_out, coord, vec4(advected_velocity * wall, 0.0));
     }

@@ -16,6 +16,9 @@ layout(push_constant) uniform RenderParams {
     vec4 color_options;
 } params;
 
+// High flag bits carry the exact 1/16 width tick; low legacy bits preserve old captures.
+#define PYRO_DOMAIN_WIDTH_TICK ((int(params.color_options.w) >> 8) & 31)
+#define PYRO_DOMAIN_WIDTH (PYRO_DOMAIN_WIDTH_TICK != 0 ? float(PYRO_DOMAIN_WIDTH_TICK) / 16.0 : ((int(params.color_options.w) & 128) != 0 ? 2.125 : ((int(params.color_options.w) & 16) != 0 ? 1.5 : 1.0)))
 #define PYRO_DOMAIN_HEIGHT params.render_options.z
 #include "pyro_3d_domain.glsl"
 
@@ -84,15 +87,13 @@ bool ray_sphere_intersection(vec3 origin, vec3 direction, out float hit_t) {
     return hit_t > 0.0;
 }
 
-float volume_edge_distance(vec3 position) {
-    float edge_distance = min(min(position.x, 1.0 - position.x),
-                              min(min(position.y, pyro_domain_size().y - position.y),
-                                  min(position.z, 1.0 - position.z)));
-    return edge_distance;
-}
-
 float volume_edge_fade(vec3 position) {
-    float edge_distance = volume_edge_distance(position);
+#ifdef PYRO_DOMAIN_STUDY
+    bool bypass_lateral = (int(params.color_options.w) & 32) != 0;
+#else
+    const bool bypass_lateral = false;
+#endif
+    float edge_distance = pyro_optical_edge_distance(position, bypass_lateral);
     float edge_width = explosion_render_mode() ? 0.14 : 0.045;
     return smoothstep(0.0, edge_width, edge_distance);
 }
@@ -111,7 +112,7 @@ float smoke_density(vec4 density, vec3 position) {
 }
 
 float smoke_density_at(vec3 uv) {
-    return smoke_density(density_at(uv / pyro_domain_size()), uv);
+    return smoke_density(density_at(pyro_world_to_uvw(uv)), uv);
 }
 
 vec3 background_color(vec2 uv) {
@@ -132,7 +133,7 @@ vec3 background_color(vec2 uv) {
 }
 
 float base_volume_extinction(vec3 position) {
-    float edge_shell = 1.0 - smoothstep(0.035, 0.18, volume_edge_distance(position));
+    float edge_shell = 1.0 - smoothstep(0.035, 0.18, pyro_optical_edge_distance(position, false));
     float floor_haze = (1.0 - smoothstep(0.00, 0.22, position.y)) * 0.45;
     return params.render_options.w * (0.030 + edge_shell * 0.085 + floor_haze * 0.045);
 }
@@ -245,7 +246,7 @@ vec3 incident_firelight(vec3 position) {
         for (int tap = 0; tap < 3; ++tap) {
             float travel = (float(tap) + 0.5) * spacing;
             vec3 source = position + direction * travel;
-            vec3 uv = source / pyro_domain_size();
+            vec3 uv = pyro_world_to_uvw(source);
             if (travel >= limit || any(lessThan(uv, vec3(0.0))) ||
                 any(greaterThan(uv, vec3(1.0)))) {
                 break;
@@ -321,7 +322,7 @@ void main() {
     bool external_background = external_background_enabled();
     vec3 background =
         external_background ? texture(scene_color_texture, frag_uv).rgb : background_color(screen_uv);
-    if (!ray_box_intersection(origin / pyro_domain_size(), direction / pyro_domain_size(), near_t, far_t)) {
+    if (!ray_box_intersection(pyro_world_to_uvw(origin), direction / pyro_domain_size(), near_t, far_t)) {
         out_color = vec4(clamp(display_transform(background), vec3(0.0), vec3(1.0)), 1.0);
         return;
     }
@@ -339,9 +340,21 @@ void main() {
     float step_length = path_length / float(steps);
     const int refined_optics_flag = 1 << 13;
     bool refined_optics = (int(params.color_options.w) & refined_optics_flag) != 0;
-    float lattice_start = near_t;
-    if (refined_optics) {
+#ifdef PYRO_DOMAIN_STUDY
+    bool fixed_pitch = (int(params.color_options.w) & 64) != 0;
+#else
+    bool fixed_pitch = false;
+#endif
+    if (fixed_pitch) {
+        step_length = params.camera_position_steps.w;
+    } else if (refined_optics) {
         step_length = 1.0 / float(steps);
+        fixed_pitch = true;
+    }
+    float lattice_start = near_t;
+    if (fixed_pitch) {
+        // Anchor the sample lattice to the camera so moving the box entry does
+        // not change the sample positions in the overlap of two domains.
         lattice_start = floor(near_t / step_length) * step_length;
         steps = int(ceil((far_t - lattice_start) / step_length));
     }
@@ -353,7 +366,7 @@ void main() {
     for (int i = 0; i < steps;) {
         float t = lattice_start + (float(i) + 0.5) * step_length;
         float segment_length = step_length;
-        bool clipped_segment = refined_optics && (i == 0 || i == steps - 1);
+        bool clipped_segment = fixed_pitch && (i == 0 || i == steps - 1);
         if (clipped_segment) {
             float begin = max(near_t, lattice_start + float(i) * step_length);
             float end = min(far_t, lattice_start + float(i + 1) * step_length);
@@ -379,19 +392,19 @@ void main() {
             ivec3 cell_count;
             if (occupancy_is_empty(position, cell, cell_count)) {
                 i += samples_to_next_occupancy_cell(
-                    origin, direction, lattice_start, step_length, i, refined_optics ? steps - 1 : steps,
+                    origin, direction, lattice_start, step_length, i, fixed_pitch ? steps - 1 : steps,
                     position, cell, cell_count);
                 continue;
             }
         }
-        vec4 density = density_at(position / pyro_domain_size());
+        vec4 density = density_at(pyro_world_to_uvw(position));
         float smoke_density_value = smoke_density(density, position);
         float smoke_extinction = smoke_density_value * params.render_options.x;
         float base_extinction =
             external_background ? 0.0 : base_volume_extinction(position);
         float smoke_alpha = 1.0 - exp(-smoke_extinction * segment_length);
         float base_alpha = 1.0 - exp(-base_extinction * segment_length);
-        float shadow = texture(shadow_volume, clamp(position / pyro_domain_size(), vec3(0.0), vec3(1.0))).r;
+        float shadow = texture(shadow_volume, clamp(pyro_world_to_uvw(position), vec3(0.0), vec3(1.0))).r;
         float shadowed_light = pow(clamp(shadow, 0.0, 1.0), 1.35);
         float ambient_shadow = mix(0.24, 1.0, shadowed_light);
         float view_light = clamp(dot(-direction, light_direction), 0.0, 1.0);

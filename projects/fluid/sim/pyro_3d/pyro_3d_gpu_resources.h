@@ -92,7 +92,8 @@ struct GlobalResources {
     std::optional<cubey::render::ComputePipelineResource> shadow_pipeline_;
     std::optional<cubey::vulkan::GpuTimestampProfiler> profiler_;
     bool coarse_flow_ = false;
-    std::array<std::uint64_t, 10> resource_shape_{};
+    bool study_optics_ = false;
+    std::array<std::uint64_t, 14> resource_shape_{};
     bool global_resources_created_ = false;
 };
 struct TargetResources {
@@ -203,7 +204,8 @@ class Pyro3DGpuResources : private gpu_resource_detail::GlobalResources,
     void create_moon_mesh_if_needed(cubey::vulkan::GpuRuntime& gpu);
     void create_descriptor_resources(cubey::vulkan::Device& device);
     void update_descriptors(cubey::vulkan::Device& device);
-    void create_compute_pipelines(cubey::vulkan::Device& device);
+    void create_compute_pipelines(cubey::vulkan::Device& device, bool domain_study,
+                                  bool airflow_study);
     [[nodiscard]] VkDescriptorSetLayout reset_descriptor_layout() const;
     [[nodiscard]] const cubey::vulkan::DescriptorPool& reset_descriptor_pool() const;
     [[nodiscard]] VkDescriptorSetLayout advect_descriptor_layout() const;

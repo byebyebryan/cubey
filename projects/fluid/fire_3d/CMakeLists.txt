@@ -1,3 +1,12 @@
+set(fire_shader_depends
+    ${CUBEY_PYRO_3D_SHADER_DEPENDS}
+    "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders/fluid_ray_box.glsl"
+    "${CMAKE_SOURCE_DIR}/shaders/cubey/atmosphere.glsl"
+    "${CMAKE_SOURCE_DIR}/shaders/cubey/color_space.glsl"
+    "${CMAKE_SOURCE_DIR}/shaders/cubey/environment_lighting.glsl"
+    ${CUBEY_PYRO_3D_TERRAIN_SHADER_DEPENDS}
+)
+
 cubey_add_app_target(
     cubey_project_fire_3d
     OUTPUT_NAME fire_3d
@@ -12,14 +21,28 @@ cubey_add_app_target(
     SHADER_INCLUDE_DIRS
         "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders"
         "${CMAKE_SOURCE_DIR}/shaders"
-    SHADER_DEPENDS
-        ${CUBEY_PYRO_3D_SHADER_DEPENDS}
-        "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders/fluid_ray_box.glsl"
-        "${CMAKE_SOURCE_DIR}/shaders/cubey/atmosphere.glsl"
-        "${CMAKE_SOURCE_DIR}/shaders/cubey/color_space.glsl"
-        "${CMAKE_SOURCE_DIR}/shaders/cubey/environment_lighting.glsl"
-        ${CUBEY_PYRO_3D_TERRAIN_SHADER_DEPENDS}
+    SHADER_DEPENDS ${fire_shader_depends}
 )
+
+# Keep the default Fire pipelines on their shipping shader path. The optional
+# centered airflow study has its own coarse-flow solver binaries and domain defines.
+add_custom_target(cubey_project_fire_3d_airflow)
+cubey_add_glsl_shaders(cubey_project_fire_3d_airflow
+    OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/shaders/domain"
+    DEFINES PYRO_DOMAIN_STUDY=1 PYRO_SPLIT_FLOW_DOMAIN=1
+    SOURCES
+        ../sim/pyro_3d/shaders/pyro_3d_advect_coarse.comp
+        ../sim/pyro_3d/shaders/pyro_3d_advect_correct_coarse.comp
+        ../sim/pyro_3d/shaders/pyro_3d_combust.comp
+        ../sim/pyro_3d/shaders/pyro_3d_divergence.comp
+        ../sim/pyro_3d/shaders/pyro_3d_pressure.comp
+        ../sim/pyro_3d/shaders/pyro_3d_projection.comp
+    INCLUDE_DIRS
+        "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders"
+        "${CMAKE_SOURCE_DIR}/shaders"
+    DEPENDS ${fire_shader_depends}
+)
+add_dependencies(cubey_project_fire_3d cubey_project_fire_3d_airflow)
 
 if (BUILD_TESTING)
     set(

@@ -43,18 +43,17 @@ void main() {
     }
 
     float dt = params.grid_dt_time.w;
-    vec3 uv = (vec3(coord) + vec3(0.5)) / vec3(size);
-    uv *= pyro_domain_size();
+    vec3 position = pyro_cell_world(coord, size);
     vec3 velocity = imageLoad(velocity_in, coord).xyz;
-    vec3 previous_uv = clamp((uv - velocity * dt) / pyro_domain_size(), vec3(0.0), vec3(1.0));
+    vec3 previous_uv = clamp(pyro_world_to_uvw(position - velocity * dt), vec3(0.0), vec3(1.0));
     vec4 density = sample_density(previous_uv);
     vec3 advected_velocity = sample_velocity(previous_uv).xyz;
-    if (inside_obstacle(uv)) {
+    if (inside_obstacle(position)) {
         density = vec4(0.0);
         advected_velocity = vec3(0.0);
     }
 
-    float edge_distance = min(min(uv.x, 1.0 - uv.x), min(pyro_wall_y(uv.y), min(uv.z, 1.0 - uv.z)));
+    float edge_distance = pyro_wall_distance(position);
     float wall = smoothstep(0.0, 0.035, edge_distance);
     imageStore(density_out, coord, vec4(clamp(density.rgb, vec3(0.0), vec3(8.0)),
                                         clamp(density.a, 0.0, 8.0)));

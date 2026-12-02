@@ -121,14 +121,13 @@ void main() {
     }
 
     float dt = params.grid_dt_time.w;
-    vec3 uv = (vec3(coord) + vec3(0.5)) / vec3(size);
-    uv *= pyro_domain_size();
+    vec3 position = pyro_cell_world(coord, size);
     vec4 original_density = imageLoad(density_source, coord);
     vec3 original_velocity = imageLoad(velocity_source, coord).xyz;
     vec4 predicted_density = imageLoad(material_to_sample, coord);
     vec3 predicted_velocity = imageLoad(velocity_predicted, coord).xyz;
-    vec3 previous_uv = clamp((uv - original_velocity * dt) / pyro_domain_size(), vec3(0.0), vec3(1.0));
-    vec3 next_uv = clamp((uv + predicted_velocity * dt) / pyro_domain_size(), vec3(0.0), vec3(1.0));
+    vec3 previous_uv = clamp(pyro_world_to_uvw(position - original_velocity * dt), vec3(0.0), vec3(1.0));
+    vec3 next_uv = clamp(pyro_world_to_uvw(position + predicted_velocity * dt), vec3(0.0), vec3(1.0));
     vec4 reversed_density = sample_density(next_uv);
     vec3 reversed_velocity = trilinear_velocity_predicted(next_uv).xyz;
 
@@ -157,11 +156,11 @@ void main() {
     density = mix(density, average_density, cleanup);
     velocity = mix(velocity, average_velocity, cleanup);
 
-    float edge_distance = min(min(uv.x, 1.0 - uv.x), min(pyro_wall_y(uv.y), min(uv.z, 1.0 - uv.z)));
+    float edge_distance = pyro_wall_distance(position);
     float wall = smoothstep(0.0, 0.040, edge_distance);
     density *= wall;
     velocity *= wall;
-    if (inside_obstacle(uv)) {
+    if (inside_obstacle(position)) {
         density = vec4(0.0);
         velocity = vec3(0.0);
     }

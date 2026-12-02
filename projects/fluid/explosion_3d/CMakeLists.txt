@@ -1,3 +1,12 @@
+set(explosion_shader_depends
+    ${CUBEY_PYRO_3D_SHADER_DEPENDS}
+    "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders/fluid_ray_box.glsl"
+    "${CMAKE_SOURCE_DIR}/shaders/cubey/atmosphere.glsl"
+    "${CMAKE_SOURCE_DIR}/shaders/cubey/color_space.glsl"
+    "${CMAKE_SOURCE_DIR}/shaders/cubey/environment_lighting.glsl"
+    ${CUBEY_PYRO_3D_TERRAIN_SHADER_DEPENDS}
+)
+
 cubey_add_app_target(
     cubey_project_explosion_3d
     OUTPUT_NAME explosion_3d
@@ -12,14 +21,22 @@ cubey_add_app_target(
     SHADER_INCLUDE_DIRS
         "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders"
         "${CMAKE_SOURCE_DIR}/shaders"
-    SHADER_DEPENDS
-        ${CUBEY_PYRO_3D_SHADER_DEPENDS}
-        "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders/fluid_ray_box.glsl"
-        "${CMAKE_SOURCE_DIR}/shaders/cubey/atmosphere.glsl"
-        "${CMAKE_SOURCE_DIR}/shaders/cubey/color_space.glsl"
-        "${CMAKE_SOURCE_DIR}/shaders/cubey/environment_lighting.glsl"
-        ${CUBEY_PYRO_3D_TERRAIN_SHADER_DEPENDS}
+    SHADER_DEPENDS ${explosion_shader_depends}
 )
+
+# Keep fixed-width shader arithmetic on the shipping Fire and Explosion paths.
+# Compile the same sources with the physical-domain and optical study controls.
+set(domain_study_shaders ${CUBEY_PYRO_3D_SHADERS})
+list(FILTER domain_study_shaders INCLUDE REGEX "pyro_3d_(advect|combust|divergence|pressure|projection|raymarch|shadow)")
+add_custom_target(cubey_project_explosion_3d_domain)
+cubey_add_glsl_shaders(cubey_project_explosion_3d_domain
+    OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/shaders/domain"
+    DEFINES PYRO_DOMAIN_STUDY=1
+    SOURCES ${domain_study_shaders}
+    INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/../sim/common/shaders"
+    DEPENDS ${explosion_shader_depends}
+)
+add_dependencies(cubey_project_explosion_3d cubey_project_explosion_3d_domain)
 
 if (BUILD_TESTING)
     set(CUBEY_EXPLOSION_3D_HEADLESS_SMOKE_OUTPUT

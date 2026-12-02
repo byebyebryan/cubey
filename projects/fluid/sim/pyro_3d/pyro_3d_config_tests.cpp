@@ -6,6 +6,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstddef>
@@ -13,10 +14,12 @@
 #include <exception>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -67,6 +70,219 @@ void require_contains(const std::string& haystack, const char* needle, const cha
         argv.push_back(argument.data());
     }
     return pyro::parse_pyro_3d_project_config(static_cast<int>(argv.size()), argv.data(), mode);
+}
+
+void test_wide_explosion(const pyro::Pyro3DConfig& default_explosion_config) {
+    const std::vector<std::string> wide_arguments{"explosion_3d",
+                                                  "--pyro-domain-width",
+                                                  "1.5",
+                                                  "--pyro-tall-domain",
+                                                  "--pyro-coarse-flow",
+                                                  "--grid-width",
+                                                  "384",
+                                                  "--grid-height",
+                                                  "512",
+                                                  "--grid-depth",
+                                                  "384",
+                                                  "--shadow-grid-width",
+                                                  "96",
+                                                  "--shadow-grid-height",
+                                                  "128",
+                                                  "--shadow-grid-depth",
+                                                  "96",
+                                                  "--pyro-no-lateral-render-fade",
+                                                  "--pyro-optical-step",
+                                                  "0.0078125"};
+    const auto wide = parse_project(wide_arguments, pyro::Pyro3DMode::Explosion).simulation;
+    const double domain_width = wide.domain_width;
+    require(wide.coarse_flow && wide.tall_domain && wide.domain_width == 1.5F &&
+                domain_width / wide.grid_width == 1.0F / 256.0F &&
+                domain_width / wide.grid_depth == 2.0 / wide.grid_height &&
+                domain_width / wide.shadow_grid_width == 1.0F / 64.0F &&
+                domain_width / wide.shadow_grid_depth == 2.0 / wide.shadow_grid_height,
+            "wide mixed-resolution capture should preserve material, flow and shadow spacing");
+    require(wide.no_lateral_render_fade && wide.optical_step == 1.0F / 128.0F,
+            "optical diagnostics must survive CLI parsing");
+
+    for (std::uint32_t tick = 17U; tick < 24U; ++tick) {
+        const float width = static_cast<float>(tick) / 16.0F;
+        const auto intermediate = parse_project(
+                                      {"explosion_3d", "--pyro-domain-width",
+                                       std::to_string(width)},
+                                      pyro::Pyro3DMode::Explosion)
+                                      .simulation;
+        require(intermediate.domain_width == width &&
+                    pyro::is_supported_explosion_domain_width(intermediate.domain_width),
+                "every intermediate 1/16 Explosion domain width should be accepted");
+    }
+
+    const auto intermediate = parse_project(
+                                  {"explosion_3d", "--pyro-domain-width", "1.25",
+                                   "--pyro-tall-domain", "--pyro-coarse-flow", "--grid-width",
+                                   "160", "--grid-height", "256", "--grid-depth", "160",
+                                   "--shadow-grid-width", "40", "--shadow-grid-height", "64",
+                                   "--shadow-grid-depth", "40"},
+                                  pyro::Pyro3DMode::Explosion)
+                                  .simulation;
+    const double intermediate_domain = intermediate.domain_width;
+    require(intermediate.domain_width == 1.25F && intermediate.grid_width == 160U &&
+                intermediate.grid_depth == 160U && intermediate.grid_height == 256U &&
+                intermediate_domain / intermediate.grid_width == 1.0 / 128.0 &&
+                intermediate_domain / intermediate.grid_depth == 1.0 / 128.0 &&
+                2.0 / intermediate.grid_height == 1.0 / 128.0 &&
+                intermediate_domain / (intermediate.grid_width / 2U) ==
+                    2.0 / (intermediate.grid_height / 2U) &&
+                intermediate_domain / intermediate.shadow_grid_width == 1.0 / 32.0 &&
+                2.0 / intermediate.shadow_grid_height == 1.0 / 32.0 &&
+                intermediate_domain / intermediate.shadow_grid_depth == 1.0 / 32.0,
+            "1.25-wide domain should keep material, half-flow and shadow cells isotropic");
+
+    const std::vector<std::string> wider_arguments{"explosion_3d",
+                                                   "--pyro-domain-width",
+                                                   "2.125",
+                                                   "--pyro-tall-domain",
+                                                   "--pyro-coarse-flow",
+                                                   "--grid-width",
+                                                   "272",
+                                                   "--grid-height",
+                                                   "256",
+                                                   "--grid-depth",
+                                                   "272"};
+    const auto wider = parse_project(wider_arguments, pyro::Pyro3DMode::Explosion).simulation;
+    const double wider_domain = wider.domain_width;
+    const double lateral_pitch = wider_domain / wider.grid_width;
+    const double vertical_pitch = 2.0 / wider.grid_height;
+    const double half_flow_lateral_pitch = wider_domain / (wider.grid_width / 2U);
+    const double half_flow_vertical_pitch = 2.0 / (wider.grid_height / 2U);
+    require(wider.coarse_flow && wider.tall_domain && wider.domain_width == 2.125F &&
+                wider.grid_width == 272U && wider.grid_height == 256U && wider.grid_depth == 272U &&
+                lateral_pitch == 1.0 / 128.0 &&
+                wider_domain / wider.grid_depth == vertical_pitch &&
+                half_flow_lateral_pitch == half_flow_vertical_pitch,
+            "2.125-wide tall domain should keep smoke and half-flow cell pitches isotropic");
+
+    auto reference_sources = pyro::create_pyro_3d_sources(default_explosion_config);
+    auto wide_sources = pyro::create_pyro_3d_sources(wide);
+    auto wider_sources = pyro::create_pyro_3d_sources(wider);
+    const cubey::FrameTiming source_time{
+        .delta_seconds = 1.0 / 60.0, .elapsed_seconds = 0.2, .frame_index = 12};
+    const auto reference_gpu =
+        pyro::update_pyro_3d_sources(reference_sources, default_explosion_config, source_time);
+    const auto wide_gpu = pyro::update_pyro_3d_sources(wide_sources, wide, source_time);
+    const auto wider_gpu = pyro::update_pyro_3d_sources(wider_sources, wider, source_time);
+    require(reference_gpu.size() == wide_gpu.size() && reference_gpu.size() == wider_gpu.size(),
+            "domain width studies should preserve emitter count");
+    for (std::size_t i = 0; i < reference_gpu.size(); ++i) {
+        require(reference_gpu[i].position_radius == wide_gpu[i].position_radius &&
+                    reference_gpu[i].velocity_strength == wide_gpu[i].velocity_strength &&
+                    reference_gpu[i].material_amount == wide_gpu[i].material_amount,
+                "domain width should preserve world-space source placement, strength and timing");
+        require(reference_gpu[i].position_radius == wider_gpu[i].position_radius &&
+                    reference_gpu[i].velocity_strength == wider_gpu[i].velocity_strength &&
+                    reference_gpu[i].material_amount == wider_gpu[i].material_amount,
+                "2.125 domain width should preserve source origin, strength and timing");
+    }
+    for (const auto& arguments : std::array<std::vector<std::string>, 4>{
+             std::vector<std::string>{"explosion_3d", "--pyro-domain-width", "1.03125"},
+             std::vector<std::string>{"explosion_3d", "--pyro-domain-width", "1.5625"},
+             std::vector<std::string>{"explosion_3d", "--pyro-domain-width", "2.0"},
+             std::vector<std::string>{"explosion_3d", "--pyro-optical-step", "0.00001"}}) {
+        bool rejected = false;
+        try {
+            static_cast<void>(parse_project(arguments, pyro::Pyro3DMode::Explosion));
+        } catch (const std::runtime_error&) {
+            rejected = true;
+        }
+        require(rejected, "unsupported domain and optical controls should fail at startup");
+    }
+}
+
+void test_airflow_widths(const pyro::Pyro3DConfig& default_fire_config) {
+    struct WidthCase {
+        const char* argument;
+        float width;
+        std::uint32_t flow_xz;
+    };
+    constexpr std::array<WidthCase, 5> cases{{
+        {"1", 1.0F, 64U},
+        {"1.25", 1.25F, 80U},
+        {"1.5", 1.5F, 96U},
+        {"1.75", 1.75F, 112U},
+        {"2", 2.0F, 128U},
+    }};
+
+    require(!default_fire_config.airflow_width.has_value(),
+            "Fire should leave the optional airflow study disabled by default");
+    const auto default_flow = pyro::pyro_3d_flow_extent(default_fire_config);
+    require(default_flow.width == default_fire_config.grid_width &&
+                default_flow.height == default_fire_config.grid_height &&
+                default_flow.depth == default_fire_config.grid_depth,
+            "the omitted airflow option should preserve the full-resolution flow extent");
+
+    for (const WidthCase& width_case : cases) {
+        const auto config = parse_project({"fire_3d", "--headless", "--pyro-coarse-flow",
+                                           "--pyro-airflow-width", width_case.argument},
+                                          pyro::Pyro3DMode::Fire)
+                                 .simulation;
+        const auto extent = pyro::pyro_3d_flow_extent(config);
+        const std::uint32_t base_flow_x = config.grid_width / 2U;
+        const std::uint32_t base_flow_z = config.grid_depth / 2U;
+        require(config.airflow_width == width_case.width && config.headless && config.coarse_flow &&
+                    config.domain_width == 1.0F,
+                "the Fire airflow option should preserve opt-in, headless, coarse, unit material settings");
+        require(config.grid_width == 128U && config.grid_depth == 128U &&
+                    extent.width == width_case.flow_xz && extent.depth == width_case.flow_xz &&
+                    extent.height == config.grid_height / 2U,
+                "airflow width should scale only X/Z from the prior half-resolution extent");
+        require((extent.width - base_flow_x) % 2U == 0U &&
+                    (extent.depth - base_flow_z) % 2U == 0U,
+                "centered airflow margins should align to integral coarse cells");
+        require(config.shadow_grid_width == default_fire_config.shadow_grid_width &&
+                    config.shadow_grid_height == default_fire_config.shadow_grid_height &&
+                    config.shadow_grid_depth == default_fire_config.shadow_grid_depth,
+                "airflow width should not change the independent shadow grid");
+    }
+
+    const auto wide_256 = parse_project({"fire_3d", "--headless", "--pyro-coarse-flow",
+                                         "--pyro-airflow-width", "2", "--grid-width", "256",
+                                         "--grid-depth", "256"},
+                                        pyro::Pyro3DMode::Fire)
+                            .simulation;
+    const auto wide_256_extent = pyro::pyro_3d_flow_extent(wide_256);
+    require(wide_256_extent.width == 256U && wide_256_extent.depth == 256U &&
+                wide_256_extent.height == wide_256.grid_height / 2U &&
+                wide_256.grid_width == 256U && wide_256.grid_depth == 256U,
+            "a 256-wide material grid should support the doubled centered airflow extent");
+
+    const auto rejects = [](std::vector<std::string> arguments, const char* message) {
+        bool rejected = false;
+        try {
+            static_cast<void>(parse_project(std::move(arguments), pyro::Pyro3DMode::Fire));
+        } catch (const std::runtime_error&) {
+            rejected = true;
+        }
+        require(rejected, message);
+    };
+    rejects({"fire_3d", "--pyro-coarse-flow", "--pyro-airflow-width", "1.25"},
+            "airflow width should require headless mode");
+    rejects({"fire_3d", "--headless", "--pyro-airflow-width", "1.25"},
+            "airflow width should require coarse flow");
+    rejects({"fire_3d", "--headless", "--pyro-coarse-flow", "--grid-width", "100",
+             "--pyro-airflow-width", "1.25"},
+            "airflow width should reject fractional coarse X dimensions");
+    rejects({"fire_3d", "--headless", "--pyro-coarse-flow", "--grid-width", "40",
+             "--pyro-airflow-width", "1.25"},
+            "airflow width should reject half-cell centered margins");
+    rejects({"fire_3d", "--headless", "--pyro-coarse-flow", "--pyro-airflow-width", "1.125"},
+            "airflow width should reject values outside its quarter-step set");
+    bool explosion_rejected = false;
+    try {
+        static_cast<void>(parse_project({"explosion_3d", "--pyro-airflow-width", "1.5"},
+                                        pyro::Pyro3DMode::Explosion));
+    } catch (const std::runtime_error&) {
+        explosion_rejected = true;
+    }
+    require(explosion_rejected, "airflow width CLI option should remain Fire-only");
 }
 
 } // namespace
@@ -181,6 +397,9 @@ int main() {
         const pyro::Pyro3DConfig default_fire_config = pyro::pyro_3d_config_from_options(
             default_project_config.grid, default_project_config.pyro, pyro::Pyro3DMode::Fire,
             default_project_config.common);
+        test_airflow_widths(default_fire_config);
+        require(default_fire_config.explosion_smoke_expansion_per_second == 0.0F,
+                "fire should keep hot-smoke expansion disabled by default");
         require(default_fire_config.source_count == config.source_count,
                 "default run config should preserve fire source count");
         require(default_fire_config.fire_burner == pyro::FireBurner::Rolling &&
@@ -204,6 +423,29 @@ int main() {
         const pyro::Pyro3DConfig default_explosion_config = pyro::pyro_3d_config_from_options(
             default_project_config.grid, default_project_config.pyro, pyro::Pyro3DMode::Explosion,
             default_project_config.common);
+        require(default_explosion_config.domain_width == 1.0F &&
+                    !default_explosion_config.no_lateral_render_fade &&
+                    default_explosion_config.optical_step == 0.0F,
+                "default explosion should keep the authored domain and optical sampling");
+        require(default_explosion_config.explosion_smoke_expansion_per_second == 0.0F,
+                "explosion hot-smoke expansion should be disabled by default");
+        for (const float invalid :
+             std::array<float, 3>{-0.1F, std::numeric_limits<float>::quiet_NaN(),
+                                  std::numeric_limits<float>::infinity()}) {
+            bool rejected = false;
+            try {
+                pyro::Pyro3DProjectConfig invalid_smoke_expansion;
+                invalid_smoke_expansion.pyro.explosion_smoke_expansion_per_second = invalid;
+                static_cast<void>(pyro::pyro_3d_config_from_options(
+                    invalid_smoke_expansion.grid, invalid_smoke_expansion.pyro,
+                    pyro::Pyro3DMode::Explosion, invalid_smoke_expansion.common));
+            } catch (const std::runtime_error&) {
+                rejected = true;
+            }
+            require(rejected,
+                    "config resolver should reject negative and nonfinite hot-smoke expansion");
+        }
+        test_wide_explosion(default_explosion_config);
         require(default_explosion_config.source_count == pyro::kDefaultExplosion3DSourceCount,
                 "pyro 3D explosion should default to a shell source layout");
         require(default_explosion_config.source_radius == pyro::kDefaultExplosion3DSourceRadius,
@@ -655,6 +897,31 @@ int main() {
                     refined_override.shadow_grid_depth == 96U &&
                     refined_override.shadow_steps == 192U,
                 "refined optics should respect explicit shadow dimensions and rates");
+        require(parsed_fire_defaults.simulation.explosion_smoke_expansion_per_second == 0.0F &&
+                    parsed_explosion_defaults.simulation.explosion_smoke_expansion_per_second ==
+                        0.0F,
+                "Fire and Explosion parsed defaults should disable hot-smoke expansion");
+        const pyro::Pyro3DProjectConfig hot_smoke_cli = parse_project(
+            {"explosion_3d", "--explosion-smoke-expansion", "3.25"}, pyro::Pyro3DMode::Explosion);
+        const pyro::Pyro3DProjectConfig hot_smoke_set = parse_project(
+            {"explosion_3d", "--set", "pyro.explosion_smoke_expansion_per_second=1.75"},
+            pyro::Pyro3DMode::Explosion);
+        require(hot_smoke_cli.pyro.explosion_smoke_expansion_per_second == 3.25F &&
+                    hot_smoke_cli.simulation.explosion_smoke_expansion_per_second == 3.25F &&
+                    hot_smoke_set.simulation.explosion_smoke_expansion_per_second == 1.75F,
+                "hot-smoke expansion should resolve from CLI and reflected config values");
+        for (const auto invalid : std::array<std::string_view, 3>{"-0.1", "nan", "inf"}) {
+            bool rejected = false;
+            try {
+                static_cast<void>(parse_project(
+                    {"explosion_3d", "--explosion-smoke-expansion", std::string{invalid}},
+                    pyro::Pyro3DMode::Explosion));
+            } catch (const std::runtime_error&) {
+                rejected = true;
+            }
+            require(rejected,
+                    "run config should reject negative and nonfinite hot-smoke expansion values");
+        }
         require(parsed_fire_defaults.simulation.source_count == 1U &&
                     parsed_explosion_defaults.simulation.source_count ==
                         pyro::kDefaultExplosion3DSourceCount,
@@ -736,13 +1003,36 @@ int main() {
         require(fire_schema.find("pyro.firelight") && !explosion_schema.find("pyro.firelight") &&
                     !default_fire_config.firelight && !default_explosion_config.firelight,
                 "local firelight should be opt-in and available only in Fire");
-        constexpr std::string_view refined_optics_path = "pyro.refined_optics";
-        require(explosion_schema.find(refined_optics_path) && !fire_schema.find(refined_optics_path),
-                "refined optics should only appear in Explosion");
-        require(fire_schema.options().size() - 2U == explosion_schema.options().size() - 1U,
+        const auto* airflow_option = fire_schema.find("pyro.airflow_width");
+        require(airflow_option && !explosion_schema.find("pyro.airflow_width") &&
+                    airflow_option->cli_name == "--pyro-airflow-width" &&
+                    airflow_option->group_path == "Fire 3D" && airflow_option->range.has_min &&
+                    airflow_option->range.has_max &&
+                    airflow_option->range.min == pyro::kMinimumPyroAirflowWidth &&
+                    airflow_option->range.max == pyro::kMaximumPyroAirflowWidth,
+                "airflow width should expose a Fire-only bounded CLI option");
+        constexpr std::array<std::string_view, 5> explosion_only_options{
+            "pyro.refined_optics", "pyro.domain_width", "pyro.no_lateral_render_fade",
+            "pyro.optical_step",
+            "pyro.explosion_smoke_expansion_per_second"};
+        for (const auto path : explosion_only_options) {
+            require(explosion_schema.find(path) && !fire_schema.find(path),
+                    "Explosion-specific controls should only appear in Explosion");
+        }
+        const auto* hot_smoke_option =
+            explosion_schema.find("pyro.explosion_smoke_expansion_per_second");
+        require(hot_smoke_option && hot_smoke_option->cli_name == "--explosion-smoke-expansion" &&
+                    hot_smoke_option->label == "Hot-smoke expansion" &&
+                    hot_smoke_option->group_path == "Explosion 3D" &&
+                    hot_smoke_option->range.has_min && hot_smoke_option->range.min == 0.0 &&
+                    !hot_smoke_option->range.has_max,
+                "hot-smoke expansion should expose Explosion-only nonnegative CLI metadata");
+        require(fire_schema.options().size() - 3U ==
+                    explosion_schema.options().size() - explosion_only_options.size(),
                 "Fire and Explosion should expose the same shared option count");
         for (const auto& explosion_option : explosion_schema.options()) {
-            if (explosion_option.path == refined_optics_path) {
+            if (std::ranges::find(explosion_only_options, explosion_option.path) !=
+                explosion_only_options.end()) {
                 continue;
             }
             const auto* fire_option = fire_schema.find(explosion_option.path);
@@ -913,6 +1203,8 @@ int main() {
             read_text_file(source_dir / "shaders" / "pyro_3d_projection.comp");
         const std::string raymarch_shader =
             read_text_file(source_dir / "shaders" / "pyro_3d_raymarch.frag");
+        const std::string domain_shader =
+            read_text_file(source_dir / "shaders" / "pyro_3d_domain.glsl");
         const std::string shadow_shader =
             read_text_file(source_dir / "shaders" / "pyro_3d_shadow.comp");
         const std::string app_source = read_text_file(source_dir / "pyro_3d_app.cpp");
@@ -924,6 +1216,28 @@ int main() {
                                   "static_cast<float>(static_cast<std::uint32_t>(config.mode))") >=
                     2,
                 "pyro 3D commands should pass mode to simulation and render push constants");
+        require_contains(commands_source,
+                         "explosion_domain_width_render_flags(config.domain_width)",
+                         "render flags should encode supported Explosion domain widths");
+        require_contains(commands_source,
+                         "return width_tick << kExplosionDomainWidthTickFlagShift",
+                         "render flags should preserve the exact intermediate width tick");
+        require_contains(commands_source, "return 16U", "1.5 should keep its legacy render flag");
+        require_contains(commands_source, "return 128U",
+                         "2.125 should keep its legacy render flag");
+        require_contains(raymarch_shader, "& 128) != 0 ? 2.125",
+                         "domain-study raymarch should map the 2.125 render flag to its bounds");
+        require_contains(raymarch_shader,
+                         "float(PYRO_DOMAIN_WIDTH_TICK) / 16.0",
+                         "domain-study raymarch should decode exact intermediate width ticks");
+        require_contains(gpu_resources_source,
+                         "const bool domain_study = config.domain_width != 1.0F",
+                         "every non-unit Explosion width should select domain-study shaders");
+        require_contains(gpu_resources_source,
+                         "std::bit_cast<std::uint32_t>(config.domain_width)",
+                         "resource shape should distinguish supported Explosion domain widths");
+        require_contains(domain_shader, "float low = (1.0 - PYRO_DOMAIN_WIDTH) * 0.5",
+                         "domain-study bounds should stay centered around the authored origin");
         require_contains(advect_shader, "previous_uv",
                          "pyro 3D advection shader should keep backtraced advection");
         require_contains(advect_correct_shader, "limited_density",

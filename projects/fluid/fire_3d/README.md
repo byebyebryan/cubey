@@ -87,6 +87,13 @@ flow, empty-space skipping and local firelight. The sun holds at 18:00 while
 the camera moves closer to the flame. The [capture record](docs/showcase-history.md)
 includes the native command, camera edit and poster selection.
 
+For a headless airflow study, add `--pyro-coarse-flow --pyro-airflow-width 1.5`.
+This widens the flow grid in X/Z around the center of the unit-width material
+box while preserving cell spacing. Supported widths are `1`, `1.25`, `1.5`,
+`1.75`, and `2`. The grid must admit a whole number of coarse cells on each
+side. Use width `1` as the unit-width control for the study shaders. The
+velocity debug view covers the selected airflow grid.
+
 Useful commands:
 
 ```bash

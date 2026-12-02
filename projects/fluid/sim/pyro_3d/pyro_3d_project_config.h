@@ -113,8 +113,19 @@ pyro_3d_project_config_schema(Pyro3DProjectConfig& config, Pyro3DMode mode = Pyr
     constexpr config::Range unit{.has_min = true, .has_max = true, .min = 0.0, .max = 1.0};
     constexpr config::Range radius{.has_min = true, .has_max = true, .min = 0.0, .max = 0.5};
     constexpr config::Range positive_float{.has_min = true, .min = 0.000001};
+    constexpr config::Range airflow_width{.has_min = true,
+                                          .has_max = true,
+                                          .min = kMinimumPyroAirflowWidth,
+                                          .max = kMaximumPyroAirflowWidth};
 
     if (mode == Pyro3DMode::Fire) {
+        builder.bind(option("pyro.airflow_width", "--pyro-airflow-width", "Airflow Width",
+                            "Fire 3D",
+                            "Physical X/Z width of the centered airflow volume. Requires a "
+                            "headless coarse-flow run and integer centered coarse margins; 1 "
+                            "selects the study variant at unit width.",
+                            ValueType::Float, airflow_width),
+                     config.pyro.airflow_width);
         builder.bind(option("pyro.fire_burner", "--fire-burner", "Burner", "Fire 3D",
                             "Choose Rolling (default), Compact with a passing draft, Tight Spiral, "
                             "Wide Spiral, or Classic.",
@@ -136,6 +147,33 @@ pyro_3d_project_config_schema(Pyro3DProjectConfig& config, Pyro3DMode mode = Pyr
                                      ValueType::Bool);
         refined_optics.negative_cli_name = "--no-explosion-refined-optics";
         builder.bind(std::move(refined_optics), config.pyro.refined_optics);
+        builder
+            .bind(
+                option("pyro.domain_width", "--pyro-domain-width", "Domain Width", "Explosion 3D",
+                       "Physical width and depth centered at (0.5, 0.5): 1 to 1.5 in 1/16 "
+                       "steps, or 2.125. "
+                       "Set grid dimensions separately to retain cell spacing.",
+                       ValueType::Float,
+                       {.has_min = true,
+                        .has_max = true,
+                        .min = 1.0,
+                        .max = kWiderExplosionDomain}),
+                config.pyro.domain_width)
+            .bind(option("pyro.no_lateral_render_fade", "--pyro-no-lateral-render-fade",
+                         "Bypass Lateral Fade", "Explosion 3D",
+                         "Bypass lateral smoke fading on camera and shadow rays.", ValueType::Bool),
+                  config.pyro.no_lateral_render_fade)
+            .bind(option("pyro.optical_step", "--pyro-optical-step", "Optical Step", "Explosion 3D",
+                         "World-space sample pitch for camera and shadow rays, from 1/1024 to 1. "
+                         "Zero uses the active optics mode's sampling policy.",
+                         ValueType::Float, unit),
+                  config.pyro.optical_step)
+            .bind(option(
+                      "pyro.explosion_smoke_expansion_per_second", "--explosion-smoke-expansion",
+                      "Hot-smoke expansion", "Explosion 3D",
+                      "Volume expansion rate of warm smoke as local flame fades. Zero disables it.",
+                      ValueType::Float, nonnegative),
+                  config.pyro.explosion_smoke_expansion_per_second);
     }
 
     auto ray_skipping = option("pyro.ray_skipping", "--pyro-ray-skipping", "Ray skipping",

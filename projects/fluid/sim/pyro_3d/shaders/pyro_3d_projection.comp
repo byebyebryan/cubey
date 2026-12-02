@@ -15,11 +15,10 @@ bool inside_obstacle_coord(ivec3 coord) {
     if (radius <= 0.0) {
         return false;
     }
-    vec3 size = vec3(imageSize(velocity_in));
-    vec3 uv = (vec3(clamp(coord, ivec3(0), imageSize(velocity_in) - ivec3(1))) + vec3(0.5)) /
-              size;
+    ivec3 size = imageSize(velocity_in);
+    vec3 position = pyro_airflow_cell_world(clamp(coord, ivec3(0), size - ivec3(1)), size);
     vec3 center = vec3(0.5, params.obstacle_options.x, 0.5);
-    return length(uv * pyro_domain_size() - center) <= radius;
+    return length(position - center) <= radius;
 }
 
 vec3 velocity_at(ivec3 coord) {
@@ -91,9 +90,8 @@ void main() {
         confinement = cross(normalize(curl_gradient), curl) * params.options.y * params.grid_dt_time.w;
     }
 
-    vec3 uv = (vec3(coord) + vec3(0.5)) / vec3(size);
-    uv *= pyro_domain_size();
-    float edge_distance = min(min(uv.x, 1.0 - uv.x), min(pyro_wall_y(uv.y), min(uv.z, 1.0 - uv.z)));
+    vec3 position = pyro_airflow_cell_world(coord, size);
+    float edge_distance = pyro_airflow_wall_distance(position);
     float wall = smoothstep(0.0, 0.035, edge_distance);
     vec3 projected_velocity = (velocity_at(coord) - pressure_gradient + confinement) * wall;
     if (PYRO_DOMAIN_HEIGHT > 1.0 && coord.y == size.y - 1) projected_velocity.y = max(0.0, projected_velocity.y);
