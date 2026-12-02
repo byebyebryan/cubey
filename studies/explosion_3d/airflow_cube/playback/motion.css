@@ -1,0 +1,13 @@
+.intro-block h1 { font-size: clamp(2.6rem,7vw,4.65rem); }
+.intro-block { padding-top: 2.25rem; }
+.intro-block .controls { margin-bottom: 0; align-items: center; }
+#playback-status { color: var(--subtle); font-size: .86rem; }
+#rendered, #debug { padding-block: 1.6rem; }
+.render-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.clip figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem 1.1rem; flex-wrap: wrap; }
+.clip figcaption strong { color: var(--text); }
+.clip figcaption a { flex-shrink: 0; }
+.debug-movie { max-width: 890px; }
+@media (max-width: 680px) {
+  .render-grid { grid-template-columns: 1fr; }
+}

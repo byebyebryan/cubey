@@ -1,0 +1,38 @@
+--- a/dense-overlay/projects/fluid/sim/pyro_3d/pyro_3d_config.h
++++ b/dense-overlay/projects/fluid/sim/pyro_3d/pyro_3d_config.h
+@@ -468,5 +468,5 @@
+         result.dense_domain = pyro_3d_domain_detail::from_bounds(
+             {cell(-half_x), 0, cell(-0.875F)}, {cell(half_x), cell(1.75F), cell(0.875F)},
+-            {cell(-0.875F), 0, cell(-1.0F)}, {cell(0.875F), cell(1.875F), cell(1.0F)},
++            {cell(-1.0F), 0, cell(-1.0F)}, {cell(1.0F), cell(2.0F), cell(1.0F)},
+             1.0F / static_cast<float>(pitch), 1.0F / 96.0F, 6.0F);
+         fitted_shadow_grid = {replay ? 112U : 96U, 112U, 112U};
+--- a/sparse-native/sparse_pyro_app.cpp
++++ b/sparse-native/sparse_pyro_app.cpp
+@@ -107,8 +107,8 @@
+                 throw std::invalid_argument("fitted Explosion comparison requires the large-air layout");
+             }
+-            const PoolDimensions dims{42, 45, 48};
++            const PoolDimensions dims{48, 48, 48};
+             capacity_ = {dims, dims, 256, 2000000};
+             const WorldKey lo =
+-                WorldKey{-21, 0, -24};
++                WorldKey{-24, 0, -24};
+             finite_box_ = {lo,
+                            {lo.x + static_cast<int>(dims.x) - 1,
+--- a/sparse-native/sparse_pyro_renderer.cpp
++++ b/sparse-native/sparse_pyro_renderer.cpp
+@@ -30,5 +30,5 @@
+ render::Texture3DConfig shadow_config() {
+     return {
+-        .extent = {112,120,128},
++        .extent = {128,128,128},
+         .format = VK_FORMAT_R32_SFLOAT,
+         .create_sampler = true,
+@@ -88,5 +88,5 @@
+         .min_filter = VK_FILTER_LINEAR, .mag_filter = VK_FILTER_LINEAR,
+         .address_mode = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE});
+-    std::printf("sparse_explosion_setup fine=%dx%dx%d shadow=112x120x128 ray=1/96 subtexel_bits=%u\n",
++    std::printf("sparse_explosion_setup fine=%dx%dx%d shadow=128x128x128 ray=1/96 subtexel_bits=%u\n",
+                 dimensions[0]*8,dimensions[1]*8,dimensions[2]*8,
+                 device_.properties().limits.subTexelPrecisionBits);

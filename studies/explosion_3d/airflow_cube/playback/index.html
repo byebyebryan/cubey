@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cubey · Explosion cube in motion</title>
+  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="motion.css">
+  <script src="motion.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top">Cubey <span>/</span> Explosion 3D</a>
+    <nav aria-label="Report sections">
+      <a href="#rendered">Rendered views</a>
+      <a href="#debug">Sparse debug</a>
+      <a href="http://starship:8787/reports/0d5757397de3df5c59df2c16bc326dcb6eb084cae7828ddfa2fc6170855053fa/">Bounds and timings</a>
+    </nav>
+  </div>
+</header>
+<main class="shell" id="top">
+  <section class="intro-block">
+    <h1>Explosion cube in motion</h1>
+    <p class="intro">Two bursts in the 2 × 2 × 2 airflow cube.</p>
+    <p>All three clips show the same 78 simulation ticks at half speed. The two rendered views share camera, lighting, and volume shading.</p>
+    <div class="controls" id="together-controls" hidden>
+      <button id="together" type="button" aria-pressed="false">Play together</button>
+      <button id="reset" type="button">Restart all</button>
+      <span id="playback-status" aria-live="polite"></span>
+    </div>
+  </section>
+  <section id="rendered" aria-label="Rendered comparisons">
+    <div class="render-grid">
+      <figure class="clip">
+        <figcaption><strong>256 dense · rendered</strong>
+          <a href="media/dense-rendered.mp4" download aria-label="Download dense rendered MP4">Download MP4</a>
+        </figcaption>
+        <video controls muted loop playsinline preload="metadata" width="1280" height="720"
+               poster="media/dense-rendered.webp" aria-label="256 dense rendered">
+          <source src="media/dense-rendered.webm" type="video/webm">
+          <source src="media/dense-rendered.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <figure class="clip">
+        <figcaption><strong>192 sparse · rendered</strong>
+          <a href="media/sparse-rendered.mp4" download aria-label="Download sparse rendered MP4">Download MP4</a>
+        </figcaption>
+        <video controls muted loop playsinline preload="metadata" width="1280" height="720"
+               poster="media/sparse-rendered.webp" aria-label="192 sparse rendered">
+          <source src="media/sparse-rendered.webm" type="video/webm">
+          <source src="media/sparse-rendered.mp4" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+  </section>
+  <section id="debug">
+    <h2>192 sparse · debug</h2>
+    <figure class="clip debug-movie">
+      <video controls muted loop playsinline preload="metadata" width="1280" height="720"
+             poster="media/sparse-debug.webp" aria-label="192 sparse airflow and material tiles">
+        <source src="media/sparse-debug.webm" type="video/webm">
+        <source src="media/sparse-debug.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        <span>Blue shows active airflow tiles. Amber shows active material tiles. The pale outline marks the full cube.</span>
+        <a href="media/sparse-debug.mp4" download aria-label="Download sparse debug MP4">Download MP4</a>
+      </figcaption>
+    </figure>
+    <p class="note">The wider camera keeps the entire cube in frame. The counts show the active tiles out of the 110,592 available slots in each field.</p>
+  </section>
+</main>
+<footer class="shell site-footer"><a href="http://starship:8787/reports/#project=cubey">Cubey report library</a><a href="#top">Back to top</a></footer>
+</body>
+</html>

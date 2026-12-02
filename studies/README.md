@@ -7,6 +7,7 @@ asset promise. No study runs as an implicit build/setup step.
 
 - [Fluid 2.5D / Terrain Water lineage](fluid_25d/README.md).
 - [Explosion 3D sparse CPU replay](explosion_3d/sparse_cpu/README.md).
+- [Explosion 3D airflow cube and motion captures](explosion_3d/airflow_cube/README.md).
 - [Rolling Fire dedicated predictor replay](fire_3d/dedicated_predictor/README.md).
 - [Terrain landscape, material and wider-water studies](terrain/landscapes/README.md).
 - [glTF saved-water / depth / cinematic auditions](gltf_viewer/README.md).
