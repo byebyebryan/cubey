@@ -2,9 +2,18 @@
 
 ## Rolling burner
 
-### Fixed dusk capture
+### Wide Rolling showcase
 
-The showcase film uses an open-top 256 × 512 × 256 material grid and
+The eight-second site film uses the Wide 256 study. It turns the Rolling feed
+inside a 1.5 × 2.5 × 1.5 world-unit box, with 384 × 640 × 384 material and
+192 × 320 × 192 airflow. It retains fixed 18:00 dusk, local firelight, and the
+camera and edit below. The frame-188 poster shows the thicker folds above the
+flame. The [capture receipt](../../../../site/media/receipts/fire-3d-wide-rolling-20261202.json)
+records the retained study binary, shader bank and exact media identities.
+
+### Original fixed dusk capture
+
+The original showcase film uses an open-top 256 × 512 × 256 material grid and
 128 × 256 × 128 flow. The sun holds at 18:00 throughout the preroll and the
 eight-second edit. The upper wisp stays visible against the evening sky as
 the taller flame tongue lights the underside of the smoke.

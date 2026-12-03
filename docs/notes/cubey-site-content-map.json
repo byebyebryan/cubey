@@ -135,7 +135,7 @@
       "title": "Fire 3D",
       "owner": "projects/fluid/fire_3d",
       "dimension": "3D",
-      "summary": "Two flame tongues trade height at dusk, lighting the curling smoke from below.",
+      "summary": "A rolling flame lights the folds of rising smoke at dusk.",
       "cues": [
         "Dense-grid combustion",
         "Volumetric rendering",
@@ -161,8 +161,8 @@
       "variants_are": "Candidate capture/editorial views; expose only selected, useful native media in the public site",
       "selected_media": {
         "manifest": "site/media/manifest.json",
-        "poster": "fire-3d-rolling",
-        "film": "fire-3d-rolling-film"
+        "poster": "fire-3d-wide-rolling-20261202",
+        "film": "fire-3d-wide-rolling-film-20261202"
       }
     },
     {

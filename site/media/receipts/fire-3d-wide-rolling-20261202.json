@@ -1,0 +1,160 @@
+{
+  "scene": "Wide Rolling with turned feed",
+  "studyBaseRevision": "153428777c75e7ce740bc39180bd75b3156c5b11",
+  "sourceState": "Retained rectangular-grid study executable and turn shader bank. The base commit identifies its source lineage. This footage is from the study build.",
+  "sourceStudy": "docs/evidence/pyro-3d-2026-12/reproduction.md",
+  "binarySha256": "00c573abb386f4adb356e2848cb8d0f9d90dd22ce86a531a0ff23d67c9b1dc6c",
+  "shaderSha256": {
+    "atmosphere.frag.spv": "401d45d1911126aaadda18b947a5945c0e945a2a1ecf8539875e5b71df31296b",
+    "atmosphere.vert.spv": "fee566ef6aacd7241a9ae2e3adf916d82650abf59c00074f5fbe7d989aae6b87",
+    "celestial_body.frag.spv": "40f595ef01ca2561dd45c91266f5fdd80338abd1caa7f87ce72d30cad433490b",
+    "celestial_body.vert.spv": "47dbb0aa6c728135f1238f6a320f72e854194f9239d529c0a16f461660f16664",
+    "material_skip/pyro_3d_advect_correct_coarse.comp.spv": "75f65c3b475c8be026c663f50278065ed130d4f5a85a7512cad73f8d057ba336",
+    "material_skip/pyro_3d_occupancy.comp.spv": "577cade75eb2fde5baf07856d35291085d4bffebe103b8537355c274a7aab2aa",
+    "pyro_3d.vert.spv": "b341fb6518a55e8eb119c5fe66e97a531bc1ac0159ecae6dd7647599b3672405",
+    "pyro_3d_advect.comp.spv": "a97311e86a218a5c7265905eb1a3e5fa1ca196b68b395b45a96fb0cf50767f4f",
+    "pyro_3d_advect_coarse.comp.spv": "81742edcbee99ec4f6b03f4e3c78808088d25886c1a9c5c9fbb478d07dbb343d",
+    "pyro_3d_advect_correct.comp.spv": "b78551338cfaa8f010dd5bbc205fe4e26fb391bbbabe73822b70b85a47df43b3",
+    "pyro_3d_advect_correct_coarse.comp.spv": "d4dbac2c7780ae791c74e509bcbb0a27302f9529185c780804c7e4f2b714851a",
+    "pyro_3d_combust.comp.spv": "75526c29ad3eee42bef4208376ce892ebc3fd5d77059c3b31a99acee6a3853b1",
+    "pyro_3d_divergence.comp.spv": "8f64ecbd3e720189c364aa2f3bc7a54b0b6a83debb30bcc4fa47210939593a15",
+    "pyro_3d_occupancy.comp.spv": "17afa51df86b60d00f304f4f8a72034be9f613fa32c0b007a12e10e95c1e97e3",
+    "pyro_3d_pressure.comp.spv": "c6add682b0f791d549e1c80d7b95bac4b4fad4f80fd8800b70ec2e958b937e10",
+    "pyro_3d_projection.comp.spv": "5b1366d14c7bf68192e5bd2738f143a7dfdfa366584405cb9175a76f3c6e2e49",
+    "pyro_3d_raymarch.frag.spv": "977604aad0979b2a0e84e2f659c1bcbd81accf2ab7fd0b8d4d2beaeea59dba47",
+    "pyro_3d_reset.comp.spv": "1073cb6ad926a40896b7b409bf95764a21f586d50fa18840d5138cf6f9b4893a",
+    "pyro_3d_shadow.comp.spv": "cba68a2662a0af7bb6f6eaa2ac11befc42cedce9a65bdadded61e370126a3434",
+    "rectangular/pyro_3d_advect_coarse.comp.spv": "2a2fe870ce3740de30b7e4fcfab51b9747c98c45d845aef21038e6e330150237",
+    "rectangular/pyro_3d_advect_correct_coarse.comp.spv": "ba36c8a3ac3adefc24faf4eaf85aad2643e451b0904d33e066972a273a263ae8",
+    "rectangular/pyro_3d_combust.comp.spv": "ba766f87585dd5353f7d2aa93e8a5764effafff02662210be2068e7ea0809049",
+    "rectangular/pyro_3d_divergence.comp.spv": "8cd6ae6f65149315520dd0fe3e0e5188b76f5e55bcc98fef93a571346d723350",
+    "rectangular/pyro_3d_pressure.comp.spv": "c6a3bedfd03001b9e926849bcd962a82675d7d257297b2b3795ae32598e3f270",
+    "rectangular/pyro_3d_projection.comp.spv": "b577345058cf75a951b70167c6495fb2d0cef0b809325467056d492ae33c6479",
+    "rectangular/pyro_3d_raymarch.frag.spv": "422b1da7abbc093e32667704d1fd62c7cc91aa762636ce6cf76dfa9b24e6e204",
+    "rectangular/pyro_3d_shadow.comp.spv": "244c943e106a88c2a643c36ea132bf055601e10081d0ca36254440b40402c78f",
+    "sparse_chemistry_direct.comp.spv": "908349780c61ce5eddf3206a09f75246391a087adef07b968dd611340e4a3742",
+    "sparse_chemistry_packed.comp.spv": "045198037e5750acd4fda8e715842f6d5470744ac128f66c3517cc83903b67d3",
+    "sparse_clear_air.comp.spv": "6c0207686eb883751707fa42cddd667df390ebc83121b33afa95ebc64526b8fa",
+    "sparse_clear_material.comp.spv": "a28a0d6df9d5fbbcb1c505ffaa955474da2d87e4323b8b4f56df0dfe401f1c77",
+    "sparse_flow_direct.comp.spv": "e82eaaa16f65d320f8ece369db8cebae4e0965daf76d03dce2b4e0ae3222fe4e",
+    "sparse_flow_packed.comp.spv": "ad323fb96720f666ba9fad373e0eb5d19ae975e32ad7ab60b05ca3bb471bd08a",
+    "sparse_rolling_chemistry_direct.comp.spv": "6177ba5d3ccc8e730bf8898de2b433f53eafc94c7dd49b9cf49eb76cdd5cd512",
+    "sparse_rolling_chemistry_packed.comp.spv": "0df161a88cc9dc49b393f5e51b0b52cafb388ebc9114501ab9ac876b6f5a8c4d",
+    "sparse_summary_direct.comp.spv": "239b31383ac878fd9f54c3100665e408a0d44696be1481b6be2e01b42e17fe5b",
+    "sparse_summary_packed.comp.spv": "239b31383ac878fd9f54c3100665e408a0d44696be1481b6be2e01b42e17fe5b",
+    "sparse_transport_compact_only.comp.spv": "aac21c094dc7699ef7099c12445c3a1f36c7aff1deb2b9a16e22d7f6063d324d",
+    "sparse_transport_direct.comp.spv": "ab5681ab4557c901f1fdd99703636a577f7b501ae127d484dd3e23921398a3d1",
+    "sparse_transport_packed.comp.spv": "700257cdae74ee672d01d21782dbbd65b66ab8c463a1fbb33dc0577192c4c28b",
+    "sparse_transport_window.comp.spv": "2a629e74f1580ccdece388f9896642d9a1c7b8308a6fdb9c149b47ce3abae556",
+    "terrain_backdrop.vert.spv": "d1f533bd85064290942b768aab1b98bae43ff962d27ee4255364021ab601a40d",
+    "terrain_backdrop_detail.frag.spv": "219c63bc6c615eb5c984fe468dab87d3b456792e22dc68df8d862b33e237d7e6",
+    "terrain_backdrop_material.comp.spv": "fdeb545b2ac7082e504a407dff7edd2eb45da290342927a87fa393c6154f40f4",
+    "terrain_shadow_depth.vert.spv": "d1ab5224690c3ae36443fa2d5df48eead1d39ff58b4c18b84be0a3eb37a0cf3d"
+  },
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "validation": "Vulkan synchronization validation enabled",
+  "capture": {
+    "command": [
+      "--fps",
+      "60",
+      "--anti-aliasing",
+      "off",
+      "--fire-burner",
+      "rolling",
+      "--pyro-firelight",
+      "--grid-width",
+      "256",
+      "--grid-height",
+      "512",
+      "--grid-depth",
+      "256",
+      "--pyro-tall-domain",
+      "--pyro-coarse-flow",
+      "--pyro-ray-skipping",
+      "--capture-camera-distance",
+      "2.04",
+      "--capture-target-height",
+      "1.03",
+      "--capture-video-orbit-degrees",
+      "0",
+      "--time-of-day-mode",
+      "solar",
+      "--time-hours",
+      "18",
+      "--time-speed-hours-per-second",
+      "0",
+      "--headless",
+      "--capture",
+      "video",
+      "--frames",
+      "660",
+      "--width",
+      "1920",
+      "--height",
+      "1080",
+      "--require-validation",
+      "--output",
+      "wide-256-native.mp4"
+    ],
+    "worldSize": [
+      1.5,
+      2.5,
+      1.5
+    ],
+    "fineCellsPerUnit": 256,
+    "materialGrid": [
+      384,
+      640,
+      384
+    ],
+    "airflowGrid": [
+      192,
+      320,
+      192
+    ],
+    "shadowGrid": [
+      96,
+      160,
+      96
+    ],
+    "opticalStep": 0.0078125,
+    "masterSha256": "6cb604dc6e08061ed702c2fd845930aea946640a4275cb83f5ff155ad67e0682"
+  },
+  "delivery": {
+    "cameraPush": {
+      "startSeconds": 2.5,
+      "endSeconds": 7.5,
+      "endMagnification": 1.28,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "easing": "smoothstep"
+    },
+    "droppedPrerollFrames": 180,
+    "fps": 30,
+    "frames": 240,
+    "posterFrame": 188,
+    "posterSourceSha256": "a67060b6bc005f3d61d2c232446a13cf73f4aaabc9b7c2fc2999f56d4b2f8660",
+    "selection": {
+      "poster": "fire-3d-wide-rolling-20261202",
+      "film": "fire-3d-wide-rolling-film-20261202",
+      "preview": "preview-fire-3d-wide-rolling-20261202"
+    },
+    "assets": {
+      "fire-3d-wide-rolling-20261202": {
+        "filename": "/media/fire-3d-wide-rolling-20261202.webp",
+        "sha256": "b72b486b9ad8fd0d76d39049c6ee95e8a479abf9381402c73def53415d40c820",
+        "thumbnailSha256": "74ab8403c88dd7232d7fb8752fe3cd7131c6c1343866e9d7e67b7c541b6ec10b"
+      },
+      "fire-3d-wide-rolling-film-20261202": {
+        "filename": "/media/fire-3d-wide-rolling-film-20261202.mp4",
+        "sha256": "e36ae4fb0a9ed4e0327390f4367ed481501fbc967a5af22a23dce952f8e2e26c"
+      },
+      "preview-fire-3d-wide-rolling-20261202": {
+        "filename": "/media/preview-fire-3d-wide-rolling-20261202.mp4",
+        "sha256": "1f707153de4efd2ab0c782505b7d7df3eda76cd001762f01c90bace0979fc3bc"
+      }
+    }
+  }
+}

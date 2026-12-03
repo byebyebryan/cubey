@@ -589,6 +589,53 @@
       }
     },
     {
+      "id": "fire-3d-wide-rolling-20261202",
+      "file": "/media/fire-3d-wide-rolling-20261202.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b72b486b9ad8fd0d76d39049c6ee95e8a479abf9381402c73def53415d40c820",
+      "bytes": 16812,
+      "caption": "Layers of smoke curl above the Wide Rolling flame at dusk.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/pyro-presentation-impl-2026-12/fire-wide-frame-188.png",
+        "sourceSha256": "a67060b6bc005f3d61d2c232446a13cf73f4aaabc9b7c2fc2999f56d4b2f8660",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/fire-3d-wide-rolling-20261202.json",
+        "note": "Turned Rolling scene from the retained rectangular-grid study build, captured headlessly at fixed 18:00."
+      },
+      "thumbnail": "/media/fire-3d-wide-rolling-20261202-640.webp",
+      "thumbnailSha256": "74ab8403c88dd7232d7fb8752fe3cd7131c6c1343866e9d7e67b7c541b6ec10b",
+      "thumbnailBytes": 5240
+    },
+    {
+      "id": "fire-3d-wide-rolling-film-20261202",
+      "file": "/media/fire-3d-wide-rolling-film-20261202.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e36ae4fb0a9ed4e0327390f4367ed481501fbc967a5af22a23dce952f8e2e26c",
+      "bytes": 833851,
+      "caption": "A wider Rolling burner at dusk, with layers of smoke rising over the flame.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/rolling-fire-capture-audition-2026-12/export/media/wide-256.mp4",
+        "sourceSha256": "e36ae4fb0a9ed4e0327390f4367ed481501fbc967a5af22a23dce952f8e2e26c",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/fire-3d-wide-rolling-20261202.json",
+        "note": "Turned Rolling scene from the retained rectangular-grid study build, captured headlessly at fixed 18:00."
+      }
+    },
+    {
       "id": "gltf-layers",
       "file": "/media/gltf-layers-capture-20261119.webp",
       "kind": "image",
@@ -2901,6 +2948,29 @@
       }
     },
     {
+      "id": "preview-fire-3d-wide-rolling-20261202",
+      "file": "/media/preview-fire-3d-wide-rolling-20261202.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "1f707153de4efd2ab0c782505b7d7df3eda76cd001762f01c90bace0979fc3bc",
+      "bytes": 66976,
+      "caption": "Short silent preview. A wider Rolling burner at dusk, with layers of smoke rising over the flame.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/fire-3d-wide-rolling-film-20261202.mp4",
+        "sourceSha256": "e36ae4fb0a9ed4e0327390f4367ed481501fbc967a5af22a23dce952f8e2e26c",
+        "sourceRevision": null,
+        "parentAsset": "fire-3d-wide-rolling-film-20261202",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
       "id": "preview-gltf-morph",
       "file": "/media/preview-gltf-morph-capture-20261119.mp4",
       "kind": "video",
@@ -4091,9 +4161,9 @@
       "preview": "preview-water-3d-daylight"
     },
     "fire-3d": {
-      "poster": "fire-3d-rolling",
-      "film": "fire-3d-rolling-film",
-      "preview": "preview-fire-3d-rolling"
+      "poster": "fire-3d-wide-rolling-20261202",
+      "film": "fire-3d-wide-rolling-film-20261202",
+      "preview": "preview-fire-3d-wide-rolling-20261202"
     },
     "terrain-water": {
       "poster": "terrain-water",

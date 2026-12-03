@@ -82,10 +82,10 @@ flow and 64 × 128 × 64 shadows, run:
     --grid-width 256 --grid-height 512 --grid-depth 256 --pyro-obstacle-radius 0
 ```
 
-The site capture uses the Rolling burner at 256 × 512 × 256 with half-resolution
-flow, empty-space skipping and local firelight. The sun holds at 18:00 while
-the camera moves closer to the flame. The [capture record](docs/showcase-history.md)
-includes the native command, camera edit and poster selection.
+The site capture uses a wider Rolling study with a turned feed at
+384 × 640 × 384 and half-resolution airflow. The sun holds at 18:00 while the
+camera moves closer to the flame. The [capture record](docs/showcase-history.md)
+covers the selected film and the original stock Rolling recipe.
 
 For a headless airflow study, add `--pyro-coarse-flow --pyro-airflow-width 1.5`.
 This widens the flow grid in X/Z around the center of the unit-width material
