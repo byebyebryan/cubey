@@ -495,6 +495,194 @@
       }
     },
     {
+      "id": "explosion-3d-two-burst-dusk-20261202",
+      "file": "/media/explosion-3d-two-burst-dusk-20261202.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "079b35320fb02b49385fd3bb9d154453244c4a7688ec5d9ade053246fd2b9aa1",
+      "bytes": 14272,
+      "caption": "The two-burst smoke cap at dusk, shown at simulation tick 105.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/pyro-presentation-impl-2026-12/explosion-dusk-poster-source.png",
+        "sourceSha256": "8b6c06f7608b225dd1c1134774b2ea496568c6d6dbe6dc34e89040d29b3f1459",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-3d-two-burst-dusk-20261202.json",
+        "note": "Native dense cube study capture at fixed dusk. A capture-only source gate ends injection after the second burst."
+      },
+      "thumbnail": "/media/explosion-3d-two-burst-dusk-20261202-640.webp",
+      "thumbnailSha256": "0eeeb6c350e06de44ad3b97451dae621908b82a7152e684217346f55c54f7b45",
+      "thumbnailBytes": 4044
+    },
+    {
+      "id": "explosion-3d-two-burst-dusk-film-20261202",
+      "file": "/media/explosion-3d-two-burst-dusk-film-20261202.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "608a355bfd32cd552b9990d374a3300c33259419cbfb9c9ff89e035b2dc1bba3",
+      "bytes": 312087,
+      "caption": "Two bursts expand into a rising smoke plume at dusk.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/pyro-presentation-impl-2026-12/explosion-dusk-film.mp4",
+        "sourceSha256": "608a355bfd32cd552b9990d374a3300c33259419cbfb9c9ff89e035b2dc1bba3",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-3d-two-burst-dusk-20261202.json",
+        "note": "Native dense cube study capture at fixed dusk. A capture-only source gate ends injection after the second burst."
+      }
+    },
+    {
+      "id": "explosion-cube-debug-film",
+      "file": "/media/explosion-cube-debug-film.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "356d6f2d9166fdc157e13c1ed1e48ebbad76462fdf90adb8657378573b15c4db",
+      "bytes": 995444,
+      "caption": "Active airflow and material tiles in the sparse 192 study.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "studies/explosion_3d/airflow_cube/playback/media/sparse-debug.mp4",
+        "sourceSha256": "356d6f2d9166fdc157e13c1ed1e48ebbad76462fdf90adb8657378573b15c4db",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-airflow-cube-20261202.json",
+        "note": "Retained study media at revision b9b6bdd53717c5c00b2275481fa2a4b0ac5d967b; native builds and overlays are identified by the source evidence."
+      }
+    },
+    {
+      "id": "explosion-cube-debug-poster",
+      "file": "/media/explosion-cube-debug-poster.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ddcc0c759a3e27fb75f2958d6c3ebbe689ef882189df442afa27881e3ce04013",
+      "bytes": 80428,
+      "caption": "Active airflow and material tiles in the sparse 192 study. Still at tick 60.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/pyro-presentation-impl-2026-12/explosion-cube-debug-tick-060.png",
+        "sourceSha256": "b93b0820583de02c58050da756f300420ade1fe5d883f94de5d7453c6f813bed",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-airflow-cube-20261202.json",
+        "note": "Retained study media at revision b9b6bdd53717c5c00b2275481fa2a4b0ac5d967b; native builds and overlays are identified by the source evidence."
+      },
+      "thumbnail": "/media/explosion-cube-debug-poster-640.webp",
+      "thumbnailSha256": "0a9fcca4148bcc1654741b946bbcdc2bb1ececc0d2626eedc782c711680cdd76",
+      "thumbnailBytes": 15754
+    },
+    {
+      "id": "explosion-cube-dense-film",
+      "file": "/media/explosion-cube-dense-film.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5941c7b22d1e55e52b13e940973132d476cac08aaaa7a49e6983708fdeaceb6c",
+      "bytes": 126016,
+      "caption": "Dense Cube at 256 fine cells per unit, recorded at half speed.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "studies/explosion_3d/airflow_cube/playback/media/dense-rendered.mp4",
+        "sourceSha256": "5941c7b22d1e55e52b13e940973132d476cac08aaaa7a49e6983708fdeaceb6c",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-airflow-cube-20261202.json",
+        "note": "Retained study media at revision b9b6bdd53717c5c00b2275481fa2a4b0ac5d967b; native builds and overlays are identified by the source evidence."
+      }
+    },
+    {
+      "id": "explosion-cube-dense-poster",
+      "file": "/media/explosion-cube-dense-poster.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "0c4dc445d8a87b3ece34e35e3c303b23f1b92d0b97c5d43dcc0d2ebd53d1e593",
+      "bytes": 13386,
+      "caption": "Dense Cube at 256 fine cells per unit, recorded at half speed. Still at tick 60.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/pyro-presentation-impl-2026-12/explosion-cube-dense-tick-060.png",
+        "sourceSha256": "bb569585a86df8e370252d92a4adea769932f78103fe2bb70a2a6d1344d7bfd9",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-airflow-cube-20261202.json",
+        "note": "Retained study media at revision b9b6bdd53717c5c00b2275481fa2a4b0ac5d967b; native builds and overlays are identified by the source evidence."
+      },
+      "thumbnail": "/media/explosion-cube-dense-poster-640.webp",
+      "thumbnailSha256": "b4ec648892f8c52cdf4bb63bb4ecf981f849de0f6fb858b85268c379d9aa3784",
+      "thumbnailBytes": 3954
+    },
+    {
+      "id": "explosion-cube-sparse-film",
+      "file": "/media/explosion-cube-sparse-film.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "ee44192b77793c14fa54ee688c5c36e98c2a077f6b5aaf06370d0424cb04c9b5",
+      "bytes": 146777,
+      "caption": "Sparse Cube at 192 fine cells per unit, rendered from saved material fields.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "studies/explosion_3d/airflow_cube/playback/media/sparse-rendered.mp4",
+        "sourceSha256": "ee44192b77793c14fa54ee688c5c36e98c2a077f6b5aaf06370d0424cb04c9b5",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-airflow-cube-20261202.json",
+        "note": "Retained study media at revision b9b6bdd53717c5c00b2275481fa2a4b0ac5d967b; native builds and overlays are identified by the source evidence."
+      }
+    },
+    {
+      "id": "explosion-cube-sparse-poster",
+      "file": "/media/explosion-cube-sparse-poster.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "cdc62f3010a1f2b9300f271b99c2c22eadb7bd82a16a4f89c2fe3cf9b05508ae",
+      "bytes": 13734,
+      "caption": "Sparse Cube at 192 fine cells per unit, rendered from saved material fields. Still at tick 60.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/pyro-presentation-impl-2026-12/explosion-cube-sparse-tick-060.png",
+        "sourceSha256": "65a21c1377656f8530072f9f292418390486990b6227be2c1c1d75f1937b2e06",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-airflow-cube-20261202.json",
+        "note": "Retained study media at revision b9b6bdd53717c5c00b2275481fa2a4b0ac5d967b; native builds and overlays are identified by the source evidence."
+      },
+      "thumbnail": "/media/explosion-cube-sparse-poster-640.webp",
+      "thumbnailSha256": "809790cc6a83de922d8ebef858360727a0ef62d80200d3ed6f6ca822197a05e8",
+      "thumbnailBytes": 3956
+    },
+    {
       "id": "fire-3d",
       "file": "/media/fire-3d-capture-20261119.webp",
       "kind": "image",
@@ -2902,6 +3090,29 @@
       }
     },
     {
+      "id": "preview-explosion-3d-two-burst-dusk-20261202",
+      "file": "/media/preview-explosion-3d-two-burst-dusk-20261202.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "2f6c09a7dd0a284d23862cbbfbbe6331812b1a8a973754b3d6c5293311fa2d80",
+      "bytes": 22774,
+      "caption": "Short silent preview. Two bursts expand into a rising smoke plume at dusk.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/explosion-3d-two-burst-dusk-film-20261202.mp4",
+        "sourceSha256": "608a355bfd32cd552b9990d374a3300c33259419cbfb9c9ff89e035b2dc1bba3",
+        "sourceRevision": null,
+        "parentAsset": "explosion-3d-two-burst-dusk-film-20261202",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
       "id": "preview-fire-3d",
       "file": "/media/preview-fire-3d-capture-20261119.mp4",
       "kind": "video",
@@ -4194,9 +4405,9 @@
       "preview": "preview-csg-robot"
     },
     "explosion-3d": {
-      "poster": "explosion-3d",
-      "film": "explosion-3d-film",
-      "preview": "preview-explosion-3d"
+      "poster": "explosion-3d-two-burst-dusk-20261202",
+      "film": "explosion-3d-two-burst-dusk-film-20261202",
+      "preview": "preview-explosion-3d-two-burst-dusk-20261202"
     },
     "water-2d": {
       "poster": "water-2d-striped-lightbox",

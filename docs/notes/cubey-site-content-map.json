@@ -171,11 +171,11 @@
       "title": "Explosion 3D",
       "owner": "projects/fluid/explosion_3d",
       "dimension": "3D",
-      "summary": "A hot flash expands into a smoky shell and a rising plume.",
+      "summary": "Two bursts at dusk leave a rolling plume that rises and disperses.",
       "cues": [
         "Impulse source",
         "Expanding smoke",
-        "Volumetric lighting"
+        "Active airflow tiles"
       ],
       "variants": [
         "Single impulse",
@@ -197,8 +197,8 @@
       "variants_are": "Candidate capture/editorial views; expose only selected, useful native media in the public site",
       "selected_media": {
         "manifest": "site/media/manifest.json",
-        "poster": "explosion-3d",
-        "film": "explosion-3d-film"
+        "poster": "explosion-3d-two-burst-dusk-20261202",
+        "film": "explosion-3d-two-burst-dusk-film-20261202"
       }
     },
     {

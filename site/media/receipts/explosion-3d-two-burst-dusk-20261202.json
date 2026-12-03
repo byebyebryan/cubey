@@ -1,0 +1,150 @@
+{
+  "scene": "Two-burst dense Explosion at fixed dusk",
+  "sourceStudy": "studies/explosion_3d/airflow_cube/README.md",
+  "sourceBaseRevision": "c7c1c9fc72275578c4a2fd1278f55d72cb447e7b",
+  "sourceState": "Retained airflow cube overlay with a capture-only source gate.",
+  "sourcePatch": "--- a/projects/fluid/sim/pyro_3d/pyro_3d_sources.cpp\n+++ b/projects/fluid/sim/pyro_3d/pyro_3d_sources.cpp\n@@ -188,7 +188,7 @@\n     const float interval = std::max(config.explosion_interval_seconds, 0.0001F);\n     const float duration = std::clamp(config.explosion_duration_seconds, 0.0001F, interval);\n     const float phase = std::fmod(std::max(time, 0.0F), interval);\n-    if (phase >= duration) {\n+    if (phase >= duration || time >= 2.0F * interval) {\n         return {\n             .active = false,\n             .age = 1.0F,\n",
+  "cubeBinarySha256": "d19886ca9d09fda56f6fb82a67f61c9b6c31153675c6fbc2544815af619d917c",
+  "captureBinarySha256": "a2841c4fdee2e27fce97d3190c2ac21fdd21eb9153ffab2c62c54decb92c1470",
+  "changedSourceSha256": "9edeac77e9eea83efcce48c272fbbcab3e06391160a314fb3b126ac4bf4bfa04",
+  "linkedOverlayObjectSha256": {
+    "pyro_3d_app.cpp.o": "1fae9d75b4e57ba56bd4a9243028e3288dbc38e5080e728256d25d6b62ed0d94",
+    "pyro_3d_commands.cpp.o": "e939047f0073cf5c50010b2276efe977abfa41d70f2d9479bd2142cddfd44c0b",
+    "main.cpp.o": "4a39ae0194c880cfd2f6a82bb0cd82535cb734be291f00e2bd03d3684134d5d6",
+    "pyro_3d_gpu_resources.cpp.o": "f1aa3418a77eda025415cdb487daec48f912cf56cfdcd52c04e3ff3f627f3583",
+    "pyro_3d_sources.cpp.o": "93e1dc06b27b0ba87b5453326ceaa1c3727f4e4c76d298f4762a84104a21793a"
+  },
+  "capture": {
+    "command": [
+      "--explosion-interval",
+      "0.65",
+      "--capture-camera-distance",
+      "2.35",
+      "--capture-target-height",
+      "0.82",
+      "--time-of-day-mode",
+      "solar",
+      "--time-hours",
+      "18",
+      "--time-speed-hours-per-second",
+      "0",
+      "--capture-video-orbit-degrees",
+      "0",
+      "--fps",
+      "60",
+      "--anti-aliasing",
+      "off",
+      "--pyro-tall-domain",
+      "--pyro-coarse-flow",
+      "--pyro-ray-skipping",
+      "--pyro-material-correction-skip",
+      "--pyro-domain-profile",
+      "two-burst-fit",
+      "--headless",
+      "--capture",
+      "video",
+      "--width",
+      "1920",
+      "--height",
+      "1080",
+      "--frames",
+      "210",
+      "--debug-view",
+      "smoke",
+      "--output",
+      "/home/bryan/code/cubey/outputs/site/pyro-presentation-impl-2026-12/explosion-dusk-framed-native.mp4",
+      "--require-validation"
+    ],
+    "masterSha256": "b212b3155010093244e741044b026bf01a5d7071325e43a6a77270cdb6fda97c",
+    "frames": 210,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "device": "NVIDIA GeForce RTX 5070 Ti",
+    "validation": "Vulkan synchronization validation enabled",
+    "worldBoundsAir": [
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "fineCellsPerUnit": 256,
+    "materialGrid": [
+      384,
+      448,
+      448
+    ],
+    "airflowGrid": [
+      256,
+      256,
+      256
+    ],
+    "burstIntervalSeconds": 0.65,
+    "burstCount": 2,
+    "fixedSolarTime": "18:00",
+    "prefixCheck": {
+      "testFrames": 78,
+      "matchingDecodedFrames": 73,
+      "firstDifferentFrame": 74,
+      "scope": "Compressed rendered frames near the third-burst boundary. The capture gate only changes the source once two intervals have elapsed."
+    }
+  },
+  "delivery": {
+    "fps": 30,
+    "frames": 210,
+    "posterTick": 105,
+    "posterSourceSha256": "8b6c06f7608b225dd1c1134774b2ea496568c6d6dbe6dc34e89040d29b3f1459",
+    "encodeCommand": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "explosion-dusk-framed-native.mp4",
+      "-vf",
+      "setpts=N/(30*TB),scale=1280:720:flags=lanczos",
+      "-an",
+      "-r",
+      "30",
+      "-frames:v",
+      "210",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-crf",
+      "19",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "explosion-dusk-film.mp4"
+    ],
+    "selection": {
+      "poster": "explosion-3d-two-burst-dusk-20261202",
+      "film": "explosion-3d-two-burst-dusk-film-20261202",
+      "preview": "preview-explosion-3d-two-burst-dusk-20261202"
+    },
+    "assets": {
+      "explosion-3d-two-burst-dusk-20261202": {
+        "filename": "/media/explosion-3d-two-burst-dusk-20261202.webp",
+        "sha256": "079b35320fb02b49385fd3bb9d154453244c4a7688ec5d9ade053246fd2b9aa1",
+        "thumbnailSha256": "0eeeb6c350e06de44ad3b97451dae621908b82a7152e684217346f55c54f7b45"
+      },
+      "explosion-3d-two-burst-dusk-film-20261202": {
+        "filename": "/media/explosion-3d-two-burst-dusk-film-20261202.mp4",
+        "sha256": "608a355bfd32cd552b9990d374a3300c33259419cbfb9c9ff89e035b2dc1bba3"
+      },
+      "preview-explosion-3d-two-burst-dusk-20261202": {
+        "filename": "/media/preview-explosion-3d-two-burst-dusk-20261202.mp4",
+        "sha256": "2f6c09a7dd0a284d23862cbbfbbe6331812b1a8a973754b3d6c5293311fa2d80"
+      }
+    }
+  }
+}

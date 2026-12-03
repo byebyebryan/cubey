@@ -1,0 +1,70 @@
+---
+import {asset} from '../data/catalog';
+import {url} from '../lib/urls';
+interface Props {path:string}
+const {path}=Astro.props;
+const sparseFilm=asset('explosion-cube-sparse-film');
+const sparsePoster=asset('explosion-cube-sparse-poster');
+const debugFilm=asset('explosion-cube-debug-film');
+const debugPoster=asset('explosion-cube-debug-poster');
+const denseFilm=asset('explosion-cube-dense-film');
+const densePoster=asset('explosion-cube-dense-poster');
+---
+<section id="explosion-airflow" class="section cube-study" aria-labelledby="explosion-cube-study-title">
+  <div class="section-head">
+    <h2 id="explosion-cube-study-title">Where the air moves</h2>
+  </div>
+  <p class="cube-study-intro">The wake reaches beyond the smoke. These views show the same moment in the sparse run, with active tiles inside a fixed 2 × 2 × 2 world-unit cube.</p>
+  <ul class="cube-legend" aria-label="Debug view legend">
+    <li><span class="legend-swatch legend-airflow" aria-hidden="true"></span><span><strong>Blue</strong> · airflow tiles</span></li>
+    <li><span class="legend-swatch legend-material" aria-hidden="true"></span><span><strong>Amber</strong> · material tiles</span></li>
+    <li><span class="legend-swatch legend-cube" aria-hidden="true"></span><span><strong>Wireframe</strong> · fixed cube</span></li>
+  </ul>
+  <div class="cube-study-grid">
+    <figure>
+      <div class="movie"><video controls playsinline preload="none" poster={url(sparsePoster.file,path)} width={sparseFilm.width} height={sparseFilm.height} aria-label="Sparse explosion study, rendered smoke">
+        <source src={url(sparseFilm.file,path)} type="video/mp4" />
+        <p>Your browser cannot play this film. <a href={url(sparseFilm.file,path)}>Download the MP4</a>.</p>
+      </video></div>
+      <figcaption><strong>Sparse render</strong> · 192 fine cells per unit</figcaption>
+    </figure>
+    <figure>
+      <div class="movie"><video controls playsinline preload="none" poster={url(debugPoster.file,path)} width={debugFilm.width} height={debugFilm.height} aria-label="Sparse explosion study, active airflow and material tiles">
+        <source src={url(debugFilm.file,path)} type="video/mp4" />
+        <p>Your browser cannot play this film. <a href={url(debugFilm.file,path)}>Download the MP4</a>.</p>
+      </video></div>
+      <figcaption><strong>Active tiles</strong> · same sparse run, wider view</figcaption>
+    </figure>
+  </div>
+  <p class="note">Both study renders use the same camera and daylight. All three study clips show the two bursts at half speed.</p>
+  <details class="dense-recording">
+    <summary>Compare the matched dense render</summary>
+    <figure>
+      <div class="movie"><video controls playsinline preload="none" poster={url(densePoster.file,path)} width={denseFilm.width} height={denseFilm.height} aria-label="Dense explosion study, rendered smoke">
+        <source src={url(denseFilm.file,path)} type="video/mp4" />
+        <p>Your browser cannot play this film. <a href={url(denseFilm.file,path)}>Download the MP4</a>.</p>
+      </video></div>
+      <figcaption><strong>Dense render</strong> · 256 fine cells per unit</figcaption>
+    </figure>
+  </details>
+  <a class="source-link" href="https://github.com/byebyebryan/cubey/tree/b9b6bdd53717c5c00b2275481fa2a4b0ac5d967b/studies/explosion_3d/airflow_cube">Study method and evidence ↗</a>
+</section>
+
+<style>
+  .cube-study-intro{max-width:80ch;color:var(--muted)}
+  .cube-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
+  .cube-study-grid figure{min-width:0}
+  .cube-study-grid .movie video,.dense-recording .movie video{max-height:none;aspect-ratio:16/9}
+  .cube-study-grid figcaption,.dense-recording figcaption{padding-top:12px;color:var(--muted);font-size:13px}
+  .cube-study-grid figcaption strong,.dense-recording figcaption strong{color:#eff1e8;font-weight:550}
+  .cube-legend{display:flex;flex-wrap:wrap;gap:12px 22px;list-style:none;margin:18px 0 0;padding:0;color:var(--muted);font-size:13px}
+  .cube-legend li{display:flex;align-items:center;gap:9px}
+  .cube-legend strong{color:#eff1e8;font-weight:550}
+  .legend-swatch{display:inline-block;flex:none;width:13px;height:13px;border-radius:2px}
+  .legend-airflow{background:#347fd5;border:1px solid #9ccaff}
+  .legend-material{background:#d9902e;border:1px solid #ffd18b}
+  .legend-cube{background:transparent;border:1px solid #eff1e8}
+  .dense-recording{margin-top:24px}
+  .dense-recording figure{max-width:820px;margin-top:20px}
+  @media(max-width:720px){.cube-study-grid{grid-template-columns:1fr}}
+</style>

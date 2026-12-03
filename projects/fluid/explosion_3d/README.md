@@ -10,6 +10,13 @@ ball obstacle can be enabled when the impulse should break around a solid shape.
 The [Explosion 3D showcase](https://dev.byebyebryan.com/cubey/demos/simulation/explosion-3d/)
 owns the visual overview; this guide covers native controls and capture recipes.
 
+The showcase leads with two bursts at fixed 18:00 dusk. Its capture build
+ends injection after the second burst and keeps stepping the smoke as it
+rises. The separate [airflow cube study](../../../studies/explosion_3d/airflow_cube/README.md)
+contains the matched dense, sparse, and active-tile views. See the
+[dusk capture receipt](../../../site/media/receipts/explosion-3d-two-burst-dusk-20261202.json)
+for the capture-only change and media identities.
+
 By default, the raymarch and shadow passes consume the shared procedural
 atmosphere for dynamic light direction, color, sky tint, and exposure; pass
 `--pbr-environment-source static` for the legacy fixed-light fallback.
