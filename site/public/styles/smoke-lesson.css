@@ -77,3 +77,43 @@
 @media (max-width: 650px) {
   .plume-film [data-responsive-plume] { aspect-ratio: var(--mobile-ratio); }
 }
+
+.time-step { border-block: 1px solid var(--line); padding-block: clamp(1.5rem, 3vw, 2.2rem); }
+.time-step h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0; }
+.time-step p { margin: .5rem 0 0; max-width: 65ch; color: var(--muted); }
+.time-step__sequence { display: flex; gap: .8rem; margin: .7rem 0; padding: 0; list-style: none; }
+.time-step__sequence li { display: flex; gap: .8rem; align-items: center; font-weight: 600; line-height: 1.3; }
+.time-step__sequence span { color: var(--accent); }
+.time-step__solve {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.3rem); align-items: center;
+  margin: 1rem 0 0; padding: 1rem clamp(.65rem, 2vw, 1.25rem);
+  border: 1px solid #405547; border-radius: .35rem; background: #19241e;
+}
+.time-step__plots { --plot-gap: clamp(.5rem, 1.7vw, 1rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem var(--plot-gap); }
+.time-step__stage { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.time-step__stage:first-child { grid-column: span 2; }
+.time-step__stage + .time-step__stage { position: relative; }
+.time-step__stage + .time-step__stage::before { content: ''; position: absolute; inset-block: 0; left: calc(var(--plot-gap) / -2); border-left: 1px solid #506456; }
+.time-step__stage h3 { margin: 0; font-size: .99rem; line-height: 1.25; align-self: end; }
+.time-step__frames { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--plot-gap); }
+.time-step__frames figure { margin: 0; }
+.time-step__grid {
+  position: relative; isolation: isolate; display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  width: 100%; aspect-ratio: 1;
+}
+.time-step__grid .pressure-station__cell { padding: .15em; font-size: .7rem; }
+.time-step__grid .pressure-station__arrow::after { width: .3rem; height: .3rem; }
+.time-step__frames figcaption { margin-top: .3rem; color: #d6dfd2; font-size: .8rem; }
+.time-step__reading p { margin: 0; font-size: .92rem; line-height: 1.45; }
+.time-step__reading p + p { margin-top: .6rem; }
+.time-step .time-step__next { color: #dce6d7; margin-top: .75rem; }
+@media (max-width: 650px) {
+  .time-step__solve { grid-template-columns: 1fr; gap: .9rem; }
+  .time-step__plots { max-width: 25rem; }
+}
+@media (max-width: 420px) {
+  .time-step__sequence, .time-step__sequence li { gap: .4rem; font-size: .86rem; }
+  .time-step__stage h3 { font-size: .88rem; }
+}

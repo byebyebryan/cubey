@@ -3,6 +3,7 @@ import { sourceURL, type Entry } from '../data/catalog';
 import { url } from '../lib/urls';
 import { advectionTimelines, cellStyle, columns } from '../../public/scripts/advection-grid.js';
 import AdvectionStep from './AdvectionStep.astro';
+import FluidTimeStep from './FluidTimeStep.astro';
 import PressureStep from './PressureStep.astro';
 import PressureJacobi from './PressureJacobi.astro';
 import PressureMath from './PressureMath.astro';
@@ -24,8 +25,8 @@ const exampleCells = advectionTimelines.tracer[0].field.slice(3 * columns + 2, 3
 <article class="smoke-lesson pressure-study" data-pressure-study aria-labelledby="pressure-title">
   <header class="lesson-opening">
     <div>
-      <h1 id="pressure-title">How does smoke move on a grid?</h1>
-      <p>A grid-based smoke simulation stores dye and velocity at regularly spaced points. Dye makes the motion visible. Velocity tells us which way the fluid at each point moves and how fast.</p>
+      <h1 id="pressure-title">How does fluid move on a grid?</h1>
+      <p>A grid stores samples of the fluid’s velocity. At each point, an arrow shows which way the fluid moves and how fast. In this smoke simulation, dye makes that motion visible.</p>
       <a href="#showcase">Watch the Bowed Plumes scene ↓</a>
     </div>
     <div class="lesson-key">
@@ -51,10 +52,11 @@ const exampleCells = advectionTimelines.tracer[0].field.slice(3 * columns + 2, 3
     </nav>
     <div class="lesson-story">
       <AdvectionStep path={path} />
+      <FluidTimeStep />
       <section class="lesson-chapter" id="pressure" aria-labelledby="pressure-step-title">
         <header id="pressure-projection">
           <h2 id="pressure-step-title">How can the grid balance flow?</h2>
-          <p class="chapter-lead">Freeze the flow after advection and an upward push. Here the arrows show what crosses each edge. In an incompressible fluid, as much must leave each cell as enters it. Does the outlined cell C balance?</p>
+          <p class="chapter-lead">Follow cell C through the pressure solve. Each arrow shows flow across a cell edge. In an incompressible fluid, as much must leave a cell as enters it.</p>
         </header>
         <PressureStep path={path} />
         <PressureJacobi path={path} />

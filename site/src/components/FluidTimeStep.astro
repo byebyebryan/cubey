@@ -1,0 +1,76 @@
+---
+import {
+  CENTER_INDEX, ORIGINAL_SHARED_FLOW, PRESSURE_PASSES, cellBalance, faceFluxes, patchCells, pressureHistory,
+} from '../../public/scripts/pressure-patch.js';
+
+// Crop the pressure walkthrough to the nine interior cells and the four faces of C.
+const interior = patchCells.filter(cell => !cell.boundary);
+const finalPressure = pressureHistory[PRESSURE_PASSES];
+const incomingEdges = cellBalance(faceFluxes(pressureHistory[0])).edges;
+const correctedEdges = cellBalance(faceFluxes(finalPressure)).edges;
+const stages = [
+  {
+    title: 'Estimate pressure',
+    frames: [
+      { label: 'Pass 1', pressure: pressureHistory[1], edges: incomingEdges },
+      { label: 'Pass 2', pressure: pressureHistory[2], edges: incomingEdges },
+    ],
+  },
+  {
+    title: 'Correct velocity',
+    frames: [{ label: `After ${PRESSURE_PASSES} passes`, pressure: finalPressure, edges: correctedEdges }],
+  },
+];
+---
+
+<section class="time-step" id="time-step" aria-labelledby="time-step-title">
+  <h2 id="time-step-title">One fluid time step</h2>
+  <ol class="time-step__sequence" aria-label="Start of the time step" role="list">
+    <li>Advect velocity <span aria-hidden="true">→</span></li>
+    <li>Add the source’s push <span aria-hidden="true">→</span></li>
+    <li>Compare inflow and outflow</li>
+  </ol>
+  <p>More fluid now enters cell C than leaves it. What pressure would bring the flow into balance?</p>
+  <figure class="time-step__solve">
+    <div class="time-step__plots">
+      {stages.map(stage => (
+        <div class="time-step__stage">
+          <h3>{stage.title}</h3>
+          <div class="time-step__frames">
+            {stage.frames.map(frame => (
+              <figure>
+                <div class="time-step__grid" aria-hidden="true">
+                  {interior.map(cell => {
+                    const pressure = frame.pressure[cell.index];
+                    const tint = `${Math.min(1, Math.abs(pressure) / .34) * 75}%`;
+                    return (
+                      <span class:list={['pressure-station__cell', { 'is-center': cell.index === CENTER_INDEX }]}
+                        style={{ '--ink': pressure < 0 ? '#8b77b0' : '#9f7146', '--tint': tint }}>
+                        {cell.index === CENTER_INDEX ? 'C' : pressure > .002 ? '+' : pressure < -.002 ? '−' : ''}
+                      </span>
+                    );
+                  })}
+                  {frame.edges.filter(edge => edge.outward !== 0).map(({ face, outward }) => (
+                    <span class:list={['pressure-station__arrow', { 'is-shared': face.shared, 'is-exit': outward > 0 }]}
+                      style={{
+                        '--x': `${(face.x - 1) / 3 * 100}%`,
+                        '--y': `${(face.y - 1) / 3 * 100}%`,
+                        '--length': `${6 + Math.abs(face.after / ORIGINAL_SHARED_FLOW) * 31}%`,
+                        '--angle': `${face.axis === 'u' ? (face.after < 0 ? 180 : 0) : (face.after < 0 ? -90 : 90)}deg`,
+                      }}></span>
+                  ))}
+                </div>
+                <figcaption>{frame.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <figcaption class="time-step__reading">
+      <p>All {PRESSURE_PASSES} Jacobi passes refine pressure within this one time step. The amber (+) and violet (−) spread to neighboring cells while the flow arrow into C stays fixed.</p>
+      <p>Apply the final pressure differences once. Fluid still enters C from below and now leaves through three edges.</p>
+    </figcaption>
+  </figure>
+  <p class="time-step__next">The corrected velocities carry fluid and dye on the next time step.</p>
+</section>

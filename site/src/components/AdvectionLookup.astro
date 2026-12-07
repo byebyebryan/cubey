@@ -20,15 +20,15 @@ const traceStyle = {
   '--trace-direction': `${Math.atan2(dy, dx)}rad`,
 };
 const phases = [
-  { id: 'trace', label: 'Trace', note: 'Start at the center of the dashed cell on the previous grid. Trace one time step against its velocity arrow to reach the gold cross.' },
-  { id: 'sample', label: 'Sample', note: 'The cross falls between four old cell centers. Blend their dye and velocity, giving nearer centers more weight.' },
-  { id: 'write', label: 'Write', note: 'Write the blend into the outlined cell on the new grid. Each destination samples the same previous grid.' },
+  { id: 'trace', label: 'Trace', note: 'Start at the matched center on the new grid. The old-grid velocity there sets the one-step path back to the gold cross.' },
+  { id: 'sample', label: 'Sample', note: 'At the gold cross, blend dye and velocity from four old-grid centers. Closer centers contribute more.' },
+  { id: 'write', label: 'Write', note: 'Write this blend once at the matched center on the new grid. Repeat for every destination, always sampling the same previous grid.' },
 ];
 ---
 
 <section class="advection-lookup" id="advection-lookup-title" data-advection-lookup data-lookup-phase="write" aria-labelledby="advection-lookup-heading">
   <h3 id="advection-lookup-heading">Why the solver traces backward</h3>
-  <p class="pressure-grid-intro">The grid stores dye and velocity at cell centers. A forward trace can land between centers, where there’s no place to write a value directly. The solver starts at a center on the new grid and traces back. It reads between old centers by blending nearby values, then writes the result at the new center.</p>
+  <p class="pressure-grid-intro">The grid stores dye and velocity at cell centers. A forward trace can land between them, where there’s no single place to write. Start at a new cell’s center instead. Use the old-grid velocity there to trace one time step upstream. Blend the four old-grid samples around the gold cross, then write the result once at that chosen center.</p>
 
   <div class="advection-lookup__controls" role="group" aria-label="Show part of the grid update" data-lookup-controls hidden>
     {phases.map(({ id, label }) => (
@@ -48,12 +48,14 @@ const phases = [
             <span class="pressure-grid-arrow advection-timeline__field-arrow"></span>
           </span>
         ))}
+        <span class="advection-lookup__center-match" style={gridPointStyle(target)}></span>
         <span class="advection-lookup__trace" style={traceStyle}></span>
         <span class="advection-lookup__departure" style={gridPointStyle(departure)}></span>
         {donors.map(index => <span class="advection-lookup__donor" data-lookup-donor={index} style={cellCenterStyle(index)}></span>)}
       </div>
       <figcaption class="advection-lookup__sample">
-        <span>Gold cross marks the departure point.</span>
+        <span class="advection-lookup__center-label"><i class="advection-lookup__center-key" aria-hidden="true"></i>Same center · old-grid velocity</span>
+        <span class="advection-lookup__cue-key"><span>Gold cross · upstream point</span><span data-lookup-donor-label>Gold rings · four old-grid samples</span></span>
         <span class="advection-lookup__blend" data-lookup-blend>
           <span class="advection-lookup__swatch advection-timeline__cell" style={cellStyle(next.field[targetIndex])} aria-hidden="true">
             <span class="pressure-grid-arrow advection-timeline__field-arrow"></span>
@@ -71,12 +73,14 @@ const phases = [
             <span class="pressure-grid-arrow advection-timeline__field-arrow"></span>
           </span>
         ))}
+        <span class="advection-lookup__center-match" style={gridPointStyle(target)}></span>
       </div>
       <figcaption>
+        <span class="advection-lookup__center-label"><i class="advection-lookup__center-key" aria-hidden="true"></i>Same center · new-grid destination</span>
         <span data-lookup-pending>Waiting to be filled.</span>
         <span data-lookup-written>All cells receive new values in this update.</span>
       </figcaption>
     </figure>
   </div>
-  <p class="pressure-grid-note">In Cubey’s Smoke 2D solver, this lookup gives the first estimate. A second pass corrects it.</p>
+  <p class="pressure-grid-note">In Smoke 2D, a second advection pass reduces interpolation error before pressure projection.</p>
 </section>

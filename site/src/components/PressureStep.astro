@@ -105,7 +105,7 @@ const stageArrows = (stage: typeof stages[number]) => [
 
 <link rel="stylesheet" href={url('/styles/pressure-balance.css', path)} />
 <fieldset class="pressure-station" data-pressure-station aria-describedby="pressure-station-intro">
-  <legend>One time step on a 5 × 5 grid</legend>
+  <legend>Pressure projection on a 5 × 5 grid</legend>
   <p class="pressure-station__intro" id="pressure-station-intro">Pressure differences change the flow across shared edges. Which pressures would bring every cell into balance?</p>
 
   {stages.map((stage, index) => (

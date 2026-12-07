@@ -66,6 +66,7 @@ export function faceFluxes(pressure) {
   });
 }
 
+/** @param {ReturnType<typeof faceFluxes>} fluxes */
 export function cellBalance(fluxes, cellIndex = CENTER_INDEX) {
   const edges = fluxes.flatMap((face) => {
     if (face.from !== cellIndex && face.to !== cellIndex) return [];

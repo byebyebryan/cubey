@@ -16,6 +16,7 @@ Bowed Plumes showcase follow the lesson.
 | The flow carries velocity, too | The pattern of arrows shifts from the same starting field. The outlined cell stays in place and its arrow turns from down-right to up-right. | Fluid also carries its velocity, so the arrow at a fixed location can change as different fluid arrives. |
 | Why the solver traces backward | Step through **Trace**, **Sample**, and **Write** with the previous and new grids visible. Ring the four samples on the old grid, then reveal all values on the new grid. | The solver reads between old centers by blending nearby values. Starting at a new center gives it a fixed place to write the result. |
 | Watch the flow carry dye | Play the native plume beside the same run with densely sampled arrows. | The surrounding clear fluid moves too. |
+| One fluid time step | Compare the same cell across two pressure estimates and the final velocity correction. | Advection and the source give an intermediate velocity. Pressure iterations hold that flow fixed. The corrected field carries the fluid into the next step. |
 | Balance the flow | Hold one tick and one outlined cell through **Measure**, **Pass 1**, **Pass 2**, **Apply**, and **Check**. | Jacobi revises the pressure until the shared-edge velocities can be corrected together. |
 | Check the correction in the plume | A locator follows the dye head in a stationary overview. Magnified before and after views follow the same cells at each instant. | Remeasuring divergence shows where the corrected velocity better balances the flow. |
 

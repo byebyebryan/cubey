@@ -57,7 +57,7 @@ const studyIds = ['water-2d', 'smoke-2d'];
 const smokeLesson = pages.get('demos/simulation/smoke-2d/index.html') ?? '';
 const lessonOrder = [
   'id="advection-step-title"', 'data-advection-timeline="tracer"', 'data-advection-timeline="transport"',
-  'data-advection-lookup', 'id="plume-flow-title"', 'id="pressure-step-title"', 'data-pressure-station',
+  'data-advection-lookup', 'id="plume-flow-title"', 'id="time-step-title"', 'id="pressure-step-title"', 'data-pressure-station',
   'id="pressure-jacobi-title"', 'id="plume-application-title"', 'id="navier-stokes"', 'id="showcase"',
 ].map(marker => smokeLesson.indexOf(marker));
 if (lessonOrder.some((position, i) => position < 0 || (i > 0 && position <= lessonOrder[i - 1]))) {
