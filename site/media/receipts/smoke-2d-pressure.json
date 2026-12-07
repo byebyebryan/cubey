@@ -1,0 +1,336 @@
+{
+  "capture": {
+    "source_commit": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+    "native_source_sha256": {
+      "projects/fluid/sim/smoke_2d/smoke_2d_commands.cpp": "2b258a24ea46500c2c7c349c16755ad1f8407b5195dec38e35d3999b8ce9db84",
+      "projects/fluid/sim/smoke_2d/smoke_2d_app.cpp": "1992e3a0ce9924819d92f92e73691126fd752a1cee9c1fc6ae1dc05383d5a46e"
+    },
+    "overlay_source_sha256": {
+      "projects/fluid/sim/smoke_2d/smoke_2d_commands.cpp": "656e042e152f70c79ae68bb0b92e970bf112ef44124393e648ee46977435ac97",
+      "projects/fluid/sim/smoke_2d/smoke_2d_app.cpp": "48aac3db9d50ff33216c049b567e5e4c0f032b72e46cabda1de359e47953ea49"
+    },
+    "binary_sha256": "9714a98a2a497778d0a23072af03500a7bc20e7d4d4d0473696eaa4823fd946e",
+    "tick": 110,
+    "ordinary_output_pixel_identity": "exact RGBA bytes match without/with snapshot copy",
+    "runtime_log": "outputs/site/smoke-2d-pressure-prototype/native-dye.log",
+    "baseline_log": "outputs/site/smoke-2d-pressure-prototype/ordinary-baseline.log",
+    "instrumented_runtime": "headless_png: NVIDIA GeForce RTX 5070 Ti wrote /home/bryan/code/cubey/outputs/site/smoke-2d-pressure-prototype/native-dye.png at 1024x1024",
+    "baseline_runtime": "headless_png: NVIDIA GeForce RTX 5070 Ti wrote /home/bryan/code/cubey/outputs/site/smoke-2d-pressure-prototype/ordinary-baseline.png at 1024x1024",
+    "raw_directory": "outputs/site/smoke-2d-pressure-prototype/raw",
+    "native_dye_png": "outputs/site/smoke-2d-pressure-prototype/native-dye.png",
+    "validation_sync_env": "VK_LAYER_VALIDATE_SYNC=1 for baseline and instrumented runs"
+  },
+  "settings": {
+    "tick": 110,
+    "simulation_elapsed_seconds": 1.83333,
+    "solver_delta_seconds": 0.0166667,
+    "grid_width": 1024,
+    "grid_height": 1024,
+    "pressure_solver": "Jacobi",
+    "pressure_iterations": 40,
+    "scene": "Bowed Plumes"
+  },
+  "fieldComparison": {
+    "maxPreDivergenceError": 1.633514919600097e-38,
+    "maxProjectionError": 1.1624579310788273e-38,
+    "dyeRasterCorrelation": 0.887235807657034,
+    "cropPixels": [
+      275,
+      275,
+      749,
+      749
+    ],
+    "patchPixels": [
+      496,
+      465,
+      32,
+      32
+    ],
+    "patchSignedMeanBefore": -0.14463788270950317,
+    "patchSignedMeanAfter": -0.1237112507224083
+  },
+  "presentation": {
+    "tick": 110,
+    "gridSize": 1024,
+    "vectors": [
+      {
+        "x": 0.08966,
+        "y": 0.08966,
+        "u": 1.7e-05,
+        "v": -1.1e-05
+      },
+      {
+        "x": 0.25211,
+        "y": 0.08966,
+        "u": 0.003159,
+        "v": -0.003299
+      },
+      {
+        "x": 0.41667,
+        "y": 0.08966,
+        "u": 0.064746,
+        "v": -0.018233
+      },
+      {
+        "x": 0.58122,
+        "y": 0.08966,
+        "u": 0.078282,
+        "v": -0.037708
+      },
+      {
+        "x": 0.74578,
+        "y": 0.08966,
+        "u": -1.238548,
+        "v": 0.901855
+      },
+      {
+        "x": 0.91034,
+        "y": 0.08966,
+        "u": -0.878054,
+        "v": 0.622395
+      },
+      {
+        "x": 0.08966,
+        "y": 0.25211,
+        "u": 0.000792,
+        "v": -0.000827
+      },
+      {
+        "x": 0.25211,
+        "y": 0.25211,
+        "u": 0.127619,
+        "v": -0.133103
+      },
+      {
+        "x": 0.41667,
+        "y": 0.25211,
+        "u": 1.146587,
+        "v": -1.008701
+      },
+      {
+        "x": 0.58122,
+        "y": 0.25211,
+        "u": -1.291212,
+        "v": 1.706204
+      },
+      {
+        "x": 0.74578,
+        "y": 0.25211,
+        "u": -2.892472,
+        "v": 1.141089
+      },
+      {
+        "x": 0.91034,
+        "y": 0.25211,
+        "u": -1.097065,
+        "v": 0.327994
+      },
+      {
+        "x": 0.08966,
+        "y": 0.41667,
+        "u": -0.000341,
+        "v": -0.010932
+      },
+      {
+        "x": 0.25211,
+        "y": 0.41667,
+        "u": 0.069664,
+        "v": -0.823451
+      },
+      {
+        "x": 0.41667,
+        "y": 0.41667,
+        "u": 1.155578,
+        "v": -2.976035
+      },
+      {
+        "x": 0.58122,
+        "y": 0.41667,
+        "u": -1.72473,
+        "v": 1.867697
+      },
+      {
+        "x": 0.74578,
+        "y": 0.41667,
+        "u": -0.73367,
+        "v": 1.552571
+      },
+      {
+        "x": 0.91034,
+        "y": 0.41667,
+        "u": 0.042912,
+        "v": 0.203976
+      },
+      {
+        "x": 0.08966,
+        "y": 0.58122,
+        "u": -0.045174,
+        "v": -0.11341
+      },
+      {
+        "x": 0.25211,
+        "y": 0.58122,
+        "u": 1.039271,
+        "v": -1.09191
+      },
+      {
+        "x": 0.41667,
+        "y": 0.58122,
+        "u": 0.891616,
+        "v": -2.431714
+      },
+      {
+        "x": 0.58122,
+        "y": 0.58122,
+        "u": -0.232434,
+        "v": -1.081053
+      },
+      {
+        "x": 0.74578,
+        "y": 0.58122,
+        "u": -0.228745,
+        "v": 1.582912
+      },
+      {
+        "x": 0.91034,
+        "y": 0.58122,
+        "u": -0.01933,
+        "v": 0.164854
+      },
+      {
+        "x": 0.08966,
+        "y": 0.74578,
+        "u": 0.690064,
+        "v": -0.292512
+      },
+      {
+        "x": 0.25211,
+        "y": 0.74578,
+        "u": 1.315296,
+        "v": -1.266099
+      },
+      {
+        "x": 0.41667,
+        "y": 0.74578,
+        "u": 0.659537,
+        "v": -1.254424
+      },
+      {
+        "x": 0.58122,
+        "y": 0.74578,
+        "u": 0.14216,
+        "v": -0.962202
+      },
+      {
+        "x": 0.74578,
+        "y": 0.74578,
+        "u": -0.521743,
+        "v": 0.468829
+      },
+      {
+        "x": 0.91034,
+        "y": 0.74578,
+        "u": -0.022357,
+        "v": 0.021851
+      },
+      {
+        "x": 0.08966,
+        "y": 0.91034,
+        "u": 0.50585,
+        "v": -0.299137
+      },
+      {
+        "x": 0.25211,
+        "y": 0.91034,
+        "u": 0.532779,
+        "v": -0.686805
+      },
+      {
+        "x": 0.41667,
+        "y": 0.91034,
+        "u": 0.562545,
+        "v": -0.331142
+      },
+      {
+        "x": 0.58122,
+        "y": 0.91034,
+        "u": -0.089986,
+        "v": 0.026404
+      },
+      {
+        "x": 0.74578,
+        "y": 0.91034,
+        "u": -0.019196,
+        "v": 0.008959
+      },
+      {
+        "x": 0.91034,
+        "y": 0.91034,
+        "u": -0.000386,
+        "v": 0.000395
+      }
+    ],
+    "patch": {
+      "x": 0.46624472573839665,
+      "y": 0.4008438818565401,
+      "width": 0.06751054852320675,
+      "height": 0.06751054852320675
+    },
+    "divergence": {
+      "limit": 0.3,
+      "colors": [
+        "#f3a674",
+        "#101c24",
+        "#67c8ed"
+      ],
+      "meanBefore": 0.039906058460474014,
+      "meanAfter": 0.027727553620934486
+    },
+    "pressure": {
+      "limit": 0.6,
+      "colors": [
+        "#a88ef4",
+        "#191c28",
+        "#a6e1ba"
+      ]
+    }
+  },
+  "assets": {
+    "dye": {
+      "file": "smoke-2d-pressure-dye.webp",
+      "width": 474,
+      "height": 474,
+      "bytes": 15802,
+      "sha256": "e0d6cfd72b6fec604e7ff42f66ba26759f92232915a5c623b34683e1bb7a8a20",
+      "source": "native-dye.png",
+      "sourceSha256": "7a77ea860b77f9aeb24b5a9bab687a8da5ed97d35653abb105178b06d3423e61"
+    },
+    "before": {
+      "file": "smoke-2d-pressure-before.webp",
+      "width": 474,
+      "height": 474,
+      "bytes": 57684,
+      "sha256": "18c94b11b3b4dc797f223e340401e11c2e0d8fac6ddbc065ec1e8f5259a8a8ac",
+      "source": "divergence_pre_projection.bin",
+      "sourceSha256": "fe73a23dce7b836b7f67f566fd2819e4e59618293dce1e7d01b3bc3a2b4dce15"
+    },
+    "after": {
+      "file": "smoke-2d-pressure-after.webp",
+      "width": 474,
+      "height": 474,
+      "bytes": 47112,
+      "sha256": "2c5e5b5f10b020e78976495096fe8f5c08d115ae31951648d20cd644e303ffa4",
+      "source": "field_post_projection.bin",
+      "sourceSha256": "469e6dfce82adfd3e6954333acd69b0e98845edae82204058cbbcdf0d61336cf"
+    },
+    "field": {
+      "file": "smoke-2d-pressure-field.webp",
+      "width": 474,
+      "height": 474,
+      "bytes": 26490,
+      "sha256": "46c9750bdc8e8ad8351a337449996462ecef6c66e56f1e4974684d5eb3a67f29",
+      "source": "pressure_solved.bin",
+      "sourceSha256": "9a9dc16a5437a92ce8d77d6421b8375bd1bc30d6b1a42405e66bb22c15613eeb"
+    }
+  }
+}

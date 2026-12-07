@@ -1,0 +1,148 @@
+---
+import {
+  advectionTimelines,
+  cellStyle,
+  columns,
+  directionLabel,
+  gridPointStyle,
+  rows,
+  target,
+} from '../../public/scripts/advection-grid.js';
+
+interface Props {
+  mode: 'tracer' | 'transport';
+  title: string;
+  description: string;
+}
+
+const { mode, title, description } = Astro.props;
+const tracerFrames = advectionTimelines.tracer;
+const transportFrames = advectionTimelines.transport;
+const frames = mode === 'tracer' ? tracerFrames : transportFrames;
+const fallbackIndex = frames.length - 1;
+const tracerFallback = tracerFrames[fallbackIndex];
+const transportFallback = transportFrames[fallbackIndex];
+const fallbackField = mode === 'tracer' ? tracerFallback.field : transportFallback.field;
+const targetIndex = target.y * columns + target.x;
+const initialTarget = transportFrames[0].field[targetIndex];
+const currentTarget = transportFallback.field[targetIndex];
+const gridStyle = { '--columns': columns, '--rows': rows };
+const timelineId = `advection-timeline-${mode}`;
+const diagramDirection = (cell: typeof initialTarget) => {
+  const direction = directionLabel(cell);
+  if (direction === 'right') return 'near horizontal';
+  return direction.replace(' and ', '-');
+};
+const frameLabel = (frame: { time: number }, index: number) => {
+  if (mode === 'tracer') {
+    return index === 0
+      ? `Time ${frame.time} · probe starts`
+      : `Time ${frame.time} · probe step ${index} of ${frames.length - 1}`;
+  }
+  return index === 0
+    ? `Time ${frame.time} · initial field`
+    : `Time ${frame.time} · grid step ${index} of ${frames.length - 1}`;
+};
+
+const tracerNote = (frame: typeof tracerFallback) =>
+  `The probe’s local arrow points ${directionLabel(frame.sample)} at time ${frame.time}.`;
+
+const transportNote = (frame: typeof transportFallback) =>
+  `At the outlined cell, the arrow points ${directionLabel(frame.field[targetIndex])} at time ${frame.time}.`;
+
+const legStyle = (start: { x: number; y: number }, end: { x: number; y: number }) => {
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  return {
+    ...gridPointStyle(start),
+    '--timeline-leg-length': `${100 * Math.hypot(dx, dy) / columns}%`,
+    '--timeline-leg-angle': `${Math.atan2(dy, dx)}rad`,
+  };
+};
+---
+
+<section
+  class="advection-timeline"
+  data-advection-timeline={mode}
+  aria-labelledby={`${timelineId}-title`}
+>
+  <h4 id={`${timelineId}-title`}>{title}</h4>
+  <p class="pressure-grid-intro">{description}</p>
+
+  <div class="pressure-grid-controls advection-timeline__controls" data-timeline-controls hidden>
+    <button type="button" class="field-action" data-timeline-play aria-controls={`${timelineId}-grid`}>Play steps</button>
+    <label for={`${timelineId}-range`}>Grid time</label>
+    <input
+      type="range"
+      id={`${timelineId}-range`}
+      min="0"
+      max={frames.length - 1}
+      value="0"
+      step="1"
+      aria-valuetext={frameLabel(mode === 'tracer' ? tracerFrames[0] : transportFrames[0], 0)}
+    />
+  </div>
+  <p class="pressure-grid-status advection-timeline__status" role="status" aria-live="polite">
+    <strong data-timeline-frame>{mode === 'tracer' ? frameLabel(tracerFallback, fallbackIndex) : frameLabel(transportFallback, fallbackIndex)}</strong>
+    <span data-timeline-note>{mode === 'tracer' ? tracerNote(tracerFallback) : transportNote(transportFallback)}</span>
+  </p>
+
+  <figure class="advection-timeline__figure">
+    <div
+      class:list={['advection-timeline__grid', `is-${mode}`]}
+      id={`${timelineId}-grid`}
+      style={gridStyle}
+      aria-hidden="true"
+    >
+      {fallbackField.map((cell, index) => (
+        <span
+          class:list={['pressure-grid-cell', 'advection-timeline__cell', { 'is-target': mode === 'transport' && index === targetIndex }]}
+          data-timeline-cell={index}
+          style={cellStyle(cell)}
+        >
+          <span class="pressure-grid-arrow advection-timeline__field-arrow"></span>
+        </span>
+      ))}
+
+      {mode === 'tracer' && tracerFrames.slice(1).map((frame, index) => (
+        <span
+          class="advection-timeline__leg"
+          data-timeline-leg={index + 1}
+          hidden={index + 1 > fallbackIndex}
+          style={legStyle(tracerFrames[index].position, frame.position)}
+        ></span>
+      ))}
+
+      {mode === 'tracer' && (
+        <span class="advection-timeline__marker" data-timeline-marker style={gridPointStyle(tracerFallback.position)}>
+          <span class="pressure-grid-arrow advection-timeline__marker-arrow" style={cellStyle(tracerFallback.sample)}></span>
+          <span class="advection-timeline__marker-dot"></span>
+        </span>
+      )}
+    </div>
+    <figcaption class="advection-timeline__caption">
+      {mode === 'tracer'
+        ? 'The bright arrow at the white dot shows the velocity sampled at the probe’s current position.'
+        : 'Compare the outlined cell’s initial arrow with its current arrow.'}
+    </figcaption>
+  </figure>
+
+  {mode === 'transport' && (
+    <div class="advection-timeline__comparison" role="group" aria-label="Velocity direction at the outlined cell">
+      <div class="advection-timeline__comparison-item">
+        <span>Initial arrow</span>
+        <span class="advection-timeline__mini-cell" style={cellStyle(initialTarget)}>
+          <span class="pressure-grid-arrow advection-timeline__mini-arrow"></span>
+        </span>
+        <strong>{diagramDirection(initialTarget)}</strong>
+      </div>
+      <div class="advection-timeline__comparison-item">
+        <span data-timeline-current-label>At time {transportFallback.time}</span>
+        <span class="advection-timeline__mini-cell" data-timeline-current-cell style={cellStyle(currentTarget)}>
+          <span class="pressure-grid-arrow advection-timeline__mini-arrow"></span>
+        </span>
+        <strong data-timeline-current-direction>{diagramDirection(currentTarget)}</strong>
+      </div>
+    </div>
+  )}
+</section>

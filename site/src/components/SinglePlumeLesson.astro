@@ -1,0 +1,58 @@
+---
+import { asset } from '../data/catalog';
+import { url } from '../lib/urls';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const pair = (view: string) => ({
+  film: asset(`smoke-2d-single-plume-${view}`),
+  poster: asset(`smoke-2d-single-plume-${view}-poster`),
+});
+const flow = pair('flow');
+const projection = pair('projection');
+---
+
+<section class="plume-application" aria-labelledby="plume-application-title">
+  <h3 id="plume-application-title">See it in Cubey</h3>
+  <div class="plume-lesson">
+    <div class="plume-explanation">
+      <h4>Watch the flow carry dye</h4>
+      <p>The ring marks a source that adds dye and pushes the fluid upward. It switches off about <strong>1.5 seconds</strong> into the clip. Watch the dye keep rising with the arrows.</p>
+      <p>Look for arrows beyond the colored plume. The velocity field shows where even clear fluid is moving.</p>
+    </div>
+    <figure class="plume-pair">
+      <div class="plume-panel-labels"><strong>Dye</strong><strong>Dye + velocity arrows</strong></div>
+      <video controls playsinline preload="none" width={flow.film.width} height={flow.film.height} poster={url(flow.poster.file, path)}
+        aria-label="Single plume with dye on the left and dye with velocity arrows on the right">
+        <source src={url(flow.film.file, path)} type="video/mp4" />
+        <a href={url(flow.film.file, path)}>Download the dye and velocity clip</a>
+      </video>
+      <figcaption>Both panels show the same run. On the right, arrows are sampled from Cubey’s velocity field.</figcaption>
+    </figure>
+  </div>
+
+  <div class="plume-lesson plume-pressure-film">
+    <div class="plume-explanation">
+      <h4>Watch the correction in the plume</h4>
+      <p>At about <strong>0:03</strong>, look inside the two outlines. The flecks are dimmer on the right where the pressure correction brought the flow closer to balance.</p>
+    </div>
+    <figure class="plume-pair">
+      <div class="plume-panel-labels"><strong>Before projection</strong><strong>After projection</strong></div>
+      <video controls playsinline preload="none" width={projection.film.width} height={projection.film.height} poster={url(projection.poster.file, path)}
+        aria-label="Divergence before and after pressure projection, with the same reference patch outlined in each panel">
+        <source src={url(projection.film.file, path)} type="video/mp4" />
+        <a href={url(projection.film.file, path)}>Download the pressure comparison clip</a>
+      </video>
+      <div class="plume-legend" aria-label="Shared divergence scale">
+        <span><i class="plume-inflow" aria-hidden="true"></i> Net inflow</span>
+        <span><i class="plume-balanced" aria-hidden="true"></i> Near balance</span>
+        <span><i class="plume-outflow" aria-hidden="true"></i> Net outflow</span>
+      </div>
+      <figcaption>Each frame shows the same patch before and after correction. Both sides use one color scale. The solver repeats this step as the plume travels.</figcaption>
+    </figure>
+  </div>
+  <details class="plume-implementation">
+    <summary>How Smoke 2D applies these steps</summary>
+    <p>Cubey uses the backtrace as a first estimate. Each GPU thread reads the old grid and writes its own new cell. A MacCormack correction reduces smearing. The solver applies velocity fade for damping, adds the source’s push and uses vorticity confinement to retain curls before the pressure projection.</p>
+  </details>
+</section>

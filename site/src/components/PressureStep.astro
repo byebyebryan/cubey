@@ -1,0 +1,47 @@
+---
+import { cells, columns, faces, frames, panels, panelView, rows } from '../../public/scripts/pressure-grid.js';
+
+const first = frames[0];
+---
+
+<section class="plume-pressure-step" aria-labelledby="pressure-step-title" data-pressure-grid>
+  <h3 id="pressure-step-title">How pressure brings flow into balance</h3>
+  <p class="pressure-grid-intro">In incompressible flow, as much fluid must leave a cell as enters it. Here the arrows sit on the cell edges so you can see what crosses each one. Follow the shared edge to see how pressure brings the flow closer to balance.</p>
+
+  <div class="pressure-grid-controls" data-grid-controls hidden>
+    <button type="button" class="field-action" data-grid-play>Play steps</button>
+    <label for="pressure-grid-tick">Simulation step</label>
+    <input type="range" id="pressure-grid-tick" min="1" max={frames.length} value="1" step="1">
+  </div>
+  <p class="pressure-grid-status"><strong data-grid-tick>Step 1 of {frames.length}</strong> <span data-grid-push>Upward push on</span></p>
+
+  <div class="pressure-grid-panels">
+    {panels.map(({ id, title, caption }) => {
+      const view = panelView(first, id);
+      return (
+        <figure class:list={['pressure-grid-panel', id]} data-grid-panel={id}>
+          <h4>{title}</h4>
+          <div class="pressure-grid-art" style={{ '--columns': columns, '--rows': rows }} aria-hidden="true">
+            {cells.map(({ marked }, index) => (
+              <span class:list={['pressure-grid-cell', { marked }]} style={{ background: view.colors[index] }}>
+                {view.labels[index] && <span data-grid-cell-value>{view.labels[index]}</span>}
+              </span>
+            ))}
+            {faces.map(({ x, y, marked }, index) => (
+              <span class:list={['pressure-grid-arrow', { marked }]} style={{
+                left: `${x / columns * 100}%`, top: `${y / rows * 100}%`,
+                '--length': `${view.arrows[index].length}%`, '--direction': `${view.arrows[index].direction}deg`,
+                '--weight': view.arrows[index].weight, opacity: view.arrows[index].opacity,
+              }}></span>
+            ))}
+          </div>
+          <figcaption>
+            <p>{caption}</p>
+            <p class="pressure-edge">{id === 'correction' ? 'Shared-edge correction' : 'Shared edge'} <strong data-grid-edge>{view.edge}</strong></p>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+  <p class="pressure-grid-note">The push stops after step 3, and the fluid keeps moving. The corrected velocity carries dye and velocity again in the next advection step.</p>
+</section>

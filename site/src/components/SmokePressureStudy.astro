@@ -1,0 +1,157 @@
+---
+import { asset } from '../data/catalog';
+import { url } from '../lib/urls';
+import receipt from '../../media/receipts/smoke-2d-pressure.json';
+import AdvectionStep from './AdvectionStep.astro';
+import PressureStep from './PressureStep.astro';
+import SmokeEquations from './SmokeEquations.astro';
+import SinglePlumeLesson from './SinglePlumeLesson.astro';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const { tick, gridSize, patch, vectors, divergence, pressure } = receipt.presentation;
+const dye = asset('smoke-2d-pressure-dye');
+const before = asset('smoke-2d-pressure-before');
+const after = asset('smoke-2d-pressure-after');
+const correction = asset('smoke-2d-pressure-field');
+const stages = [
+  { id: 'dye', label: 'Dye', image: dye, alt: 'Amber and cyan dye at the meeting point of the plumes.', caption: 'The colors trace where the two dyes went.' },
+  { id: 'velocity', label: 'Velocity', image: dye, alt: 'The same dye view with sampled velocity arrows over the meeting point.', caption: 'The arrows show how the fluid is moving just before the pressure step.' },
+  { id: 'divergence', label: 'Divergence', image: before, alt: 'Signed divergence of the intermediate velocity field.', caption: 'Negative divergence marks net inflow. Positive divergence marks net outflow.' },
+  { id: 'pressure', label: 'Pressure', image: correction, alt: 'Pressure correction field over the same patch of the simulation.', caption: 'Cubey solves for a pressure correction. Differences between neighboring values determine how the velocity changes.' },
+];
+const cells = [
+  { label: 'Net inflow', sign: '−', kind: 'inflow', angles: [0, 90, 180, -90] },
+  { label: 'Balanced flow', sign: '0', kind: 'balanced', angles: [0, 90, 0, 90] },
+  { label: 'Net outflow', sign: '+', kind: 'outflow', angles: [180, -90, 0, 90] },
+];
+const arrows = vectors.map(({ x, y, u, v }) => ({
+  x, y, angle: Math.atan2(v, u), speed: Math.hypot(u, v),
+}));
+const maxSpeed = Math.max(...arrows.map(arrow => arrow.speed));
+const patchStyle = patch ? {
+  '--x': `${100 * patch.x}%`, '--y': `${100 * patch.y}%`,
+  '--width': `${100 * patch.width}%`, '--height': `${100 * patch.height}%`,
+} : undefined;
+const signedScale = {
+  '--inflow': divergence.colors[0], '--zero': divergence.colors[1], '--outflow': divergence.colors[2],
+};
+const pressureScale = {
+  '--low': pressure.colors[0], '--middle': pressure.colors[1], '--high': pressure.colors[2],
+};
+---
+
+<link rel="stylesheet" href={url('/styles/smoke-pressure.css', path)} />
+<section id="pressure-projection" class="section pressure-study" aria-labelledby="pressure-title" style={signedScale} data-pressure-study>
+  <header class="study-intro">
+    <h2 id="pressure-title">A time step in fluid simulation</h2>
+  </header>
+
+  <AdvectionStep path={path} />
+  <PressureStep />
+  <SinglePlumeLesson path={path} />
+  <SmokeEquations />
+
+  <details class="bowed-appendix">
+    <summary>Inspect the Bowed Plumes contact frame</summary>
+    <p class="appendix-intro">The same diagnostics at the moment the two plumes meet in the showcase film.</p>
+  <div class="inspect-grid">
+    <div class="inspect-fields">
+      <div class="field-controls" role="group" aria-label="Choose a field" data-field-controls hidden>
+        {stages.map((stage, index) => (
+          <button type="button" aria-controls={`smoke-field-${stage.id}`} aria-pressed={index === 0 ? 'true' : 'false'}>{stage.label}</button>
+        ))}
+      </div>
+      <div class="field-frames">
+        {stages.map(stage => (
+          <figure id={`smoke-field-${stage.id}`} data-smoke-field>
+            <div class:list={['field-picture', { 'with-vectors': stage.id === 'velocity' }]}>
+              <img src={url(stage.image.file, path)} width={stage.image.width} height={stage.image.height} alt={stage.alt} loading="lazy" decoding="async" />
+              {patchStyle && <span class="field-patch" aria-hidden="true" style={patchStyle}></span>}
+              {stage.id === 'velocity' && maxSpeed > 0 && (
+                <div class="arrows" aria-hidden="true">
+                  {arrows.filter(arrow => arrow.speed > 0).map(arrow => (
+                    <span class="flow-arrow" style={{
+                      '--x': `${arrow.x * 100}%`, '--y': `${arrow.y * 100}%`,
+                      '--angle': `${arrow.angle}rad`, '--length': `${1.5 + (arrow.speed / maxSpeed) * 5}%`,
+                    }}></span>
+                  ))}
+                </div>
+              )}
+            </div>
+            <figcaption>
+              <strong>{stage.label}.</strong> {stage.caption}
+              {stage.id === 'pressure' && (
+                <span class="pressure-scale" style={pressureScale}>
+                  <span>−{pressure.limit}</span><span class="pressure-ramp" aria-hidden="true"></span><span>+{pressure.limit}</span>
+                  <span>solver units</span>
+                </span>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <figure class="cell-diagram" data-cell-diagram>
+      <h3>Read the flow across a cell</h3>
+      <p>Compare the total flow entering and leaving. When they balance, the divergence is zero.</p>
+      <div class="cell-cases">
+        {cells.map(({ label, sign, kind, angles }) => (
+          <div class:list={['cell-case', kind]}>
+            <div class="cell-art" aria-hidden="true">
+              <span class="cell-boundary"></span>
+              {angles.map((angle, index) => (
+                <span class:list={['cell-edge', ['left', 'top', 'right', 'bottom'][index]]} style={{ '--angle': `${angle}deg` }}>
+                  <span class="cell-motion"><span class="arrow-shaft"></span></span>
+                </span>
+              ))}
+            </div>
+            <div><strong>{label}</strong><span class="cell-sign">Divergence <b>{sign}</b></span></div>
+          </div>
+        ))}
+      </div>
+      <button type="button" class="animate-cells" data-animate-cells aria-pressed="false" hidden>Animate the arrows</button>
+      <figcaption class="cell-caption">Illustration · equal arrows represent equal flow.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="projection-compare" aria-labelledby="projection-title">
+    <div class="compare-intro">
+      <div>
+        <h3 id="projection-title">Same instant, before and after projection</h3>
+        <p>Pressure differences redirect the fluid. Compare the same patch as the solver brings inflow and outflow closer to balance.</p>
+      </div>
+      <div class="capture-tick">Bowed Plumes · tick {tick}<br />{gridSize} × {gridSize} simulation grid</div>
+    </div>
+    <div class="compare-grid">
+      {[
+        { image: before, title: 'Before', caption: 'Divergence used to solve for pressure' },
+        { image: after, title: 'After', caption: 'Divergence measured from corrected velocity' },
+      ].map(({ image, title, caption }) => (
+        <div class="compare-panel">
+          <p><strong>{title}</strong> <span>{caption}</span></p>
+          <div class="field-picture">
+            <img src={url(image.file, path)} width={image.width} height={image.height} alt={caption + ' over the same crop and scale.'} loading="lazy" decoding="async" />
+            {patchStyle && <span class="field-patch" aria-hidden="true" style={patchStyle}></span>}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="signed-legend" aria-label="Shared divergence scale">
+      <span>−{divergence.limit}<br />Net inflow</span>
+      <span>0<br />Balanced</span>
+      <span>+{divergence.limit}<br />Net outflow</span>
+    </div>
+    <figcaption>
+      <p>Mean absolute divergence across the crop fell from <strong>{divergence.meanBefore.toPrecision(3)}</strong> to <strong>{divergence.meanAfter.toPrecision(3)}</strong> in solver units.</p>
+      <p>The marked patch still has net inflow. The bright band where the wakes meet persists after the correction.</p>
+      <p class="capture-note">Native field data · same crop, tick and signed color scale. Values beyond the scale use its endpoint colors.</p>
+    </figcaption>
+  </figure>
+
+  </details>
+</section>
+
+<script is:inline type="module" src={url('/scripts/smoke-advection.js', path)}></script>
+<script is:inline type="module" src={url('/scripts/smoke-pressure.js', path)}></script>

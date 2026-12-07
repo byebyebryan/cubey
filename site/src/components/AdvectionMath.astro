@@ -1,0 +1,55 @@
+---
+interface Props { kind: 'transport' | 'lookup' }
+const { kind } = Astro.props;
+---
+
+{kind === 'transport' ? (
+  <details class="math-derivation advection-derivation" id="advection-transport-calculation">
+    <summary>Follow the motion in the equations</summary>
+    <div>
+      <p><strong>Follow a parcel.</strong> Its position changes at the rate given by its velocity. The material derivative <var>D</var>/<var>Dt</var> measures change along that path. For the self-advection shown in the second diagram, the transport equations keep the parcel’s dye concentration <var>c</var> and velocity <var>u</var> constant along its path.</p>
+      <math display="block" aria-label="A moving parcel’s dye concentration and velocity have zero material derivative during isolated advection.">
+        <mfrac><mrow><mi>D</mi><mi>c</mi></mrow><mrow><mi>D</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mo>,</mo>
+        <mspace width=".7em"></mspace>
+        <mfrac><mrow><mi>D</mi><mi>𝐮</mi></mrow><mrow><mi>D</mi><mi>t</mi></mrow></mfrac><mo>=</mo>
+        <mfrac><mrow><mo>∂</mo><mi>𝐮</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac>
+        <mo>+</mo><mo>(</mo><mi>𝐮</mi><mo>·</mo><mo>∇</mo><mo>)</mo><mi>𝐮</mi><mo>=</mo><mn>0</mn>
+      </math>
+      <p>The term <math><mo>(</mo><mi>𝐮</mi><mo>·</mo><mo>∇</mo><mo>)</mo><mi>𝐮</mi></math> is velocity carrying velocity. At a fixed cell, the field can change as fluid with a different velocity arrives.</p>
+    </div>
+  </details>
+) : (
+  <details class="math-derivation advection-derivation" id="advection-calculation">
+    <summary>Show the backtrace calculation</summary>
+    <div>
+      <p>At a destination <var>x</var>, use the old velocity <var>u</var> at that location to estimate where the fluid came from. Sample the old field <var>a</var> at that point. The same four interpolation weights apply to dye and both components of velocity.</p>
+      <math display="block" aria-label="The predicted field at x equals the old field sampled at x minus the time step times the old velocity at x.">
+        <msup><mi>a</mi><mo>*</mo></msup><mo>(</mo><mi>𝐱</mi><mo>)</mo><mo>=</mo>
+        <msup><mi>a</mi><mi>n</mi></msup><mo>(</mo><mi>𝐱</mi><mo>−</mo><mi>Δt</mi><msup><mi>𝐮</mi><mi>n</mi></msup><mo>(</mo><mi>𝐱</mi><mo>)</mo><mo>)</mo>
+      </math>
+      <p>The trace takes an explicit Euler step with a negative time increment. The asterisk marks the prediction before Cubey’s MacCormack correction.</p>
+      <p><strong>The one-cell limit for explicit upwind.</strong> In 1D with constant speed <var>u</var> to the right, the Courant number <var>C</var> = <var>u</var>Δ<var>t</var>/Δ<var>x</var> is the distance traveled in cell widths. First-order explicit upwind uses the current cell and its immediate upstream neighbor.</p>
+      <math display="block" aria-label="New a at cell i equals one minus C times old a at i, plus C times old a at i minus one.">
+        <msubsup><mi>a</mi><mi>i</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>=</mo>
+        <mo>(</mo><mn>1</mn><mo>−</mo><mi>C</mi><mo>)</mo><msubsup><mi>a</mi><mi>i</mi><mi>n</mi></msubsup>
+        <mo>+</mo><mi>C</mi><msubsup><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></msubsup>
+      </math>
+      <p>At <var>C</var> = 1.4, the upwind weights are −0.4 and 1.4. The update extrapolates and can amplify errors. A semi-Lagrangian update traces the full 1.4 cells and uses the two old samples that bracket the departure point.</p>
+      <figure class="courant-example">
+        <div class="courant-strip" aria-hidden="true">
+          <span><var>i</var> − 2</span><span><var>i</var> − 1</span><span><var>i</var></span>
+          <i></i>
+        </div>
+        <figcaption>The gold dot gets 40% of the value from cell <var>i</var> − 2 and 60% from cell <var>i</var> − 1. Both weights are positive, so the result stays between the old values.</figcaption>
+      </figure>
+      <p>On the 2D grid, the four bilinear weights are nonnegative and sum to one. Each predicted component stays within the range of its four old samples, even if the trace crosses several cells. Long steps can still miss bends in the flow, and repeated interpolation can blur dye.</p>
+      <p><strong>Sending samples forward.</strong> If each point writes to its nearest cell, two points can write to the same cell while another gets no sample. A forward method can distribute each source’s value among nearby cells with weights that sum to one and combine the contributions at each destination.</p>
+      <p>The fragment programs in the original GPU Gems example wrote to fixed pixels, which suited the backward lookup. Modern compute shaders can also write to other cells.</p>
+      <p class="derivation-links">
+        <a href="https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu">GPU Gems on advection</a>
+        <a href="https://mude.citg.tudelft.nl/book/2025/numerical_methods_for_PDEs/advection_equation.html">TU Delft on the CFL limit</a>
+        <a href="https://docs.vulkan.org/glsl/latest/chapters/builtinfunctions.html">GLSL image writes</a>
+      </p>
+    </div>
+  </details>
+)}

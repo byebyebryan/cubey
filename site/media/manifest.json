@@ -4060,6 +4060,182 @@
       "thumbnailBytes": 5490
     },
     {
+      "id": "smoke-2d-single-plume-flow",
+      "file": "/media/smoke-2d-single-plume-flow.mp4",
+      "kind": "video",
+      "width": 800,
+      "height": 716,
+      "sha256": "6ca105535815b9825affdc46b64ef778e5baacb1306ce4264c50597fcfb0782d",
+      "bytes": 359399,
+      "caption": "One smoke plume, with dye and native velocity arrows on a shared timeline.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-motion-review/selected/flow-native.mp4",
+        "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-single-plume.json",
+        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-flow-poster",
+      "file": "/media/smoke-2d-single-plume-flow.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 716,
+      "sha256": "3f0e01ded7e938058f42187addf2ba041f2431d70b03a360bc0063962f1f0c6c",
+      "bytes": 11728,
+      "caption": "One smoke plume, with dye and native velocity arrows on a shared timeline. Still at 2.4 seconds.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-motion-review/selected/flow-native.mp4",
+        "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-single-plume.json",
+        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-projection",
+      "file": "/media/smoke-2d-single-plume-projection.mp4",
+      "kind": "video",
+      "width": 800,
+      "height": 716,
+      "sha256": "0647937d3bb86c594c810c25ad0cb9050f9f382d7db1d4b6eba6e47e5b940b68",
+      "bytes": 848451,
+      "caption": "Divergence before and after pressure projection for each displayed plume frame. Matched reference patches are outlined.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-motion-review/outlined/projection-native.mp4",
+        "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-single-plume.json",
+        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-projection-poster",
+      "file": "/media/smoke-2d-single-plume-projection.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 716,
+      "sha256": "7599f7641df148fb93d714d4162a4aedbf7304113a5be1abed420ef670f7f969",
+      "bytes": 14296,
+      "caption": "Divergence before and after pressure projection for each displayed plume frame. Still at 2.4 seconds. Matched reference patches are outlined.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-motion-review/outlined/projection-native.mp4",
+        "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-single-plume.json",
+        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+      }
+    },
+    {
+      "id": "smoke-2d-pressure-dye",
+      "file": "/media/smoke-2d-pressure-dye.webp",
+      "kind": "image",
+      "width": 474,
+      "height": 474,
+      "sha256": "e0d6cfd72b6fec604e7ff42f66ba26759f92232915a5c623b34683e1bb7a8a20",
+      "bytes": 15802,
+      "caption": "Bowed Plumes at solver tick 110, cropped from the synchronized native dye frame.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-pressure-prototype/native-dye.png",
+        "sourceSha256": "7a77ea860b77f9aeb24b5a9bab687a8da5ed97d35653abb105178b06d3423e61",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-pressure.json",
+        "note": "Base source and local capture overlay are identified in the receipt."
+      }
+    },
+    {
+      "id": "smoke-2d-pressure-before",
+      "file": "/media/smoke-2d-pressure-before.webp",
+      "kind": "image",
+      "width": 474,
+      "height": 474,
+      "sha256": "18c94b11b3b4dc797f223e340401e11c2e0d8fac6ddbc065ec1e8f5259a8a8ac",
+      "bytes": 57684,
+      "caption": "Divergence measured by the native solver before projection.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-pressure-prototype/raw/divergence_pre_projection.bin",
+        "sourceSha256": "fe73a23dce7b836b7f67f566fd2819e4e59618293dce1e7d01b3bc3a2b4dce15",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-pressure.json",
+        "note": "Base source and local capture overlay are identified in the receipt."
+      }
+    },
+    {
+      "id": "smoke-2d-pressure-after",
+      "file": "/media/smoke-2d-pressure-after.webp",
+      "kind": "image",
+      "width": 474,
+      "height": 474,
+      "sha256": "2c5e5b5f10b020e78976495096fe8f5c08d115ae31951648d20cd644e303ffa4",
+      "bytes": 47112,
+      "caption": "Divergence recomputed from native velocity immediately after projection at the same tick.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-pressure-prototype/raw/field_post_projection.bin",
+        "sourceSha256": "469e6dfce82adfd3e6954333acd69b0e98845edae82204058cbbcdf0d61336cf",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-pressure.json",
+        "note": "Base source and local capture overlay are identified in the receipt."
+      }
+    },
+    {
+      "id": "smoke-2d-pressure-field",
+      "file": "/media/smoke-2d-pressure-field.webp",
+      "kind": "image",
+      "width": 474,
+      "height": 474,
+      "sha256": "46c9750bdc8e8ad8351a337449996462ecef6c66e56f1e4974684d5eb3a67f29",
+      "bytes": 26490,
+      "caption": "Solver pressure used for the same tick's velocity correction.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-pressure-prototype/raw/pressure_solved.bin",
+        "sourceSha256": "9a9dc16a5437a92ce8d77d6421b8375bd1bc30d6b1a42405e66bb22c15613eeb",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-pressure.json",
+        "note": "Base source and local capture overlay are identified in the receipt."
+      }
+    },
+    {
       "id": "smoke-2d-film",
       "file": "/media/smoke-2d-film-capture-20261119.mp4",
       "kind": "video",

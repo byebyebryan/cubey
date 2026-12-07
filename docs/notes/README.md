@@ -328,6 +328,9 @@ the architecture and project guides remain current authority.
 These records retain research, implementation plans and deferred experiments.
 Each record's status and evidence link identifies what is implemented.
 
+- [Smoke 2D visual explanation](smoke-2d-explanation-plan.md): a local preview
+  with three grid-based advection views, pressure projection, single-plume
+  recordings, and the Navier–Stokes equations.
 - [Cubey presentation-site implementation brief](cubey-site-plan.md): subject-led
   showcase and component/page contracts. Its pre-release acceptance boundaries
   are planning-time snapshots; the implementation and release are recorded in

@@ -1,0 +1,58 @@
+{
+  "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+  "sourceSha256": {
+    "projects/fluid/sim/smoke_2d/smoke_2d_injectors.cpp": "eb028cdaec3b5679cb2c5df849fce5af45d115cde9e5060b9f6523c3fa24bdb5",
+    "projects/fluid/sim/smoke_2d/smoke_2d_gpu_resources.cpp": "aefee1f52dd8a58b0d5418880748e994fe03dbf1960c6f9d8c7389942f60e4a6",
+    "projects/fluid/sim/smoke_2d/shaders/smoke_2d_render.frag": "029e30f36e910b0aa076525b5de02d4dd248771dc1f450ecb1f8aeb2d569a564"
+  },
+  "captureSource": "outputs/site/smoke-2d-motion-review/outlined",
+  "binarySha256": "2fc80fe8a3989a531b8c146d93e7493db0c552e3384773cee7809f6b025395f0",
+  "shaderSha256": "cfed03c90e503934c7fc4b59308e6c2e78956cb19e1f4ec3b379cd805a19f26d",
+  "fps": 30,
+  "frames": 180,
+  "width": 800,
+  "height": 716,
+  "grid": 512,
+  "simulationStepSeconds": 0.016666666666666666,
+  "sourceOffVideoSeconds": 1.55,
+  "rasterCropUv": [
+    0.255,
+    0.015,
+    0.49,
+    0.88
+  ],
+  "projectionFocusPixelsInEachPanel": [
+    218,
+    230,
+    64,
+    110
+  ],
+  "syncValidation": true,
+  "divergenceDisplayLimit": 0.125,
+  "assets": {
+    "smoke-2d-single-plume-flow.mp4": {
+      "bytes": 359399,
+      "sha256": "6ca105535815b9825affdc46b64ef778e5baacb1306ce4264c50597fcfb0782d",
+      "source": "flow-native.mp4",
+      "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+    },
+    "smoke-2d-single-plume-flow.webp": {
+      "bytes": 11728,
+      "sha256": "3f0e01ded7e938058f42187addf2ba041f2431d70b03a360bc0063962f1f0c6c",
+      "source": "flow-native.mp4",
+      "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+    },
+    "smoke-2d-single-plume-projection.mp4": {
+      "bytes": 848451,
+      "sha256": "0647937d3bb86c594c810c25ad0cb9050f9f382d7db1d4b6eba6e47e5b940b68",
+      "source": "projection-native.mp4",
+      "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+    },
+    "smoke-2d-single-plume-projection.webp": {
+      "bytes": 14296,
+      "sha256": "7599f7641df148fb93d714d4162a4aedbf7304113a5be1abed420ef670f7f969",
+      "source": "projection-native.mp4",
+      "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+    }
+  }
+}

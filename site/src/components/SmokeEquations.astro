@@ -1,0 +1,86 @@
+<section id="navier-stokes" class="smoke-math" aria-labelledby="navier-stokes-title">
+  <h3 id="navier-stokes-title">The equations behind the flow</h3>
+  <p>Incompressible Navier–Stokes describes how velocity changes and requires the flow to balance locally.</p>
+
+  <figure class="equation-card" aria-label="Incompressible Navier–Stokes equations at constant density">
+    <div class="momentum">
+      <div class="term">
+        <math aria-label="Partial derivative of velocity with respect to time">
+          <mfrac><mrow><mo>∂</mo><mi>𝐮</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac>
+        </math>
+        <span>Change over time</span>
+      </div>
+      <div class="term">
+        <math aria-label="Plus velocity dot gradient applied to velocity">
+          <mo>+</mo><mo>(</mo><mi>𝐮</mi><mo>·</mo><mo>∇</mo><mo>)</mo><mi>𝐮</mi>
+        </math>
+        <span>Advection</span>
+      </div>
+      <div class="term pressure-term">
+        <math aria-label="Equals negative pressure gradient divided by density">
+          <mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mo>∇</mo><mi>p</mi>
+        </math>
+        <span>Pressure</span>
+      </div>
+      <div class="term">
+        <math aria-label="Plus kinematic viscosity times the Laplacian of velocity">
+          <mo>+</mo><mi>ν</mi><msup><mo>∇</mo><mn>2</mn></msup><mi>𝐮</mi>
+        </math>
+        <span>Viscosity</span>
+      </div>
+      <div class="term">
+        <math aria-label="Plus applied acceleration">
+          <mo>+</mo><mi>𝐟</mi>
+        </math>
+        <span>Forcing</span>
+      </div>
+    </div>
+    <div class="constraint">
+      <math aria-label="Divergence of velocity equals zero">
+        <mo>∇</mo><mo>·</mo><mi>𝐮</mi><mo>=</mo><mn>0</mn>
+      </math>
+      <span>Incompressibility · local inflow balances outflow</span>
+    </div>
+    <figcaption><strong>𝐮</strong> velocity · <strong>p</strong> pressure · <strong>ρ</strong> constant density · <strong>ν</strong> kinematic viscosity · <strong>𝐟</strong> applied acceleration</figcaption>
+  </figure>
+
+  <dl class="solver-terms">
+    <div><dt>Advection</dt><dd>The fluid carries its velocity and any tracers, such as dye, along with it.</dd></div>
+    <div><dt>Pressure</dt><dd>Pressure differences accelerate the fluid. A projection uses them to balance inflow and outflow.</dd></div>
+    <div><dt>Viscosity</dt><dd>Momentum diffuses and smooths out differences in velocity.</dd></div>
+    <div><dt>Forcing</dt><dd>Applied accelerations, such as buoyancy, change the velocity.</dd></div>
+  </dl>
+
+  <p>See how <a href="#advection-transport-calculation">velocity carries velocity</a> and how the <a href="#advection-calculation">backtrace computes the next grid</a>.</p>
+
+  <details class="math-derivation">
+    <summary>Show the pressure derivation</summary>
+    <div>
+      <p>After advection, forces and any viscous update, call the intermediate velocity <math><msup><mi>𝐮</mi><mo>*</mo></msup></math>. For the projection step, scale the pressure by the time step and density.</p>
+      <math display="block" aria-label="q equals delta t times pressure divided by density. The new velocity equals the intermediate velocity minus the gradient of q.">
+        <mi>q</mi><mo>=</mo><mfrac><mrow><mi>Δt</mi><mi>p</mi></mrow><mi>ρ</mi></mfrac>
+        <mspace width="1.2em"></mspace>
+        <msup><mi>𝐮</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup>
+        <mo>=</mo><msup><mi>𝐮</mi><mo>*</mo></msup><mo>−</mo><mo>∇</mo><mi>q</mi>
+      </math>
+      <p>Take the divergence of the correction and set the new velocity’s divergence to zero. This gives a Poisson equation for <var>q</var>.</p>
+      <math display="block" aria-label="The Laplacian of q equals the divergence of the intermediate velocity.">
+        <msup><mo>∇</mo><mn>2</mn></msup><mi>q</mi><mo>=</mo><mo>∇</mo><mo>·</mo><msup><mi>𝐮</mi><mo>*</mo></msup>
+      </math>
+      <p>On a square grid with spacing <var>h</var>, a five-point approximation to the Laplacian gives a simple Jacobi update. Average the four neighboring pressure values and subtract a term for the cell’s divergence <var>d</var>.</p>
+      <math display="block" aria-label="At the next Jacobi iteration the center pressure equals the sum of four neighboring pressures minus h squared times the center divergence, all divided by four.">
+        <msubsup><mi>q</mi><mi>C</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msubsup>
+        <mo>=</mo>
+        <mfrac>
+          <mrow><msubsup><mi>q</mi><mi>L</mi><mi>k</mi></msubsup><mo>+</mo><msubsup><mi>q</mi><mi>R</mi><mi>k</mi></msubsup><mo>+</mo><msubsup><mi>q</mi><mi>B</mi><mi>k</mi></msubsup><mo>+</mo><msubsup><mi>q</mi><mi>T</mi><mi>k</mi></msubsup><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup><msub><mi>d</mi><mi>C</mi></msub></mrow>
+          <mn>4</mn>
+        </mfrac>
+      </math>
+      <p><strong>In the plume recording.</strong> Cubey uses this stencil in grid units and holds pressure and velocity at zero on the outer cells. Applying centered divergence to the centered pressure gradient reaches two cells away. The pressure stencil reaches one cell away. That difference and the finite iteration count leave a residual, which the “After” view measures.</p>
+      <p class="derivation-links">
+        <a href="https://github.com/byebyebryan/cubey/tree/main/projects/fluid/sim/smoke_2d/shaders">Cubey’s compute passes</a>
+        <a href="https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu">GPU Gems derivation</a>
+      </p>
+    </div>
+  </details>
+</section>

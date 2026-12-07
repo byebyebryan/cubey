@@ -4,6 +4,7 @@ import Media from './Media.astro';
 import Card from './Card.astro';
 import ObservatoryCutaway from './ObservatoryCutaway.astro';
 import ExplosionCubeStudy from './ExplosionCubeStudy.astro';
+import SmokePressureStudy from './SmokePressureStudy.astro';
 import SdfStoryLink from './SdfStoryLink.astro';
 import {subjects,byId,sourceURL,connections,type Entry} from '../data/catalog';
 import {url} from '../lib/urls';
@@ -19,5 +20,6 @@ const csgCaptions:Record<string,string>={robot:'A saved construction, replayed f
   {e.id==='observatory'&&<section class="section"><ObservatoryCutaway path={path}/></section>}
   {e.family==='sdf'&&<SdfStoryLink path={path}/>}
   {e.id==='explosion-3d'&&<ExplosionCubeStudy path={path}/>}
+  {e.id==='smoke-2d'&&<SmokePressureStudy path={path}/>}
   {e.related.length>0 && <section class="section"><div class="section-head"><h2>{e.id==='shallow-water'?'Where this led.':'Keep exploring.'}</h2></div>{e.id==='shallow-water'&&<div class="related-context" data-connection="water-to-terrain"><p>{connection.summary}</p><p class="note">{connection.public_boundary}</p></div>}<div class="grid cards">{e.related.map(id=><Card entry={byId[id]} path={path} reason={reasons?.[id]}/>)}</div></section>}
 </Layout>
