@@ -1,32 +1,15 @@
 ---
 import { url } from '../lib/urls';
-import { advectionTimelines, cellStyle, columns } from '../../public/scripts/advection-grid.js';
 import AdvectionLookup from './AdvectionLookup.astro';
 import AdvectionMath from './AdvectionMath.astro';
 import AdvectionTimeline from './AdvectionTimeline.astro';
-
+import SinglePlumeLesson from './SinglePlumeLesson.astro';
 interface Props { path: string }
 const { path } = Astro.props;
-const { field } = advectionTimelines.tracer[0];
-const exampleCells = field.slice(3 * columns + 2, 3 * columns + 5);
 ---
 
-<link rel="stylesheet" href={url('/styles/advection-timeline.css', path)} />
-<link rel="stylesheet" href={url('/styles/advection-lookup.css', path)} />
-<section class="plume-advection-step" aria-labelledby="advection-step-title">
-  <h3 id="advection-step-title">How fluid moves on a grid</h3>
-  <p class="pressure-grid-intro">The grid stores a snapshot of the fluid. In this example each cell stores how much dye is there and the fluid’s velocity at its center.</p>
-  <figure class="advection-grid-key">
-    <div class="pressure-grid-art" style={{ '--columns': exampleCells.length, '--rows': 1 }} aria-hidden="true">
-      {exampleCells.map((cell, index) => (
-        <span class:list={['pressure-grid-cell', 'advection-timeline__cell', { 'advection-grid-key__focus': index === 0 }]} style={cellStyle(cell)}>
-          <span class="pressure-grid-arrow advection-timeline__field-arrow"></span>
-        </span>
-      ))}
-    </div>
-    <figcaption>Bluer cells hold more dye. Even in clear fluid, arrows point in the direction of flow and longer arrows mean higher speed.</figcaption>
-  </figure>
-
+<section class="lesson-chapter plume-advection-step" id="advection" aria-labelledby="advection-step-title">
+  <h2 id="advection-step-title">Follow the velocity field</h2>
   <AdvectionTimeline mode="tracer" title="The flow carries dye"
     description="Hold the velocity field steady and watch the dye travel to the right. This transport is called advection. The white probe follows one parcel of fluid through the same field." />
 
@@ -36,6 +19,7 @@ const exampleCells = field.slice(3 * columns + 2, 3 * columns + 5);
 
   <AdvectionLookup />
   <AdvectionMath kind="lookup" />
-  <p class="pressure-grid-intro">Once the grid has new velocities, what happens if more fluid enters a cell than leaves?</p>
+  <SinglePlumeLesson path={path} view="flow" />
 </section>
 <script is:inline type="module" src={url('/scripts/advection-lookup.js', path)}></script>
+<script is:inline type="module" src={url('/scripts/smoke-advection.js', path)}></script>

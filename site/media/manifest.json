@@ -4065,8 +4065,8 @@
       "kind": "video",
       "width": 800,
       "height": 716,
-      "sha256": "6ca105535815b9825affdc46b64ef778e5baacb1306ce4264c50597fcfb0782d",
-      "bytes": 359399,
+      "sha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
+      "bytes": 676850,
       "caption": "One smoke plume, with dye and native velocity arrows on a shared timeline.",
       "credit": {
         "label": "Cubey original media · MIT",
@@ -4074,11 +4074,11 @@
         "author": "Bryan"
       },
       "provenance": {
-        "source": "outputs/site/smoke-2d-motion-review/selected/flow-native.mp4",
-        "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793",
-        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "source": "outputs/site/smoke-2d-film-design/review/flow-20.mp4",
+        "sourceSha256": "2bf06c8bd648531104f405ea41ae748e8b169eb7a93d7ceca16d4fcf73a896ad",
+        "sourceRevision": null,
         "recipe": "site/media/receipts/smoke-2d-single-plume.json",
-        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+        "note": "The dense SwiftShader capture has a recorded executable, shader and master hash. Its native Git revision was not recorded. The web film retains the encoded video stream."
       }
     },
     {
@@ -4087,31 +4087,31 @@
       "kind": "image",
       "width": 800,
       "height": 716,
-      "sha256": "3f0e01ded7e938058f42187addf2ba041f2431d70b03a360bc0063962f1f0c6c",
-      "bytes": 11728,
-      "caption": "One smoke plume, with dye and native velocity arrows on a shared timeline. Still at 2.4 seconds.",
+      "sha256": "4ad3b166718c01cebdb97dee521430a4a80fa974661d5ec8726626aae6bb181d",
+      "bytes": 19036,
+      "caption": "One smoke plume, with dye and native velocity arrows on a shared timeline. Still at 4.5 seconds.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
         "author": "Bryan"
       },
       "provenance": {
-        "source": "outputs/site/smoke-2d-motion-review/selected/flow-native.mp4",
-        "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793",
-        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "source": "site/public/media/smoke-2d-single-plume-flow.mp4",
+        "sourceSha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
+        "sourceRevision": null,
         "recipe": "site/media/receipts/smoke-2d-single-plume.json",
-        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+        "note": "Lossy WebP extracted from frame 135 (4.5 s), matching the film layout."
       }
     },
     {
       "id": "smoke-2d-single-plume-projection",
       "file": "/media/smoke-2d-single-plume-projection.mp4",
       "kind": "video",
-      "width": 800,
-      "height": 716,
-      "sha256": "0647937d3bb86c594c810c25ad0cb9050f9f382d7db1d4b6eba6e47e5b940b68",
-      "bytes": 848451,
-      "caption": "Divergence before and after pressure projection for each displayed plume frame. Matched reference patches are outlined.",
+      "width": 960,
+      "height": 500,
+      "sha256": "e482c002d72b1e731691a5b1feb60ba2a9d22afd7b543397f0d657644ea5d40e",
+      "bytes": 1901762,
+      "caption": "Dye overview with a locator, followed by matched before and after divergence crops. Labels are embedded in the desktop film.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
@@ -4120,20 +4120,44 @@
       "provenance": {
         "source": "outputs/site/smoke-2d-motion-review/outlined/projection-native.mp4",
         "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d",
+        "overviewSource": "outputs/site/smoke-2d-motion-review/outlined/flow-native.mp4",
+        "overviewSourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793",
         "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
         "recipe": "site/media/receipts/smoke-2d-single-plume.json",
-        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+        "note": "Composed from matching frames in the archived dye and divergence recordings. x=134 and the same 160x160 tracked crop select each detail."
       }
     },
     {
       "id": "smoke-2d-single-plume-projection-poster",
       "file": "/media/smoke-2d-single-plume-projection.webp",
       "kind": "image",
-      "width": 800,
-      "height": 716,
-      "sha256": "7599f7641df148fb93d714d4162a4aedbf7304113a5be1abed420ef670f7f969",
-      "bytes": 14296,
-      "caption": "Divergence before and after pressure projection for each displayed plume frame. Still at 2.4 seconds. Matched reference patches are outlined.",
+      "width": 960,
+      "height": 500,
+      "sha256": "39caad4edb3a87b855b2f1c180d5b997f72dad48870b545b86a24f182f35f5b4",
+      "bytes": 26548,
+      "caption": "Desktop projection layout at 4.5 seconds (frame 135).",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/smoke-2d-single-plume-projection.mp4",
+        "sourceSha256": "e482c002d72b1e731691a5b1feb60ba2a9d22afd7b543397f0d657644ea5d40e",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-single-plume.json",
+        "note": "Lossy WebP from frame 135 (4.5 s) of the same 960x500 film."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-projection-mobile",
+      "file": "/media/smoke-2d-single-plume-projection-mobile.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 690,
+      "sha256": "91d8a2bdb0fb16c59ab0ed60f16ab7d49b8936ced3cc69686f1f45473713873c",
+      "bytes": 1579289,
+      "caption": "Phone layout: centered dye overview above two equal, synchronized divergence crops.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
@@ -4142,9 +4166,33 @@
       "provenance": {
         "source": "outputs/site/smoke-2d-motion-review/outlined/projection-native.mp4",
         "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d",
+        "overviewSource": "outputs/site/smoke-2d-motion-review/outlined/flow-native.mp4",
+        "overviewSourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793",
         "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
         "recipe": "site/media/receipts/smoke-2d-single-plume.json",
-        "note": "Single-source teaching fixture and comparison render; see the native capture receipt."
+        "note": "Composed from matching frames in the archived dye and divergence recordings. x=134 and the same 160x160 tracked crop select each detail."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-projection-mobile-poster",
+      "file": "/media/smoke-2d-single-plume-projection-mobile.webp",
+      "kind": "image",
+      "width": 640,
+      "height": 690,
+      "sha256": "54daea9f58d0dc7a7a8d421fb2a03ef2c6913bd8bb9fb1b6c704014fbb61c336",
+      "bytes": 22778,
+      "caption": "Phone projection layout at 4.5 seconds (frame 135).",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/smoke-2d-single-plume-projection-mobile.mp4",
+        "sourceSha256": "91d8a2bdb0fb16c59ab0ed60f16ab7d49b8936ced3cc69686f1f45473713873c",
+        "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+        "recipe": "site/media/receipts/smoke-2d-single-plume.json",
+        "note": "Lossy WebP from frame 135 (4.5 s) of the same 640x690 film."
       }
     },
     {

@@ -1,58 +1,76 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { columns, faces, frames, panelView, rows } from '../public/scripts/pressure-grid.js';
+import { DIVERGENCE, GRID_SIZE } from '../public/scripts/jacobi-grid.js';
+import {
+  BELOW_INDEX,
+  CENTER_INDEX,
+  ORIGINAL_SHARED_FLOW,
+  PATCH_SIZE,
+  PRESSURE_PASSES,
+  cellBalance,
+  faceFluxes,
+  patchCells,
+  patchFaces,
+  pressureHistory,
+} from '../public/scripts/pressure-patch.js';
 
-test('projection balances every cell without opening the grid walls', () => {
-  for (const { after, divBefore, divAfter } of frames) {
-    assert(Math.max(...divBefore.map(Math.abs)) > .1);
-    assert(Math.max(...divAfter.map(Math.abs)) < 1e-8);
-    for (let y = 0; y < rows; y++) {
-      assert.equal(after.u[y * (columns + 1)], 0);
-      assert.equal(after.u[y * (columns + 1) + columns], 0);
-    }
-    for (let x = 0; x < columns; x++) {
-      assert.equal(after.v[x], 0);
-      assert.equal(after.v[rows * columns + x], 0);
+test('the teaching patch matches the GPU disclosure on one fixed-zero 5 by 5 grid', () => {
+  assert.equal(PATCH_SIZE, GRID_SIZE);
+  assert.equal(PATCH_SIZE, 5);
+  assert.equal(patchCells.length, 25);
+  assert.equal(patchFaces.length, 40);
+  assert.equal(CENTER_INDEX, 12);
+  assert.equal(BELOW_INDEX, 17);
+  assert.equal(pressureHistory.length, PRESSURE_PASSES + 1);
+  assert.equal(PRESSURE_PASSES, 32);
+
+  const shared = patchFaces.filter((face) => face.shared);
+  assert.equal(shared.length, 1);
+  assert.deepEqual([shared[0].from, shared[0].to], [CENTER_INDEX, BELOW_INDEX]);
+  assert.equal(DIVERGENCE[CENTER_INDEX], ORIGINAL_SHARED_FLOW);
+  assert.equal(DIVERGENCE[BELOW_INDEX], -ORIGINAL_SHARED_FLOW);
+
+  for (const pressure of pressureHistory) {
+    for (const cell of patchCells.filter(({ boundary }) => boundary)) {
+      assert.equal(pressure[cell.index], 0, `outer cell ${cell.index} remains fixed at zero`);
     }
   }
 });
 
-test('the shared edge responds to the pressure difference between its two cells', () => {
-  const { index, from, to } = faces.find(face => face.marked);
-  const { before, pressure, correction, after } = frames[0];
-  assert(before.v[index] < 0);
-  assert(pressure[from] > pressure[to]);
-  assert.equal(correction.v[index], pressure[from] - pressure[to]);
-  assert(after.v[index] > before.v[index] && after.v[index] < 0);
-  assert(after.u.some(speed => Math.abs(speed) > .1));
+test('the first two Jacobi passes revise C from +0.34 to +0.25', () => {
+  const [start, first, second] = pressureHistory;
+  assert(start.every((value) => value === 0));
+  assert.equal(first[CENTER_INDEX], 0.3375);
+  assert.equal(first[BELOW_INDEX], -0.3375);
+  assert.equal(second[CENTER_INDEX].toFixed(4), '0.2531');
+  assert.equal(second[BELOW_INDEX].toFixed(4), '-0.2531');
+  assert.equal(second[CENTER_INDEX + 1].toFixed(5), '0.08438');
 });
 
-test('pressure colors distinguish the outlined cells while the correction shows its direction', () => {
-  const { from, to } = faces.find(face => face.marked);
-  const first = panelView(frames[0], 'correction');
-  const fourth = panelView(frames[3], 'correction');
-  assert.equal(first.colors.length, columns * rows);
-  assert.notEqual(first.colors[from], first.colors[to]);
-  assert.deepEqual(first.labels, []);
-  assert.equal(first.edge, 'points down');
-  assert.equal(fourth.edge, 'points up');
+test('the 32-pass correction leaves three exits and matches inflow to two decimals', () => {
+  const finalPressure = pressureHistory.at(-1);
+  const fluxes = faceFluxes(finalPressure);
+  const shared = fluxes.find((face) => face.shared);
+  const balance = cellBalance(fluxes);
+
+  assert.equal(fluxes.length, 40);
+  assert.equal(shared.before, -1.35);
+  assert.equal(shared.correction.toFixed(2), '0.61');
+  assert.equal(shared.after.toFixed(2), '-0.74');
+  assert.equal(balance.incoming.toFixed(2), '0.74');
+  assert.equal(balance.outgoing.toFixed(2), '0.74');
+  assert.equal(balance.exits.length, 3);
+  assert(balance.exits.every(({ face }) => !face.shared));
+  assert(balance.exits.every(({ face }) => face.from === CENTER_INDEX || face.to === CENTER_INDEX));
+
+  for (const face of fluxes) {
+    assert.equal(face.after, face.before + face.correction);
+  }
 });
 
-test('faster arrows remain prominent as weaker motion fills the grid', () => {
-  const { arrows } = panelView(frames[3], 'before');
-  const nearby = arrows.filter((_, index) => !faces[index].marked);
-  const visible = nearby.filter(arrow => arrow.opacity > 0).sort((a, b) => a.length - b.length);
-  const weakest = visible[0];
-  const strongest = visible.at(-1);
-  assert(nearby.some(arrow => arrow.opacity === 0));
-  assert(weakest.opacity >= .34 && weakest.opacity < .45 && strongest.opacity > .7);
-  assert(weakest.length >= .085 * 100 / columns);
-  assert(weakest.weight < strongest.weight);
-  assert.equal(arrows[faces.findIndex(face => face.marked)].opacity, 1);
-});
-
-test('later steps carry the corrected flow onward after the push stops', () => {
-  assert.deepEqual(frames.map(frame => frame.push > 0), [true, true, true, false, false]);
-  assert(frames[4].after.v.some(speed => Math.abs(speed) > .1));
-  assert.notDeepEqual(frames[3].after.v, frames[4].after.v);
+test('the measure stage counts only the original upward inflow', () => {
+  const balance = cellBalance(faceFluxes(pressureHistory[0]));
+  assert.equal(balance.incoming, 1.35);
+  assert.equal(balance.outgoing, 0);
+  assert.equal(balance.exits.length, 0);
 });

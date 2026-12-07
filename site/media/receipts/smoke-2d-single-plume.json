@@ -1,58 +1,534 @@
 {
-  "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
-  "sourceSha256": {
+  "sourceRevision": "f128a95c102b505e2d7371a1af116426f9d2034f",
+  "composition": {
+    "revision": "f128a95c102b505e2d7371a1af116426f9d2034f",
+    "renderRecipeSha256": "3311c0c3464e83cafd5b1be96ff3b4e4fe7fb29f7b25398b196e3c7cee20184b",
+    "captureRecipeSha256": "fcafac209b7c9fcdbdc7cd18fafa03885a6a93ed2935be8607e642ee6f389fee",
+    "shaderSourceSha256": "62a415e77c02ef8e7dd2abb3ed78382660d22db8daf42f225f7136a317de4b1c",
+    "dirtyWorkingTree": true
+  },
+  "nativeSourceSha256": {
     "projects/fluid/sim/smoke_2d/smoke_2d_injectors.cpp": "eb028cdaec3b5679cb2c5df849fce5af45d115cde9e5060b9f6523c3fa24bdb5",
     "projects/fluid/sim/smoke_2d/smoke_2d_gpu_resources.cpp": "aefee1f52dd8a58b0d5418880748e994fe03dbf1960c6f9d8c7389942f60e4a6",
     "projects/fluid/sim/smoke_2d/shaders/smoke_2d_render.frag": "029e30f36e910b0aa076525b5de02d4dd248771dc1f450ecb1f8aeb2d569a564"
   },
-  "captureSource": "outputs/site/smoke-2d-motion-review/outlined",
-  "binarySha256": "2fc80fe8a3989a531b8c146d93e7493db0c552e3384773cee7809f6b025395f0",
-  "shaderSha256": "cfed03c90e503934c7fc4b59308e6c2e78956cb19e1f4ec3b379cd805a19f26d",
-  "fps": 30,
-  "frames": 180,
-  "width": 800,
-  "height": 716,
-  "grid": 512,
-  "simulationStepSeconds": 0.016666666666666666,
-  "sourceOffVideoSeconds": 1.55,
-  "rasterCropUv": [
-    0.255,
-    0.015,
-    0.49,
-    0.88
-  ],
-  "projectionFocusPixelsInEachPanel": [
-    218,
-    230,
-    64,
-    110
-  ],
-  "syncValidation": true,
-  "divergenceDisplayLimit": 0.125,
+  "captureRecipe": "studies/smoke_2d/pressure_projection/capture_single_plume.py",
+  "renderRecipe": "studies/smoke_2d/pressure_projection/render_single_plume_films.py",
+  "nativeFixture": {
+    "grid": [
+      512,
+      512
+    ],
+    "frames": 180,
+    "fps": 30,
+    "simulationStepSeconds": 0.016666666666666666,
+    "sourceOffVideoSeconds": 1.55,
+    "velocityArrowGrid": 20,
+    "rasterCropUv": [
+      0.255,
+      0.015,
+      0.49,
+      0.88
+    ],
+    "divergenceDisplayLimit": 0.125,
+    "syncNote": "The overview and divergence masters replay the same fixture with the same native executable. Matching 30 fps frame indices align the views. Each divergence frame contains both the before and after measurements."
+  },
+  "nativeMasters": {
+    "flow": {
+      "source": "outputs/site/smoke-2d-film-design/review/flow-20.mp4",
+      "width": 800,
+      "height": 716,
+      "fps": 30.0,
+      "frames": 180,
+      "durationSeconds": 6.0,
+      "sha256": "2bf06c8bd648531104f405ea41ae748e8b169eb7a93d7ceca16d4fcf73a896ad"
+    },
+    "overview": {
+      "source": "outputs/site/smoke-2d-motion-review/outlined/flow-native.mp4",
+      "width": 800,
+      "height": 716,
+      "fps": 30.0,
+      "frames": 180,
+      "durationSeconds": 6.0,
+      "sha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+    },
+    "projection": {
+      "source": "outputs/site/smoke-2d-motion-review/outlined/projection-native.mp4",
+      "width": 800,
+      "height": 716,
+      "fps": 30.0,
+      "frames": 180,
+      "durationSeconds": 6.0,
+      "sha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+    }
+  },
+  "nativeCaptureProvenance": {
+    "standaloneDenseFlow": {
+      "master": "outputs/site/smoke-2d-film-design/review/flow-20.mp4",
+      "masterSha256": "2bf06c8bd648531104f405ea41ae748e8b169eb7a93d7ceca16d4fcf73a896ad",
+      "captureLog": {
+        "path": "outputs/site/smoke-2d-film-design/review/capture.log",
+        "sha256": "d0d3902fc153f3929e61ecf813d4ed75600930613aa02ddb9073514448c9e659"
+      },
+      "densityLog": {
+        "path": "outputs/site/smoke-2d-film-design/review/densities.log",
+        "sha256": "ac4b34770dd96772965d885988e2af4f56b68849671eb7b140c61f5fc4f5ff70"
+      },
+      "device": "SwiftShader Device (Subzero)",
+      "shaderSource": {
+        "path": "outputs/site/smoke-2d-film-design/review/spacing-20.frag",
+        "sha256": "bc3f0d2137c5bd503c3efd8355ae3915b43047f3f41397a0c35b0037a3b8c903"
+      },
+      "binarySha256": "3c59245d3991535c28d054e9608dc7277584f3610ca6fa217be64a3ab88dfb1a",
+      "shaderSha256": "da8d4f4d0094d3b284a1039727fa62f27414473ebe69949aa5539069915aa41b"
+    },
+    "overview": {
+      "receipt": "outputs/site/smoke-2d-motion-review/outlined/smoke-2d-single-plume.json",
+      "receiptSha256": "5ae67568268c93be1227aac42dfb83ef31a5bb9e8766d8eda0b2431ac1c3ac40",
+      "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+      "sourceSha256": {
+        "projects/fluid/sim/smoke_2d/smoke_2d_injectors.cpp": "eb028cdaec3b5679cb2c5df849fce5af45d115cde9e5060b9f6523c3fa24bdb5",
+        "projects/fluid/sim/smoke_2d/smoke_2d_gpu_resources.cpp": "aefee1f52dd8a58b0d5418880748e994fe03dbf1960c6f9d8c7389942f60e4a6",
+        "projects/fluid/sim/smoke_2d/shaders/smoke_2d_render.frag": "029e30f36e910b0aa076525b5de02d4dd248771dc1f450ecb1f8aeb2d569a564"
+      },
+      "captureSource": "outputs/site/smoke-2d-motion-review/outlined",
+      "binarySha256": "2fc80fe8a3989a531b8c146d93e7493db0c552e3384773cee7809f6b025395f0",
+      "shaderSha256": "cfed03c90e503934c7fc4b59308e6c2e78956cb19e1f4ec3b379cd805a19f26d",
+      "fps": 30,
+      "frames": 180,
+      "width": 800,
+      "height": 716,
+      "grid": 512,
+      "simulationStepSeconds": 0.016666666666666666,
+      "sourceOffVideoSeconds": 1.55,
+      "rasterCropUv": [
+        0.255,
+        0.015,
+        0.49,
+        0.88
+      ],
+      "projectionFocusPixelsInEachPanel": [
+        218,
+        230,
+        64,
+        110
+      ],
+      "syncValidation": true,
+      "divergenceDisplayLimit": 0.125,
+      "assets": {
+        "smoke-2d-single-plume-flow.mp4": {
+          "bytes": 359399,
+          "sha256": "6ca105535815b9825affdc46b64ef778e5baacb1306ce4264c50597fcfb0782d",
+          "source": "flow-native.mp4",
+          "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+        },
+        "smoke-2d-single-plume-flow.webp": {
+          "bytes": 11728,
+          "sha256": "3f0e01ded7e938058f42187addf2ba041f2431d70b03a360bc0063962f1f0c6c",
+          "source": "flow-native.mp4",
+          "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+        },
+        "smoke-2d-single-plume-projection.mp4": {
+          "bytes": 848451,
+          "sha256": "0647937d3bb86c594c810c25ad0cb9050f9f382d7db1d4b6eba6e47e5b940b68",
+          "source": "projection-native.mp4",
+          "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+        },
+        "smoke-2d-single-plume-projection.webp": {
+          "bytes": 14296,
+          "sha256": "7599f7641df148fb93d714d4162a4aedbf7304113a5be1abed420ef670f7f969",
+          "source": "projection-native.mp4",
+          "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+        }
+      },
+      "captureLogs": {
+        "flow-native.log": {
+          "path": "outputs/site/smoke-2d-motion-review/outlined/flow-native.log",
+          "sha256": "1ba0b742f99f3ba4b19f950f65cb13a6d6f87b176d85ffc79d1f20b9043b2da0"
+        },
+        "projection-native.log": {
+          "path": "outputs/site/smoke-2d-motion-review/outlined/projection-native.log",
+          "sha256": "0684039cbcd42403a2ceb7b9cb2b85ed73bd91bda31a8dacbbd10bca112ddbe6"
+        }
+      }
+    },
+    "projection": {
+      "archivedReceipt": "outputs/site/smoke-2d-motion-review/outlined/smoke-2d-single-plume.json",
+      "archivedReceiptSha256": "5ae67568268c93be1227aac42dfb83ef31a5bb9e8766d8eda0b2431ac1c3ac40",
+      "receipt": "outputs/site/smoke-2d-motion-review/outlined/smoke-2d-single-plume.json",
+      "receiptSha256": "5ae67568268c93be1227aac42dfb83ef31a5bb9e8766d8eda0b2431ac1c3ac40",
+      "sourceRevision": "db0075a69b85481d805f9189ea6dd0ec014a8587",
+      "sourceSha256": {
+        "projects/fluid/sim/smoke_2d/smoke_2d_injectors.cpp": "eb028cdaec3b5679cb2c5df849fce5af45d115cde9e5060b9f6523c3fa24bdb5",
+        "projects/fluid/sim/smoke_2d/smoke_2d_gpu_resources.cpp": "aefee1f52dd8a58b0d5418880748e994fe03dbf1960c6f9d8c7389942f60e4a6",
+        "projects/fluid/sim/smoke_2d/shaders/smoke_2d_render.frag": "029e30f36e910b0aa076525b5de02d4dd248771dc1f450ecb1f8aeb2d569a564"
+      },
+      "captureSource": "outputs/site/smoke-2d-motion-review/outlined",
+      "binarySha256": "2fc80fe8a3989a531b8c146d93e7493db0c552e3384773cee7809f6b025395f0",
+      "shaderSha256": "cfed03c90e503934c7fc4b59308e6c2e78956cb19e1f4ec3b379cd805a19f26d",
+      "fps": 30,
+      "frames": 180,
+      "width": 800,
+      "height": 716,
+      "grid": 512,
+      "simulationStepSeconds": 0.016666666666666666,
+      "sourceOffVideoSeconds": 1.55,
+      "rasterCropUv": [
+        0.255,
+        0.015,
+        0.49,
+        0.88
+      ],
+      "projectionFocusPixelsInEachPanel": [
+        218,
+        230,
+        64,
+        110
+      ],
+      "syncValidation": true,
+      "divergenceDisplayLimit": 0.125,
+      "assets": {
+        "smoke-2d-single-plume-flow.mp4": {
+          "bytes": 359399,
+          "sha256": "6ca105535815b9825affdc46b64ef778e5baacb1306ce4264c50597fcfb0782d",
+          "source": "flow-native.mp4",
+          "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+        },
+        "smoke-2d-single-plume-flow.webp": {
+          "bytes": 11728,
+          "sha256": "3f0e01ded7e938058f42187addf2ba041f2431d70b03a360bc0063962f1f0c6c",
+          "source": "flow-native.mp4",
+          "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+        },
+        "smoke-2d-single-plume-projection.mp4": {
+          "bytes": 848451,
+          "sha256": "0647937d3bb86c594c810c25ad0cb9050f9f382d7db1d4b6eba6e47e5b940b68",
+          "source": "projection-native.mp4",
+          "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+        },
+        "smoke-2d-single-plume-projection.webp": {
+          "bytes": 14296,
+          "sha256": "7599f7641df148fb93d714d4162a4aedbf7304113a5be1abed420ef670f7f969",
+          "source": "projection-native.mp4",
+          "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+        }
+      },
+      "captureLogs": {
+        "flow-native.log": {
+          "path": "outputs/site/smoke-2d-motion-review/outlined/flow-native.log",
+          "sha256": "1ba0b742f99f3ba4b19f950f65cb13a6d6f87b176d85ffc79d1f20b9043b2da0"
+        },
+        "projection-native.log": {
+          "path": "outputs/site/smoke-2d-motion-review/outlined/projection-native.log",
+          "sha256": "0684039cbcd42403a2ceb7b9cb2b85ed73bd91bda31a8dacbbd10bca112ddbe6"
+        }
+      }
+    }
+  },
+  "tracking": {
+    "x": 134,
+    "width": 160,
+    "height": 160,
+    "topLimit": [
+      0,
+      510
+    ],
+    "smoothFrames": 9,
+    "topDataSource": "outputs/site/smoke-2d-film-design/review/head.json",
+    "topDataSha256": "b08c304e32d7b2a6074cf96dcdb124434b77bfbac132372e811ea3849155023b",
+    "reviewedTrackSource": "outputs/site/smoke-2d-film-design/dense-draft/track.js",
+    "reviewedTrackSha256": "c28bc136581be036619bfe7177fdf371b656c19a94fe5e0703bf20b62d1e3147",
+    "topByFrame": [
+      510,
+      510,
+      510,
+      510,
+      510,
+      510,
+      510,
+      510,
+      510,
+      509,
+      507,
+      506,
+      504,
+      502,
+      500,
+      497,
+      495,
+      492,
+      489,
+      486,
+      482,
+      479,
+      475,
+      471,
+      467,
+      463,
+      458,
+      454,
+      450,
+      445,
+      441,
+      437,
+      433,
+      428,
+      424,
+      419,
+      415,
+      411,
+      406,
+      402,
+      397,
+      393,
+      389,
+      385,
+      380,
+      376,
+      372,
+      367,
+      363,
+      359,
+      354,
+      350,
+      345,
+      341,
+      337,
+      333,
+      328,
+      324,
+      320,
+      316,
+      311,
+      307,
+      303,
+      299,
+      295,
+      290,
+      286,
+      282,
+      278,
+      274,
+      270,
+      266,
+      262,
+      258,
+      254,
+      251,
+      247,
+      243,
+      240,
+      236,
+      233,
+      229,
+      225,
+      222,
+      218,
+      215,
+      212,
+      208,
+      205,
+      202,
+      199,
+      196,
+      192,
+      189,
+      186,
+      183,
+      180,
+      176,
+      173,
+      170,
+      167,
+      164,
+      161,
+      158,
+      155,
+      152,
+      149,
+      146,
+      144,
+      141,
+      138,
+      135,
+      133,
+      130,
+      127,
+      125,
+      122,
+      120,
+      117,
+      115,
+      112,
+      110,
+      107,
+      105,
+      102,
+      100,
+      97,
+      95,
+      93,
+      90,
+      88,
+      86,
+      83,
+      81,
+      79,
+      77,
+      74,
+      72,
+      70,
+      68,
+      66,
+      64,
+      62,
+      60,
+      58,
+      56,
+      54,
+      52,
+      50,
+      48,
+      46,
+      44,
+      42,
+      40,
+      38,
+      36,
+      34,
+      32,
+      30,
+      28,
+      27,
+      25,
+      23,
+      21,
+      20,
+      18,
+      16,
+      14,
+      13,
+      11,
+      9,
+      7,
+      6,
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "labels": {
+    "font": "/usr/share/fonts/noto/NotoSans-SemiBold.ttf",
+    "fontSha256": "a4e91fd530ac2b4ef5367240144ff37d7d65d66cf76f2e9a2187b93c676f92d0",
+    "fontPixelsAt640Width": 28,
+    "text": [
+      "Plume overview",
+      "Before projection",
+      "After projection"
+    ]
+  },
+  "layouts": {
+    "desktop": {
+      "width": 960,
+      "height": 500,
+      "labelHeight": 35,
+      "overview": [
+        0,
+        35,
+        240,
+        430
+      ],
+      "before": [
+        240,
+        70,
+        360,
+        360
+      ],
+      "after": [
+        600,
+        70,
+        360,
+        360
+      ],
+      "controlsReserveBottom": 35
+    },
+    "mobile": {
+      "width": 640,
+      "height": 690,
+      "labelHeight": 35,
+      "overview": [
+        246,
+        35,
+        148,
+        265
+      ],
+      "before": [
+        0,
+        335,
+        320,
+        320
+      ],
+      "after": [
+        320,
+        335,
+        320,
+        320
+      ],
+      "controlsReserveBottom": 35
+    }
+  },
+  "posterFrame": 135,
+  "posterSeconds": 4.5,
   "assets": {
     "smoke-2d-single-plume-flow.mp4": {
-      "bytes": 359399,
-      "sha256": "6ca105535815b9825affdc46b64ef778e5baacb1306ce4264c50597fcfb0782d",
-      "source": "flow-native.mp4",
-      "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+      "bytes": 676850,
+      "sha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
+      "source": "outputs/site/smoke-2d-film-design/review/flow-20.mp4",
+      "sourceSha256": "2bf06c8bd648531104f405ea41ae748e8b169eb7a93d7ceca16d4fcf73a896ad"
     },
     "smoke-2d-single-plume-flow.webp": {
-      "bytes": 11728,
-      "sha256": "3f0e01ded7e938058f42187addf2ba041f2431d70b03a360bc0063962f1f0c6c",
-      "source": "flow-native.mp4",
-      "sourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+      "bytes": 19036,
+      "sha256": "4ad3b166718c01cebdb97dee521430a4a80fa974661d5ec8726626aae6bb181d",
+      "source": "site/public/media/smoke-2d-single-plume-flow.mp4",
+      "sourceSha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
+      "frameIndex": 135,
+      "videoSeconds": 4.5
     },
     "smoke-2d-single-plume-projection.mp4": {
-      "bytes": 848451,
-      "sha256": "0647937d3bb86c594c810c25ad0cb9050f9f382d7db1d4b6eba6e47e5b940b68",
-      "source": "projection-native.mp4",
-      "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+      "bytes": 1901762,
+      "sha256": "e482c002d72b1e731691a5b1feb60ba2a9d22afd7b543397f0d657644ea5d40e",
+      "source": "outputs/site/smoke-2d-motion-review/outlined/projection-native.mp4",
+      "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d",
+      "overviewSource": "outputs/site/smoke-2d-motion-review/outlined/flow-native.mp4",
+      "overviewSourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
     },
     "smoke-2d-single-plume-projection.webp": {
-      "bytes": 14296,
-      "sha256": "7599f7641df148fb93d714d4162a4aedbf7304113a5be1abed420ef670f7f969",
-      "source": "projection-native.mp4",
-      "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d"
+      "bytes": 26548,
+      "sha256": "39caad4edb3a87b855b2f1c180d5b997f72dad48870b545b86a24f182f35f5b4",
+      "source": "site/public/media/smoke-2d-single-plume-projection.mp4",
+      "sourceSha256": "e482c002d72b1e731691a5b1feb60ba2a9d22afd7b543397f0d657644ea5d40e",
+      "frameIndex": 135,
+      "videoSeconds": 4.5
+    },
+    "smoke-2d-single-plume-projection-mobile.mp4": {
+      "bytes": 1579289,
+      "sha256": "91d8a2bdb0fb16c59ab0ed60f16ab7d49b8936ced3cc69686f1f45473713873c",
+      "source": "outputs/site/smoke-2d-motion-review/outlined/projection-native.mp4",
+      "sourceSha256": "9fe4a4c5c3f21c039725f5550fdb93a3907b5d368f3744a916b5997c8a03084d",
+      "overviewSource": "outputs/site/smoke-2d-motion-review/outlined/flow-native.mp4",
+      "overviewSourceSha256": "0f882ca5d290955588e1a4aebb88910f20efc6390c1957726a437b3c0006d793"
+    },
+    "smoke-2d-single-plume-projection-mobile.webp": {
+      "bytes": 22778,
+      "sha256": "54daea9f58d0dc7a7a8d421fb2a03ef2c6913bd8bb9fb1b6c704014fbb61c336",
+      "source": "site/public/media/smoke-2d-single-plume-projection-mobile.mp4",
+      "sourceSha256": "91d8a2bdb0fb16c59ab0ed60f16ab7d49b8936ced3cc69686f1f45473713873c",
+      "frameIndex": 135,
+      "videoSeconds": 4.5
     }
   }
 }

@@ -1,47 +1,168 @@
 ---
-import { cells, columns, faces, frames, panels, panelView, rows } from '../../public/scripts/pressure-grid.js';
+import { url } from '../lib/urls';
+import {
+  CENTER_INDEX,
+  ORIGINAL_SHARED_FLOW,
+  PATCH_SIZE,
+  cellBalance,
+  faceFluxes,
+  patchCells,
+  patchFaces,
+  pressureHistory,
+} from '../../public/scripts/pressure-patch.js';
 
-const first = frames[0];
+interface Props { path: string }
+const { path } = Astro.props;
+
+const signed = (value: number) => Math.abs(value) < 1e-10
+  ? '0.00'
+  : `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(2)}`;
+const amount = (value: number) => Math.abs(value).toFixed(2);
+const arrowAngle = (axis: string, value: number) => axis === 'u'
+  ? (value < 0 ? 180 : 0)
+  : (value < 0 ? -90 : 90);
+const arrowStyle = (face: typeof patchFaces[number], value: number, lane = 0) => ({
+  '--x': `${face.x / PATCH_SIZE * 100}%`,
+  '--y': `${face.y / PATCH_SIZE * 100}%`,
+  '--length': `${1.4 + Math.abs(value) / Math.abs(ORIGINAL_SHARED_FLOW) * 18}%`,
+  '--angle': `${arrowAngle(face.axis, value)}deg`,
+  '--lane-x': `${lane}px`,
+});
+const pressureIndex = (x: number, y: number) => y * PATCH_SIZE + x;
+const initialFluxes = faceFluxes(pressureHistory[0]);
+const finalFluxes = faceFluxes(pressureHistory.at(-1)!);
+const initialTally = cellBalance(initialFluxes);
+const finalTally = cellBalance(finalFluxes);
+type PatchFace = typeof patchFaces[number];
+const finalExitFaces = new Set<PatchFace>(
+  (finalTally.exits as { face: PatchFace }[]).map(({ face }) => face),
+);
+const sharedFace = patchFaces.find(({ shared }) => shared)!;
+const sharedIndex = patchFaces.indexOf(sharedFace);
+const finalShared = finalFluxes[sharedIndex];
+const correctionMagnitude = amount(finalShared.correction);
+const firstCenter = pressureHistory[1][CENTER_INDEX];
+const secondCenter = pressureHistory[2][CENTER_INDEX];
+const secondRight = pressureHistory[2][pressureIndex(3, 2)];
+const firstBelow = pressureHistory[1][sharedFace.to];
+const secondBelow = pressureHistory[2][sharedFace.to];
+const finalCenter = pressureHistory.at(-1)![CENTER_INDEX];
+const finalBelow = pressureHistory.at(-1)![sharedFace.to];
+
+const stages = [
+  {
+    id: 'measure', label: 'Measure', title: 'More enters than leaves',
+    pressure: pressureHistory[0], arrows: initialFluxes.map((face) => ({ face, value: face.before })),
+    correction: [],
+    description: `The outlined center cell C receives ${amount(initialTally.incoming)} of upward flow from below. No flow leaves C yet. Pressure stays at zero on the rim.`,
+    copy: 'The upward arrow enters C from below. Nothing exits C yet.',
+    readout: `Cell C · in ${amount(initialTally.incoming)} · out ${amount(initialTally.outgoing)}`,
+    key: 'Each arrow lies on an edge shared by two cells.',
+  },
+  {
+    id: 'pass-1', label: 'Pass 1', title: 'Make the first pressure estimate',
+    pressure: pressureHistory[1], arrows: initialFluxes.map((face) => ({ face, value: face.before })),
+    correction: [],
+    description: `The original upward arrow still enters outlined cell C. Its first pressure estimate is ${signed(firstCenter)} and the cell below is ${signed(firstBelow)}. The hatched rim stays at zero.`,
+    copy: 'Jacobi combines each cell’s flow imbalance with the previous pressures of its four neighbors. All pressures start at zero. Net inflow makes C’s first estimate positive.',
+    readout: `C ${signed(firstCenter)} · below ${signed(firstBelow)}`,
+    key: 'Amber (+) marks higher pressure and violet (−) marks lower pressure. Flow stays fixed during the solve.',
+  },
+  {
+    id: 'pass-2', label: 'Pass 2', title: 'Use revised neighbor estimates',
+    pressure: pressureHistory[2], arrows: initialFluxes.map((face) => ({ face, value: face.before })),
+    correction: [],
+    description: `The original upward arrow still enters outlined cell C. C revises its estimate to ${signed(secondCenter)} and the cell below is ${signed(secondBelow)}. The cell to the right is ${signed(secondRight)}.`,
+    copy: 'The imbalance stays the same. This time the negative pressure below lowers C’s estimate, while C’s earlier positive estimate raises the one to its right.',
+    readout: `C ${signed(firstCenter)} → ${signed(secondCenter)} · right ${signed(secondRight)}`,
+    key: 'Amber (+) is higher pressure and violet (−) is lower. The rim stays at zero.',
+  },
+  {
+    id: 'apply', label: 'Apply', title: 'Apply pressure differences',
+    pressure: pressureHistory.at(-1)!, arrows: [{ face: sharedFace, value: finalShared.before }],
+    correction: [{ face: sharedFace, value: finalShared.correction }],
+    description: `After 32 passes, outlined cell C is ${signed(finalCenter)} and the cell below is ${signed(finalBelow)}. The original ${amount(finalShared.before)} upward flow and a ${correctionMagnitude} downward pressure correction share the same edge.`,
+    copy: 'After 32 passes, C’s higher pressure adds a downward correction across the shared edge.',
+    readout: `Original ${amount(finalShared.before)} ↑ · correction ${correctionMagnitude} ↓`,
+    key: 'Amber (+) is higher pressure and violet (−) is lower. The solid arrow shows the original flow and the dashed arrow shows its correction.',
+  },
+  {
+    id: 'check', label: 'Check', title: 'C balances while fluid keeps moving',
+    pressure: pressureHistory.at(-1)!, arrows: finalFluxes.map((face) => ({ face, value: face.after })),
+    correction: [],
+    description: `The corrected flow still enters outlined cell C from below. C is ${signed(finalCenter)} and the cell below is ${signed(finalBelow)}. Flow leaves through ${finalTally.exits.length} other edges. Inflow is ${amount(finalTally.incoming)} and total outflow is ${amount(finalTally.outgoing)}.`,
+    copy: 'The flow still enters C from below. The three green arrows show where it leaves.',
+    readout: `In ${amount(finalTally.incoming)} · out ${amount(finalTally.outgoing)} · ${finalTally.exits.length} exits`,
+    key: 'Amber (+) is higher pressure and violet (−) is lower. Thin arrows show the flow through neighboring cells.',
+  },
+];
+
+const stageArrows = (stage: typeof stages[number]) => [
+  ...stage.arrows.map(({ face, value }) => ({ face, value, correction: false })),
+  ...stage.correction.map(({ face, value }) => ({ face, value, correction: true })),
+];
 ---
 
-<section class="plume-pressure-step" aria-labelledby="pressure-step-title" data-pressure-grid>
-  <h3 id="pressure-step-title">How pressure brings flow into balance</h3>
-  <p class="pressure-grid-intro">In incompressible flow, as much fluid must leave a cell as enters it. Here the arrows sit on the cell edges so you can see what crosses each one. Follow the shared edge to see how pressure brings the flow closer to balance.</p>
+<link rel="stylesheet" href={url('/styles/pressure-balance.css', path)} />
+<fieldset class="pressure-station" data-pressure-station aria-describedby="pressure-station-intro">
+  <legend>One time step on a 5 × 5 grid</legend>
+  <p class="pressure-station__intro" id="pressure-station-intro">Pressure differences change the flow across shared edges. Which pressures would bring every cell into balance?</p>
 
-  <div class="pressure-grid-controls" data-grid-controls hidden>
-    <button type="button" class="field-action" data-grid-play>Play steps</button>
-    <label for="pressure-grid-tick">Simulation step</label>
-    <input type="range" id="pressure-grid-tick" min="1" max={frames.length} value="1" step="1">
-  </div>
-  <p class="pressure-grid-status"><strong data-grid-tick>Step 1 of {frames.length}</strong> <span data-grid-push>Upward push on</span></p>
+  {stages.map((stage, index) => (
+    <Fragment>
+      <input
+        class="pressure-station__radio"
+        type="radio"
+        name="pressure-stage"
+        id={`pressure-stage-${stage.id}`}
+        checked={index === 0}
+        aria-controls={`pressure-frame-${stage.id}`}
+        aria-describedby={`pressure-caption-${stage.id}`}
+      />
+      <label class="pressure-station__choice" for={`pressure-stage-${stage.id}`}>{stage.label}</label>
+    </Fragment>
+  ))}
 
-  <div class="pressure-grid-panels">
-    {panels.map(({ id, title, caption }) => {
-      const view = panelView(first, id);
-      return (
-        <figure class:list={['pressure-grid-panel', id]} data-grid-panel={id}>
-          <h4>{title}</h4>
-          <div class="pressure-grid-art" style={{ '--columns': columns, '--rows': rows }} aria-hidden="true">
-            {cells.map(({ marked }, index) => (
-              <span class:list={['pressure-grid-cell', { marked }]} style={{ background: view.colors[index] }}>
-                {view.labels[index] && <span data-grid-cell-value>{view.labels[index]}</span>}
-              </span>
-            ))}
-            {faces.map(({ x, y, marked }, index) => (
-              <span class:list={['pressure-grid-arrow', { marked }]} style={{
-                left: `${x / columns * 100}%`, top: `${y / rows * 100}%`,
-                '--length': `${view.arrows[index].length}%`, '--direction': `${view.arrows[index].direction}deg`,
-                '--weight': view.arrows[index].weight, opacity: view.arrows[index].opacity,
-              }}></span>
+  <div class="pressure-station__frames">
+    {stages.map((stage) => (
+      <figure class:list={['pressure-station__figure', `stage-${stage.id}`]} id={`pressure-frame-${stage.id}`}>
+        <figcaption class="pressure-station__caption" id={`pressure-caption-${stage.id}`}>
+          <strong>{stage.title}</strong>
+          <p class="pressure-station__readout">{stage.readout}</p>
+          <p class="pressure-station__copy">{stage.copy}</p>
+          <small>{stage.key}</small>
+        </figcaption>
+        <div class="pressure-station__plot" role="img" aria-label={stage.description}>
+          <div class="pressure-station__cells" aria-hidden="true">
+            {patchCells.map((cell) => {
+              const pressure = stage.pressure[cell.index];
+              const tint = Math.round(75 * Math.min(1, Math.abs(pressure) / 0.34));
+              const label = cell.index === CENTER_INDEX
+                ? 'C'
+                : Math.abs(pressure) > 0.002 ? (pressure > 0 ? '+' : '−') : '';
+              return (
+                <span
+                  class:list={['pressure-station__cell', { 'is-rim': cell.boundary, 'is-center': cell.index === CENTER_INDEX }]}
+                  style={pressure === 0 ? undefined : { '--tint': `${tint}%`, '--ink': pressure > 0 ? '#9f7146' : '#8b77b0' }}
+                >{label}</span>
+              );
+            })}
+          </div>
+          <div class="pressure-station__arrows" aria-hidden="true">
+            {stageArrows(stage).filter(({ value }) => Math.abs(value) > 1e-8).map(({ face, value, correction }) => (
+              <span
+                class:list={['pressure-station__arrow', {
+                  'is-shared': face.shared,
+                  'is-center-edge': face.from === CENTER_INDEX || face.to === CENTER_INDEX,
+                  'is-correction': correction,
+                    'is-exit': stage.id === 'check' && finalExitFaces.has(face),
+                }]}
+                style={arrowStyle(face, value, correction ? 5 : stage.id === 'apply' ? -5 : 0)}
+              ></span>
             ))}
           </div>
-          <figcaption>
-            <p>{caption}</p>
-            <p class="pressure-edge">{id === 'correction' ? 'Shared-edge correction' : 'Shared edge'} <strong data-grid-edge>{view.edge}</strong></p>
-          </figcaption>
-        </figure>
-      );
-    })}
+        </div>
+      </figure>
+    ))}
   </div>
-  <p class="pressure-grid-note">The push stops after step 3, and the fluid keeps moving. The corrected velocity carries dye and velocity again in the next advection step.</p>
-</section>
+</fieldset>

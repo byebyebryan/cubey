@@ -1,14 +1,13 @@
 # Smoke 2D visual explanation
 
-Local motion prototype · December 3, 2026
-
-Local advection lesson
+[Smoke 2D lesson](https://dev.byebyebryan.com/cubey/demos/simulation/smoke-2d/) · December 7, 2026
 
 Teach a common grid-based time step for incompressible flow, then use Cubey as
-the worked example. Under the Bowed Plumes film, start with a still grid, show
-what its velocity field carries, then show how to compute the next grid.
+the worked example. Start with three grid cells. Follow the velocity field, then balance it.
+Place each single-plume recording after its mechanism. The equations and
+Bowed Plumes showcase follow the lesson.
 
-## Advection storyboard
+## Lesson storyboard
 
 | Beat | What the reader sees | What the reader learns |
 | --- | --- | --- |
@@ -16,8 +15,9 @@ what its velocity field carries, then show how to compute the next grid.
 | The flow carries dye | A dye patch moves through a held 7 × 5 velocity field. A small tracer follows the local arrow across three steps. | Velocity describes the flow. The field can stay steady while the dye moves. |
 | The flow carries velocity, too | The pattern of arrows shifts from the same starting field. The outlined cell stays in place and its arrow turns from down-right to up-right. | Fluid also carries its velocity, so the arrow at a fixed location can change as different fluid arrives. |
 | Why the solver traces backward | Step through **Trace**, **Sample**, and **Write** with the previous and new grids visible. Ring the four samples on the old grid, then reveal all values on the new grid. | The solver reads between old centers by blending nearby values. Starting at a new center gives it a fixed place to write the result. |
-| Balance the flow | Switch to the pressure grid with arrows on the cell edges. Follow the shared edge through **Before**, **Pressure correction**, and **After**, then step forward once. | A pressure difference changes the velocity across that edge. The corrected field feeds the next transport step. |
-| Apply the ideas | Play the two single-plume debug recordings. Open the Navier–Stokes calculations after seeing the mechanisms. | Recognize velocity carrying dye and pressure reducing local imbalance in a running solver. |
+| Watch the flow carry dye | Play the native plume beside the same run with densely sampled arrows. | The surrounding clear fluid moves too. |
+| Balance the flow | Hold one tick and one outlined cell through **Measure**, **Pass 1**, **Pass 2**, **Apply**, and **Check**. | Jacobi revises the pressure until the shared-edge velocities can be corrected together. |
+| Check the correction in the plume | A locator follows the dye head in a stationary overview. Magnified before and after views follow the same cells at each instant. | Remeasuring divergence shows where the corrected velocity better balances the flow. |
 
 ### Use one starting field
 
@@ -52,31 +52,35 @@ range. Long steps can still miss bends, and repeated interpolation blurs detail.
 
 ### Projection and the native recordings
 
-Ask what happens when the updated inflow and outflow differ. The simple
-advection field balances in the interior, so the pressure illustration uses
-its own 7 × 5 setup with a velocity component
-on each edge. This makes inflow and outflow visible directly. Compare net
-inflow and outflow, pressure differences, and the corrected arrows at the same
-instant. Use color to show pressure and give stronger flow arrows more weight
-and contrast through the sequence. The first shared arrow goes from `1.35 up`
-to `0.65 up` as the two cells come into balance. An upward push drives the first
-three of five time steps, then the existing flow continues to move. Tie the
-two illustrations together with the order of the operations. The projection
-acts on the velocity after transport and any forces, and the next time step
-uses that corrected velocity for transport.
-[Pressure grid](../../site/src/components/PressureStep.astro)
+Use one 5 × 5 teaching patch with a fixed-zero pressure rim. Initially C
+receives 1.35 from below and sends out zero. With every velocity held fixed,
+its pressure goes from zero to +0.3375 on pass 1 and +0.253125 on pass 2.
+The right neighbor reads C’s previous estimate and rises to +0.084375.
+All nine interior cells update independently from the previous pressure grid.
+After 32 passes, apply the pressure differences on all shared faces once.
+The shared edge receives a downward correction of about 0.61. C receives
+0.74 from below and sends 0.74 out along its other three edges, rounded.
+[Pressure illustration](../../site/src/components/PressureStep.astro) ·
+[GPU reads, writes and swaps](../../site/src/components/PressureJacobi.astro) ·
+[Pressure derivation](../../site/src/components/PressureMath.astro)
 
-Follow the mechanism with two native debug recordings of one plume. The source
-adds dye and pushes upward, then switches off. Keep the dye and velocity arrows
-on one timeline so the reader can see the existing flow carry the dye. The
-second clip records divergence on either side of projection at each tick. Mark
-the same patch in both panels and direct attention to the flecks around 0:03,
-where the corrected view shows less imbalance.
+The 1,024 × 1,024 Bowed Plumes example performs 41,943,040 logical pressure
+writes over 40 passes. A separate retained windowed run at 320 × 180 output
+on an RTX 5070 Ti averaged 0.375 ms for pressure and 0.035 ms for applying
+the correction across 22 GPU samples. The timings describe the run recorded
+in `outputs/repo-review/refinement-implementation-77gqbg/native-sync/smoke_2d-off.summary.txt`.
+
+In the native comparison, both zoomed divergence views use the same crop and
+signed color scale. Their locator tracks the dye head inside a stationary
+overview. Around 4.5 seconds, compare the fine marks on the plume shoulders.
+The after view remeasures divergence from the corrected velocity. In the
+earlier dye recording the velocity overlay samples 20 positions per axis
+across the full domain, about ten columns across the visible crop.
 
 The first prototype froze Bowed Plumes at contact. A single frame obscured
 how the flow changes, and the collision brings two dye sources and an authored
 rotational impulse into the same patch. The first comparison remains as an
-appendix beside the equations. It measures one solver step at tick 110.
+appendix with the showcase film. It measures one solver step at tick 110.
 [Single-plume motion receipt](../../site/media/receipts/smoke-2d-single-plume.json) ·
 [Contact-frame receipt](../../site/media/receipts/smoke-2d-pressure.json) ·
 [Reproduction](../../studies/smoke_2d/pressure_projection/README.md)
@@ -84,7 +88,7 @@ appendix beside the equations. It measures one solver step at tick 110.
 > Watch the dye keep rising after the source switches off. The arrows show
 > why. The fluid is still moving, and it carries dye with it.
 
-### Advection acceptance checks
+### Lesson acceptance checks
 
 - Verify that the tracer and dye move while the arrows hold, then track the
   whole field and the outlined cell across three velocity updates.
@@ -92,8 +96,8 @@ appendix beside the equations. It measures one solver step at tick 110.
   updates, and the four sample weights for the illustrated destination.
 - Render captioned final views with JavaScript unavailable. Verify
   keyboard controls, discrete frames, reduced motion, and layout at
-  320, 390, and 1440 pixels. Check that the pressure section and both
-  native recordings follow advection.
+  320, 390, and 1440 pixels. Check that each native recording follows its mechanism and that the mobile
+  projection clip shows the overview above both close-ups.
 - Run the site verification gate and check the local preview from Snap.
 - Ask a first-time reader to predict the tracer’s next move, show where an
   arrow changed at a fixed location, and explain how a different destination
@@ -101,7 +105,7 @@ appendix beside the equations. It measures one solver step at tick 110.
 
 The local build passed the site gate and Chromium checks at 320, 390, and
 1440 pixels. Snap received the built page, scripts, and styles by byte match,
-and both plume clips served byte ranges. The first-time reader check is
+and all three single-plume MP4s served byte ranges. The first-time reader check is
 still open.
 
 ## How the explanation should feel

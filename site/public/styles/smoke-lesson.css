@@ -1,0 +1,79 @@
+.smoke-breadcrumb.page-title { max-width: 70rem; margin-inline: auto; padding-bottom: 0; }
+.smoke-breadcrumb .crumbs { margin: 0; }
+.smoke-lesson { max-width: 70rem; margin-inline: auto; color-scheme: dark; }
+.lesson-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+.lesson-opening h1 { font-size: clamp(2.3rem, 4.7vw, 4rem); line-height: 1.03; max-width: 13ch; text-wrap: balance; }
+.lesson-opening p, .chapter-lead { max-width: 60ch; color: var(--muted); font-size: 1.06rem; margin: .9rem 0; }
+.lesson-opening a, .lesson-contents a, .scene-guide a { color: var(--accent); }
+.lesson-opening a { font-size: .9rem; }
+.lesson-key { padding: 1.2rem; border: 1px solid var(--line); background: var(--panel); border-radius: .35rem; }
+.lesson-key h2 { font-size: 1.05rem; font-weight: 600; }
+.lesson-key .advection-grid-key { display: grid; grid-template-columns: 1fr; gap: .65rem; margin: .7rem 0 0; }
+.lesson-key .pressure-grid-art { width: min(100%, 14rem); }
+.lesson-key figcaption { font-size: .9rem; line-height: 1.45; }
+.lesson-layout { border-top: 1px solid var(--line); display: grid; grid-template-columns: clamp(10rem, 14vw, 12.4rem) minmax(0, 1fr); gap: clamp(1.8rem, 4vw, 4rem); }
+.lesson-contents { position: sticky; top: 1.4rem; align-self: start; display: flex; flex-direction: column; align-items: start; padding: 2rem 0 0; }
+.lesson-contents span { color: var(--muted); font-size: .8rem; margin-bottom: .3rem; }
+.lesson-contents a { font-size: .95rem; padding: .45rem 0; }
+.lesson-contents a[aria-current="location"] { text-decoration-thickness: 2px; color: #f0f0da; }
+.lesson-story { min-width: 0; }
+.lesson-story > .lesson-chapter { margin: 0; max-width: none; padding: 2.2rem 0 2.4rem; scroll-margin-top: 1rem; }
+.lesson-chapter + .lesson-chapter { border-top: 1px solid var(--line); }
+.lesson-chapter h2 { margin: 0 0 .9rem; font-size: clamp(1.8rem, 3.05vw, 2.7rem); }
+.lesson-chapter .advection-timeline, .lesson-chapter .advection-lookup { margin: 1.7rem 0 0; max-width: none; }
+.lesson-chapter .advection-timeline > h3, .lesson-chapter .advection-lookup > h3, .plume-film h3 { margin: 0 0 .5rem; font-size: clamp(1.23rem, 2vw, 1.52rem); font-weight: 600; letter-spacing: -.03em; }
+.timeline-reading { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(13rem, .8fr); align-items: center; gap: clamp(1rem, 2.5vw, 2.2rem); }
+.timeline-reading .advection-timeline__figure { min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; }
+.timeline-notes .advection-timeline__status { display: grid; margin: 0; }
+.timeline-notes .advection-timeline__comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.timeline-notes .advection-timeline__comparison-item { width: auto; min-width: 0; }
+.lesson-chapter .math-derivation, .smoke-lesson .bowed-appendix, .lesson-chapter .scene-guide, .lesson-chapter .plume-implementation { max-width: none; margin: .8rem 0 0; border: 0; border-top: 1px solid var(--line); padding: 0; background: transparent; border-radius: 0; }
+.lesson-chapter .plume-pressure-details { max-width: none; }
+.smoke-lesson details > summary { min-height: 44px; padding: .65rem 0; color: #d7e6cb; font-size: .94rem; cursor: pointer; }
+.scene-guide p, .plume-implementation p { max-width: 65ch; color: var(--muted); }
+.lesson-chapter .scene-media { max-width: 48rem; }
+.plume-film { margin-top: 1.65rem; padding: clamp(.75rem, 2vw, 1.25rem); background: #121e20; border: 1px solid #304b4d; border-radius: .35rem; }
+.plume-film p, .plume-film figcaption { max-width: 64ch; color: var(--muted); }
+.plume-film figure { min-width: 0; }
+.plume-film figcaption { font-size: .9rem; margin-top: .5rem; }
+.flow-film { display: grid; grid-template-columns: minmax(12rem, .7fr) minmax(0, 1.3fr); gap: 1.25rem; }
+.flow-film .film-labels { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; font-size: .88rem; }
+.plume-film video { width: 100%; height: auto; border-radius: .25rem; background: #0d181d; }
+.projection-film figure { margin-top: .8rem; }
+@media (max-width: 840px) {
+  .lesson-layout { display: block; }
+  .lesson-contents { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .lesson-contents span { margin: 0; }
+  .lesson-contents a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 650px) {
+  .lesson-opening { grid-template-columns: 1fr; gap: 1rem; padding: 1.3rem 0; }
+  .lesson-opening h1 { max-width: 15ch; }
+  .lesson-opening p { margin: .65rem 0; font-size: 1rem; }
+  .lesson-key { padding: .8rem; }
+  .lesson-key .advection-grid-key { grid-template-columns: minmax(6.6rem, .88fr) minmax(0, 1.25fr); align-items: center; }
+  .lesson-key figcaption { font-size: .82rem; }
+  .lesson-contents span { width: 100%; }
+  .lesson-contents a { font-size: .88rem; }
+  .timeline-reading, .flow-film { grid-template-columns: 1fr; gap: .75rem; }
+  .timeline-notes .advection-timeline__comparison { max-width: 21rem; }
+  .lesson-story > .lesson-chapter { padding: 1.6rem 0 2rem; }
+}
+.film-player { position: relative; }
+.projection-poster { position: absolute; inset: 0; pointer-events: none; }
+.projection-poster img { height: 100%; object-fit: contain; border-radius: .25rem; }
+.plume-film [data-responsive-plume] {
+  position: relative;
+  aspect-ratio: var(--desktop-ratio);
+  object-fit: contain;
+  background: transparent;
+}
+@media (max-width: 650px) {
+  .plume-film [data-responsive-plume] { aspect-ratio: var(--mobile-ratio); }
+}

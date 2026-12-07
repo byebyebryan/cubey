@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture synchronized dye, velocity, and projection films for one native plume."""
+"""Capture synchronized dense-flow and divergence masters for one native plume."""
 
 import argparse
 import hashlib
@@ -22,7 +22,6 @@ FRAME_COUNT = 180
 FPS = 30
 WIDTH, HEIGHT = 800, 716
 STOP_SECONDS = 1.55
-PROJECTION_PATCH = (218, 230, 64, 110)
 
 
 def sha256(path):
@@ -65,14 +64,14 @@ def make_overlay(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="a fresh destination for the overlay and films")
+    parser.add_argument("output", type=Path, help="a fresh destination for the native overlay and masters")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True)
     source_hashes = verify_native_sources_are_at_head([INJECTORS, RESOURCES, RENDER_SHADER])
     executable = make_overlay(output)
     env = {**os.environ, "CUBEY_SINGLE_PLUME_CAPTURE": "1", "VK_LAYER_VALIDATE_SYNC": "1"}
-    assets = {}
+    masters = {}
     for name, view in (("flow", "dye"), ("projection", "divergence")):
         master = output / f"{name}-native.mp4"
         argv = [str(executable), "--smoke-scene", "bowed-plumes", "--headless", "--capture", "video",
@@ -82,23 +81,7 @@ def main():
                 "--anti-aliasing", "off", "--output", str(master)]
         log = run(["rtk", "proxy", *argv], env=env, capture=True)
         (output / f"{name}-native.log").write_text(log.stdout + log.stderr)
-        film = output / f"smoke-2d-single-plume-{name}.mp4"
-        poster = film.with_suffix(".webp")
-        encode = ["rtk", "proxy", "ffmpeg", "-v", "error", "-i", str(master)]
-        if name == "projection":
-            x, y, width, height = PROJECTION_PATCH
-            boxes = [
-                f"drawbox=x={x + offset}:y={y}:w={width}:h={height}:color=0xF5E9D2@0.85:t=3"
-                for offset in (0, WIDTH // 2)
-            ]
-            encode += ["-vf", ",".join(boxes)]
-        run([*encode, "-an", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p",
-             "-movflags", "+faststart", str(film)])
-        run(["rtk", "proxy", "ffmpeg", "-v", "error", "-ss", "2.4", "-i", str(film),
-             "-frames:v", "1", "-quality", "86", str(poster)])
-        for path in (film, poster):
-            assets[path.name] = {"bytes": path.stat().st_size, "sha256": sha256(path),
-                                 "source": master.name, "sourceSha256": sha256(master)}
+        masters[master.name] = {"bytes": master.stat().st_size, "sha256": sha256(master)}
     receipt = {
         "sourceRevision": native_revision(),
         "sourceSha256": source_hashes,
@@ -108,10 +91,10 @@ def main():
         "fps": FPS, "frames": FRAME_COUNT, "width": WIDTH, "height": HEIGHT, "grid": 512,
         "simulationStepSeconds": 1 / 60, "sourceOffVideoSeconds": STOP_SECONDS,
         "rasterCropUv": [0.255, 0.015, 0.49, 0.88],
-        "projectionFocusPixelsInEachPanel": PROJECTION_PATCH,
-        "syncValidation": True, "divergenceDisplayLimit": 0.125, "assets": assets,
+        "velocityArrowGrid": 20,
+        "syncValidation": True, "divergenceDisplayLimit": 0.125, "masters": masters,
     }
-    (output / "smoke-2d-single-plume.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    (output / "capture-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
 
 if __name__ == "__main__":

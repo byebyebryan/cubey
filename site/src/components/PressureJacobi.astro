@@ -1,0 +1,129 @@
+---
+import { url } from '../lib/urls';
+import {
+  CENTER_CELL,
+  DIVERGENCE,
+  FIRST_PRESSURE,
+  GRID_SIZE,
+  formatPressure,
+  formatPressureGlyph,
+  formatSignedPressure,
+} from '../../public/scripts/jacobi-grid.js';
+import contact from '../../media/receipts/smoke-2d-pressure.json';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const { grid_width: gridWidth, grid_height: gridHeight, pressure_iterations: passes } = contact.settings;
+const writes = gridWidth * gridHeight * passes;
+const size = GRID_SIZE;
+const passOne = FIRST_PRESSURE;
+const rows = Array.from({ length: size }, (_, row) => Array.from({ length: size }, (_, column) => ({
+  row,
+  column,
+  index: row * size + column,
+  boundary: row === 0 || row === size - 1 || column === 0 || column === size - 1,
+  initialNeighbor: Math.abs(row - CENTER_CELL.y) + Math.abs(column - CENTER_CELL.x) === 1,
+})));
+
+const initialTargetIndex = CENTER_CELL.y * size + CENTER_CELL.x;
+const initialDivergence = DIVERGENCE[initialTargetIndex];
+const initialDivergenceTerm = initialDivergence < 0
+  ? `− (−${Math.abs(initialDivergence).toFixed(2)})`
+  : `− ${initialDivergence.toFixed(2)}`;
+---
+
+<link rel="stylesheet" href={url('/styles/pressure-jacobi.css', path)} />
+<details class="pressure-jacobi pressure-jacobi__gpu">
+  <summary id="pressure-jacobi-title">How each pass runs on the GPU</summary>
+  <div class="pressure-jacobi__body">
+    <p class="pressure-jacobi__intro">One grid holds the previous pressure estimates while the GPU writes the next ones to a second grid. After the pass, the two grids swap roles.</p>
+    <p class="pressure-jacobi__patch-label"><strong>Same 5 × 5 patch · C is cell (2,2)</strong><span>In (x, y) coordinates, x increases to the right and y increases downward.</span></p>
+    <div data-pressure-jacobi data-jacobi-phase="write" data-jacobi-pass="1" aria-labelledby="pressure-jacobi-title">
+      <div class="pressure-jacobi__controls" hidden>
+        <div class="pressure-jacobi__buttons pressure-jacobi__passes" role="group" aria-label="Pressure pass">
+          <button type="button" data-jacobi-pass-button="1" aria-pressed="true">Pass 1</button>
+          <button type="button" data-jacobi-pass-button="2" aria-pressed="false">Pass 2</button>
+        </div>
+        <div class="pressure-jacobi__buttons" role="group" aria-label="Jacobi pass stage">
+          <button type="button" data-jacobi-stage="read" aria-pressed="false">Read</button>
+          <button type="button" data-jacobi-stage="write" aria-pressed="true">Write</button>
+          <button type="button" data-jacobi-stage="swap" aria-pressed="false">Swap</button>
+        </div>
+      </div>
+
+      <p class="pressure-jacobi__status" data-jacobi-status role="status" aria-live="polite">Pass 1 · Write to grid B.</p>
+      <p class="pressure-jacobi__note" data-jacobi-note>The four highlighted neighbors on grid A supply one pressure estimate for the outlined cell on grid B. Each of the nine interior cells gets its own update this way.</p>
+
+      <div class="pressure-jacobi__divergence" role="group" aria-label="Fixed teaching-patch divergence">
+        <strong>Fixed divergence</strong>
+        <span>div(2,2) = {formatSignedPressure(DIVERGENCE[2 * size + 2])}</span>
+        <span>div(2,3) = {formatSignedPressure(DIVERGENCE[3 * size + 2])}</span>
+        <span>all other cells = 0</span>
+      </div>
+
+      <div class="pressure-jacobi__grids" role="group" aria-label="Previous and next pressure grids">
+        <figure class="pressure-jacobi__figure">
+          <table class="pressure-jacobi__grid" data-jacobi-grid="A">
+            <caption><span class="pressure-jacobi__caption"><strong>Grid A</strong><span data-jacobi-role>input</span></span></caption>
+            <tbody>{rows.map((row) => (
+              <tr>{row.map((cell) => (
+                <td
+                  class:list={['pressure-jacobi__cell', {
+                    'is-boundary': cell.boundary,
+                    'is-neighbor': cell.initialNeighbor,
+                  }]}
+                  data-jacobi-cell
+                  data-row={cell.row}
+                  data-column={cell.column}
+                  data-pressure={0}
+                  aria-label={`Cell x=${cell.column}, y=${cell.row}, pressure 0${cell.boundary ? ', fixed outer boundary' : ''}${cell.initialNeighbor ? ', source for this update' : ''}`}
+                >{cell.initialNeighbor ? '0' : formatPressureGlyph(0, cell.boundary)}</td>
+              ))}</tr>
+            ))}</tbody>
+          </table>
+        </figure>
+        <figure class="pressure-jacobi__figure">
+          <table class="pressure-jacobi__grid" data-jacobi-grid="B">
+            <caption><span class="pressure-jacobi__caption"><strong>Grid B</strong><span data-jacobi-role>output</span></span></caption>
+            <tbody>{rows.map((row) => (
+              <tr>{row.map((cell) => (
+                <td
+                  class:list={['pressure-jacobi__cell', {
+                    'is-boundary': cell.boundary,
+                    'is-target': cell.index === initialTargetIndex,
+                  }]}
+                  data-jacobi-cell
+                  data-row={cell.row}
+                  data-column={cell.column}
+                  data-pressure={passOne[cell.index]}
+                  aria-label={`Cell x=${cell.column}, y=${cell.row}, pressure ${formatPressure(passOne[cell.index])}${cell.boundary ? ', fixed outer boundary' : ''}${cell.index === initialTargetIndex ? ', destination for this update' : ''}`}
+                >{formatPressureGlyph(passOne[cell.index], cell.boundary)}</td>
+              ))}</tr>
+            ))}</tbody>
+          </table>
+        </figure>
+      </div>
+
+      <div class="pressure-jacobi__readout" data-jacobi-readout>
+        <p class="pressure-jacobi__readout-title" data-jacobi-readout-title>Pass 1 target · cell (2,2)</p>
+        <ul class="pressure-jacobi__neighbors" aria-label="Four marked source pressures">
+          <li><span>Up</span><strong data-jacobi-neighbor="up">0</strong></li>
+          <li><span>Down</span><strong data-jacobi-neighbor="down">0</strong></li>
+          <li><span>Left</span><strong data-jacobi-neighbor="left">0</strong></li>
+          <li><span>Right</span><strong data-jacobi-neighbor="right">0</strong></li>
+        </ul>
+        <p class="pressure-jacobi__calculation" data-jacobi-calculation><span data-jacobi-equation>p(2,2) = (0 + 0 + 0 + 0 {initialDivergenceTerm}) ÷ 4 = </span><strong data-jacobi-selected-value>{formatPressure(passOne[initialTargetIndex])}</strong></p>
+        <p class="pressure-jacobi__rule">p<sub>new</sub> = (up + down + left + right − divergence) ÷ 4</p>
+        <p class="pressure-jacobi__grid-legend"><strong>Grid key.</strong> Dashed outlines mark the four old neighbor reads. The solid outline marks the destination cell. A dot means zero, + and − show pressure sign, and the hatched outer ring stays at zero.</p>
+      </div>
+    </div>
+    <details class="math-derivation pressure-jacobi__cost">
+      <summary>What do the repeated passes cost?</summary>
+      <div>
+        <p>The Bowed Plumes capture uses a {gridWidth.toLocaleString('en-US')} × {gridHeight.toLocaleString('en-US')} grid and {passes} Jacobi passes. Each pass writes one pressure value per cell. That gives {writes.toLocaleString('en-US')} pressure writes in one simulation tick, followed by one pass that corrects velocity.</p>
+        <p>Inside the grid, each pressure write also requires four neighboring estimates and the fixed divergence. Cubey alternates the read and write buffers. A GPU barrier makes each pass’s writes visible to the next pass.</p>
+      </div>
+    </details>
+  </div>
+</details>
+<script is:inline type="module" src={url('/scripts/pressure-jacobi.js', path)}></script>

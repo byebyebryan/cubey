@@ -1,29 +1,46 @@
 # Smoke 2D pressure projection capture
 
-## Single-plume motion films
+## Single-plume lesson films
 
-The teaching fixture replaces the collision with one stationary source in the
-capture overlay. It supplies a short pulse of dye and upward force. The source
-fades out by about 1.5 seconds on the clip timeline, and the plume keeps
-moving. Each film places its two views into one full-width native frame so
-both panels advance together. The first pairs dye with sampled velocity arrows.
-The second pairs the native divergence buffer with divergence recomputed from
-the corrected velocity, using the same centered stencil, edge rule, and
-fixed scale throughout. Both are taken from the same fixture and time step.
-The projection web clip adds matching outlines around a fixed patch on the
-right side of the plume. Near 0:03, the corrected panel shows smaller
-divergence in that patch.
+A stationary source adds dye and upward momentum. The pulse ends around
+1.5 seconds and the dye continues to rise. The advection film pairs the dye
+with velocity arrows sampled on a 20 × 20 lattice across the simulation domain.
+The 800 × 716 recording used SwiftShader. The delivery MP4 retains its encoded
+video stream and moves the index to the front for streaming.
 
-From the repository root with the `dev` Smoke 2D target already built:
+For projection, the stationary overview and the divergence fields come from
+the same archived fixture, crop and frame index. The Before panel reads the
+solver’s divergence buffer. After measures divergence again from the corrected
+velocity, using the same stencil, boundary rule and signed color scale.
+The 160 × 160 crop stays at x = 134 and follows the leading dye edge vertically.
+The receipt contains all 180 positions of its smoothed track. Both close-ups
+use the same coordinates on every frame. The desktop composition places the
+overview at left. The phone composition places it above the two close-ups.
+Each poster shows frame 135 at 4.5 seconds. [Single-plume receipt](../../../site/media/receipts/smoke-2d-single-plume.json)
+
+To reproduce the delivery films from the retained masters, run these commands
+from the repository root. The receipt supplies all 180 camera positions.
+The source checkout contains the web films and posters. Exact recomposition
+also requires the three archived input recordings listed below, FFmpeg with
+libx264, libwebp and drawtext, and the Noto Sans SemiBold font identified in
+the receipt.
 
 ```sh
-rtk proxy python3 studies/smoke_2d/pressure_projection/capture_single_plume.py outputs/site/smoke-2d-motion-review/reproduce
+study=studies/smoke_2d/pressure_projection
+archive=outputs/site/smoke-2d-motion-review/outlined
+out=$(mktemp -d)
+rtk proxy cp site/media/receipts/smoke-2d-single-plume.json "$out/receipt.json"
+rtk proxy python3 "$study/render_single_plume_films.py" \
+  --flow-master outputs/site/smoke-2d-film-design/review/flow-20.mp4 \
+  --overview-master "$archive/flow-native.mp4" \
+  --projection-master "$archive/projection-native.mp4" \
+  --receipt "$out/receipt.json" --output "$out"
 ```
 
-The capture uses 180 steps on a 512 × 512 grid with a nominal 1/60-second
-solver step and 30 frames per second of playback. The command isolates its
-two overlay sources and shader bank and writes both native recordings and
-fast-start web clips. [Single-plume receipt](../../../site/media/receipts/smoke-2d-single-plume.json)
+For a fresh native run, first build the dev Smoke 2D target. Then run
+`rtk proxy python3 "$study/capture_single_plume.py" "$out/native"`. Pass
+`$out/native/flow-native.mp4` for both flow and overview and
+`$out/native/projection-native.mp4` for projection.
 
 ## Bowed Plumes contact frame
 

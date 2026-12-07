@@ -1,0 +1,238 @@
+.pressure-station {
+  min-inline-size: 0;
+  width: 100%;
+  margin: clamp(1.3rem, 3.4vw, 2rem) 0 0;
+  padding: 1rem clamp(.8rem, 2vw, 1.35rem) 1.2rem;
+  border: 1px solid #526155;
+  border-radius: .35rem;
+  background: #19241e;
+  color: #f0f2e9;
+}
+
+.pressure-station legend {
+  padding-inline: .35rem;
+  color: #c5d3bf;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.pressure-station__intro {
+  max-width: 70ch;
+  margin: .25rem 0 .8rem;
+  color: #b4c1b8;
+  line-height: 1.45;
+}
+
+.pressure-station__radio {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pressure-station__choice {
+  display: inline-grid;
+  min-inline-size: 5rem;
+  min-block-size: 44px;
+  margin: 0 .25rem .3rem 0;
+  padding: .35rem .65rem;
+  place-items: center;
+  border: 1px solid #526354;
+  border-radius: .29rem;
+  background: #111a15;
+  color: #e8ede3;
+  text-align: center;
+  font-size: .92rem;
+  cursor: pointer;
+}
+
+.pressure-station__radio:checked + .pressure-station__choice {
+  border-color: #d0e4af;
+  background: #d0e4af;
+  color: #142014;
+  font-weight: 650;
+}
+
+.pressure-station__radio:focus-visible + .pressure-station__choice {
+  outline: 3px solid #ffe5a4;
+  outline-offset: 2px;
+}
+
+.pressure-station__frames { min-inline-size: 0; }
+
+.pressure-station__figure {
+  display: none;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  grid-template-areas: "plot caption";
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2.1rem);
+  margin: 1rem 0 0;
+}
+
+.pressure-station__caption { grid-area: caption; min-width: 0; }
+.pressure-station__plot { grid-area: plot; }
+
+#pressure-stage-measure:checked ~ .pressure-station__frames .stage-measure,
+#pressure-stage-pass-1:checked ~ .pressure-station__frames .stage-pass-1,
+#pressure-stage-pass-2:checked ~ .pressure-station__frames .stage-pass-2,
+#pressure-stage-apply:checked ~ .pressure-station__frames .stage-apply,
+#pressure-stage-check:checked ~ .pressure-station__frames .stage-check { display: grid; }
+
+.pressure-station__plot {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid #617067;
+  border-radius: .22rem;
+  background: #111a15;
+  color: #f1e6cb;
+}
+
+.pressure-station__cells,
+.pressure-station__arrows {
+  position: absolute;
+  inset: 0;
+}
+
+.pressure-station__cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.pressure-station__cell {
+  display: grid;
+  min-width: 0;
+  place-items: start;
+  padding: .24em .35em;
+  border: 1px solid #43574c;
+  background: color-mix(in srgb, #203029, var(--ink, #203029) var(--tint, 0%));
+  color: #eceddf;
+  font-size: clamp(.82rem, 1.7vw, 1.15rem);
+  font-weight: 650;
+  line-height: 1;
+}
+
+.pressure-station__cell.is-rim {
+  background: repeating-linear-gradient(135deg, #19261f 0 5px, #243129 5px 6px);
+  color: #aeb8b1;
+}
+
+.pressure-station__cell.is-center {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #ffe0a1;
+  outline-offset: -2px;
+  background: color-mix(in srgb, #293326, var(--ink, #293326) var(--tint, 0%));
+  color: #ffe9ba;
+  font-size: clamp(.9rem, 1.8vw, 1.22rem);
+}
+
+.pressure-station__arrow {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  width: var(--length);
+  height: 0;
+  border-top: 1.7px solid currentColor;
+  color: #d9f3e9;
+  opacity: .72;
+  transform: translate(calc(-50% + var(--lane-x, 0px)), -50%) rotate(var(--angle));
+  pointer-events: none;
+}
+
+.pressure-station__arrow::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: .42rem;
+  height: .42rem;
+  border: solid currentColor;
+  border-width: 1.6px 1.6px 0 0;
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.pressure-station__arrow.is-center-edge { opacity: .95; border-top-width: 2px; }
+.pressure-station__arrow.is-shared { z-index: 4; color: #ffe3a2; opacity: 1; border-top-width: 2.5px; }
+.pressure-station__arrow.is-exit { z-index: 4; color: #d9f3b4; opacity: 1; border-top-width: 2.3px; }
+.pressure-station__arrow.is-correction { z-index: 5; color: #ffa289; border-top-style: dashed; opacity: 1; }
+
+.pressure-station__caption {
+  grid-area: caption;
+  min-width: 0;
+  color: #b4c1b8;
+  font-size: .96rem;
+  line-height: 1.48;
+}
+
+.pressure-station__caption > strong {
+  display: block;
+  color: #f0f2e9;
+  font-size: 1.18rem;
+  line-height: 1.2;
+}
+
+.pressure-station__caption p { margin: .55rem 0; }
+
+.pressure-station__readout {
+  display: flex;
+  min-block-size: 3.4em;
+  box-sizing: border-box;
+  align-items: center;
+  padding: .55rem .68rem;
+  border-left: 2px solid #dac68c;
+  background: #111b15;
+  color: #f5de9f;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pressure-station__caption small {
+  display: block;
+  margin-top: .65rem;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 620px) {
+  .pressure-station {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: .2rem;
+    padding: .75rem .55rem .85rem;
+  }
+  .pressure-station__intro, .pressure-station__frames { grid-column: 1 / -1; }
+  .pressure-station__choice {
+    min-width: 0;
+    margin: 0;
+    padding-inline: .02rem;
+    font-size: .78rem;
+  }
+  .pressure-station__figure {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "readout" "plot" "copy" "key";
+    gap: .45rem;
+  }
+  .pressure-station__plot { max-width: 25rem; }
+  .pressure-station__caption { display: contents; }
+  .pressure-station__caption > strong {
+    grid-area: title;
+    min-height: 2.4em;
+    display: flex;
+    align-items: center;
+  }
+  .pressure-station__readout { grid-area: readout; margin: 0; }
+  .pressure-station__copy { grid-area: copy; margin: .2rem 0 0; }
+  .pressure-station__caption > small { grid-area: key; margin: 0; }
+}

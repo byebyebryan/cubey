@@ -54,6 +54,15 @@ function sectionMarkup(page, id) {
 const primarySimulation = ['water-3d', 'fire-3d', 'explosion-3d', 'shallow-water'];
 const pairedSimulation = ['fire-3d', 'explosion-3d', 'water-3d', 'shallow-water'];
 const studyIds = ['water-2d', 'smoke-2d'];
+const smokeLesson = pages.get('demos/simulation/smoke-2d/index.html') ?? '';
+const lessonOrder = [
+  'id="advection-step-title"', 'data-advection-timeline="tracer"', 'data-advection-timeline="transport"',
+  'data-advection-lookup', 'id="plume-flow-title"', 'id="pressure-step-title"', 'data-pressure-station',
+  'id="pressure-jacobi-title"', 'id="plume-application-title"', 'id="navier-stokes"', 'id="showcase"',
+].map(marker => smokeLesson.indexOf(marker));
+if (lessonOrder.some((position, i) => position < 0 || (i > 0 && position <= lessonOrder[i - 1]))) {
+  errors.push('Smoke 2D must present each native recording after its mechanism, followed by the equations and showcase.');
+}
 const simulationPage = 'demos/simulation/index.html';
 for (const [page, section, expected] of [
   ['index.html', 'simulation-lineup', pairedSimulation],

@@ -1,5 +1,3 @@
-import { frames, panelView } from './pressure-grid.js';
-
 for (const study of document.querySelectorAll('[data-pressure-study]')) {
   const controls = study.querySelector('[data-field-controls]');
   const fields = Array.from(study.querySelectorAll('[data-smoke-field]'));
@@ -24,78 +22,59 @@ for (const study of document.querySelectorAll('[data-pressure-study]')) {
     });
     animate.hidden = false;
   }
-
 }
 
-for (const grid of document.querySelectorAll('[data-pressure-grid]')) {
-  const controls = grid.querySelector('[data-grid-controls]');
-  const slider = grid.querySelector('input[type=range]');
-  const play = grid.querySelector('[data-grid-play]');
-  const tick = grid.querySelector('[data-grid-tick]');
-  const push = grid.querySelector('[data-grid-push]');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const panels = Array.from(grid.querySelectorAll('[data-grid-panel]'), panel => ({
-    id: panel.dataset.gridPanel,
-    cells: Array.from(panel.querySelectorAll('.pressure-grid-cell'), cell => ({
-      cell, value: cell.querySelector('[data-grid-cell-value]'),
-    })),
-    arrows: panel.querySelectorAll('.pressure-grid-arrow'),
-    edge: panel.querySelector('[data-grid-edge]'),
-  }));
-  let current = 0;
-  let timer;
-
-  const pause = () => {
-    clearInterval(timer);
-    timer = undefined;
-    play.textContent = 'Play steps';
-  };
-
-  const show = (index) => {
-    current = index;
-    const frame = frames[index];
-    slider.value = String(index + 1);
-    const step = `Step ${index + 1} of ${frames.length}`;
-    const source = frame.push ? 'Upward push on' : 'Push off · flow continues';
-    slider.setAttribute('aria-valuetext', `${step}. ${source}`);
-    tick.textContent = step;
-    push.textContent = source;
-    for (const panel of panels) {
-      const view = panelView(frame, panel.id);
-      panel.cells.forEach(({ cell, value }, i) => {
-        cell.style.background = view.colors[i];
-        if (value) value.textContent = view.labels[i];
-      });
-      panel.arrows.forEach((arrow, i) => {
-        const vector = view.arrows[i];
-        arrow.style.setProperty('--length', `${vector.length}%`);
-        arrow.style.setProperty('--direction', `${vector.direction}deg`);
-        arrow.style.setProperty('--weight', String(vector.weight));
-        arrow.style.opacity = String(vector.opacity);
-      });
-      panel.edge.textContent = view.edge;
+const contents = document.querySelector('.lesson-contents');
+if (contents) {
+  const links = [...contents.querySelectorAll('a[href^="#"]')];
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
+  const showcase = document.getElementById('showcase');
+  let scheduled = false;
+  function markChapter() {
+    scheduled = false;
+    const top = Math.min(140, innerHeight * .22);
+    const active = showcase.getBoundingClientRect().top <= top ? -1 :
+      chapters.findLastIndex(chapter => chapter.getBoundingClientRect().top <= top);
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(markChapter);
     }
-  };
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  markChapter();
+}
 
-  slider.addEventListener('input', () => {
-    pause();
-    show(slider.valueAsNumber - 1);
-  });
-  play.addEventListener('click', () => {
-    if (timer !== undefined) {
-      pause();
-      return;
+const projectionFilm = document.querySelector('[data-responsive-plume]');
+if (projectionFilm) {
+  const poster = projectionFilm.parentElement.querySelector('picture img');
+  const syncPoster = () => {
+    if (poster.currentSrc) projectionFilm.poster = poster.currentSrc;
+  };
+  poster.addEventListener('load', syncPoster);
+  syncPoster();
+  const query = matchMedia(projectionFilm.querySelector('source[media]').media);
+  let restore;
+  // Re-run native source selection on rotation. Carry the reader's place across
+  // the two encodings, including a second resize while metadata is loading.
+  query.addEventListener('change', () => {
+    if (projectionFilm.readyState > 0 && !restore) {
+      restore = { time: projectionFilm.currentTime, playing: !projectionFilm.paused };
     }
-    if (current === frames.length - 1) show(0);
-    play.textContent = 'Pause';
-    timer = setInterval(() => {
-      show(current + 1);
-      if (current === frames.length - 1) pause();
-    }, 1100);
+    projectionFilm.load();
+    if (restore) projectionFilm.preload = 'metadata';
   });
-  reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) pause(); });
-  window.addEventListener('pagehide', pause);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  show(0);
-  controls.hidden = false;
+  projectionFilm.addEventListener('loadedmetadata', () => {
+    if (!restore) return;
+    const { time, playing } = restore;
+    restore = undefined;
+    projectionFilm.currentTime = time;
+    if (playing) projectionFilm.play().catch(() => {});
+  });
 }

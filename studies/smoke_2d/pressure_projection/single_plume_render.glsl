@@ -19,7 +19,7 @@ float segment_distance(vec2 point, vec2 start, vec2 end) {
 }
 
 float velocity_arrow(vec2 uv, uint width, uint height) {
-    const float spacing = 12.0;
+    const float spacing = 20.0;
     vec2 center = (floor(uv * spacing) + 0.5) / spacing;
     vec2 velocity = sample_field(center, width, height).velocity.xy;
     float speed = length(velocity);

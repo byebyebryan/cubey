@@ -1,8 +1,3 @@
-.plume-advection-step {
-  max-width: 56rem;
-  margin-top: clamp(2.25rem, 5vw, 4rem);
-}
-.plume-advection-step > .pressure-grid-intro,
 .advection-timeline > .pressure-grid-intro {
   max-width: 64ch;
   margin: .45rem 0 0;
@@ -12,7 +7,7 @@
   max-width: 40rem;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
 }
-.advection-timeline > h4 { margin: 0 0 .4rem; font-size: 1rem; }
+.advection-timeline > h3 { margin: 0 0 .4rem; font-size: 1rem; }
 .advection-timeline__controls {
   display: flex;
   flex-wrap: wrap;

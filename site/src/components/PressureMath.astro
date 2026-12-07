@@ -1,0 +1,32 @@
+<div class="plume-pressure-details">
+  <details class="math-derivation" id="pressure-calculation">
+    <summary>How the pressure update follows from local balance</summary>
+    <div>
+      <p>After advection, forces and any viscous update, call the intermediate velocity <math><msup><mi>𝐮</mi><mo>*</mo></msup></math>. For the projection step, scale the pressure by the time step and density.</p>
+      <math display="block" aria-label="q equals delta t times pressure divided by density. The new velocity equals the intermediate velocity minus the gradient of q.">
+        <mi>q</mi><mo>=</mo><mfrac><mrow><mi>Δt</mi><mi>p</mi></mrow><mi>ρ</mi></mfrac>
+        <mspace width="1.2em"></mspace>
+        <msup><mi>𝐮</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup>
+        <mo>=</mo><msup><mi>𝐮</mi><mo>*</mo></msup><mo>−</mo><mo>∇</mo><mi>q</mi>
+      </math>
+      <p>Take the divergence of the correction and set the new velocity’s divergence to zero. This gives a Poisson equation for <var>q</var>.</p>
+      <math display="block" aria-label="The Laplacian of q equals the divergence of the intermediate velocity.">
+        <msup><mo>∇</mo><mn>2</mn></msup><mi>q</mi><mo>=</mo><mo>∇</mo><mo>·</mo><msup><mi>𝐮</mi><mo>*</mo></msup>
+      </math>
+      <p>On a square cell with spacing <var>h</var>, each of its four faces contributes a difference between the center pressure and a neighbor. Adding those differences counts the center pressure four times. Solve for that center value using the previous neighbor estimates and the measured divergence <var>d</var> to get one Jacobi update.</p>
+      <math display="block" aria-label="At the next Jacobi iteration the center pressure equals the sum of four neighboring pressures minus h squared times the center divergence, all divided by four.">
+        <msubsup><mi>q</mi><mi>C</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msubsup>
+        <mo>=</mo>
+        <mfrac>
+          <mrow><msubsup><mi>q</mi><mi>L</mi><mi>k</mi></msubsup><mo>+</mo><msubsup><mi>q</mi><mi>R</mi><mi>k</mi></msubsup><mo>+</mo><msubsup><mi>q</mi><mi>B</mi><mi>k</mi></msubsup><mo>+</mo><msubsup><mi>q</mi><mi>T</mi><mi>k</mi></msubsup><mo>−</mo><msup><mi>h</mi><mn>2</mn></msup><msub><mi>d</mi><mi>C</mi></msub></mrow>
+          <mn>4</mn>
+        </mfrac>
+      </math>
+      <p><strong>In the plume recording.</strong> Cubey stores velocity at cell centers and holds pressure and velocity at zero on the outer cells. The illustration with arrows on edges uses a different layout so you can count the flow across each face. Applying centered divergence to the centered pressure gradient reaches two cells away. The pressure stencil reaches one cell away. That difference and the finite iteration count can leave some divergence. The “After” view recomputes it from the corrected velocity.</p>
+      <p class="derivation-links">
+        <a href="https://github.com/byebyebryan/cubey/tree/main/projects/fluid/sim/smoke_2d/shaders">Cubey’s compute passes</a>
+        <a href="https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu">GPU Gems derivation</a>
+      </p>
+    </div>
+  </details>
+</div>

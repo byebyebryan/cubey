@@ -27,7 +27,7 @@ const phases = [
 ---
 
 <section class="advection-lookup" id="advection-lookup-title" data-advection-lookup data-lookup-phase="write" aria-labelledby="advection-lookup-heading">
-  <h4 id="advection-lookup-heading">Why the solver traces backward</h4>
+  <h3 id="advection-lookup-heading">Why the solver traces backward</h3>
   <p class="pressure-grid-intro">The grid stores dye and velocity at cell centers. A forward trace can land between centers, where there’s no place to write a value directly. The solver starts at a center on the new grid and traces back. It reads between old centers by blending nearby values, then writes the result at the new center.</p>
 
   <div class="advection-lookup__controls" role="group" aria-label="Show part of the grid update" data-lookup-controls hidden>
@@ -41,7 +41,7 @@ const phases = [
 
   <div class="advection-lookup__grids" id="advection-lookup-grids">
     <figure class="advection-lookup__panel">
-      <h5>Previous grid <span>Time {previous.time}</span></h5>
+      <h4>Previous grid <span>Time {previous.time}</span></h4>
       <div class="pressure-grid-art advection-lookup__grid" data-lookup-input style={gridStyle} aria-hidden="true">
         {previous.field.map((cell, index) => (
           <span class:list={['pressure-grid-cell', 'advection-timeline__cell', { 'advection-lookup__origin': index === targetIndex }]} style={cellStyle(cell)}>
@@ -64,7 +64,7 @@ const phases = [
     </figure>
 
     <figure class="advection-lookup__panel">
-      <h5>New grid <span>Time {next.time}</span></h5>
+      <h4>New grid <span>Time {next.time}</span></h4>
       <div class="pressure-grid-art advection-lookup__grid" data-lookup-output style={gridStyle} aria-hidden="true">
         {next.field.map((cell, index) => (
           <span class:list={['pressure-grid-cell', 'advection-timeline__cell', { 'is-target': index === targetIndex }]} style={cellStyle(cell)}>
