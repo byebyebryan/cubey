@@ -1,0 +1,234 @@
+{
+  "schema": "cubey.site.media-receipt",
+  "version": 1,
+  "id": "smoke-2d-vorticity",
+  "sourceRevision": "a80be8003108c91326878e82effcada71ee610eb",
+  "sourceRevisionConfidence": "inferred",
+  "sourceRevisionEvidence": [
+    {
+      "path": "outputs/site/smoke-2d-spin-in-sim/export/index.html",
+      "sha256": "f639e4b5cb935fe77ea75a8d6f3b421c9cd510442a53df81dd854a6d8702316e",
+      "note": "The capture report links the injector fixture, native pass-order source, curl shader, and confinement shader at this commit."
+    },
+    {
+      "path": "outputs/site/smoke-2d-spin-in-sim/capture.log",
+      "sha256": "2ab4d87efa169c69241c9b1e5b81799cb1431dea1a532c4e9fa4917559ec672c",
+      "note": "The scratch capture verifies its native inputs with git show HEAD, but does not save the resulting revision in capture.json."
+    },
+    {
+      "path": "outputs/site/smoke-2d-spin-in-sim/capture.json",
+      "sha256": "1de11d23ab8d38c89c0628ef1b491d9c040c0c1feb5a92e7b35ccb394529fe28",
+      "note": "This local record has parameters and output hashes but no sourceRevision field."
+    }
+  ],
+  "capture": {
+    "scratchDirectory": "outputs/site/smoke-2d-spin-in-sim",
+    "scratchScript": {
+      "path": "outputs/site/smoke-2d-spin-in-sim/capture.py",
+      "sha256": "1f8abdc71b7818514334fbe12abd73613d0f719c9d906b44c39e1ecbb5303e88"
+    },
+    "reusedRecipe": {
+      "path": "studies/smoke_2d/pressure_projection/capture_single_plume.py",
+      "sha256": "fcafac209b7c9fcdbdc7cd18fafa03885a6a93ed2935be8607e642ee6f389fee",
+      "role": "Builds the isolated injector and GPU-resource overlay for the single-plume study fixture."
+    },
+    "nativeSources": {
+      "projects/fluid/sim/smoke_2d/smoke_2d_injectors.cpp": "eb028cdaec3b5679cb2c5df849fce5af45d115cde9e5060b9f6523c3fa24bdb5",
+      "projects/fluid/sim/smoke_2d/smoke_2d_gpu_resources.cpp": "aefee1f52dd8a58b0d5418880748e994fe03dbf1960c6f9d8c7389942f60e4a6",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_render.frag": "029e30f36e910b0aa076525b5de02d4dd248771dc1f450ecb1f8aeb2d569a564",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_curl.comp": "cdae28fd341753b615766fae6f5fe381880a5ddd1c0a588b1320186eb5df1431",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_vorticity.comp": "036989d9ad83ff81bdd30820648dd3fa661adea970c05565e5243af75fa7bdf0"
+    },
+    "fixture": {
+      "nativeScene": "bowed-plumes",
+      "studyOverride": "one stationary cyan injector at (0.5, 0.76), radius 0.048, upward velocity 1.85; pulse starts at 0.14 s and stops at 1.55 s",
+      "grid": [512, 512],
+      "frames": 180,
+      "fps": 30,
+      "durationSeconds": 6,
+      "render": [800, 716],
+      "debugView": "vorticity",
+      "antiAliasing": "off",
+      "syncValidation": true,
+      "device": "SwiftShader Device (Subzero)",
+      "runArguments": [
+        "--smoke-scene", "bowed-plumes", "--headless", "--capture", "video",
+        "--frames", "180", "--fps", "30", "--width", "800", "--height", "716",
+        "--grid-width", "512", "--grid-height", "512", "--debug-view", "vorticity",
+        "--anti-aliasing", "off", "--require-validation"
+      ],
+      "environment": {
+        "CUBEY_SINGLE_PLUME_CAPTURE": "1",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "strengths": {
+        "curlNativeMaster": 5,
+        "confinementOffMaster": 0,
+        "confinementOnMaster": 5
+      },
+      "renderSemantics": {
+        "curlFilm": "Left displays rendered dye. Right reads the signed native curl scalar at scale 5. The scalar is produced by smoke_2d_curl.comp before smoke_2d_vorticity.comp applies confinement to velocity.",
+        "confinementFilm": "Left uses the strength-0 run and right uses the strength-5 run. Each panel shows dye cropped from the left half of the corresponding native render."
+      },
+      "shaderStages": {
+        "curl": "projects/fluid/sim/smoke_2d/shaders/smoke_2d_curl.comp",
+        "confinement": "projects/fluid/sim/smoke_2d/shaders/smoke_2d_vorticity.comp",
+        "display": "outputs/site/smoke-2d-spin-in-sim/native-overlay/single_plume.frag"
+      }
+    },
+    "logs": {
+      "overlayBuild": {
+        "path": "outputs/site/smoke-2d-spin-in-sim/capture.log",
+        "bytes": 4888,
+        "sha256": "2ab4d87efa169c69241c9b1e5b81799cb1431dea1a532c4e9fa4917559ec672c"
+      },
+      "overlayBuildValidation": {
+        "path": "outputs/site/smoke-2d-spin-in-sim/capture-swift.log",
+        "bytes": 331,
+        "sha256": "857ae3bccfef5a0f9af435487d0bcf95de254b0db8e19858b0455560246d7995"
+      },
+      "strength5": {
+        "path": "outputs/site/smoke-2d-spin-in-sim/normal.log",
+        "bytes": 229,
+        "sha256": "8fc22b4bdec7e4c0720220cf8de4266c7d1ec6ec61072b68c79a367301c34602"
+      },
+      "strength0": {
+        "path": "outputs/site/smoke-2d-spin-in-sim/off.log",
+        "bytes": 226,
+        "sha256": "bae4088454f253fa3eadb6b0580977ba9b1cef1617e0dfc294b378d4e7e9de92"
+      }
+    },
+    "overlayArtifacts": {
+      "native-overlay/smoke_2d": "2094140c0f5c0f8336f133bc1dbad369c17c61c958648b55e61b01c00669b051",
+      "native-overlay/single_plume.frag": "8e94b423a5368e8e8eccbf3538cd70aa79235b54976cfaa0c9173500afab8d93",
+      "native-overlay/shaders/smoke_2d_render.frag.spv": "4791229d3c221a64d6a30d89d57f11d48816d5be9f74b7d1705a74c68ec362ba",
+      "native-overlay/shaders/smoke_2d_advect_correct.comp.spv": "68a0ffd5225e783cc683776bcd7a803ef8ef7bfc0ec5735c2273faf0a2d26c57",
+      "native-overlay/shaders/smoke_2d_advect_predict.comp.spv": "5bd32d3be148ce09708c53b1765a6eef788fc309988994dee044dd985a10745f",
+      "native-overlay/shaders/smoke_2d_curl.comp.spv": "c36d66555563aed252f1c769da0d9249f8cf5c32ded21a5fd3b9572ca780e99b",
+      "native-overlay/shaders/smoke_2d_divergence.comp.spv": "b230359a321c527b168c2001c74bd1fc6252776c95e3cfacfc1ac8d1cb98b776",
+      "native-overlay/shaders/smoke_2d_inject.comp.spv": "27cf6408947ae8406c2730ee25f62eb361a704cf3ecb0858bcebe9ce758814f1",
+      "native-overlay/shaders/smoke_2d_pressure.comp.spv": "cd60cca2789c922138f38d028996b6aa940c9d81b4231fc6e500a9ad66a45771",
+      "native-overlay/shaders/smoke_2d_pressure_rbgs.comp.spv": "c197bca3d37b356d0e17b5002baf4a28ed743b704bad2d922a2a8041242e08b0",
+      "native-overlay/shaders/smoke_2d_projection.comp.spv": "d2e678aa814ba703ff7598ce98a011c8f8b036b8741f95e165bb6dfdac01d7a4",
+      "native-overlay/shaders/smoke_2d_vorticity.comp.spv": "a0e34e903ad9f818e69b2f521495a6e6339718c2c7342f8063a0d90ea8dfd6f9"
+    },
+    "nativeMasters": {
+      "normal.mp4": {
+        "path": "outputs/site/smoke-2d-spin-in-sim/normal.mp4",
+        "bytes": 1206456,
+        "sha256": "d3dad348c1e332817c3541c45274d321abe75357d83c3d2aaee4f12150c2d814",
+        "strength": 5
+      },
+      "off.mp4": {
+        "path": "outputs/site/smoke-2d-spin-in-sim/off.mp4",
+        "bytes": 247822,
+        "sha256": "99890cb0057e0f6747e7e679265793d20063857acde42a39e44cce5ea2df1974",
+        "strength": 0
+      }
+    }
+  },
+  "deliveryRecipe": {
+    "inputsAreIgnoredLocalEvidence": true,
+    "commands": {
+      "curl": "ffmpeg -v error -y -i normal.mp4 -map 0:v -c copy -movflags +faststart export/curl.mp4",
+      "confinement": "ffmpeg -v error -y -i off.mp4 -i normal.mp4 -filter_complex '[0:v]crop=400:716:0:0[a];[1:v]crop=400:716:0:0[b];[a][b]hstack=inputs=2' -an -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart export/strength.mp4",
+      "curlPoster": "ffmpeg -v error -y -ss 3 -i export/curl.mp4 -frames:v 1 -quality 91 export/curl.webp",
+      "confinementPoster": "ffmpeg -v error -y -ss 4.5 -i export/strength.mp4 -frames:v 1 -quality 91 export/strength.webp"
+    },
+    "posterFrames": {
+      "curl": {"seconds": 3, "frameIndex": 90},
+      "confinement": {"seconds": 4.5, "frameIndex": 135}
+    },
+    "exactHashReplayVerified": true,
+    "verification": "The four commands reproduced every approved export SHA-256 byte-for-byte from the two archived raw masters."
+  },
+  "approvedExports": {
+    "curl": {
+      "source": "outputs/site/smoke-2d-spin-in-sim/export/curl.mp4",
+      "sha256": "e24754afa7e58b0b8bcbf6d10f6771c5deb4cf1e27a6134ff2739b3f4ce15cc9",
+      "bytes": 1206456,
+      "width": 800,
+      "height": 716,
+      "frames": 180,
+      "fps": 30,
+      "deliveredAs": "site/public/media/smoke-2d-single-plume-curl.mp4"
+    },
+    "curlPoster": {
+      "source": "outputs/site/smoke-2d-spin-in-sim/export/curl.webp",
+      "sha256": "17044d1bbf4670e8b0bf8110e7cff004306a6a2e1cea203d99dfd41b653d171b",
+      "bytes": 21630,
+      "width": 800,
+      "height": 716,
+      "seconds": 3,
+      "frameIndex": 90,
+      "deliveredAs": "site/public/media/smoke-2d-single-plume-curl.webp"
+    },
+    "confinement": {
+      "source": "outputs/site/smoke-2d-spin-in-sim/export/strength.mp4",
+      "sha256": "5e48da7b1c291c46114b69ed26eed317a863112996922a5685b1d4030737769a",
+      "bytes": 348185,
+      "width": 800,
+      "height": 716,
+      "frames": 180,
+      "fps": 30,
+      "leftStrength": 0,
+      "rightStrength": 5,
+      "deliveredAs": "site/public/media/smoke-2d-single-plume-confinement.mp4"
+    },
+    "confinementPoster": {
+      "source": "outputs/site/smoke-2d-spin-in-sim/export/strength.webp",
+      "sha256": "b425a55c2b498d4fac6b8392da7c74b283c1f135392e37262fadbdc9d746e62a",
+      "bytes": 12046,
+      "width": 800,
+      "height": 716,
+      "seconds": 4.5,
+      "frameIndex": 135,
+      "deliveredAs": "site/public/media/smoke-2d-single-plume-confinement.webp"
+    }
+  },
+  "freshCaptureRecipe": {
+    "script": "studies/smoke_2d/pressure_projection/capture_vorticity_films.py",
+    "scriptSha256": "2956e94c452dde7c3cdbe379ab0195d3464651a855dd6ea856d41368ad4c7fbf",
+    "panelShader": "studies/smoke_2d/pressure_projection/vorticity_render.glsl",
+    "panelShaderSha256": "5facfd12cb1dccfaf9d5e51001cfdc40d5ea446e29d95634837d2a53d95efee9",
+    "outputReceipt": {
+      "localPath": "outputs/site/smoke-2d-spin-commit-8rVAOrQ0/native/capture-provenance.json",
+      "sha256": "2e3a13f776e024a3f1540f4cb82c7502bdf0ec3853fbcd3a072d8109e6c9a544"
+    },
+    "run": {
+      "sourceRevision": "a80be8003108c91326878e82effcada71ee610eb",
+      "workingTreeDirty": true,
+      "device": "SwiftShader Device (Subzero)",
+      "environment": {
+        "VK_DRIVER_FILES": "/opt/google/chrome/vk_swiftshader_icd.json",
+        "VK_LAYER_VALIDATE_SYNC": "1"
+      },
+      "outputDirectory": "outputs/site/smoke-2d-spin-commit-8rVAOrQ0/native",
+      "allNativeAndDerivedHashesMatchArchivedEvidence": true,
+      "nativeMasters": {
+        "curl-native.mp4": "d3dad348c1e332817c3541c45274d321abe75357d83c3d2aaee4f12150c2d814",
+        "confinement-off-native.mp4": "99890cb0057e0f6747e7e679265793d20063857acde42a39e44cce5ea2df1974"
+      },
+      "deliveryHashes": {
+        "smoke-2d-single-plume-curl.mp4": "e24754afa7e58b0b8bcbf6d10f6771c5deb4cf1e27a6134ff2739b3f4ce15cc9",
+        "smoke-2d-single-plume-confinement.mp4": "5e48da7b1c291c46114b69ed26eed317a863112996922a5685b1d4030737769a",
+        "smoke-2d-single-plume-curl.webp": "17044d1bbf4670e8b0bf8110e7cff004306a6a2e1cea203d99dfd41b653d171b",
+        "smoke-2d-single-plume-confinement.webp": "b425a55c2b498d4fac6b8392da7c74b283c1f135392e37262fadbdc9d746e62a"
+      },
+      "videoMetadata": {
+        "codec": "h264",
+        "width": 800,
+        "height": 716,
+        "fps": 30,
+        "frames": 180,
+        "durationSeconds": 6
+      }
+    }
+  },
+  "cleanCheckoutDelivery": {
+    "manifest": "site/media/manifest.json",
+    "trackedMediaDirectory": "site/public/media",
+    "usesIgnoredCaptureOutputs": false,
+    "freshCaptureRecipe": "studies/smoke_2d/pressure_projection/capture_vorticity_films.py"
+  }
+}

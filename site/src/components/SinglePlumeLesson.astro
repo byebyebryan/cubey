@@ -57,5 +57,5 @@ const transparentPoster = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAE
 </section>
 {isProjection && <details class="plume-implementation">
   <summary>How Smoke 2D applies these steps</summary>
-  <p>Cubey uses the backtrace as a first estimate. A MacCormack correction reduces smearing. Smoke 2D damps velocity locally and omits a separate viscosity solve. It adds the source’s push and uses vorticity confinement to retain curls before pressure projection.</p>
+  <p>Cubey uses the backtrace as a first estimate. A MacCormack correction reduces smearing. Smoke 2D damps velocity locally and omits a separate viscosity solve. It adds the source’s push and uses <a href={url('/demos/simulation/smoke-2d/spin/#confinement-grid', path)}>vorticity confinement to retain small rolls</a> before pressure projection.</p>
 </details>}

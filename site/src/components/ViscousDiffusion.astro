@@ -1,0 +1,45 @@
+---
+import SpinStepControls from './SpinStepControls.astro';
+
+// Uniform along each row. A unit impulse cannot reach past the seven rows in three steps.
+const snapshots: number[][] = [[0, 0, 0, 1, 0, 0, 0]];
+for (let tick = 1; tick <= 3; tick++) {
+  const old = snapshots[tick - 1];
+  snapshots.push(old.map((speed, i) =>
+    speed + 0.2 * ((old[i - 1] ?? 0) + (old[i + 1] ?? 0) - 2 * speed)));
+}
+const descriptions = [
+  'Only the middle row moves. Its speed is one square per step in both grids. Take one step and watch the rows just above and below it.',
+  'With damping, the middle row slows to 0.8 and its neighbors stay still. With viscosity, the middle slows to 0.6 and each neighbor gains 0.2.',
+  'With viscosity, the next pair of rows also begins to move. With damping, motion stays in the middle.',
+  'After three steps, all seven rows share the initial momentum in the viscosity example. The outermost rows have only just started moving.',
+];
+---
+<section id="viscosity" class="spin-diffusion" aria-labelledby="viscosity-heading">
+  <h2 id="viscosity-heading">How can a still row start moving?</h2>
+  <p>Imagine a ribbon of fluid sliding right between still rows. <strong>Viscosity</strong> transfers momentum between neighbors. The fast row slows down as the rows beside it pick up speed. Compare that with <strong>damping</strong>, which simply shortens each row’s own arrow.</p>
+  <fieldset class="diffusion-sequence" data-spin-timeline>
+    <legend>Compare the same ribbon</legend>
+    <SpinStepControls id="diffusion-frames" lastStep={snapshots.length - 1} />
+    <div id="diffusion-frames" aria-live="polite" aria-atomic="true">
+    {snapshots.map((speeds, tick) => <figure class="diffusion-frame" data-step-view={tick}>
+      <div class="diffusion-pair" aria-hidden="true">
+        {[{ name: 'Local damping', rows: speeds.map((_, i) => i === 3 ? 0.8 ** tick : 0) },
+          { name: 'Viscosity', rows: speeds }].map(panel => <div>
+          <h3>{panel.name}</h3>
+          <div class="diffusion-grid">{panel.rows.map(speed => <div class="diffusion-row">
+            {[0, 1, 2].map(() => <span class="diffusion-cell"><i style={{ '--speed': speed }}></i></span>)}
+          </div>)}</div>
+        </div>)}
+      </div>
+      <figcaption>{descriptions[tick]}</figcaption>
+    </figure>)}
+    </div>
+  </fieldset>
+  <p>This exchange between neighbors is the viscosity term <strong>ν∇²𝐮</strong> in Navier–Stokes. The Smoke 2D plume uses local damping and omits a separate viscosity solve.</p>
+  <details class="spin-detail">
+    <summary>Work out the first step</summary>
+    <p>For this example, transfer one fifth of the speed difference between each pair of adjacent rows per step. The middle row starts at 1 and gives 0.2 to each neighbor. It ends at 0.6. The rows just above and below it now move at 0.2 each, so the three equal-mass rows still carry all the initial momentum.</p>
+    <p>In the damping example, multiply every speed by 0.8. The middle row goes from 1 to 0.8. A still neighbor stays at zero.</p>
+  </details>
+</section>

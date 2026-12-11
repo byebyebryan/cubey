@@ -1,0 +1,75 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import SpinSpecks from '../../../../components/SpinSpecks.astro';
+import ConfinementGrid from '../../../../components/ConfinementGrid.astro';
+import ViscousDiffusion from '../../../../components/ViscousDiffusion.astro';
+import { asset } from '../../../../data/catalog';
+import { url } from '../../../../lib/urls';
+
+const lesson = '/demos/simulation/smoke-2d/';
+const path = lesson + 'spin/';
+const clips = [
+  {
+    id: 'curl', title: 'Where does the plume turn?',
+    panels: ['Dye', 'Signed curl'],
+    description: 'Visible dye alongside signed curl from the same plume',
+    caption: 'Both panels show the same patch at the same tick. Red and blue mark opposite senses of rotation. Brighter colors mean stronger spin.',
+  },
+  {
+    id: 'confinement', title: 'What keeps the small rolls visible?',
+    panels: ['Confinement off', 'Confinement on'],
+    description: 'Synchronized dye recordings with vorticity confinement off and on',
+    caption: 'Both runs start with the same upward pulse. Only the confinement strength changes. Play to advance both plumes together.',
+  },
+];
+---
+<Layout title="How does a plume curl?" description="Follow two specks of dye, find local spin in a rising plume, and see how the simulation reinforces its small rolls." path={path}>
+  <link rel="stylesheet" href={url('/styles/smoke-spin.css', path)} />
+  <article class="smoke-spin">
+    <header class="spin-opening">
+      <a href={url(lesson, path)}>← Smoke 2D lesson</a>
+      <h1>How does a plume curl?</h1>
+      <p>A speck of dye tells you which way the fluid is moving at one spot. To find out whether the fluid there is turning, look at how its neighbors move.</p>
+      <p><a href="#confinement-grid">Jump to the confinement close-up ↓</a></p>
+    </header>
+    <SpinSpecks path={path} />
+    {clips.map(clip => {
+      const film = asset('smoke-2d-single-plume-' + clip.id);
+      const poster = asset(film.id + '-poster');
+      return <>
+      {clip.id === 'confinement' && <ConfinementGrid />}
+      <section id={clip.id} class="spin-film" aria-labelledby={clip.id + '-heading'}>
+        <div class="spin-film-copy">
+          <h2 id={clip.id + '-heading'}>{clip.title}</h2>
+          {clip.id === 'curl' ? <>
+            <p>Look at the <strong>right edge</strong> of the rising dye. Now picture the specks side by side. The inner speck rises faster than the outer one, so the line joining them tips clockwise.</p>
+            <p>At each grid point, the solver compares vertical motion on the left and right, and horizontal motion above and below. Together, those differences give the <strong>vorticity</strong> at the center. In 2D, this signed curl tells us which way the fluid is turning there and how fast.</p>
+            <p class="spin-cue">Pause at <strong>3 seconds</strong>. Find the right shoulder in the dye, then the red band in the same spot in the curl view. The blue band on the left shows fluid turning the other way.</p>
+          </> : <>
+            <p>Each interior cell gets the same calculation you saw at C. Pressure projection then balances the updated flow. On the next step, advection carries the dye along those velocities. Over many steps, the small pushes show up in the plume’s outline.</p>
+            <p class="spin-cue">Pause at <strong>4.5 seconds</strong>. Compare the right shoulders. The outline on the left is smoother. On the right, several small rolls still scallop the edge.</p>
+          </>}
+        </div>
+        <figure>
+          <div class="spin-panel-labels">{clip.panels.map(panel => <span>{panel}</span>)}</div>
+          <video controls playsinline preload="none" poster={url(poster.file, path)}
+            width={film.width} height={film.height} aria-label={clip.description} aria-describedby={clip.id + '-caption'}>
+            <source src={url(film.file, path)} type="video/mp4" />
+            <a href={url(film.file, path)}>Download the recording</a>
+          </video>
+          <figcaption id={clip.id + '-caption'}>{clip.caption}</figcaption>
+        </figure>
+        {clip.id === 'curl' && <details class="spin-detail">
+          <summary>Work out the spin at the dot</summary>
+          <p>Take right and up as positive. In two dimensions, curl is <strong>ω = ∂v/∂x − ∂u/∂y</strong>, where <em>u</em> is rightward velocity and <em>v</em> is upward velocity. In the sketch, vertical speed is zero. Rightward speed increases evenly from 0.5 squares per step on the lower row to 1.5 on the upper row, two squares away.</p>
+          <p><strong>ω = (0 − 0)/2 − (1.5 − 0.5)/2 = −0.5 per step.</strong> Local angular velocity is half the curl, so the spin at the dot is <strong>0.25 radians per step clockwise</strong>. That rate stays constant. The gold line also stretches as the rows slide past each other, so its changing angle alone cannot give the spin rate.</p>
+          <p>The sketch uses an upward-positive axis, so clockwise has a negative sign. The native grid counts rows downward, so clockwise appears red on its positive scale. <a href="https://github.com/byebyebryan/cubey/blob/a80be800/projects/fluid/sim/smoke_2d/shaders/smoke_2d_curl.comp">Read the curl shader ↗</a></p>
+          <p>The curl film reads the field after the source adds velocity and before confinement applies its push. Its dye panel shows the end of the same tick.</p>
+        </details>}
+      </section></>;
+    })}
+    <ViscousDiffusion />
+    <p class="spin-back"><a href={url(lesson + '#navier-stokes', path)}>Back to the Navier–Stokes equations ↑</a></p>
+  </article>
+  <script is:inline type="module" src={url('/scripts/spin-steps.js', path)}></script>
+</Layout>

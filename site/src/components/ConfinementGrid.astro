@@ -1,0 +1,140 @@
+---
+import SpinStepControls from './SpinStepControls.astro';
+
+// One illustrative swirl in native grid coordinates (positive y points down).
+const strength = { left: 1, right: 3, top: 1, bottom: 3 };
+const gx = (strength.right - strength.left) / 2;
+const gy = (strength.bottom - strength.top) / 2;
+const normalization = Math.hypot(gx, gy) + 0.002;
+const gain = 5;
+const dt = 1 / 60;
+const scale = 111;
+const examples = [2, -2].map(curl => {
+  const clockwise = curl > 0;
+  // At the upper-left edge of this swirl, clockwise motion is up-right.
+  const before = { x: clockwise ? 0.16 : -0.16, y: clockwise ? -0.16 : 0.16 };
+  const gate = Math.abs(curl) / (Math.abs(curl) + 0.01);
+  const factor = curl * gain * gate * dt / normalization;
+  const delta = { x: gy * factor, y: -gx * factor };
+  return {
+    spin: clockwise ? 'clockwise' : 'counterclockwise',
+    direction: clockwise ? 'up-right' : 'down-left',
+    arc: clockwise ? 'M -18.3 31.7 A 70.71 70.71 0 0 1 31.7 -18.3'
+                   : 'M 31.7 -18.3 A 70.71 70.71 0 0 0 -18.3 31.7',
+    before, delta, after: { x: before.x + delta.x, y: before.y + delta.y },
+  };
+});
+const neighbors = [
+  { name: 'left', axis: 'horizontal', x: 9, y: 93, value: strength.left },
+  { name: 'right', axis: 'horizontal', x: 177, y: 93, value: strength.right },
+  { name: 'top', axis: 'vertical', x: 93, y: 9, value: strength.top },
+  { name: 'bottom', axis: 'vertical', x: 93, y: 177, value: strength.bottom },
+];
+const pair = (v: { x: number; y: number }) =>
+  '(' + [v.x, v.y].map(n => n.toFixed(2).replace('-', '−')).join(', ') + ')';
+---
+<section id="confinement-grid" class="confinement-grid" aria-labelledby="confinement-grid-title">
+  <h2 id="confinement-grid-title">Which way should confinement push?</h2>
+  <p>Follow one swirl as the grid would see it. Confinement helps a fading swirl keep turning by adding a little velocity along its edge. We’ll work out that push at the dot in cell C.</p>
+  <fieldset data-spin-timeline>
+    <legend class="sr-only">One confinement update at cell C</legend>
+    <SpinStepControls id="confinement-stencil" lastStep={5} label="Stage" />
+    <figure id="confinement-stencil">
+      <div class="confinement-diagram">
+        <svg viewBox="0 0 270 270" width="270" height="270" aria-hidden="true" focusable="false">
+          <defs>
+            {['gradient', 'change'].map(name =>
+              <marker id={'confinement-head-' + name} viewBox="0 0 11 10" markerWidth="9" markerHeight="8"
+                markerUnits="userSpaceOnUse" refX="10" refY="5" orient="auto">
+                <path class={'confinement-ink-' + name} d="M 0 0 L 11 5 L 0 10 L 2 5 Z" />
+              </marker>
+            )}
+            <radialGradient id="confinement-core" gradientUnits="userSpaceOnUse" cx="185" cy="185" r="114">
+              <stop stop-color="#826940" /><stop offset="0.6" stop-color="#403d2d" /><stop offset="1" stop-color="#182522" />
+            </radialGradient>
+          </defs>
+          <rect x="9" y="9" width="252" height="252" fill="url(#confinement-core)" stroke="#546253" />
+          <path d="M 93 9 V 261 M 177 9 V 261 M 9 93 H 261 M 9 177 H 261" fill="none" stroke="#586255" />
+          <circle cx="185" cy="185" r="70.71" fill="none" stroke="#a69c78" stroke-width="1.5" />
+          {neighbors.map(n => <g transform={`translate(${n.x} ${n.y})`} data-neighbor={n.name} data-axis={n.axis}>
+            <rect x="1" y="1" width="82" height="82" class={n.value === 1 ? 'confinement-cell-weak' : 'confinement-cell-strong'} />
+            <rect x="3" y="3" width="78" height="78" fill="none" stroke={n.value === 1 ? '#f3c578' : '#594321'}
+              stroke-width="2.5" data-step-view={n.axis === 'horizontal' ? 1 : 2} />
+            <text x="42" y="51" text-anchor="middle" class:list={['confinement-reading', { 'on-light': n.value === 3 }]}>{n.value}</text>
+          </g>)}
+          <circle cx="185" cy="185" r="3" fill="#f3c578" />
+          <text x="191" y="200" class="confinement-core-label">core</text>
+          <rect x="94" y="94" width="82" height="82" fill="none" stroke="#9adbd1" stroke-width="2" />
+          <text x="100" y="111" class="confinement-cell-id">C</text>
+          <g transform="translate(135 135)">
+            <g data-step-view="0">
+              {examples.map(e => <path data-swirl={e.spin} d={e.arc} class="confinement-change" marker-end="url(#confinement-head-change)" />)}
+            </g>
+            <g data-step-view="1">
+              <line class="confinement-gradient" x2={27 * gx} y2="0" marker-end="url(#confinement-head-gradient)" />
+            </g>
+            <g data-step-view="2">
+              <line class="confinement-gradient" x2="0" y2={27 * gy} marker-end="url(#confinement-head-gradient)" />
+            </g>
+            <g data-step-view="3">
+              <path class="confinement-components" d={`M 0 0 H ${27 * gx} V ${27 * gy}`} />
+              <line class="confinement-gradient" x2={27 * gx} y2={27 * gy} marker-end="url(#confinement-head-gradient)" />
+            </g>
+            <g data-step-view="4">
+              <line class="confinement-reference" x2={46 * gx} y2={46 * gy} marker-end="url(#confinement-head-gradient)" />
+              {examples.map(e => <line data-swirl={e.spin} class="confinement-change"
+                x2={2 * scale * e.delta.x} y2={2 * scale * e.delta.y} marker-end="url(#confinement-head-change)" />)}
+            </g>
+            <g data-step-view="5">
+              {examples.map(e => <g data-swirl={e.spin}>
+                <line class="confinement-before" x2={scale * e.before.x} y2={scale * e.before.y} />
+                <line class="confinement-change" x1={scale * e.before.x} y1={scale * e.before.y}
+                  x2={scale * e.after.x} y2={scale * e.after.y} marker-end="url(#confinement-head-change)" />
+                <circle cx={scale * e.before.x} cy={scale * e.before.y} r="2.6" fill="#f2f3e9" />
+              </g>)}
+            </g>
+            <circle r="3.5" fill="#b7eee3" stroke="#192a28" />
+          </g>
+        </svg>
+        <label class="confinement-reverse"><input id="confinement-reverse" type="checkbox" /> Reverse the swirl</label>
+      </div>
+      <figcaption aria-live="polite" aria-atomic="true">
+        <div data-step-view="0">
+          <strong>Follow the turn at C</strong>
+          {examples.map(e => <p data-swirl={e.spin}>The bright patch marks the core of this swirl. At C, on its upper-left edge, the fluid moves <b>{e.direction}</b> around the core in a <b>{e.spin}</b> turn.</p>)}
+          <p>Try reversing the swirl. The arrow turns around on the same circle.</p>
+        </div>
+        <div data-step-view="1">
+          <strong>Compare left and right</strong>
+          <p>The numbers show spin strength. Along the row it rises from <b>1</b> on the left to <b>3</b> on the right.</p>
+          <p>That’s a rise of 2 over two grid spacings, or <b>1 per spacing to the right</b>.</p>
+        </div>
+        <div data-step-view="2">
+          <strong>Compare top and bottom</strong>
+          <p>Above C the spin strength is <b>1</b>. Below C it’s <b>3</b>. Across two spacings, that gives <b>1 per spacing down</b>.</p>
+          <p class="confinement-retained">The row gave us <b>1 right</b>.</p>
+        </div>
+        <div data-step-view="3">
+          <strong>Which way does the spin get stronger?</strong>
+          <p>Follow the dotted line <b>1 right, then 1 down</b>. The gold arrow joins those two measurements. Here it points toward the swirl’s core.</p>
+        </div>
+        <div data-step-view="4">
+          <strong>Give the swirl a push along its edge</strong>
+          <p>The gold arrow points toward stronger spin. The teal arrow runs along the circle at C, at a right angle to the gold arrow.</p>
+          {examples.map(e => <p data-swirl={e.spin}>C is turning <b>{e.spin}</b>, so the push points <b>{e.direction}</b>. Reverse the swirl and watch which arrow turns around.</p>)}
+        </div>
+        <div data-step-view="5">
+          <strong>Add the push to C’s velocity</strong>
+          {examples.map(e => <p data-swirl={e.spin}>The white line shows C’s velocity before the update. The teal tip adds a little more speed <b>{e.direction}</b> along the same turn.</p>)}
+        </div>
+      </figcaption>
+    </figure>
+  </fieldset>
+  <details class="spin-detail">
+    <summary>Work out the push at C</summary>
+    <p>The grid rows count downward. The neighboring strengths are the magnitudes of their curl. Their gradient is <strong>g = ((|right| − |left|)/2, (|bottom| − |top|)/2) = (1, 1)</strong>. If both pairs tie, the confinement push is zero.</p>
+    <p>The solver turns g sideways to (g<sub>y</sub>, −g<sub>x</sub>) and scales it using C’s signed curl. Here clockwise is +2 and counterclockwise is −2. With confinement strength 5 and a 1/60-second step, the velocity update at C is</p>
+    {examples.map(e => <p data-swirl={e.spin}><b>{pair(e.before)} + {pair(e.delta)} = {pair(e.after)}</b> (rounded).</p>)}
+    <p><a href="https://github.com/byebyebryan/cubey/blob/a80be800/projects/fluid/sim/smoke_2d/shaders/smoke_2d_vorticity.comp">Read the confinement shader ↗</a></p>
+  </details>
+</section>

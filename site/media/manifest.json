@@ -4196,6 +4196,94 @@
       }
     },
     {
+      "id": "smoke-2d-single-plume-curl",
+      "file": "/media/smoke-2d-single-plume-curl.mp4",
+      "kind": "video",
+      "width": 800,
+      "height": 716,
+      "sha256": "e24754afa7e58b0b8bcbf6d10f6771c5deb4cf1e27a6134ff2739b3f4ce15cc9",
+      "bytes": 1206456,
+      "caption": "One plume with visible dye beside the solver's signed native curl at confinement strength 5.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-spin-in-sim/export/curl.mp4",
+        "sourceSha256": "e24754afa7e58b0b8bcbf6d10f6771c5deb4cf1e27a6134ff2739b3f4ce15cc9",
+        "sourceRevision": "a80be8003108c91326878e82effcada71ee610eb",
+        "recipe": "site/media/receipts/smoke-2d-vorticity.json",
+        "note": "Approved export copied byte-for-byte. The scratch capture JSON omitted its revision; this commit is inferred from the report source links and capture log."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-curl-poster",
+      "file": "/media/smoke-2d-single-plume-curl.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 716,
+      "sha256": "17044d1bbf4670e8b0bf8110e7cff004306a6a2e1cea203d99dfd41b653d171b",
+      "bytes": 21630,
+      "caption": "Dye beside signed native curl at 3 seconds (frame 90).",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-spin-in-sim/export/curl.webp",
+        "sourceSha256": "17044d1bbf4670e8b0bf8110e7cff004306a6a2e1cea203d99dfd41b653d171b",
+        "sourceRevision": "a80be8003108c91326878e82effcada71ee610eb",
+        "recipe": "site/media/receipts/smoke-2d-vorticity.json",
+        "note": "Approved poster copied byte-for-byte; extracted at 3 seconds (frame 90). Its capture commit is inferred from report source links."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-confinement",
+      "file": "/media/smoke-2d-single-plume-confinement.mp4",
+      "kind": "video",
+      "width": 800,
+      "height": 716,
+      "sha256": "5e48da7b1c291c46114b69ed26eed317a863112996922a5685b1d4030737769a",
+      "bytes": 348185,
+      "caption": "The same single plume from matched runs with vorticity confinement off (0) and on (5).",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-spin-in-sim/export/strength.mp4",
+        "sourceSha256": "5e48da7b1c291c46114b69ed26eed317a863112996922a5685b1d4030737769a",
+        "sourceRevision": "a80be8003108c91326878e82effcada71ee610eb",
+        "recipe": "site/media/receipts/smoke-2d-vorticity.json",
+        "note": "Approved export copied byte-for-byte. Left is confinement 0 and right is 5; the commit is inferred from the report source links because the scratch capture JSON omitted it."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-confinement-poster",
+      "file": "/media/smoke-2d-single-plume-confinement.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 716,
+      "sha256": "b425a55c2b498d4fac6b8392da7c74b283c1f135392e37262fadbdc9d746e62a",
+      "bytes": 12046,
+      "caption": "Confinement off (0) beside on (5) at 4.5 seconds (frame 135).",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/smoke-2d-spin-in-sim/export/strength.webp",
+        "sourceSha256": "b425a55c2b498d4fac6b8392da7c74b283c1f135392e37262fadbdc9d746e62a",
+        "sourceRevision": "a80be8003108c91326878e82effcada71ee610eb",
+        "recipe": "site/media/receipts/smoke-2d-vorticity.json",
+        "note": "Approved poster copied byte-for-byte; extracted at 4.5 seconds (frame 135). Its capture commit is inferred from report source links."
+      }
+    },
+    {
       "id": "smoke-2d-pressure-dye",
       "file": "/media/smoke-2d-pressure-dye.webp",
       "kind": "image",

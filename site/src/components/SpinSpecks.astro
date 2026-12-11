@@ -1,0 +1,114 @@
+---
+import { url } from '../lib/urls';
+import SpinStepControls from './SpinStepControls.astro';
+
+interface Props { path: string }
+const { path } = Astro.props;
+
+const steps = [0, 1, 2, 3];
+const plots = [
+  {
+    key: 'equal',
+    title: 'Both rows move equally fast',
+    upper: 1,
+    lower: 1,
+    caption: 'Each speck moves one square right per step. They keep pace with the center.',
+  },
+  {
+    key: 'shear',
+    title: 'The upper row moves faster',
+    upper: 1.5,
+    lower: 0.5,
+    caption: 'The upper speck moves 1½ squares right per step, the lower one ½. The center still moves one.',
+  },
+];
+
+const pad = 32;
+const cell = 64;
+const point = (step: number, speed: number, row: number) => ({
+  x: pad + cell + speed * cell * step,
+  y: pad + row * cell,
+});
+const arrowPath = (x: number, y: number, speed: number) => {
+  const end = x + speed * cell;
+  return `M ${x + 10} ${y} H ${end} M ${end - 9} ${y - 6} L ${end} ${y} L ${end - 9} ${y + 6}`;
+};
+---
+
+<link rel="stylesheet" href={url('/styles/spin-specks.css', path)} />
+
+<section id="spin-center" class="spin-specks" data-spin-specks aria-labelledby="spin-specks-title">
+  <h2 id="spin-specks-title">Is the fluid turning at the center?</h2>
+  <p class="spin-specks__key">Follow the teal dot halfway between two gold specks. The white arrows show how far each speck travels in one step. Scrub forward and watch them from the dot’s point of view.</p>
+
+  <fieldset class="spin-specks__timeline" data-spin-timeline>
+    <legend class="sr-only">Compare spin at the center</legend>
+    <SpinStepControls id="spin-specks-plots" lastStep={steps.length - 1} />
+
+    <div class="spin-specks__plots" id="spin-specks-plots">
+      {plots.map((plot) => (
+        <figure class="spin-specks__plot" data-spin-plot={plot.key}>
+          <h3>{plot.title}</h3>
+          <svg viewBox="0 0 576 320" width="576" height="320" aria-hidden="true" focusable="false">
+            <rect width="576" height="320" rx="3" fill="#16262d" />
+            <g class="spin-specks__grid" aria-hidden="true">
+              {Array.from({ length: 9 }, (_, index) => {
+                const x = pad + index * cell;
+                return <line x1={x} y1={pad} x2={x} y2={pad + 4 * cell} />;
+              })}
+              {Array.from({ length: 5 }, (_, index) => {
+                const y = pad + index * cell;
+                return <line x1={pad} y1={y} x2={pad + 8 * cell} y2={y} />;
+              })}
+            </g>
+            {steps.map((step) => {
+              const upper = point(step, plot.upper, 1);
+              const lower = point(step, plot.lower, 3);
+              const upperStart = point(0, plot.upper, 1);
+              const lowerStart = point(0, plot.lower, 3);
+              const centerX = (upper.x + lower.x) / 2;
+              const centerY = (upper.y + lower.y) / 2;
+              const tiltFromUpright = Math.atan2(upper.x - lower.x, lower.y - upper.y) * 180 / Math.PI;
+              return (
+                <g data-step-view={step}>
+                  {step > 0 && (
+                    <g class="spin-specks__trace">
+                      <path d={`M ${upperStart.x} ${upperStart.y} L ${upper.x} ${upper.y}`} />
+                      <path d={`M ${lowerStart.x} ${lowerStart.y} L ${lower.x} ${lower.y}`} />
+                      <circle cx={upperStart.x} cy={upperStart.y} r="4" />
+                      <circle cx={lowerStart.x} cy={lowerStart.y} r="4" />
+                    </g>
+                  )}
+                  <line class="spin-specks__joining-line" x1={lower.x} y1={lower.y} x2={upper.x} y2={upper.y} />
+                  <path class="spin-specks__velocity" d={arrowPath(upper.x, upper.y, plot.upper)} />
+                  <path class="spin-specks__velocity" d={arrowPath(lower.x, lower.y, plot.lower)} />
+                  <circle class="spin-specks__particle" cx={upper.x} cy={upper.y} r="8" />
+                  <circle class="spin-specks__particle" cx={lower.x} cy={lower.y} r="8" />
+                  <g class="spin-specks__center" transform={`translate(${centerX} ${centerY})`}>
+                    <circle r="9" />
+                    {plot.upper > plot.lower &&
+                      <g class="spin-specks__turn" transform={`rotate(${tiltFromUpright})`}>
+                        <path d="M 0 34 A 34 34 0 0 1 0 -34" pathLength="100" stroke-dasharray="92 100" />
+                        <polygon points="0,-34 -16,-42 -13,-25" />
+                      </g>}
+                    <text x="41" y="7">{plot.upper === plot.lower ? 'No spin' : 'Clockwise'}</text>
+                  </g>
+                </g>
+              );
+            })}
+          </svg>
+          <figcaption>{plot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="spin-specks__status" data-spin-status role="status" aria-live="polite" aria-atomic="true">
+      <p data-step-view="0">Both pairs start upright. Compare the white arrows above and below each dot. Which upper speck will pull ahead of its center?</p>
+      <p data-step-view="1">In the faster-row example, the upper speck gains half a square on the dot and the lower one falls half a square behind. Seen from the center, that difference gives a clockwise turn.</p>
+      <p data-step-view="2">The upper speck is now one square ahead of the dot and the lower one is one square behind. Compare the gold line with an upright grid line. It has tilted 45° clockwise.</p>
+      <p data-step-view="3">Both centers have moved three squares right. Only the patch with different row speeds has local spin. Its spin rate has stayed steady as the gold line has tilted farther.</p>
+    </div>
+  </fieldset>
+
+  <p class="spin-specks__note">Both specks travel straight. The teal arrow shows which way the fluid turns at the dot. Here the difference comes from sideways motion above and below. In a plume, the grid also compares upward motion on either side.</p>
+</section>

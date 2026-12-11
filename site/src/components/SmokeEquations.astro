@@ -1,3 +1,9 @@
+---
+import { url } from '../lib/urls';
+interface Props { path: string }
+const { path } = Astro.props;
+const spin = '/demos/simulation/smoke-2d/spin/';
+---
 <section id="navier-stokes" class="lesson-chapter smoke-math" aria-labelledby="navier-stokes-title">
   <h2 id="navier-stokes-title">The equations behind the flow</h2>
   <p>Incompressible Navier–Stokes describes how velocity changes and requires the flow to balance locally.</p>
@@ -47,9 +53,10 @@
   <dl class="solver-terms">
     <div><dt>Advection</dt><dd>The fluid carries its velocity and any tracers, such as dye, along with it.</dd></div>
     <div><dt>Pressure</dt><dd>Pressure differences accelerate the fluid. A projection uses them to balance inflow and outflow.</dd></div>
-    <div><dt>Viscosity</dt><dd>Momentum diffuses and smooths out differences in velocity.</dd></div>
+    <div><dt>Viscosity</dt><dd>Fast-moving fluid shares momentum with its slower neighbors. <a href={url(spin + '#viscosity', path)}>Watch a still row begin to move.</a></dd></div>
     <div><dt>Forcing</dt><dd>Applied accelerations, such as buoyancy, change the velocity.</dd></div>
   </dl>
 
   <p>Revisit the calculations for <a href="#advection-transport-calculation">velocity transport</a>, <a href="#advection-calculation">backtracing</a>, and <a href="#pressure-calculation">pressure projection</a>.</p>
+  <p><a href={url(spin, path)}>How does a plume curl? →</a> Follow two specks of dye, then find the same turn in a rising plume.</p>
 </section>

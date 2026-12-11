@@ -1,0 +1,143 @@
+.spin-specks {
+  max-width: 52rem;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0;
+  color: #e8eee8;
+}
+
+.spin-specks > h2 {
+  margin: 0 0 .4rem;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.spin-specks__key,
+.spin-specks__note {
+  max-width: 68ch;
+  margin: .45rem 0 0;
+  color: #aab9b5;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+.spin-specks__timeline {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: .85rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.spin-specks__plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.7rem, 2vw, 1rem);
+  margin-top: .1rem;
+}
+
+.spin-specks__plot {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.5rem, 1.4vw, .75rem);
+  border: 1px solid #33464a;
+  border-radius: .3rem;
+  background: #121e20;
+}
+
+.spin-specks__plot h3 {
+  min-height: 2.4em;
+  margin: 0 0 .45rem;
+  color: #e8eee8;
+  font-size: clamp(.92rem, 1.5vw, 1.02rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.spin-specks__plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #31474f;
+  border-radius: .15rem;
+}
+
+.spin-specks__grid line {
+  stroke: #31474f;
+  stroke-width: 1;
+}
+
+.spin-specks__trace path {
+  fill: none;
+  stroke: #859da3;
+  stroke-width: 2;
+  stroke-dasharray: 3 5;
+}
+
+.spin-specks__trace circle {
+  fill: none;
+  stroke: #859da3;
+  stroke-width: 2;
+}
+
+.spin-specks__joining-line {
+  stroke: #b39360;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.spin-specks__center circle {
+  fill: #91e4dd;
+  stroke: #102426;
+  stroke-width: 3;
+}
+.spin-specks__turn path {
+  fill: none;
+  stroke: #91e4dd;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.spin-specks__turn polygon { fill: #91e4dd; }
+.spin-specks__center text {
+  fill: #a8ede6;
+  stroke: #16262d;
+  stroke-width: 5;
+  paint-order: stroke;
+  font: 600 23px system-ui, sans-serif;
+}
+
+.spin-specks__velocity {
+  fill: none;
+  stroke: #ecf3ec;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spin-specks__particle {
+  fill: #ffca78;
+  stroke: #16262d;
+  stroke-width: 2;
+}
+
+.spin-specks__plot figcaption {
+  margin-top: .45rem;
+  color: #b3c0bb;
+  font-size: .84rem;
+  line-height: 1.4;
+}
+
+.spin-specks__status {
+  margin: .65rem 0 0;
+  color: #dce6dd;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.spin-specks__status p { margin: 0; }
+.spin-specks__note { margin-top: .7rem; }
+
+@media (max-width: 650px) {
+  .spin-specks__plots { grid-template-columns: minmax(0, 1fr); }
+  .spin-specks__plot h3 { min-height: 0; font-size: 1rem; }
+}

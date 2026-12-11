@@ -1,0 +1,17 @@
+---
+interface Props { id: string; lastStep: number; label?: string }
+const { id, lastStep, label = 'Grid time' } = Astro.props;
+const rangeId = id + '-time';
+---
+<div class="spin-step-controls" data-step-controls hidden>
+  <button type="button" data-step-play aria-controls={id}>Play steps</button>
+  <label for={rangeId}>{label}</label>
+  <input id={rangeId} type="range" min="0" max={lastStep} step="1" value="0" aria-controls={id} />
+  <span data-step-readout aria-hidden="true">Step 0 of {lastStep}</span>
+</div>
+<div class="spin-step-fallback" data-step-fallback>
+  {Array.from({ length: lastStep + 1 }, (_, step) => <label>
+    <input type="radio" name={rangeId} value={step} checked={step === 0} aria-controls={id} />
+    {step === 0 ? 'Start' : 'Step ' + step}
+  </label>)}
+</div>

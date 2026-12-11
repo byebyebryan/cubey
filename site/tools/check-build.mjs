@@ -63,6 +63,21 @@ const lessonOrder = [
 if (lessonOrder.some((position, i) => position < 0 || (i > 0 && position <= lessonOrder[i - 1]))) {
   errors.push('Smoke 2D must present each native recording after its mechanism, followed by the equations and showcase.');
 }
+const spinLesson = pages.get('demos/simulation/smoke-2d/spin/index.html') ?? '';
+const gridPosition = spinLesson.indexOf('id="confinement-grid"');
+if (gridPosition < 0 || gridPosition <= spinLesson.indexOf('id="curl"') || gridPosition >= spinLesson.indexOf('id="confinement"')) {
+  errors.push('Show the confinement grid between the native curl and confinement comparisons.');
+}
+if (!smokeLesson.includes('href="spin/"') || !smokeLesson.includes('href="spin/#viscosity"')) {
+  errors.push('Smoke 2D needs links to the spin study and the viscosity comparison.');
+}
+for (const id of ['curl', 'confinement']) {
+  const section = sectionMarkup('demos/simulation/smoke-2d/spin/index.html', id);
+  if (!section.includes('smoke-2d-single-plume-' + id + '.mp4') || !section.includes('<video controls')) {
+    errors.push(`The spin lesson needs its native ${id} comparison.`);
+  }
+}
+if (!spinLesson.includes('id="viscosity"')) errors.push('The spin lesson is missing its viscosity comparison.');
 const simulationPage = 'demos/simulation/index.html';
 for (const [page, section, expected] of [
   ['index.html', 'simulation-lineup', pairedSimulation],

@@ -89,6 +89,21 @@ appendix with the showcase film. It measures one solver step at tick 110.
 > Watch the dye keep rising after the source switches off. The arrows show
 > why. The fluid is still moving, and it carries dye with it.
 
+### From two specks to a rolling plume
+
+The equations link to a [companion lesson](../../site/src/pages/demos/simulation/smoke-2d/spin.astro).
+Follow a center dot moving one square right per step in both grids. When the rows move together, the specks keep pace with the dot and local spin is zero. With a faster upper row, the upper speck gains half a square on the dot per step and the lower speck falls half a square behind. Draw one teal semicircle about the dot, from the lower half of the gold connector to a solid arrowhead on the upper half. Rotate it with the connector. Its sweep shows the sense of spin. The upright grid lines give a reference for reading the connector’s tilt. For this linear shear with zero vertical speed, half the curl gives 0.25 radians per step clockwise. The gold connector also stretches, so its accumulated tilt is a different measurement.
+
+Use whole-step sliders and finite playback for the specks, the confinement grid and the viscosity comparison. Native step choices keep all three interactive when scripting is unavailable.
+
+Carry that observation into the right shoulder of the native plume. Two horizontally separated specks rise at different speeds. At 3 seconds, match the shoulder in the dye to the red band in the curl view. The solver measures curl from four neighboring velocities. The native row coordinate increases downward, so the displayed sign differs from the teaching example’s upward-positive axis. Curl is captured after injection and before confinement. Dye is rendered at the end of that tick.
+
+Before the confinement film, follow one illustrated swirl through a velocity update. Mark C on its upper-left edge and keep the core in the same place at every slider stop. The four neighbor cells report only spin strength. Outline left and right first (1 to 3), then top and bottom (1 to 3). Together these measurements point down-right toward stronger spin. Return to the circle through C to show the teal push along its tangent. Reversing the swirl reverses the flow, C’s signed curl and the push together. The sampled strengths and the gold direction stay fixed. At the last stop, extend the old velocity arrow by the calculated change. The drawing uses native grid axes and the shader’s normalization and weak-curl gate. Earlier trials put signed arrows on all four neighbors and let the reader flip one. Those controls made the neighbor look like the source of the push. [Grid illustration](../../site/src/components/ConfinementGrid.astro)
+
+At 4.5 seconds in the second film, compare the small rolls at the same shoulder in two synchronized runs with confinement strength 0 and 5. The force changes velocity, pressure projection balances it, and the next advection step moves the dye. In uniform shear the magnitude of curl is constant and this force vanishes in the interior. [Recording receipt](../../site/media/receipts/smoke-2d-vorticity.json)
+
+The viscosity link in the equations opens a separate comparison on the same page. An initially moving row shares momentum with its still neighbors. One illustrative step with diffusion factor 0.2 gives speeds 0.2, 0.6 and 0.2. Under local damping with factor 0.8, only the middle row moves. The diagrams can be stepped through three updates. The native Smoke 2D fixture uses local damping and omits a physical viscosity solve.
+
 ### Lesson acceptance checks
 
 - Verify that the tracer and dye move while the arrows hold, then track the
@@ -103,11 +118,17 @@ appendix with the showcase film. It measures one solver step at tick 110.
 - Ask a first-time reader to predict the tracer’s next move, show where an
   arrow changed at a fixed location, and explain how a different destination
   cell would get its new value.
+- In the spin companion, ask which speck will pull ahead, then have the
+  reader locate the matching turn in the curl film. In the confinement grid,
+  reverse the swirl and ask which arrow changes direction. In the ribbon
+  comparison, ask which update can set a still row moving.
 
 The local build passed the site gate and Chromium checks at 320, 390, and
 1440 pixels. Snap received the built page, scripts, and styles by byte match,
-and all three single-plume MP4s served byte ranges. The first-time reader check is
-still open.
+and all three advection and projection MP4s served byte ranges. The spin
+companion also supports keyboard stepping without JavaScript in all three diagrams.
+Snap fetched both comparison films and their posters by byte match and decoded
+the films from the preview. The first-time reader check is still open.
 
 ## How the explanation should feel
 

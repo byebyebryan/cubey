@@ -42,6 +42,48 @@ For a fresh native run, first build the dev Smoke 2D target. Then run
 `$out/native/flow-native.mp4` for both flow and overview and
 `$out/native/projection-native.mp4` for projection.
 
+## Single-plume curl and confinement films
+
+The curl film places rendered dye beside the signed native curl buffer. Curl is
+written by `smoke_2d_curl.comp` before the separate
+`smoke_2d_vorticity.comp` confinement pass; this film runs with confinement
+strength 5. The comparison film shows dye from the same single-plume fixture
+with confinement off (0) at left and on (5) at right. Both runs use a 512 × 512
+grid and stop the source pulse after 1.55 seconds. The curl poster is frame 90
+(3 seconds); the comparison poster is frame 135 (4.5 seconds).
+
+The approved films and posters are tracked under `site/public/media` and
+indexed by `site/media/manifest.json`. A clean-checkout site build uses these
+files directly. The earlier scratch capture under
+`outputs/site/smoke-2d-spin-in-sim/` is retained only as local provenance; the
+fresh capture below does not read that ignored directory or any report output.
+
+From the repository root, build the dev Smoke 2D target and capture a fresh
+native run into a new directory:
+
+```sh
+# Select the same SwiftShader Vulkan ICD used for the approved capture on this host.
+export VK_DRIVER_FILES=/opt/google/chrome/vk_swiftshader_icd.json
+rtk proxy cmake --build build/dev --target smoke_2d
+study=studies/smoke_2d/pressure_projection
+out=$(mktemp -d)
+rtk proxy python3 "$study/capture_vorticity_films.py" --output "$out/vorticity"
+```
+
+The helper reuses the single-plume injector overlay, records source and shader
+hashes, captures the 5 and 0 runs with synchronization validation, and writes
+native masters, the two delivery films, posters, logs, and
+`capture-provenance.json` into the requested directory. It needs the existing
+`build/dev` compile database and Vulkan dependencies, `glslangValidator`, and
+FFmpeg with `libx264` and WebP support plus ImageMagick `identify` for poster
+dimension checks. The receipt reports the actual Vulkan device for each native
+run.
+
+The original export stage is also exactly reproducible from the two archived
+raw masters listed in [the vorticity receipt](../../../site/media/receipts/smoke-2d-vorticity.json).
+Those ignored files are inputs only for replaying the original bytes; they are
+not prerequisites for a fresh native capture or the site build.
+
 ## Bowed Plumes contact frame
 
 This study captures the native Bowed Plumes solver at a fixed headless tick. Its
