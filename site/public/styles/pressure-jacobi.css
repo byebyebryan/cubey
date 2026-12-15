@@ -13,8 +13,7 @@
   color: var(--jacobi-ink);
 }
 
-.pressure-jacobi > summary,
-.pressure-jacobi__cost > summary {
+.pressure-jacobi > summary {
   min-height: 44px;
   padding: .8rem 0 .2rem;
   color: #d7e6cb;
@@ -23,7 +22,6 @@
 }
 
 .pressure-jacobi > summary:focus-visible,
-.pressure-jacobi__cost > summary:focus-visible,
 .pressure-jacobi button:focus-visible {
   outline: 3px solid var(--jacobi-warm);
   outline-offset: 2px;
@@ -213,8 +211,8 @@
 .pressure-jacobi__grid-legend { margin: .55rem 0 0; color: var(--jacobi-muted); font-size: .8rem; line-height: 1.45; }
 
 .pressure-jacobi .pressure-jacobi__cost { margin-top: .9rem; border-top: 1px solid var(--jacobi-line); }
-.pressure-jacobi__cost > summary { color: var(--jacobi-muted); font-size: .9rem; }
-.pressure-jacobi__cost div { color: var(--jacobi-muted); line-height: 1.45; }
+.pressure-jacobi__cost h3 { margin: .9rem 0 .5rem; font-size: 1.08rem; letter-spacing: -.02em; }
+.pressure-jacobi__cost p { max-width: 65ch; color: var(--jacobi-muted); margin-top: .6rem; }
 
 @media (max-width: 42rem) {
   .pressure-jacobi__grid { font-size: .68rem; }

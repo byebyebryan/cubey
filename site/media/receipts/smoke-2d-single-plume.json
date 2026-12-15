@@ -1,8 +1,8 @@
 {
-  "sourceRevision": "f128a95c102b505e2d7371a1af116426f9d2034f",
+  "sourceRevision": "a38847261b6c3e40010aacfe7c80413347fc2fdb",
   "composition": {
-    "revision": "f128a95c102b505e2d7371a1af116426f9d2034f",
-    "renderRecipeSha256": "3311c0c3464e83cafd5b1be96ff3b4e4fe7fb29f7b25398b196e3c7cee20184b",
+    "revision": "a38847261b6c3e40010aacfe7c80413347fc2fdb",
+    "renderRecipeSha256": "35b0569bc2fb1c76da34dbe618aa0a17c1fca0c2573006367e711954dd3adb0b",
     "captureRecipeSha256": "fcafac209b7c9fcdbdc7cd18fafa03885a6a93ed2935be8607e642ee6f389fee",
     "shaderSourceSha256": "62a415e77c02ef8e7dd2abb3ed78382660d22db8daf42f225f7136a317de4b1c",
     "dirtyWorkingTree": true
@@ -22,6 +22,8 @@
     "frames": 180,
     "fps": 30,
     "simulationStepSeconds": 0.016666666666666666,
+    "sourceRiseEndSeconds": 0.14,
+    "sourceFadeStartSeconds": 1.36,
     "sourceOffVideoSeconds": 1.55,
     "velocityArrowGrid": 20,
     "rasterCropUv": [
@@ -481,8 +483,6 @@
       "controlsReserveBottom": 35
     }
   },
-  "posterFrame": 135,
-  "posterSeconds": 4.5,
   "assets": {
     "smoke-2d-single-plume-flow.mp4": {
       "bytes": 676850,
@@ -491,12 +491,20 @@
       "sourceSha256": "2bf06c8bd648531104f405ea41ae748e8b169eb7a93d7ceca16d4fcf73a896ad"
     },
     "smoke-2d-single-plume-flow.webp": {
-      "bytes": 19036,
-      "sha256": "4ad3b166718c01cebdb97dee521430a4a80fa974661d5ec8726626aae6bb181d",
+      "bytes": 8744,
+      "sha256": "a1f343e8ac5a0992e3e39cc9dba8d1eba60230ba20ce5fb9a7a9ca2647d8c9ac",
       "source": "site/public/media/smoke-2d-single-plume-flow.mp4",
       "sourceSha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
-      "frameIndex": 135,
-      "videoSeconds": 4.5
+      "frameIndex": 30,
+      "videoSeconds": 1.0
+    },
+    "smoke-2d-single-plume-source-off.webp": {
+      "bytes": 15268,
+      "sha256": "6f86f3ac8244fafabe5a5caba0ca713f35db1f04c77438575cb672f61a0340fa",
+      "source": "site/public/media/smoke-2d-single-plume-flow.mp4",
+      "sourceSha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
+      "frameIndex": 90,
+      "videoSeconds": 3.0
     },
     "smoke-2d-single-plume-projection.mp4": {
       "bytes": 1901762,

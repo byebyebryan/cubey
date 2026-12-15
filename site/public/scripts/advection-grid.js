@@ -20,7 +20,7 @@ function sampleIndices({ x, y }, width = columns, height = rows) {
 }
 
 /** @param {Cell[]} field */
-function sample(field, x, y, width = columns, height = rows) {
+export function sample(field, x, y, width = columns, height = rows) {
   const [a, b, c, d] = sampleIndices({ x, y }, width, height).map(index => field[index]);
   const fractionX = x - Math.floor(x);
   const fractionY = y - Math.floor(y);
@@ -54,7 +54,7 @@ function crop(field) {
 }
 
 /** @param {Point} position @param {Cell} velocity */
-function traceBack({ x, y }, { u, v }) {
+export function traceBack({ x, y }, { u, v }) {
   return { x: x - u, y: y - v };
 }
 

@@ -18,13 +18,16 @@ NATIVE_SHADER = ROOT / "projects/fluid/sim/smoke_2d/shaders/smoke_2d_render.frag
 DEFAULT_RECEIPT = ROOT / "site/media/receipts/smoke-2d-single-plume.json"
 FLOW_NAME = "smoke-2d-single-plume-flow.mp4"
 FLOW_POSTER_NAME = "smoke-2d-single-plume-flow.webp"
+FLOW_OPENING_NAME = "smoke-2d-single-plume-source-off.webp"
 PROJECTION_NAME = "smoke-2d-single-plume-projection.mp4"
 PROJECTION_POSTER_NAME = "smoke-2d-single-plume-projection.webp"
 MOBILE_NAME = "smoke-2d-single-plume-projection-mobile.mp4"
 MOBILE_POSTER_NAME = "smoke-2d-single-plume-projection-mobile.webp"
 FRAME_COUNT = 180
 FPS = 30
-POSTER_FRAME = 135
+FLOW_POSTER_FRAME = 30
+FLOW_OPENING_FRAME = 90
+PROJECTION_POSTER_FRAME = 135
 FONT = Path("/usr/share/fonts/noto/NotoSans-SemiBold.ttf")
 
 
@@ -211,10 +214,10 @@ def ensure_movie_layout(args, output_dir, top_values, *, mobile):
     return output
 
 
-def make_poster(source, destination):
+def make_poster(source, destination, frame):
     run([
         "rtk", "proxy", "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(source),
-        "-vf", rf"select=eq(n\,{POSTER_FRAME})", "-frames:v", "1",
+        "-vf", rf"select=eq(n\,{frame})", "-frames:v", "1",
         "-c:v", "libwebp", "-quality", "86", str(destination),
     ])
 
@@ -281,13 +284,15 @@ def main():
             "-movflags", "+faststart", str(flow),
         ])
     flow_poster = args.output / FLOW_POSTER_NAME
+    flow_opening = args.output / FLOW_OPENING_NAME
     desktop = ensure_movie_layout(args, args.output, top_values, mobile=False)
     mobile = ensure_movie_layout(args, args.output, top_values, mobile=True)
     desktop_poster = args.output / PROJECTION_POSTER_NAME
     mobile_poster = args.output / MOBILE_POSTER_NAME
-    make_poster(flow, flow_poster)
-    make_poster(desktop, desktop_poster)
-    make_poster(mobile, mobile_poster)
+    make_poster(flow, flow_poster, FLOW_POSTER_FRAME)
+    make_poster(flow, flow_opening, FLOW_OPENING_FRAME)
+    make_poster(desktop, desktop_poster, PROJECTION_POSTER_FRAME)
+    make_poster(mobile, mobile_poster, PROJECTION_POSTER_FRAME)
 
     git_revision = run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture=True).stdout.strip()
     working_tree_dirty = bool(run(["git", "-C", str(ROOT), "status", "--porcelain"],
@@ -301,19 +306,20 @@ def main():
     archived_flow = archived_capture(args.flow_master)
     assets = {
         FLOW_NAME: inspect_asset(flow, args.flow_master),
-        FLOW_POSTER_NAME: inspect_asset(flow_poster, flow, frame_index=POSTER_FRAME),
+        FLOW_POSTER_NAME: inspect_asset(flow_poster, flow, frame_index=FLOW_POSTER_FRAME),
+        FLOW_OPENING_NAME: inspect_asset(flow_opening, flow, frame_index=FLOW_OPENING_FRAME),
         PROJECTION_NAME: {
             **inspect_asset(desktop, args.projection_master),
             "overviewSource": relative(args.overview_master),
             "overviewSourceSha256": sha256(args.overview_master),
         },
-        PROJECTION_POSTER_NAME: inspect_asset(desktop_poster, desktop, frame_index=POSTER_FRAME),
+        PROJECTION_POSTER_NAME: inspect_asset(desktop_poster, desktop, frame_index=PROJECTION_POSTER_FRAME),
         MOBILE_NAME: {
             **inspect_asset(mobile, args.projection_master),
             "overviewSource": relative(args.overview_master),
             "overviewSourceSha256": sha256(args.overview_master),
         },
-        MOBILE_POSTER_NAME: inspect_asset(mobile_poster, mobile, frame_index=POSTER_FRAME),
+        MOBILE_POSTER_NAME: inspect_asset(mobile_poster, mobile, frame_index=PROJECTION_POSTER_FRAME),
     }
     receipt = {
         "sourceRevision": git_revision,
@@ -329,7 +335,10 @@ def main():
         "renderRecipe": relative(Path(__file__)),
         "nativeFixture": {
             "grid": [512, 512], "frames": FRAME_COUNT, "fps": FPS,
-            "simulationStepSeconds": 1 / 60, "sourceOffVideoSeconds": 1.55,
+            "simulationStepSeconds": 1 / 60,
+            # The pulse in capture_single_plume.py is evaluated at the end of each tick.
+            "sourceRiseEndSeconds": 0.14, "sourceFadeStartSeconds": 1.36,
+            "sourceOffVideoSeconds": 1.55,
             "velocityArrowGrid": 20, "rasterCropUv": [0.255, 0.015, 0.49, 0.88],
             "divergenceDisplayLimit": 0.125,
             "syncNote": "The overview and divergence masters replay the same fixture with the same native executable. Matching 30 fps frame indices align the views. Each divergence frame contains both the before and after measurements.",
@@ -369,8 +378,6 @@ def main():
                        "overview": [246, 35, 148, 265], "before": [0, 335, 320, 320],
                        "after": [320, 335, 320, 320], "controlsReserveBottom": 35},
         },
-        "posterFrame": POSTER_FRAME,
-        "posterSeconds": POSTER_FRAME / FPS,
         "assets": assets,
     }
     args.receipt.parent.mkdir(parents=True, exist_ok=True)

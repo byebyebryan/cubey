@@ -1,0 +1,157 @@
+.viscosity-study {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding-block: clamp(1.1rem, 3vw, 2.5rem) 2rem;
+}
+.viscosity-study a, .viscosity-study summary { color: var(--accent); }
+.viscosity-topic {
+  margin: 1.4rem 0 .5rem;
+  color: #c2d99b;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+.viscosity-study h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); text-wrap: balance; }
+.viscosity-study p { max-width: 66ch; margin-top: .8rem; color: #ced7ce; }
+.viscosity-study strong { color: #eff2e9; }
+.viscosity-study header p { font-size: 1.06rem; }
+.viscosity-study h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); text-wrap: balance; }
+.viscosity-study details {
+  border: 0;
+  border-block: 1px solid var(--line);
+  padding: 0;
+  margin-top: 1.15rem;
+}
+.viscosity-study summary { min-height: 44px; padding: .65rem 0; width: fit-content; }
+.viscosity-study details[open] { padding-bottom: 1rem; }
+.viscosity-study details p { font-size: .95rem; }
+.viscosity-study nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; margin-top: 1rem; }
+.viscosity-study nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.diffusion-sequence {
+  min-inline-size: 0;
+  background: #18231f;
+  padding: clamp(.65rem, 2.5vw, 1.25rem);
+  margin: 1.2rem 0 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.diffusion-sequence .step-controls { margin-top: 0; }
+.diffusion-sequence .step-slider { max-width: none; }
+.diffusion-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.5vw, 1.25rem);
+  text-align: center;
+}
+.diffusion-label { margin-bottom: .4rem; font-size: .95rem; font-weight: 600; }
+.diffusion-grid { border: 1px solid #53665c; }
+.diffusion-row { display: flex; background: #131e1b; }
+.diffusion-row + .diffusion-row { border-top: 1px solid #37483f; }
+.diffusion-row.just-moving { background: #29453e; box-shadow: inset 3px 0 #8ce2d2; }
+.diffusion-cell { display: flex; align-items: center; width: 33.333%; height: 1.6rem; padding: 0 3%; }
+.diffusion-cell + .diffusion-cell { border-left: 1px solid #37483f; }
+.diffusion-cell::before { content: ''; background: #a5bab0; width: 4px; height: 4px; border-radius: 50%; flex: none; }
+.diffusion-cell i, .diffusion-key span:first-child::before {
+  display: block;
+  height: 10px;
+  background: #e6c27e;
+  clip-path: polygon(0 37%, 72% 37%, 68% 0, 100% 50%, 68% 100%, 72% 63%, 0 63%);
+}
+/* Reserve the same four pixels for the sample dot at every speed. */
+.diffusion-cell i {
+  width: calc(var(--speed) * (100% - 4px));
+  /* Limit the head on long, full-width arrows and scale down for faint flows. */
+  --head: min(35%, .63rem);
+  --neck: calc(100% - var(--head));
+  clip-path: polygon(0 37%, var(--neck) 37%, var(--neck) 0, 100% 50%, var(--neck) 100%, var(--neck) 63%, 0 63%);
+}
+.diffusion-frame figcaption {
+  margin-top: .85rem;
+  min-height: 3em;
+  color: #dce6de;
+  font-size: .95rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.diffusion-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.35rem;
+  margin-top: .75rem;
+  padding-top: .65rem;
+  border-top: 1px solid #37483f;
+  font-size: .84rem;
+  color: #bbcfc8;
+}
+.diffusion-key span { display: inline-flex; align-items: center; gap: .45rem; }
+.diffusion-key span:first-child::before { content: ''; width: 1.4rem; }
+.diffusion-key span + span::before {
+  content: '';
+  width: 1.4rem;
+  height: .8rem;
+  background: #29453e;
+  border-left: 3px solid #8ce2d2;
+}
+.viscosity-step > p { max-width: 65ch; color: #c4d1c9; }
+.viscosity-step strong { color: #eff2e9; }
+.row-study-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .45rem; color: var(--accent); }
+.row-trial { width: 100%; margin-bottom: 1rem; }
+.row-switch {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1rem;
+  border: 1px solid #526559;
+  border-radius: .32rem;
+  background: #101a18;
+}
+.row-switch label { position: relative; cursor: pointer; }
+.row-switch input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); margin: 0; }
+.row-switch span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 6.5rem;
+  padding: .35rem .9rem;
+  border-radius: .25rem;
+  font-size: .92rem;
+  color: #d1dfd5;
+}
+.row-switch input:checked + span { background: #c6dfa2; color: #14211a; font-weight: 600; }
+.row-switch input:focus-visible + span { outline: 2px solid #ecffc8; outline-offset: 3px; }
+.row-switch label:hover span { text-decoration: underline; text-underline-offset: .25em; }
+/* Both answers reserve space so switching states never moves the equations. */
+#row-frames { display: grid; grid-template-columns: minmax(0, 1fr); }
+.row-frame { grid-area: 1 / 1; }
+.row-trial:has([value="0"]:checked) .row-frame:last-child,
+.row-trial:has([value="1"]:checked) .row-frame:first-child { visibility: hidden; }
+.row-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.45rem, 2vw, 1.5rem);
+  text-align: center;
+}
+.row-panels .diffusion-cell { width: 100%; height: clamp(1.1rem, 2.5vw, 1.65rem); padding: 0 8%; }
+.row-result { font-size: .89rem; margin-top: .4rem; color: #c4d1c9; line-height: 1.35; text-wrap: balance; }
+.row-panels > div:has(.just-moving) .row-result { color: #8ce2d2; font-weight: 600; }
+.row-frame figcaption { font-size: .96rem; color: #dce6de; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #405348; }
+@media (forced-colors: active) {
+  .row-switch input:checked + span { border: 2px solid Highlight; }
+  .diffusion-cell i, .diffusion-cell::before { background: CanvasText; }
+}
+@media (max-width: 700px) {
+  .diffusion-label { font-size: .88rem; }
+  .diffusion-frame figcaption { min-height: 4.5em; }
+}
+@media (max-width: 520px) {
+  .viscosity-topic { margin-top: 1rem; }
+  .viscosity-study header p { font-size: 1rem; }
+  .diffusion-sequence { margin-block: 1rem 1.5rem; }
+  .diffusion-frame figcaption { min-height: 6em; font-size: .91rem; }
+  /* Speeds are uniform along each row. One sample leaves room for small arrows. */
+  .diffusion-cell { width: 100%; padding: 0 9%; }
+  .diffusion-cell + .diffusion-cell { display: none; }
+  .row-panels .diffusion-label { font-size: clamp(.78rem, 3.45vw, .9rem); }
+  .row-result { font-size: .8rem; }
+  .row-frame figcaption { font-size: .9rem; }
+}

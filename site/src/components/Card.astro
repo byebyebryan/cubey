@@ -4,5 +4,15 @@ import {entryPath,rendererLabel,type Entry} from '../data/catalog';
 import {url} from '../lib/urls';
 interface Props { entry: Entry; path: string; reason?: string; compact?: boolean }
 const {entry:e,path,reason,compact=false}=Astro.props;
+const smokeLesson = e.id === 'smoke-2d';
+const label = smokeLesson ? 'Smoke & dye 2D · Visual lesson'
+  : rendererLabel(e) || (e.dimension === '2.5D' ? 'Surface flow' : e.dimension);
 ---
-<article class="card" data-entry={e.id}><Preview entry={e.id} path={path}/><a class="card-link" href={url(entryPath(e),path)}><div class="meta">{rendererLabel(e)||(e.dimension==='2.5D'?'Surface flow':e.dimension)}</div><h3>{e.title} ↗</h3>{!compact && <p>{reason||e.summary}</p>}</a></article>
+<article class="card" data-entry={e.id}>
+  <Preview entry={e.id} path={path} />
+  <a class="card-link" href={url(entryPath(e), path)}>
+    <div class="meta">{label}</div>
+    <h3>{smokeLesson ? 'How does fluid move on a grid?' : e.title} ↗</h3>
+    {!compact && <p>{reason || e.summary}</p>}
+  </a>
+</article>

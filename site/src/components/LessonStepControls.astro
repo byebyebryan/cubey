@@ -1,0 +1,33 @@
+---
+interface Props {
+  id: string;
+  label?: string;
+  lastStep: number;
+  ticks?: string[];
+  unit?: 'step' | 'stage';
+  interval?: number;
+}
+const { id, label = 'Grid time', lastStep, ticks, unit = 'step', interval = 1100 } = Astro.props;
+const rangeId = id + '-time';
+const names = ticks ?? Array.from({ length: lastStep + 1 }, (_, i) =>
+  i === 0 ? 'Start' : (unit === 'stage' ? 'Stage ' : 'Step ') + i);
+---
+<div class:list={['step-controls', { 'with-ticks': ticks }]} data-step-controls data-interval={interval} data-unit={unit} hidden>
+  <button type="button" data-step-play aria-controls={id}>Play {unit}s</button>
+  <label class:list={{ 'sr-only': ticks }} for={rangeId}>{label}</label>
+  <div class="step-slider" style={ticks ? { '--segment': 100 / ticks.length + '%' } : undefined}>
+    <input id={rangeId} type="range" min="0" max={lastStep} step="1" value="0" aria-controls={id} />
+    {ticks && <div class="step-ticks" role="group" aria-label={label}>
+      {ticks.map((name, i) =>
+        <button type="button" aria-controls={id} aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>
+      )}
+    </div>}
+  </div>
+  {!ticks && <span data-step-readout aria-hidden="true">{unit === 'stage' ? 'Stage' : 'Step'} 0 of {lastStep}</span>}
+</div>
+<div class="step-fallback" data-step-fallback>
+  {names.map((name, step) => <label>
+    <input type="radio" name={rangeId} value={step} checked={step === 0} aria-controls={id} />
+    {name}
+  </label>)}
+</div>

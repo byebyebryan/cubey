@@ -1,6 +1,7 @@
 import {readFileSync,readdirSync,existsSync,writeFileSync} from 'node:fs';
 import {resolve,dirname,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import ts from 'typescript';
 const site=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const dist=resolve(site,'dist');
 const files=readdirSync(dist,{recursive:true}).filter(p=>p.endsWith('.html'));
@@ -41,6 +42,20 @@ for(const [name,html] of pages){
   if(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*?<video\b/.test(html))errors.push(`${name}: native player nested in a navigation link`);
   if(/demos\/fractals|Fractal field/.test(html))errors.push(`${name}: deferred fractals leaked into the public showcase`);
   for(const image of html.matchAll(/<img\b[^>]*>/g))if(!/\balt(?:\s|=|>)/.test(image[0])||!/\bwidth=/.test(image[0])||!/\bheight=/.test(image[0]))errors.push(`${name}: image lacks accessible text/dimensions`);
+  // The lesson shares playback controls and grid models through ES modules.
+  // Follow imports as well as <script> tags. The Set visits each module once.
+  for (const asset of initialAssets) {
+    if (!asset.endsWith('.js')) continue;
+    const script = readFileSync(resolve(dist, asset), 'utf8');
+    for (const { fileName } of ts.preProcessFile(script).importedFiles) {
+      refs++;
+      const url = new URL(fileName, 'https://static.test' + prefix + asset);
+      const dependency = url.pathname.slice(prefix.length);
+      if (!fileName.startsWith('.') || !url.pathname.startsWith(prefix) || !existsSync(resolve(dist, dependency))) {
+        errors.push(`${asset}: missing or non-portable browser module ${fileName}`);
+      } else initialAssets.add(dependency);
+    }
+  }
   const bound=Buffer.byteLength(html)+[...initialAssets].reduce((sum,p)=>sum+readFileSync(resolve(dist,p)).length,0);
   loadingBounds.push({page:name,bytes:bound});
   if(bound>600_000)errors.push(`${name}: HTML/styles/scripts/all maximum-size poster images exceed 600 KB budget`);
@@ -54,30 +69,70 @@ function sectionMarkup(page, id) {
 const primarySimulation = ['water-3d', 'fire-3d', 'explosion-3d', 'shallow-water'];
 const pairedSimulation = ['fire-3d', 'explosion-3d', 'water-3d', 'shallow-water'];
 const studyIds = ['water-2d', 'smoke-2d'];
-const smokeLesson = pages.get('demos/simulation/smoke-2d/index.html') ?? '';
+const smokePage = 'demos/simulation/smoke-2d/index.html';
+const smokeLesson = pages.get(smokePage) ?? '';
 const lessonOrder = [
-  'id="advection-step-title"', 'data-advection-timeline="tracer"', 'data-advection-timeline="transport"',
-  'data-advection-lookup', 'id="plume-flow-title"', 'id="time-step-title"', 'id="pressure-step-title"', 'data-pressure-station',
-  'id="pressure-jacobi-title"', 'id="plume-application-title"', 'id="navier-stokes"', 'id="showcase"',
+  'smoke-2d-single-plume-source-off.webp', 'id="advection-step-title"', 'class="advection-grid-key"',
+  'data-advection-timeline="tracer"', 'data-advection-timeline="transport"',
+  'data-advection-lookup', 'id="source"', 'id="forcing"', 'id="pressure-step-title"', 'data-pressure-station',
+  'id="pressure-frames"', 'id="jacobi"', 'id="pressure-jacobi-title"', 'id="pressure-calculation"',
+  'class="projection-result"', 'id="flow-before-rim"', 'id="flow-after-rim"',
+  'id="carry"', 'id="dye-frames"', 'id="first-lookup"', 'id="plume-flow-title"', 'id="plume-application-title"',
+  'id="viscosity"', 'id="row-frames"', 'href="viscosity/"', 'id="navier-stokes"',
+  'class="lesson-next"', 'id="showcase"', 'smoke-2d-bowed-plumes-film.mp4',
 ].map(marker => smokeLesson.indexOf(marker));
 if (lessonOrder.some((position, i) => position < 0 || (i > 0 && position <= lessonOrder[i - 1]))) {
-  errors.push('Smoke 2D must present each native recording after its mechanism, followed by the equations and showcase.');
+  errors.push('In Smoke 2D, keep the corrected arrows next to the dye step, viscosity before the equations and curl before Bowed Plumes.');
+}
+const opening = smokeLesson.match(/<header class="lesson-opening">([\s\S]*?)<\/header>/)?.[1] ?? '';
+const chapters = smokeLesson.match(/<nav class="lesson-contents"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+if (!opening.includes('href="#advection"') || !chapters.includes('href="#plume"')) {
+  errors.push('Start the Smoke 2D lesson at the advection grid and keep the plume film in the chapter menu.');
+}
+const lookup = sectionMarkup(smokePage, 'advection-lookup-title');
+const lookupSteps = [...lookup.matchAll(/data-lookup-button="([^"]+)"/g)].map(match => match[1]);
+if (lookupSteps.join(' ') !== 'trace sample write' || !lookup.includes('data-lookup-controls hidden') ||
+    !lookup.includes('data-lookup-input') || !lookup.includes('data-lookup-output') ||
+    !lookup.includes('data-lookup-note="write" aria-hidden="false"')) {
+  errors.push('The backtrace needs three controls and both grids with the final write visible before scripting starts.');
 }
 const spinLesson = pages.get('demos/simulation/smoke-2d/spin/index.html') ?? '';
-const gridPosition = spinLesson.indexOf('id="confinement-grid"');
-if (gridPosition < 0 || gridPosition <= spinLesson.indexOf('id="curl"') || gridPosition >= spinLesson.indexOf('id="confinement"')) {
-  errors.push('Show the confinement grid between the native curl and confinement comparisons.');
+const spinOrder = ['spin-center', 'curl', 'confinement-grid', 'prediction', 'confinement']
+  .map(id => spinLesson.indexOf(`id="${id}"`));
+if (spinOrder.some((position, i) => position < 0 || (i > 0 && position <= spinOrder[i - 1]))) {
+  errors.push('Revisit the two specks after the confinement grid and before the native on/off comparison.');
 }
-if (!smokeLesson.includes('href="spin/"') || !smokeLesson.includes('href="spin/#viscosity"')) {
-  errors.push('Smoke 2D needs links to the spin study and the viscosity comparison.');
+const viscosityLesson = pages.get('demos/simulation/smoke-2d/viscosity/index.html') ?? '';
+if (!smokeLesson.includes('class="lesson-next" href="spin/"') ||
+    !sectionMarkup(smokePage, 'navier-stokes').includes('href="#viscosity"') ||
+    !viscosityLesson.includes('href="../#viscosity"') || !viscosityLesson.includes('href="../#navier-stokes"')) {
+  errors.push('Link viscosity to the one-step illustration and let the three-step study resume at the equations.');
 }
-for (const id of ['curl', 'confinement']) {
-  const section = sectionMarkup('demos/simulation/smoke-2d/spin/index.html', id);
-  if (!section.includes('smoke-2d-single-plume-' + id + '.mp4') || !section.includes('<video controls')) {
-    errors.push(`The spin lesson needs its native ${id} comparison.`);
+const rowComparison = sectionMarkup(smokePage, 'viscosity');
+if (!rowComparison.includes('name="row-time" value="0" checked') || !rowComparison.includes('name="row-time" value="1"') ||
+    (rowComparison.match(/class="diffusion-grid"/g) ?? []).length !== 6 ||
+    (rowComparison.match(/class="diffusion-row just-moving"/g) ?? []).length !== 2) {
+  errors.push('The one-step comparison needs both states of all three grids and two newly moving rows.');
+}
+const oldBookmark = spinLesson.match(/<a\b[^>]*\bid="viscosity"[^>]*>/)?.[0] ?? '';
+if (spinLesson.includes('id="diffusion-frames"') || spinLesson.includes('href="#viscosity"') ||
+    !oldBookmark.includes('data-moved-study') || !oldBookmark.includes('href="../viscosity/"')) {
+  errors.push('End the curl study with the confinement comparison and preserve the old viscosity bookmark.');
+}
+for (const [id, html] of [['flow', smokeLesson], ['projection', smokeLesson], ['curl', spinLesson], ['confinement', spinLesson]]) {
+  const figure = html.match(new RegExp(`<figure\\b[^>]*data-plume-film="${id}"[^>]*>([\\s\\S]*?)</figure>`))?.[1] || '';
+  if (!figure.includes('smoke-2d-single-plume-' + id + '.mp4') || !figure.includes('<video controls') ||
+      !figure.includes('data-film-controls hidden') || !figure.includes('data-seek=')) {
+    errors.push(`Smoke 2D needs its native ${id} recording with cue controls and a native fallback.`);
   }
 }
-if (!spinLesson.includes('id="viscosity"')) errors.push('The spin lesson is missing its viscosity comparison.');
+if (!smokeLesson.includes('smoke-2d-single-plume-projection-mobile.mp4')) errors.push('Missing phone projection film.');
+for (const [html, name, last] of [[smokeLesson, 'pressure-frames', 4], [smokeLesson, 'dye-frames', 3], [viscosityLesson, 'diffusion-frames', 3]]) {
+  const steps = [...html.matchAll(new RegExp(`name="${name}-time" value="(\\d+)"`, 'g'))];
+  if (steps.length !== last + 1 || steps.some((match, i) => +match[1] !== i)) {
+    errors.push(`${name} must have a complete fallback for readers without JavaScript.`);
+  }
+}
 const simulationPage = 'demos/simulation/index.html';
 for (const [page, section, expected] of [
   ['index.html', 'simulation-lineup', pairedSimulation],
@@ -91,6 +146,11 @@ for (const [page, section, expected] of [
   }
 }
 const simulationHtml = pages.get(simulationPage) ?? '';
+const gallery = sectionMarkup(simulationPage, 'fluid-studies');
+if (!gallery.includes('Visual lesson') || !gallery.includes('smoke-2d-single-plume-source-off.webp') ||
+    !gallery.includes('/smoke-2d-single-plume-flow.mp4') || gallery.includes('smoke-2d-bowed-plumes')) {
+  errors.push('The simulation gallery must introduce the visual lesson with the single plume.');
+}
 if (simulationHtml.indexOf('id="fluid-studies"') <= simulationHtml.indexOf('id="simulation-lineup"')) {
   errors.push(`${simulationPage}: 2D studies must follow the primary lineup`);
 }

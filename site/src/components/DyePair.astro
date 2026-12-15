@@ -1,0 +1,28 @@
+---
+import FlowPatch from './FlowPatch.astro';
+
+interface Props { step?: number }
+const { step } = Astro.props;
+const input = step === undefined;
+const id = input ? 'pulse' : 'dye-' + step;
+const description = input
+  ? 'An arrow enters C from the dyed cell below. No arrows leave C.'
+  : [
+    'Dye waits below C. Fluid enters C from below and leaves through the other three edges.',
+    'C and the cell below now have almost equal concentrations of dye.',
+    'Dye has reached the neighbors on three sides of C.',
+    'Dye has spread farther above C and to both sides.',
+  ][step];
+---
+<div class="dye-pair">
+  <figure>
+    <h3>Dye alone</h3>
+    <FlowPatch id={id + '-still'} flow="still" description="Dye in the cell below C. The fluid is still." />
+    <figcaption>{input ? 'Still fluid' : 'No flow'}</figcaption>
+  </figure>
+  <figure>
+    <h3>Dye + push</h3>
+    <FlowPatch id={id + '-pushed'} flow={input ? 'inlet' : 'balanced'} dyeStep={step} description={description} />
+    <figcaption>{input ? 'Flow into C' : 'Balanced flow'}</figcaption>
+  </figure>
+</div>

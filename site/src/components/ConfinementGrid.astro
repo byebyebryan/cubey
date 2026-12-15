@@ -1,5 +1,5 @@
 ---
-import SpinStepControls from './SpinStepControls.astro';
+import LessonStepControls from './LessonStepControls.astro';
 
 // One illustrative swirl in native grid coordinates (positive y points down).
 const strength = { left: 1, right: 3, top: 1, bottom: 3 };
@@ -35,10 +35,10 @@ const pair = (v: { x: number; y: number }) =>
 ---
 <section id="confinement-grid" class="confinement-grid" aria-labelledby="confinement-grid-title">
   <h2 id="confinement-grid-title">Which way should confinement push?</h2>
-  <p>Follow one swirl as the grid would see it. Confinement helps a fading swirl keep turning by adding a little velocity along its edge. We’ll work out that push at the dot in cell C.</p>
-  <fieldset data-spin-timeline>
+  <p><strong>Vorticity confinement</strong> is a numerical force that helps a fading swirl keep turning. Follow one push at C.</p>
+  <fieldset data-lesson-timeline>
     <legend class="sr-only">One confinement update at cell C</legend>
-    <SpinStepControls id="confinement-stencil" lastStep={5} label="Stage" />
+    <LessonStepControls id="confinement-stencil" lastStep={5} label="Confinement" unit="stage" interval={2100} />
     <figure id="confinement-stencil">
       <div class="confinement-diagram">
         <svg viewBox="0 0 270 270" width="270" height="270" aria-hidden="true" focusable="false">
@@ -130,10 +130,11 @@ const pair = (v: { x: number; y: number }) =>
       </figcaption>
     </figure>
   </fieldset>
-  <details class="spin-detail">
+  <details class="spin-detail" id="confinement-calculation">
     <summary>Work out the push at C</summary>
     <p>The grid rows count downward. The neighboring strengths are the magnitudes of their curl. Their gradient is <strong>g = ((|right| − |left|)/2, (|bottom| − |top|)/2) = (1, 1)</strong>. If both pairs tie, the confinement push is zero.</p>
-    <p>The solver turns g sideways to (g<sub>y</sub>, −g<sub>x</sub>) and scales it using C’s signed curl. Here clockwise is +2 and counterclockwise is −2. With confinement strength 5 and a 1/60-second step, the velocity update at C is</p>
+    <p>The solver turns g sideways to (g<sub>y</sub>, −g<sub>x</sub>) and scales it using C’s signed curl. Here clockwise is +2 and counterclockwise is −2.</p>
+    <p>The shader divides by |g| + 0.002 and multiplies by |ω| / (|ω| + 0.01) to soften the effect of weak curl. With strength {gain} and a 1/60-second step, each velocity component changes by about {Math.abs(examples[0].delta.x).toFixed(3)} in magnitude.</p>
     {examples.map(e => <p data-swirl={e.spin}><b>{pair(e.before)} + {pair(e.delta)} = {pair(e.after)}</b> (rounded).</p>)}
     <p><a href="https://github.com/byebyebryan/cubey/blob/a80be800/projects/fluid/sim/smoke_2d/shaders/smoke_2d_vorticity.comp">Read the confinement shader ↗</a></p>
   </details>

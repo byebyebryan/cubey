@@ -18,6 +18,10 @@
       "crf": 26
     },
     "smoke-2d": {
+      "startSeconds": 1,
+      "crf": 26
+    },
+    "smoke-2d-bowed-plumes": {
       "startSeconds": 0.8,
       "crf": 26
     },

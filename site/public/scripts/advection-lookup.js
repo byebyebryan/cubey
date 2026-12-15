@@ -8,7 +8,9 @@ for (const lookup of document.querySelectorAll('[data-advection-lookup]')) {
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.lookupButton === phase));
     }
-    for (const note of notes) note.hidden = note.dataset.lookupNote !== phase;
+    for (const note of notes) {
+      note.setAttribute('aria-hidden', String(note.dataset.lookupNote !== phase));
+    }
   }
 
   for (const button of buttons) {

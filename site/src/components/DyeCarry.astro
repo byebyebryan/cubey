@@ -1,0 +1,71 @@
+---
+import DyePair from './DyePair.astro';
+import LessonStepControls from './LessonStepControls.astro';
+import { CENTER_INDEX, correctedFluxes, dyeFrames } from '../../public/scripts/pressure-patch.js';
+
+const notes = [
+  ['Start below C', 'On the right, which cell will pick up dye first?'],
+  ['Dye reaches C', 'Dyed fluid enters C from below. In the other patch, C stays clear.'],
+  ['Dye starts to leave C', 'Look above C and to either side. The three exits now carry some dye into neighboring cells.'],
+  ['The difference grows', 'On the left the same cell still holds all the dye. On the right the moving fluid has spread it beyond C.'],
+];
+// Speeds are shown upward. The grid's y coordinate increases downward.
+const bottom = -correctedFluxes.find(f => f.shared)!.after;
+const top = -correctedFluxes.find(f => f.axis === 'v' && f.to === CENTER_INDEX)!.after;
+const speed = -dyeFrames[0][CENTER_INDEX].v;
+const dye = dyeFrames[1][CENTER_INDEX].dye;
+const dyedPercent = Math.round(dye * 100);
+const sampleY = 56 + speed * 100;
+---
+<section class="lesson-chapter patch-lesson" id="carry" aria-labelledby="carry-title">
+  <div class="lesson-kicker">Back to advection</div>
+  <h2 id="carry-title">Now let the dye move</h2>
+  <p class="chapter-lead">The source is off. Advance the dye three steps with the corrected arrows held fixed.</p>
+  <fieldset class="patch-card" data-lesson-timeline>
+    <legend class="sr-only">Dye transport through the corrected velocity field</legend>
+    <LessonStepControls id="dye-frames" label="Dye time" lastStep={dyeFrames.length - 1}
+      ticks={dyeFrames.map((_, i) => i === 0 ? 'Start' : 'Step ' + i)} interval={1550} />
+    <div id="dye-frames" aria-live="polite" aria-atomic="true">
+      {dyeFrames.map((_, step) => <div data-step-view={step}>
+        <DyePair step={step} />
+        <div class="patch-caption">
+          <h3>{notes[step][0]}</h3>
+          <p>{notes[step][1]}</p>
+        </div>
+      </div>)}
+    </div>
+  </fieldset>
+  <p>The dye reaches C, then spreads through the three exits. Now look for motion above the ring.</p>
+  <details id="first-lookup" class="patch-detail">
+    <summary>Trace C’s first dye sample backward</summary>
+    <div class="dye-lookup">
+      <svg viewBox="0 0 292 212" role="img" aria-label={`Trace down from C by ${speed.toFixed(3)} cells to a point between the clear and dyed centers.`}>
+        <rect x="6" y="6" width="100" height="100" fill="#192a29" stroke="#ffe5a4" stroke-width="2" />
+        <rect x="6" y="106" width="100" height="100" fill="#1b95ad" stroke="#789f9c" />
+        <circle cx="56" cy="56" r="6" fill="#d9e7de" /><circle cx="56" cy="156" r="6" fill="#76edff" />
+        <path d={`M56 62V${sampleY-8} m-7 -8 l7 8 7 -8`} stroke="#ffdb90" fill="none" stroke-width="2.6" stroke-dasharray="4 3" />
+        <g transform={`translate(56 ${sampleY})`}>
+          <path d="M-6 -6L6 6M6 -6L-6 6" stroke="#101a18" stroke-width="6" />
+          <path d="M-6 -6L6 6M6 -6L-6 6" stroke="#ffe1a4" stroke-width="3" />
+        </g>
+        <path d={`M70 56H122M70 ${sampleY}H122M70 156H122`} stroke="#a1b5ae" fill="none" />
+        <g fill="#f4f6ee" font-size="13">
+          <text x="128" y="60">C · clear</text>
+          <text x="128" y={sampleY+4} fill="#ffdb90">Sample here</text>
+          <text x="128" y="160">Dyed center</text>
+        </g>
+      </svg>
+      <div>
+        <h3>Which velocity do we use?</h3>
+        <p>The upward speeds at C’s bottom and top edges are about {bottom.toFixed(3)} and {top.toFixed(3)}. At the center, the average is <strong>{speed.toFixed(3)}</strong>. Sideways motion cancels here.</p>
+        <p>For a unit step, trace <strong>{speed.toFixed(3)} cells down</strong> from C’s center. The point falls almost halfway to the dyed center below.</p>
+      </div>
+    </div>
+    <div class="dye-blend">
+      <span style={{ width: 100 - dyedPercent + '%' }}>{100 - dyedPercent}% clear</span>
+      <span style={{ width: dyedPercent + '%' }}>{dyedPercent}% dyed</span>
+    </div>
+    <p>With clear at 0 and full dye at 1, C’s new concentration is about {dye.toFixed(3)}. Each other cell samples the same old grid independently.</p>
+    <p class="patch-note">The hatched rim stays clear. The tint makes faint dye easier to see. Interpolation can blur the dye and change its total amount.</p>
+  </details>
+</section>

@@ -1,92 +1,37 @@
 .smoke-spin {
-  max-width: 63rem;
+  max-width: 70rem;
   margin: 0 auto;
   padding-bottom: 2rem;
 }
 .spin-opening { padding: clamp(1.5rem, 4vw, 3rem) 0 1.4rem; }
 .spin-opening > a, .spin-back a { color: var(--accent); }
 .spin-opening h1 { margin: .6rem 0; }
-.spin-opening p, .spin-film-copy p, .spin-detail p, .spin-diffusion > p {
+.spin-opening p, .spin-detail p, .spin-return p {
   max-width: 67ch;
   margin-top: .7rem;
   color: #ced7ce;
 }
-.spin-film, .spin-diffusion {
-  border-top: 1px solid var(--line);
-  margin-top: clamp(1.7rem, 4vw, 3.5rem);
-  padding-top: clamp(1.4rem, 3vw, 2.5rem);
-}
-.spin-film {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-  gap: 1rem clamp(1.4rem, 4vw, 3.5rem);
-  align-items: center;
-}
-.spin-film .spin-cue {
-  border-left: 2px solid #d1b47b;
-  padding-left: .8rem;
-  color: #f1e7d2;
-}
-.spin-film figure, .diffusion-sequence {
-  background: #18231f;
-  padding: clamp(.55rem, 1.6vw, 1rem);
-  border: 1px solid var(--line);
-  border-radius: .45rem;
-}
-.spin-panel-labels, .diffusion-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  text-align: center;
-}
-.spin-panel-labels { gap: .25rem; font-size: .92rem; font-weight: 600; margin-bottom: .4rem; }
-.smoke-spin figcaption { color: #bfcbc2; font-size: .92rem; line-height: 1.48; padding-top: .55rem; }
-.spin-film video { background: #0c1411; }
-.spin-film video:focus-visible { outline: 3px solid var(--accent); }
-.spin-detail { grid-column: 1 / -1; }
-.spin-detail summary { cursor: pointer; color: var(--accent); padding: .6rem 0; width: fit-content; }
+.spin-detail { padding: 0; border: 0; border-top: 1px solid var(--line); margin-top: 1rem; }
+.spin-detail summary { cursor: pointer; color: var(--accent); padding: .65rem 0; width: fit-content; min-height: 44px; }
 .spin-detail summary:focus-visible { outline-offset: 0; }
-.diffusion-sequence { margin: 1rem 0; max-width: 44rem; min-width: 0; }
-.diffusion-sequence legend { padding: 0 .4rem; font-weight: 600; }
-.spin-step-controls, .spin-step-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin: .4rem 0 .65rem; }
-.spin-step-controls button {
-  min-height: 44px; min-width: 7rem; padding: .4rem .7rem; font-size: .9rem;
-  color: #e4edd5; background: #263424; border: 1px solid #6b805e; border-radius: .25rem;
+.spin-detail a, .spin-back a { color: var(--accent); }
+.spin-return { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; align-items: center; }
+.spin-return figure { padding: .75rem; background: #16262d; border: 1px solid #33464a; border-radius: .3rem; }
+.spin-return svg { width: 100%; display: block; height: auto; }
+.spin-return figcaption { text-align: center; font-size: .88rem; color: #b3c0bb; margin-top: .45rem; }
+.spin-return .spin-detail { margin-top: .65rem; }
+.spin-return details p { margin-top: 0; }
+.smoke-spin .lesson-layout { margin-bottom: 1rem; }
+.smoke-spin .lesson-story > section {
+  margin: 0;
+  padding: clamp(1.6rem, 3vw, 2.5rem) 0;
+  scroll-margin-top: 1rem;
 }
-.spin-step-controls button:hover { background: #344530; }
-.spin-step-controls label, .spin-step-controls [data-step-readout] { font-size: .88rem; }
-.spin-step-controls [data-step-readout] { font-variant-numeric: tabular-nums; }
-.spin-step-controls input { height: 44px; flex: 1 1 6rem; min-width: 5.5rem; max-width: 16rem; margin: 0; accent-color: #b7cb96; }
-.spin-step-controls input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.spin-step-fallback label { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; cursor: pointer; }
-.spin-step-fallback input { accent-color: #b7cb96; }
-[data-spin-timeline] [data-step-view] { display: none; }
-[data-spin-timeline]:has(input[type="radio"][value="0"]:checked) [data-step-view="0"],
-[data-spin-timeline]:has(input[type="radio"][value="1"]:checked) [data-step-view="1"],
-[data-spin-timeline]:has(input[type="radio"][value="2"]:checked) [data-step-view="2"],
-[data-spin-timeline]:has(input[type="radio"][value="3"]:checked) [data-step-view="3"],
-[data-spin-timeline]:has(input[type="radio"][value="4"]:checked) [data-step-view="4"],
-[data-spin-timeline]:has(input[type="radio"][value="5"]:checked) [data-step-view="5"] { display: revert; }
-.diffusion-pair { gap: clamp(.45rem, 1.5vw, 1.2rem); margin-top: 1rem; }
-.diffusion-pair h3 { font: 600 .95rem/1.4 system-ui, sans-serif; margin-bottom: .4rem; letter-spacing: 0; }
-.diffusion-grid { border: 1px solid #53665c; }
-.diffusion-row { display: flex; background: #131e1b; }
-.diffusion-row + .diffusion-row { border-top: 1px solid #37483f; }
-.diffusion-cell { display: flex; align-items: center; width: 33.333%; height: 1.55rem; padding: 0 5% 0 2%; }
-.diffusion-cell + .diffusion-cell { border-left: 1px solid #37483f; }
-.diffusion-cell::before { content: ''; background: #8fa699; width: 3px; height: 3px; border-radius: 50%; flex: none; }
-.diffusion-cell i {
-  display: block;
-  width: calc(var(--speed) * 100%);
-  height: 10px;
-  background: #e6c27e;
-  clip-path: polygon(0 37%, 72% 37%, 68% 0, 100% 50%, 68% 100%, 72% 63%, 0 63%);
-}
+.smoke-spin .lesson-story > section + section { border-top: 1px solid var(--line); }
+.smoke-spin .lesson-story h2 { font-size: clamp(1.8rem, 3.05vw, 2.7rem); margin-bottom: .85rem; }
+.smoke-spin .spin-specks h2 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); }
+.confinement-grid figcaption { color: #bfcbc2; font-size: .92rem; line-height: 1.48; }
 .spin-back { margin-top: 2rem; }
-.confinement-grid {
-  margin-top: clamp(1.7rem, 4vw, 3.5rem);
-  padding-top: clamp(1.4rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--line);
-}
 .confinement-grid > p { margin: .7rem 0 1rem; max-width: 66ch; color: #ced7ce; }
 .confinement-grid fieldset { min-width: 0; max-width: 48rem; margin: 0; padding: 0; border: 0; }
 .confinement-grid figure {
@@ -128,16 +73,6 @@
   .confinement-grid figcaption { min-height: 6.9rem; max-width: none; }
 }
 @media (max-width: 700px) {
-  .spin-film { grid-template-columns: 1fr; gap: .8rem; }
-  .spin-film figure { width: 100%; max-width: 31rem; }
-  .spin-panel-labels, .diffusion-pair h3 { font-size: .86rem; }
-}
-@media (max-width: 440px) {
-  .spin-step-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .1rem .55rem; }
-  .spin-step-controls button { grid-row: 1 / 3; }
-  .spin-step-controls input { grid-column: 2 / 4; grid-row: 2; min-width: 0; width: 100%; max-width: none; height: 32px; }
-  .spin-step-controls [data-step-readout] { grid-column: 3; grid-row: 1; }
-  /* These rows are uniform along x. One sample leaves more room to read its speed. */
-  .diffusion-cell { width: 100%; padding: 0 9%; }
-  .diffusion-cell + .diffusion-cell { display: none; }
+  .spin-return { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .spin-return figure { width: 100%; max-width: 26rem; margin: auto; }
 }

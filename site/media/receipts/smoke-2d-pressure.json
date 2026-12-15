@@ -279,9 +279,9 @@
     "divergence": {
       "limit": 0.3,
       "colors": [
-        "#f3a674",
-        "#101c24",
-        "#67c8ed"
+        "#2e82ff",
+        "#14171c",
+        "#f54f30"
       ],
       "meanBefore": 0.039906058460474014,
       "meanAfter": 0.027727553620934486
@@ -291,7 +291,7 @@
       "colors": [
         "#a88ef4",
         "#191c28",
-        "#a6e1ba"
+        "#f3b369"
       ]
     }
   },
@@ -309,8 +309,8 @@
       "file": "smoke-2d-pressure-before.webp",
       "width": 474,
       "height": 474,
-      "bytes": 57684,
-      "sha256": "18c94b11b3b4dc797f223e340401e11c2e0d8fac6ddbc065ec1e8f5259a8a8ac",
+      "bytes": 52322,
+      "sha256": "9f81ef9855734e6d2cd91ec02cddcadb715d09af32930e7d017aa147112f67c3",
       "source": "divergence_pre_projection.bin",
       "sourceSha256": "fe73a23dce7b836b7f67f566fd2819e4e59618293dce1e7d01b3bc3a2b4dce15"
     },
@@ -318,8 +318,8 @@
       "file": "smoke-2d-pressure-after.webp",
       "width": 474,
       "height": 474,
-      "bytes": 47112,
-      "sha256": "2c5e5b5f10b020e78976495096fe8f5c08d115ae31951648d20cd644e303ffa4",
+      "bytes": 42318,
+      "sha256": "8fe2eebee66eea1356d831292937f9e0e0b3aa369e8076965b8fd3521d425917",
       "source": "field_post_projection.bin",
       "sourceSha256": "469e6dfce82adfd3e6954333acd69b0e98845edae82204058cbbcdf0d61336cf"
     },
@@ -327,8 +327,8 @@
       "file": "smoke-2d-pressure-field.webp",
       "width": 474,
       "height": 474,
-      "bytes": 26490,
-      "sha256": "46c9750bdc8e8ad8351a337449996462ecef6c66e56f1e4974684d5eb3a67f29",
+      "bytes": 27192,
+      "sha256": "7b036127eabf680a087f1c52920a5f6de6fe0523229b3e508c85286bbf7b1bee",
       "source": "pressure_solved.bin",
       "sourceSha256": "9a9dc16a5437a92ce8d77d6421b8375bd1bc30d6b1a42405e66bb22c15613eeb"
     }

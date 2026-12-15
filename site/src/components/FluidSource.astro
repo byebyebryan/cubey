@@ -1,0 +1,55 @@
+---
+import DyePair from './DyePair.astro';
+import { PATCH_SIZE } from '../../public/scripts/pressure-patch.js';
+
+const weights = ['Center', 'One radius', 'Two radii'].map((label, r) => ({
+  label, percent: 100 * Math.exp(-r * r),
+}));
+---
+<section class="lesson-chapter patch-lesson" id="source" aria-labelledby="time-step-title">
+  <header id="time-step">
+    <div class="lesson-kicker">Sources &amp; forces</div>
+    <h2 id="time-step-title">What starts the flow?</h2>
+    <p class="chapter-lead">Start with two still patches. Add the same dye to both. Give only the right patch an upward push.</p>
+  </header>
+  <div class="patch-card">
+    <div class="patch-intro">
+      <span class="lesson-kicker">Illustration · Just after the pulse</span>
+      <span>{PATCH_SIZE} × {PATCH_SIZE} cells</span>
+    </div>
+    <DyePair />
+    <p class="patch-caption"><strong>Dye</strong> reveals motion. A <strong>force</strong> changes velocity. A source can supply both.</p>
+  </div>
+  <p>Count flow across cell edges. On the right, fluid enters C from below. <strong>Where can it go?</strong></p>
+  <details class="patch-detail" id="forcing">
+    <summary>How the source adds dye and velocity</summary>
+    <p>During one update, a source can add dye at a rate <var>s</var> and accelerate the fluid by <strong>𝐟</strong>. Each contribution grows with the length of the step, Δt.</p>
+    <div class="patch-calculations">
+      <div>
+        <strong>Dye concentration</strong>
+        <math aria-label="Add delta t times the dye rate to the old concentration">
+          <mi>c</mi><mo>←</mo><mi>c</mi><mo>+</mo><mi>Δt</mi><mi>s</mi>
+        </math>
+      </div>
+      <div>
+        <strong>Velocity</strong>
+        <math aria-label="Add delta t times acceleration to the old velocity">
+          <mi>𝐮</mi><mo>←</mo><mi>𝐮</mi><mo>+</mo><mi>Δt</mi><mi>𝐟</mi>
+        </math>
+      </div>
+    </div>
+    <p>Set <strong>𝐟</strong> to zero and you get dye alone. Set <var>s</var> to zero and a push can move clear fluid. In this example the dye is a passive tracer. It exerts no force of its own.</p>
+    <h3>How the plume applies the pulse</h3>
+    <p>The <a href="#plume">plume recording</a> uses a source that covers many cells. Each grid point uses its distance from the source to scale both additions.</p>
+    <div class="flow-meters source-weights" role="group" aria-label="Source strength at three distances">
+      {weights.map(({ label, percent }) => <div>
+        <span>{label}</span>
+        <span class="flow-track" aria-hidden="true"><i style={{ width: percent + '%' }}></i></span>
+        <strong>{Math.round(percent)}%</strong>
+      </div>)}
+    </div>
+    <p>The weight is exp(−distance² / radius²). The GPU computes it once per source at each point and uses it for both updates.{' '}
+      <a href="https://github.com/byebyebryan/cubey/blob/a3884726/projects/fluid/sim/smoke_2d/shaders/smoke_2d_inject.comp">Read the injection shader ↗</a>
+    </p>
+  </details>
+</section>

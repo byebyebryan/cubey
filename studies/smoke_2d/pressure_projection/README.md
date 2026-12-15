@@ -1,9 +1,54 @@
 # Smoke 2D pressure projection capture
 
+## The teaching grid
+
+The opening asks why dye keeps rising after the source stops. A 7 × 5
+advection example shows how velocity carries dye and velocity itself.
+A fresh 5 × 5 patch isolates one push. [The model](../../../site/public/scripts/pressure-patch.js)
+computes the diagrams at build time. One edge carries 1.35 units of flow
+upward into C. The first two Jacobi passes and the GPU walkthrough use the
+[same estimates](../../../site/public/scripts/jacobi-grid.js). Flow stays
+fixed for all 32 passes. A zero-pressure rim and unit spacing give a final
+inflow of 0.73527 and outflow of 0.73526 at C.
+
+To trace dye, average opposite edge velocities at each interior center, keep
+that field fixed, and take three unit steps with the advection example’s
+backtrace and bilinear interpolation. The first sample for C lands about
+0.482 cells below its center. The rim stays clear. The display brightens
+faint dye without feeding that adjustment back into the next lookup.
+[Grid tests](../../../site/tools/pressure-grid.test.mjs) cover both calculations.
+
+The recordings below use the native cell-centered solver with a distributed
+source and evolving velocity. Their captures, timings and measured divergence
+are independent of this small illustration.
+
+## The row comparison
+
+The [seven-row example](../../../site/src/lib/velocity-rows.ts) is a separate
+calculation. Velocity is horizontal and constant along each row. Start with
+one moving row between six still ones. Apply each operation independently.
+Advection samples the same speed upstream. Local damping multiplies each
+speed by 0.8. The explicit viscosity update adds 0.2 times each neighbor’s
+speed difference, using only the old rows. The three middle speeds change
+from (0, 1, 0) to (0.2, 0.6, 0.2). The two outermost rows first receive
+momentum on step three. The short illustration and the longer study use
+the same values. These weights are chosen for the illustration. The native
+plume uses local velocity damping and has no separate viscosity pass.
+
+In the two-speck example the same central speed is flanked by speeds 1.5
+and 0.5. In this horizontal flow, the difference across the center determines
+the curl, while the departure from the neighbors’ average determines the
+viscous change. The [row tests](../../../site/tools/velocity-rows.test.mjs)
+check both examples and the total momentum over all three steps.
+
 ## Single-plume lesson films
 
-A stationary source adds dye and upward momentum. The pulse ends around
-1.5 seconds and the dye continues to rise. The advection film pairs the dye
+A stationary source adds dye and upward momentum. The source indicator follows
+the prescribed pulse in `capture_single_plume.py`. It rises from 0 to 0.14 s
+and fades from 1.36 to 1.55 s with smoothstep ramps. Frame zero shows the
+first update, so frame *i* samples the scene clock at (*i* + 1) / 30 seconds.
+This shows the input strength, independent of the velocity measured in the
+recording. The dye keeps rising after the pulse ends. The flow film pairs the dye
 with velocity arrows sampled on a 20 × 20 lattice across the simulation domain.
 The 800 × 716 recording used SwiftShader. The delivery MP4 retains its encoded
 video stream and moves the index to the front for streaming.
@@ -16,7 +61,14 @@ The 160 × 160 crop stays at x = 134 and follows the leading dye edge vertically
 The receipt contains all 180 positions of its smoothed track. Both close-ups
 use the same coordinates on every frame. The desktop composition places the
 overview at left. The phone composition places it above the two close-ups.
-Each poster shows frame 135 at 4.5 seconds. [Single-plume receipt](../../../site/media/receipts/smoke-2d-single-plume.json)
+The flow player starts on frame 30 at 1 second, with the source on.
+The gallery and lesson opening share `smoke-2d-single-plume-source-off.webp`,
+frame 90 of that same film at 3 seconds. The player’s source-off cue returns
+to that frame. The gallery hover excerpt starts at 1 second and lasts 3.5
+seconds. Both projection posters show frame 135 at 4.5 seconds. Each asset in the
+[single-plume receipt](../../../site/media/receipts/smoke-2d-single-plume.json)
+records its own poster frame. The divergence key is blue for net inflow,
+warm red for net outflow and dark gray near zero, on a shared ±0.125 scale.
 
 To reproduce the delivery films from the retained masters, run these commands
 from the repository root. The receipt supplies all 180 camera positions.
@@ -147,11 +199,12 @@ checks pre-projection parity against Cubey's divergence buffer.
 
 ## Prepare the site media
 
-The current site derivatives were prepared from the initial verified capture in
-`outputs/site/smoke-2d-pressure-prototype/`:
+The site derivatives use the initial verified capture in
+`outputs/site/smoke-2d-pressure-prototype/`. Render a fresh set in a scratch directory.
 
 ```sh
-rtk proxy uv run --offline --no-project --with numpy --with pillow python site/tools/prepare-smoke-pressure-study.py outputs/site/smoke-2d-pressure-prototype outputs/site/smoke-2d-explanation-review/media
+out=$(rtk proxy mktemp -d)
+rtk proxy uv run --offline --no-project --with numpy --with pillow python site/tools/prepare-smoke-pressure-study.py outputs/site/smoke-2d-pressure-prototype "$out"
 ```
 
 To prepare media from a fresh producer run, use its output directory as the
@@ -161,6 +214,12 @@ canonical site receipt are [prepare-smoke-pressure-study.py](../../../site/tools
 and [smoke-2d-pressure.json](../../../site/media/receipts/smoke-2d-pressure.json).
 The page receipt uses a 474×474 crop at native grid origin (275, 275), a shared
 divergence panel range of ±0.3, and a pressure range of ±0.6 solver units.
+Both divergence panels use the same sign colors as the single-plume film.
+The wider scale preserves detail where the plumes meet. Pressure uses a
+separate violet-to-amber ramp, matching the low and high estimates on the
+teaching grid. Changing the ramps leaves the raw fields, crop and measurements
+unchanged. Compare the source hashes and statistics in the receipt before
+importing new WebPs and their byte counts and hashes into the media manifest.
 
 The optional ignored `outputs/site/smoke-2d-pressure-prototype/validate_fields.py`
 reports a separate 480×480 crop at (272, 272), with a 98th-percentile shared

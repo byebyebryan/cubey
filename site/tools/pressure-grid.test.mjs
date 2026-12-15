@@ -7,7 +7,10 @@ import {
   ORIGINAL_SHARED_FLOW,
   PATCH_SIZE,
   PRESSURE_PASSES,
+  carryDye,
   cellBalance,
+  correctedFluxes,
+  dyeFrames,
   faceFluxes,
   patchCells,
   patchFaces,
@@ -73,4 +76,45 @@ test('the measure stage counts only the original upward inflow', () => {
   assert.equal(balance.incoming, 1.35);
   assert.equal(balance.outgoing, 0);
   assert.equal(balance.exits.length, 0);
+});
+
+test('the same dye starts below C in both patches and stays there with no push', () => {
+  const still = carryDye(correctedFluxes.map(face => ({ ...face, after: 0 })));
+  assert.equal(still.length, 4);
+  const initial = patchCells.map(cell => Number(cell.index === BELOW_INDEX));
+  assert.deepEqual(dyeFrames[0].map(c => c.dye), initial);
+  for (const frame of still) assert.deepEqual(frame.map(c => c.dye), initial);
+});
+
+test('the first backtrace uses both corrected vertical faces, independent of face order', () => {
+  const { edges } = cellBalance(correctedFluxes);
+  const top = edges.find(({ face }) => face.axis === 'v' && face.to === CENTER_INDEX).face.after;
+  const bottom = edges.find(({ face }) => face.shared).face.after;
+  assert.equal(top.toFixed(3), '-0.229');
+  assert.equal(bottom.toFixed(3), '-0.735');
+  const c = dyeFrames[1][CENTER_INDEX];
+  assert.equal(c.u, 0);
+  assert.equal(c.v, (top + bottom) / 2);
+  assert.equal(c.v.toFixed(3), '-0.482');
+  assert(Math.abs(c.dye + c.v) < 1e-12);
+  assert.equal(Math.round(c.dye * 100), 48);
+  assert.deepEqual(carryDye(correctedFluxes.toReversed()), dyeFrames);
+});
+
+test('three dye steps sample the previous frame, with a clear rim and fixed velocities', () => {
+  assert.equal(dyeFrames.length, 4);
+  assert.deepEqual(dyeFrames.map(frame => frame[CENTER_INDEX].dye.toFixed(3)), ['0.000', '0.482', '0.488', '0.370']);
+  for (const { index, boundary } of patchCells) {
+    for (const frame of dyeFrames) {
+      assert.equal(frame[index].u, dyeFrames[0][index].u);
+      assert.equal(frame[index].v, dyeFrames[0][index].v);
+      assert(frame[index].dye >= 0 && frame[index].dye <= 1);
+      if (boundary) assert.equal(frame[index].dye, 0);
+    }
+  }
+  for (const exit of [CENTER_INDEX - 1, CENTER_INDEX + 1, CENTER_INDEX - PATCH_SIZE]) {
+    assert.equal(dyeFrames[1][exit].dye, 0, 'no in-place propagation');
+    assert(dyeFrames[2][exit].dye > 0);
+    assert(dyeFrames[3][exit].dye > dyeFrames[2][exit].dye);
+  }
 });

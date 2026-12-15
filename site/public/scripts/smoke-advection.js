@@ -1,4 +1,5 @@
 import { advectionTimelines, cellStyle, columns, directionLabel, gridPointStyle, target } from './advection-grid.js';
+import { startSequence } from './lesson-steps.js';
 
 const frameLabel = (mode, frame, index, count) => {
   if (mode === 'tracer') {
@@ -111,6 +112,7 @@ for (const timeline of document.querySelectorAll('[data-advection-timeline]')) {
       pause();
       return;
     }
+    startSequence(pause);
     if (selectedIndex >= frames.length - 1) render(0);
     playing = true;
     play.textContent = 'Pause playback';
@@ -122,10 +124,6 @@ for (const timeline of document.querySelectorAll('[data-advection-timeline]')) {
     render(range.valueAsNumber);
   });
   play.addEventListener('click', start);
-  window.addEventListener('pagehide', pause);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) pause();
-  });
   const onMotionChange = () => {
     if (reduceMotion.matches) pause();
     play.hidden = reduceMotion.matches;

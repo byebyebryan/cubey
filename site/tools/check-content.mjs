@@ -53,6 +53,55 @@ for(const [name,selection] of Object.entries(media.selections)){
   for(const id of [selection.poster,selection.film,selection.preview,...(selection.gallery||[])].filter(Boolean))if(!assets.has(id))errors.push(`Missing selected asset ${name}/${id}`);
 }
 errors.push(...hoverPreviewErrors(media,assets,previewReceipt));
+
+// Keep the gallery, lesson cues and same-tick comparisons tied to the captures.
+const smokeReceipt = name => JSON.parse(readFileSync(resolve(site, 'media/receipts/smoke-2d-' + name + '.json'), 'utf8'));
+const plume = smokeReceipt('single-plume');
+const spin = smokeReceipt('vorticity');
+const contact = smokeReceipt('pressure');
+const { fps, frames, sourceRiseEndSeconds: rise, sourceFadeStartSeconds: fade, sourceOffVideoSeconds: stop } = plume.nativeFixture;
+function checkSmokeAsset(name, record) {
+  const id = 'smoke-2d-' + name;
+  const asset = assets.get(id);
+  if (!asset || asset.sha256 !== record.sha256 || asset.bytes !== record.bytes ||
+      (record.sourceSha256 && asset.provenance.sourceSha256 !== record.sourceSha256)) {
+    errors.push(`Smoke 2D media differs from its capture receipt: ${id}`);
+  }
+}
+for (const [field, record] of Object.entries(contact.assets)) checkSmokeAsset('pressure-' + field, record);
+for (const view of ['flow', 'projection', 'projection-mobile', 'curl', 'confinement']) {
+  const name = 'single-plume-' + view;
+  const stem = 'smoke-2d-' + name;
+  const film = plume.assets[stem + '.mp4'] ?? spin.approvedExports[view];
+  const poster = plume.assets[stem + '.webp'] ?? spin.approvedExports[view + 'Poster'];
+  checkSmokeAsset(name, film);
+  checkSmokeAsset(name + '-poster', poster);
+  const seconds = poster.videoSeconds ?? spin.deliveryRecipe.posterFrames[view].seconds;
+  if (poster.frameIndex !== seconds * fps || poster.frameIndex >= frames ||
+      (poster.sourceSha256 && poster.sourceSha256 !== film.sha256) ||
+      (film.frames && (film.frames !== frames || film.fps !== fps))) {
+    errors.push(`Smoke 2D comparison has an inconsistent poster or timeline: ${view}`);
+  }
+}
+// The first recorded frame follows the first source update.
+const sourceTime = (plume.assets['smoke-2d-single-plume-flow.webp'].frameIndex + 1) / fps;
+const opening = plume.assets['smoke-2d-single-plume-source-off.webp'];
+const flow = assets.get('smoke-2d-single-plume-flow');
+checkSmokeAsset('single-plume-source-off', opening);
+if (opening.sourceSha256 !== flow?.sha256 || opening.frameIndex !== opening.videoSeconds * fps ||
+    opening.frameIndex >= frames || (opening.frameIndex + 1) / fps < stop ||
+    opening.videoSeconds !== spin.deliveryRecipe.posterFrames.curl.seconds ||
+    media.selections['smoke-2d']?.poster !== 'smoke-2d-single-plume-source-off' ||
+    media.selections['smoke-2d']?.film !== flow?.id) {
+  errors.push('The gallery and lesson must open on the source-off cue from the native flow film.');
+}
+if (!(0 < rise && rise <= sourceTime && sourceTime <= fade && fade < stop && stop < frames / fps) ||
+    plume.assets['smoke-2d-single-plume-projection.webp'].frameIndex !== plume.assets['smoke-2d-single-plume-projection-mobile.webp'].frameIndex) {
+  errors.push('Smoke 2D must show the source on and match both projection compositions.');
+}
+if (contact.presentation.divergence.colors.join() !== '#2e82ff,#14171c,#f54f30') {
+  errors.push('Bowed Plumes must use the blue-in/red-out divergence key from the single-plume comparison.');
+}
 const supported=new Set([...readFileSync(resolve(root,'docs/architecture/gltf-assets.md'),'utf8').matchAll(/^\| `(KHR_[^`]+)` \| supported/gm)].map(m=>m[1]));
 const mapped=new Set(content.entries.flatMap(e=>e.extensions));
 if(supported.size!==mapped.size||[...supported].some(id=>!mapped.has(id)))errors.push('Supported glTF extension map changed');

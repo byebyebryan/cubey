@@ -1,0 +1,48 @@
+---
+import { url } from '../lib/urls';
+import { rowSteps } from '../lib/velocity-rows';
+import VelocityRows from './VelocityRows.astro';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const panels = [
+  { key: 'advection', label: 'Advection', result: 'Same speed' },
+  { key: 'viscosity', label: 'Viscosity', result: 'Two rows start' },
+  { key: 'damping', label: 'Damping', result: 'One row slows' },
+] as const;
+---
+<section class="lesson-chapter viscosity-step" id="viscosity" aria-labelledby="viscosity-title">
+  <div class="lesson-kicker">Viscosity</div>
+  <h2 id="viscosity-title">How can a still row start moving?</h2>
+  <p class="chapter-lead">One row slides right at a uniform speed. No fluid crosses between rows. Can the neighboring rows start moving?</p>
+  <fieldset class="diffusion-sequence row-trial">
+    <legend class="sr-only">Compare three updates to the same starting rows</legend>
+    <div class="row-switch">
+      {['Start', 'One step'].map((label, i) =>
+        <label>
+          <input type="radio" name="row-time" value={i} checked={i === 0} aria-controls="row-frames" />
+          <span>{label}</span>
+        </label>)}
+    </div>
+    <div id="row-frames" aria-live="polite" aria-atomic="true">
+      {rowSteps.slice(0, 2).map((step, i) => (
+        <figure class="row-frame">
+          <div class="row-panels" aria-hidden="true">
+            {panels.map(({ key, label, result }) => <div>
+              <div class="diffusion-label">{label}</div>
+              <VelocityRows speeds={step[key]} previous={rowSteps[i - 1]?.[key]} />
+              <div class="row-result">{i === 0 ? 'One row moves' : result}</div>
+            </div>)}
+          </div>
+          <figcaption>
+            {i === 0
+              ? <>Try <strong>One step</strong>. Watch the two neighbors of the moving row in each grid.</>
+              : <><strong>Viscosity transfers momentum to both neighbors.</strong> Advection samples the same speed upstream. Damping slows only the moving row.</>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </fieldset>
+  <p>Viscosity appears below as <strong>ν∇²𝐮</strong>. The recorded plume uses local damping and skips a separate viscosity solve.</p>
+  <a class="row-study-link" href={url('/demos/simulation/smoke-2d/viscosity/', path)}>Follow the spread over three steps →</a>
+</section>

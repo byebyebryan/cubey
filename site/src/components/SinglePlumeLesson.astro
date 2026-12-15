@@ -1,61 +1,48 @@
 ---
-import { asset } from '../data/catalog';
+import PlumeFilm from './PlumeFilm.astro';
 import { url } from '../lib/urls';
-
-interface Props { path: string; view: 'flow' | 'projection' }
-const { path, view } = Astro.props;
-const isProjection = view === 'projection';
-const filmId = 'smoke-2d-single-plume-' + view;
-const film = asset(filmId);
-const poster = asset(filmId + '-poster');
-const mobile = isProjection ? asset(filmId + '-mobile') : undefined;
-const mobilePoster = isProjection ? asset(filmId + '-mobile-poster') : undefined;
-const titleId = isProjection ? 'plume-application-title' : 'plume-flow-title';
-const descId = 'plume-' + view + '-caption';
-const description = isProjection
-  ? 'Dye overview and matching close-ups of divergence before and after projection'
-  : 'Single plume with dye on the left and sampled velocity arrows on the right';
-// A transparent native poster reveals the matching picture behind
-// the play controls. Both compositions can be seen and played without scripting.
-const transparentPoster = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+import { nativeFixture, assets } from '../../media/receipts/smoke-2d-single-plume.json';
+interface Props { path: string }
+const { path } = Astro.props;
+const sourceTime = assets['smoke-2d-single-plume-flow.webp'].videoSeconds;
+const comparisonTime = assets['smoke-2d-single-plume-projection.webp'].videoSeconds;
+const openingTime = assets['smoke-2d-single-plume-source-off.webp'].videoSeconds;
 ---
-<section class:list={['plume-film', isProjection ? 'projection-film' : 'flow-film']} aria-labelledby={titleId}>
-  <div>
-    <h3 id={titleId}>{isProjection ? 'Check the correction in the plume' : 'Watch the flow carry dye'}</h3>
-    {isProjection
-      ? <p>Follow the box as the plume rises. The two close-ups show the same cells at the same instant. Around <strong>4.5 seconds</strong>, look at the fine red and blue marks around the shoulders of the plume.</p>
-      : <p>The ring marks the source. It switches off around <strong>1.5 seconds</strong>. Watch the dye keep rising. At three seconds, follow the arrows up the middle and outward into the clear fluid on either side.</p>}
-  </div>
-  <figure>
-    {!isProjection && <div class="film-labels" aria-hidden="true"><strong>Dye</strong><strong>Dye and velocity</strong></div>}
-    <div class="film-player">
-      {mobilePoster && <picture class="projection-poster" aria-hidden="true">
-        <source media="(max-width: 650px)" srcset={url(mobilePoster.file, path)} width={mobilePoster.width} height={mobilePoster.height} />
-        <img src={url(poster.file, path)} alt="" width={poster.width} height={poster.height} loading="lazy" />
-      </picture>}
-      <video controls playsinline preload="none" width={film.width} height={film.height}
-        aria-label={description} aria-describedby={descId} data-responsive-plume={isProjection ? '' : undefined}
-        poster={mobilePoster ? transparentPoster : url(poster.file, path)}
-        style={mobilePoster ? {
-          '--desktop-ratio': film.width + ' / ' + film.height,
-          '--mobile-ratio': mobilePoster.width + ' / ' + mobilePoster.height,
-        } : undefined}>
-        {mobile && <source media="(max-width: 650px)" src={url(mobile.file, path)} type="video/mp4" />}
-        <source src={url(film.file, path)} type="video/mp4" />
-        <a href={url(film.file, path)}>Download the clip</a>
-      </video>
+<section class="lesson-chapter" id="plume" aria-labelledby="plume-flow-title">
+  <div class="lesson-kicker recording">Native recording · Single plume</div>
+  <h2 id="plume-flow-title">Back at the ring</h2>
+  <div class="plume-pair flow-reading">
+    <div>
+      <p>At <strong>{sourceTime} s</strong> the source adds dye and pushes upward. Both inputs fade to zero by {nativeFixture.sourceOffVideoSeconds} s.</p>
+      <p class="lesson-prompt">Jump to <strong>{openingTime} s · Source off</strong>. Which arrows still point upward outside the dye?</p>
     </div>
-    {isProjection && <div class="plume-legend" aria-label="Shared divergence scale">
-      <span><i class="plume-inflow" aria-hidden="true"></i> Net inflow</span>
-      <span><i class="plume-balanced" aria-hidden="true"></i> Near balance</span>
-      <span><i class="plume-outflow" aria-hidden="true"></i> Net outflow</span>
-    </div>}
-    <figcaption id={descId}>{isProjection
-      ? 'The after view measures divergence again using the corrected velocity. Where the flecks grow dimmer, inflow and outflow are closer to balance.'
-      : 'Both panels show the same run. Each arrow samples the fluid’s velocity at a fixed point, even where there is no dye.'}</figcaption>
-  </figure>
+    <PlumeFilm path={path} view="flow">Same run. Each arrow samples the flow at a fixed point.</PlumeFilm>
+    <div>
+      <p><strong>The source has stopped pushing.</strong> The fluid’s upward velocity still carries the dye.</p>
+      <p class="plume-note">In the grid example we held the arrows fixed. Here the source covers many cells and velocity changes every step.</p>
+    </div>
+  </div>
+  <section class="projection-film" aria-labelledby="plume-application-title">
+    <h3 id="plume-application-title">Did pressure help?</h3>
+    <p>Follow the box to the plume’s head. At <strong>{comparisonTime} s</strong>, compare the bright flecks on the shoulders before and after correction.</p>
+    <PlumeFilm path={path} view="projection">
+      <div class="plume-legend" role="group" aria-label="Divergence">
+        <span class="negative">− Net inflow</span>
+        <span>0 Balanced</span>
+        <span class="positive">+ Net outflow</span>
+      </div>
+      Divergence · Both close-ups show the same cells at the same instant, on a shared scale of ±{nativeFixture.divergenceDisplayLimit} in solver units.
+    </PlumeFilm>
+    <p>Dimmer flecks mean inflow and outflow are closer to balance. Some imbalance remains.</p>
+    <details class="plume-detail" id="projection-residual">
+      <summary>Why does some color remain?</summary>
+      <p>The sketch counts flow directly at cell edges. The recorded solver stores velocity at cell centers and estimates differences between neighbors. It holds pressure and velocity at zero on the outer cells.</p>
+      <p>Taking the divergence of a centered pressure gradient reaches two cells away. The pressure solve reaches one cell away. This mismatch and the limited number of passes can both leave some error.</p>
+      <p><a href="https://github.com/byebyebryan/cubey/tree/main/studies/smoke_2d/pressure_projection">How the views were captured ↗</a></p>
+    </details>
+    <details class="plume-detail" id="plume-solver">
+      <summary>What else changes in the recording?</summary>
+      <p>The simulation uses the backtrace as a first estimate. A MacCormack correction reduces smearing. It damps velocity locally, adds the source’s push and uses <a href={url('/demos/simulation/smoke-2d/spin/#confinement-grid', path)}>vorticity confinement to retain small rolls</a> before pressure projection.</p>
+    </details>
+  </section>
 </section>
-{isProjection && <details class="plume-implementation">
-  <summary>How Smoke 2D applies these steps</summary>
-  <p>Cubey uses the backtrace as a first estimate. A MacCormack correction reduces smearing. Smoke 2D damps velocity locally and omits a separate viscosity solve. It adds the source’s push and uses <a href={url('/demos/simulation/smoke-2d/spin/#confinement-grid', path)}>vorticity confinement to retain small rolls</a> before pressure projection.</p>
-</details>}

@@ -5,7 +5,7 @@ const { kind } = Astro.props;
 
 {kind === 'transport' ? (
   <details class="math-derivation advection-derivation" id="advection-transport-calculation">
-    <summary>Follow the motion in the equations</summary>
+    <summary>Advection in the equations</summary>
     <div>
       <p><strong>Follow a parcel.</strong> Its position changes at the rate given by its velocity. The material derivative <var>D</var>/<var>Dt</var> measures change along that path. For the self-advection shown in the second diagram, the transport equations keep the parcel’s dye concentration <var>c</var> and velocity <var>u</var> constant along its path.</p>
       <math display="block" aria-label="A moving parcel’s dye concentration and velocity have zero material derivative during isolated advection.">
@@ -20,7 +20,7 @@ const { kind } = Astro.props;
   </details>
 ) : (
   <details class="math-derivation advection-derivation" id="advection-calculation">
-    <summary>Show the backtrace calculation</summary>
+    <summary>Backtracing, interpolation and stability</summary>
     <div>
       <p>At a destination <var>x</var>, use the old velocity <var>u</var> at that location to estimate where the fluid came from. Sample the old field <var>a</var> at that point. The same four interpolation weights apply to dye and both components of velocity.</p>
       <math display="block" aria-label="The predicted field at x equals the old field sampled at x minus the time step times the old velocity at x.">
@@ -28,6 +28,7 @@ const { kind } = Astro.props;
         <msup><mi>a</mi><mi>n</mi></msup><mo>(</mo><mi>𝐱</mi><mo>−</mo><mi>Δt</mi><msup><mi>𝐮</mi><mi>n</mi></msup><mo>(</mo><mi>𝐱</mi><mo>)</mo><mo>)</mo>
       </math>
       <p>The trace takes an explicit Euler step with a negative time increment. The asterisk marks the prediction before Cubey’s MacCormack correction.</p>
+      <p class="pressure-grid-note">In Smoke 2D, a second advection pass reduces interpolation error before pressure projection.</p>
       <p><strong>The one-cell limit for explicit upwind.</strong> In 1D with constant speed <var>u</var> to the right, the Courant number <var>C</var> = <var>u</var>Δ<var>t</var>/Δ<var>x</var> is the distance traveled in cell widths. First-order explicit upwind uses the current cell and its immediate upstream neighbor.</p>
       <math display="block" aria-label="New a at cell i equals one minus C times old a at i, plus C times old a at i minus one.">
         <msubsup><mi>a</mi><mi>i</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>=</mo>

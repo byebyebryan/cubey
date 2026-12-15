@@ -33,12 +33,12 @@ const initialDivergenceTerm = initialDivergence < 0
 ---
 
 <link rel="stylesheet" href={url('/styles/pressure-jacobi.css', path)} />
-<details class="pressure-jacobi pressure-jacobi__gpu">
-  <summary id="pressure-jacobi-title">How each pass runs on the GPU</summary>
+<details class="pressure-jacobi pressure-jacobi__gpu" id="jacobi-gpu">
+  <summary id="pressure-jacobi-title">Jacobi on the GPU and what it costs</summary>
   <div class="pressure-jacobi__body">
     <p class="pressure-jacobi__intro">One grid holds the previous pressure estimates while the GPU writes the next ones to a second grid. After the pass, the two grids swap roles.</p>
     <p class="pressure-jacobi__patch-label"><strong>Same 5 × 5 patch · C is cell (2,2)</strong><span>In (x, y) coordinates, x increases to the right and y increases downward.</span></p>
-    <div data-pressure-jacobi data-jacobi-phase="write" data-jacobi-pass="1" aria-labelledby="pressure-jacobi-title">
+    <div data-pressure-jacobi data-jacobi-phase="write" data-jacobi-pass="1" role="group" aria-labelledby="pressure-jacobi-title">
       <div class="pressure-jacobi__controls" hidden>
         <div class="pressure-jacobi__buttons pressure-jacobi__passes" role="group" aria-label="Pressure pass">
           <button type="button" data-jacobi-pass-button="1" aria-pressed="true">Pass 1</button>
@@ -117,13 +117,11 @@ const initialDivergenceTerm = initialDivergence < 0
         <p class="pressure-jacobi__grid-legend"><strong>Grid key.</strong> Dashed outlines mark the four old neighbor reads. The solid outline marks the destination cell. A dot means zero, + and − show pressure sign, and the hatched outer ring stays at zero.</p>
       </div>
     </div>
-    <details class="math-derivation pressure-jacobi__cost">
-      <summary>What do the repeated passes cost?</summary>
-      <div>
-        <p>The Bowed Plumes capture uses a {gridWidth.toLocaleString('en-US')} × {gridHeight.toLocaleString('en-US')} grid and {passes} Jacobi passes. Each pass writes one pressure value per cell. That gives {writes.toLocaleString('en-US')} pressure writes in one simulation tick, followed by one pass that corrects velocity.</p>
-        <p>Inside the grid, each pressure write also requires four neighboring estimates and the fixed divergence. Cubey alternates the read and write buffers. A GPU barrier makes each pass’s writes visible to the next pass.</p>
-      </div>
-    </details>
+    <div class="pressure-jacobi__cost">
+      <h3>What do the repeated passes cost?</h3>
+      <p>The Bowed Plumes capture uses a {gridWidth.toLocaleString('en-US')} × {gridHeight.toLocaleString('en-US')} grid and {passes} Jacobi passes. Each pass writes one pressure value per cell. That gives <strong>{writes.toLocaleString('en-US')} pressure writes</strong> in one simulation tick, followed by one pass that corrects velocity.</p>
+      <p>Each interior update also reads four neighboring estimates and the fixed divergence. A GPU barrier makes each pass’s writes visible to the next pass.</p>
+    </div>
   </div>
 </details>
 <script is:inline type="module" src={url('/scripts/pressure-jacobi.js', path)}></script>

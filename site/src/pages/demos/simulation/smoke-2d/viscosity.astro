@@ -1,0 +1,41 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import ViscousDiffusion from '../../../../components/ViscousDiffusion.astro';
+import { url } from '../../../../lib/urls';
+
+const lesson = '/demos/simulation/smoke-2d/';
+const path = lesson + 'viscosity/';
+const title = 'How far does the motion spread?';
+---
+<Layout title={title} description="Watch viscosity spread motion across rows and compare it with local damping, one step at a time." path={path}>
+  <link rel="stylesheet" href={url('/styles/lesson-steps.css', path)} />
+  <link rel="stylesheet" href={url('/styles/smoke-viscosity.css', path)} />
+  <article class="viscosity-study" id="viscosity" aria-labelledby="viscosity-heading">
+    <header>
+      <a href={url(lesson + '#viscosity', path)}>← Smoke 2D lesson</a>
+      <div class="viscosity-topic">Optional study · Viscosity and damping</div>
+      <h1 id="viscosity-heading">{title}</h1>
+      <p>One row slides right. No fluid crosses between rows. After three steps, how many rows will be moving in each grid?</p>
+    </header>
+
+    <ViscousDiffusion />
+
+    <section aria-labelledby="viscosity-explained">
+      <h2 id="viscosity-explained">Why does the motion spread?</h2>
+      <p>With <strong>viscosity</strong>, each newly moving row can pass momentum to the next. By step three all seven share the original momentum.</p>
+      <p><strong>Local damping</strong> slows the middle row alone. After three steps it keeps just over half its speed.</p>
+      <p>Advection alone leaves these arrows unchanged. Trace back along any row and you’ll find the same speed.</p>
+      <details>
+        <summary>Work out the first step</summary>
+        <p>Start with a speed of 1 in the middle row and 0 everywhere else. Each row has the same mass.</p>
+        <p>For damping, multiply each speed by 0.8. The middle row slows to <strong>0.8</strong>. A still row stays at zero.</p>
+        <p>For viscosity, this example transfers one fifth of the speed difference across each shared edge. The middle row gives <strong>0.2</strong> to each neighbor and keeps <strong>0.6</strong>. The three rows together still carry all the initial momentum.</p>
+      </details>
+    </section>
+    <nav aria-label="Return to the flow lesson">
+      <a href={url(lesson + '#viscosity', path)}>← One-step comparison</a>
+      <a href={url(lesson + '#navier-stokes', path)}>Navier–Stokes equations →</a>
+    </nav>
+  </article>
+  <script is:inline type="module" src={url('/scripts/lesson-steps.js', path)}></script>
+</Layout>

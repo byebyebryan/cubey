@@ -12,10 +12,9 @@ import {
 interface Props {
   mode: 'tracer' | 'transport';
   title: string;
-  description: string;
 }
 
-const { mode, title, description } = Astro.props;
+const { mode, title } = Astro.props;
 const tracerFrames = advectionTimelines.tracer;
 const transportFrames = advectionTimelines.transport;
 const frames = mode === 'tracer' ? tracerFrames : transportFrames;
@@ -67,7 +66,7 @@ const legStyle = (start: { x: number; y: number }, end: { x: number; y: number }
   aria-labelledby={`${timelineId}-title`}
 >
   <h3 id={`${timelineId}-title`}>{title}</h3>
-  <p class="pressure-grid-intro">{description}</p>
+  <p class="pressure-grid-intro"><slot /></p>
 
   <div class="advection-timeline__controls" data-timeline-controls hidden>
     <button type="button" class="field-action" data-timeline-play aria-controls={`${timelineId}-grid`}>Play steps</button>
@@ -116,16 +115,14 @@ const legStyle = (start: { x: number; y: number }, end: { x: number; y: number }
           </span>
         )}
       </div>
-      <figcaption class="advection-timeline__caption">
-        {mode === 'tracer'
-          ? 'The bright arrow at the white dot shows the velocity sampled at the probe’s current position.'
-          : 'Compare the outlined cell’s initial arrow with its current arrow.'}
-      </figcaption>
+      {mode === 'tracer' && (
+        <figcaption class="advection-timeline__caption">The white dot is a probe. It follows one parcel of fluid.</figcaption>
+      )}
     </figure>
     <div class="timeline-notes">
       <p class="advection-timeline__status" role="status" aria-live="polite">
         <strong data-timeline-frame>{mode === 'tracer' ? frameLabel(tracerFallback, fallbackIndex) : frameLabel(transportFallback, fallbackIndex)}</strong>
-        <span data-timeline-note>{mode === 'tracer' ? tracerNote(tracerFallback) : transportNote(transportFallback)}</span>
+        <span data-timeline-note class:list={{ 'sr-only': mode === 'transport' }}>{mode === 'tracer' ? tracerNote(tracerFallback) : transportNote(transportFallback)}</span>
       </p>
       {mode === 'transport' && (
         <div class="advection-timeline__comparison" role="group" aria-label="Velocity direction at the outlined cell">

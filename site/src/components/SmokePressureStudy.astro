@@ -1,75 +1,91 @@
 ---
 import { sourceURL, type Entry } from '../data/catalog';
 import { url } from '../lib/urls';
-import { advectionTimelines, cellStyle, columns } from '../../public/scripts/advection-grid.js';
+import { assets as plume } from '../../media/receipts/smoke-2d-single-plume.json';
 import AdvectionStep from './AdvectionStep.astro';
-import FluidTimeStep from './FluidTimeStep.astro';
+import FluidSource from './FluidSource.astro';
+import DyeCarry from './DyeCarry.astro';
 import PressureStep from './PressureStep.astro';
-import PressureJacobi from './PressureJacobi.astro';
-import PressureMath from './PressureMath.astro';
 import SmokeEquations from './SmokeEquations.astro';
 import SinglePlumeLesson from './SinglePlumeLesson.astro';
+import ViscosityStep from './ViscosityStep.astro';
 import BowedPlumesInspection from './BowedPlumesInspection.astro';
 import Media from './Media.astro';
+import Picture from './Picture.astro';
 
 interface Props { path: string; entry: Entry }
 const { path, entry } = Astro.props;
-const exampleCells = advectionTimelines.tracer[0].field.slice(3 * columns + 2, 3 * columns + 5);
+const openingTime = plume['smoke-2d-single-plume-source-off.webp'].videoSeconds;
+const spin = url('/demos/simulation/smoke-2d/spin/', path);
 ---
 
 <link rel="stylesheet" href={url('/styles/smoke-pressure.css', path)} />
 <link rel="stylesheet" href={url('/styles/advection-timeline.css', path)} />
 <link rel="stylesheet" href={url('/styles/advection-lookup.css', path)} />
 <link rel="stylesheet" href={url('/styles/smoke-lesson.css', path)} />
+<link rel="stylesheet" href={url('/styles/lesson-steps.css', path)} />
+<link rel="stylesheet" href={url('/styles/pressure-balance.css', path)} />
+<link rel="stylesheet" href={url('/styles/plume-film.css', path)} />
+<link rel="stylesheet" href={url('/styles/smoke-viscosity.css', path)} />
 
 <article class="smoke-lesson pressure-study" data-pressure-study aria-labelledby="pressure-title">
   <header class="lesson-opening">
     <div>
       <h1 id="pressure-title">How does fluid move on a grid?</h1>
-      <p>A grid stores samples of the fluid’s velocity. At each point, an arrow shows which way the fluid moves and how fast. In this smoke simulation, dye makes that motion visible.</p>
-      <a href="#showcase">Watch the Bowed Plumes scene ↓</a>
+      <p>A source at the ring added blue dye and pushed the fluid upward. Now it’s off.</p>
+      <p class="opening-question">Why is the dye still rising?</p>
     </div>
-    <div class="lesson-key">
-      <h2>Read three cells</h2>
-      <figure class="advection-grid-key">
-        <div class="pressure-grid-art" style={{ '--columns': exampleCells.length, '--rows': 1 }} aria-hidden="true">
-          {exampleCells.map((cell, index) => (
-            <span class:list={['pressure-grid-cell', 'advection-timeline__cell', { 'advection-grid-key__focus': index === 0 }]} style={cellStyle(cell)}>
-              <span class="pressure-grid-arrow advection-timeline__field-arrow"></span>
-            </span>
-          ))}
-        </div>
-        <figcaption>Bluer cells hold more dye. Even in clear fluid, arrows point in the direction of flow and longer arrows mean higher speed.</figcaption>
-      </figure>
-    </div>
+    <figure class="opening-plume">
+      <div class="film-labels"><span>Dye</span><span>Dye + velocity</span></div>
+      <Picture id="smoke-2d-single-plume-source-off" path={path} eager
+        alt="A blue plume above the ring. On the right, arrows still point up through the plume and spread out at the top." />
+      <figcaption>
+        <span>{openingTime} s · Source off</span>
+        <a href="#advection">Read the arrows ↓</a>
+      </figcaption>
+    </figure>
   </header>
   <div class="lesson-layout">
     <nav class="lesson-contents" aria-label="Lesson chapters">
       <span>In this lesson</span>
       <a href="#advection">Advection</a>
+      <a href="#source">Sources &amp; forces</a>
       <a href="#pressure">Pressure projection</a>
+      <a href="#carry">Carry the dye</a>
+      <a href="#plume">Plume film</a>
+      <a href="#viscosity">Viscosity</a>
       <a href="#navier-stokes">Equations</a>
+      <a class="lesson-contents-next" href={spin}>How does a plume curl? →</a>
+      <a href="#showcase">Bowed Plumes</a>
     </nav>
     <div class="lesson-story">
       <AdvectionStep path={path} />
-      <FluidTimeStep />
-      <section class="lesson-chapter" id="pressure" aria-labelledby="pressure-step-title">
+      <FluidSource />
+      <section class="lesson-chapter patch-lesson" id="pressure" aria-labelledby="pressure-step-title">
         <header id="pressure-projection">
-          <h2 id="pressure-step-title">How can the grid balance flow?</h2>
-          <p class="chapter-lead">Follow cell C through the pressure solve. Each arrow shows flow across a cell edge. In an incompressible fluid, as much must leave a cell as enters it.</p>
+          <div class="lesson-kicker">Pressure projection</div>
+          <h2 id="pressure-step-title">How does pressure balance C?</h2>
+          <p class="chapter-lead">In an incompressible fluid, as much must leave C as enters it. Pressure differences redirect the flow.</p>
+          <p>Pause time. The colors switch from dye to pressure as we refine the estimates. Watch the arrows.</p>
         </header>
         <PressureStep path={path} />
-        <PressureJacobi path={path} />
-        <PressureMath />
-        <SinglePlumeLesson path={path} view="projection" />
       </section>
-      <SmokeEquations path={path} />
+      <DyeCarry />
+      <SinglePlumeLesson path={path} />
+      <ViscosityStep path={path} />
+      <SmokeEquations />
+      <a class="lesson-next" href={spin}>
+        <span class="lesson-kicker">Next · Local rotation</span>
+        <strong>How does a plume curl? →</strong>
+        <span>Can two specks travel straight while the fluid between them turns?</span>
+      </a>
       <section class="lesson-chapter" id="showcase" aria-labelledby="bowed-plumes-title">
+        <div class="lesson-kicker recording">Optional scene · Two sources</div>
         <h2 id="bowed-plumes-title">Bowed Plumes</h2>
-        <p class="chapter-lead">Watch where the amber and cyan plumes meet, then inspect the fields at that instant.</p>
-        <Media entry={entry.id} path={path} title={entry.title} />
+        <p class="chapter-lead">At contact, a brief rotational push turns both wakes. Follow the folds where amber and cyan meet.</p>
+        <Media entry="smoke-2d-bowed-plumes" path={path} title="Bowed Plumes" />
         <BowedPlumesInspection path={path} />
-        <details class="scene-guide">
+        <details class="scene-guide" id="bowed-guide">
           <summary>About this scene</summary>
           <p>{entry.scope}</p>
           <a href={sourceURL(entry)}>Scene guide &amp; source ↗</a>
@@ -78,4 +94,4 @@ const exampleCells = advectionTimelines.tracer[0].field.slice(3 * columns + 2, 3
     </div>
   </div>
 </article>
-<script is:inline type="module" src={url('/scripts/smoke-pressure.js', path)}></script>
+<script is:inline type="module" src={url('/scripts/smoke-lesson.js', path)}></script>

@@ -1,12 +1,7 @@
----
-import { url } from '../lib/urls';
-interface Props { path: string }
-const { path } = Astro.props;
-const spin = '/demos/simulation/smoke-2d/spin/';
----
 <section id="navier-stokes" class="lesson-chapter smoke-math" aria-labelledby="navier-stokes-title">
-  <h2 id="navier-stokes-title">The equations behind the flow</h2>
-  <p>Incompressible Navier–Stokes describes how velocity changes and requires the flow to balance locally.</p>
+  <div class="lesson-kicker">The equations behind the flow</div>
+  <h2 id="navier-stokes-title">What changes the velocity?</h2>
+  <p>The push supplies acceleration <strong>𝐟</strong>. The second equation requires the flow balance we checked at C.</p>
 
   <figure class="equation-card" aria-label="Incompressible Navier–Stokes equations at constant density">
     <div class="momentum">
@@ -20,25 +15,25 @@ const spin = '/demos/simulation/smoke-2d/spin/';
         <math aria-label="Plus velocity dot gradient applied to velocity">
           <mo>+</mo><mo>(</mo><mi>𝐮</mi><mo>·</mo><mo>∇</mo><mo>)</mo><mi>𝐮</mi>
         </math>
-        <span>Advection</span>
+        <a href="#advection-transport-calculation">Advection</a>
       </div>
       <div class="term pressure-term">
         <math aria-label="Equals negative pressure gradient divided by density">
           <mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>ρ</mi></mfrac><mo>∇</mo><mi>p</mi>
         </math>
-        <span>Pressure</span>
+        <a href="#pressure-calculation">Pressure</a>
       </div>
       <div class="term">
         <math aria-label="Plus kinematic viscosity times the Laplacian of velocity">
           <mo>+</mo><mi>ν</mi><msup><mo>∇</mo><mn>2</mn></msup><mi>𝐮</mi>
         </math>
-        <span>Viscosity</span>
+        <a href="#viscosity">Viscosity</a>
       </div>
       <div class="term">
         <math aria-label="Plus applied acceleration">
           <mo>+</mo><mi>𝐟</mi>
         </math>
-        <span>Forcing</span>
+        <a href="#forcing">Forcing</a>
       </div>
     </div>
     <div class="constraint">
@@ -47,16 +42,16 @@ const spin = '/demos/simulation/smoke-2d/spin/';
       </math>
       <span>Incompressibility · local inflow balances outflow</span>
     </div>
-    <figcaption><strong>𝐮</strong> velocity · <strong>p</strong> pressure · <strong>ρ</strong> constant density · <strong>ν</strong> kinematic viscosity · <strong>𝐟</strong> applied acceleration</figcaption>
+    <figcaption>Incompressible Navier–Stokes at constant density <strong>ρ</strong>. Velocity is <strong>𝐮</strong>, pressure is <strong>p</strong> and kinematic viscosity is <strong>ν</strong>.</figcaption>
   </figure>
 
-  <dl class="solver-terms">
-    <div><dt>Advection</dt><dd>The fluid carries its velocity and any tracers, such as dye, along with it.</dd></div>
-    <div><dt>Pressure</dt><dd>Pressure differences accelerate the fluid. A projection uses them to balance inflow and outflow.</dd></div>
-    <div><dt>Viscosity</dt><dd>Fast-moving fluid shares momentum with its slower neighbors. <a href={url(spin + '#viscosity', path)}>Watch a still row begin to move.</a></dd></div>
-    <div><dt>Forcing</dt><dd>Applied accelerations, such as buoyancy, change the velocity.</dd></div>
-  </dl>
-
-  <p>Revisit the calculations for <a href="#advection-transport-calculation">velocity transport</a>, <a href="#advection-calculation">backtracing</a>, and <a href="#pressure-calculation">pressure projection</a>.</p>
-  <p><a href={url(spin, path)}>How does a plume curl? →</a> Follow two specks of dye, then find the same turn in a rising plume.</p>
+  <p>Without diffusion or fading, the flow carries dye concentration <var>c</var>. The source adds dye at rate <var>s</var>.</p>
+  <div class="dye-equation">
+    <math aria-label="Rate of change of dye concentration plus advection of dye equals the dye source rate">
+      <mfrac><mrow><mo>∂</mo><mi>c</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac>
+      <mo>+</mo><mo>(</mo><mi>𝐮</mi><mo>·</mo><mo>∇</mo><mo>)</mo><mi>c</mi><mo>=</mo><mi>s</mi>
+    </math>
+    <a href="#first-lookup">Revisit the dye sample at C ↑</a>
+  </div>
+  <p>Revisit the calculations for <a href="#advection-calculation">backtracing</a> and <a href="#jacobi">Jacobi pressure estimates</a>.</p>
 </section>

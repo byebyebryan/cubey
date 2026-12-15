@@ -4,6 +4,19 @@
   color: #e8eee8;
 }
 
+.spin-profiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 42rem;
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  margin: 1.2rem 0;
+  font-size: clamp(.86rem, 2.6vw, 1rem);
+  line-height: 1.4;
+}
+.spin-profiles svg { display: block; width: 100%; height: auto; margin: .5rem 0; }
+.spin-profiles figcaption { color: #c4d1c9; }
+.spin-profiles figcaption strong { display: block; color: #eff2e9; }
+
 .spin-specks > h2 {
   margin: 0 0 .4rem;
   font-size: clamp(1.35rem, 2.3vw, 1.75rem);

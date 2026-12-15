@@ -1,0 +1,92 @@
+---
+import {
+  CENTER_INDEX, ORIGINAL_SHARED_FLOW, PATCH_SIZE, correctedFluxes, dyeFrames, initialFluxes, patchCells, pressureHistory,
+} from '../../public/scripts/pressure-patch.js';
+
+interface Props {
+  id: string;
+  description: string;
+  flow: 'still' | 'inlet' | 'compare' | 'balanced';
+  pressurePass?: number;
+  dyeStep?: number;
+  showNeighbors?: boolean;
+}
+const { id, description, flow, pressurePass, dyeStep = 0, showNeighbors = false } = Astro.props;
+const cellSize = 80;
+const span = PATCH_SIZE * cellSize;
+const center = patchCells[CENTER_INDEX];
+const hatched = `${id}-rim`;
+const pressure = pressurePass === undefined ? undefined : pressureHistory[pressurePass];
+const lines = Array.from({ length: PATCH_SIZE - 1 }, (_, i) => {
+  const at = (i + 1) * cellSize;
+  return `M${at} 0V${span}M0 ${at}H${span}`;
+}).join('');
+const cells = patchCells.filter(c => !c.boundary).map(({ index, x, y }) => {
+  const q = pressure?.[index] ?? 0;
+  // Lift faint concentrations without changing the values used for the next step.
+  const opacity = pressure ? .83 * Math.min(1, Math.abs(q) / .34) : .86 * Math.sqrt(dyeFrames[dyeStep][index].dye);
+  return {
+    x: x * cellSize, y: y * cellSize, opacity: opacity.toFixed(5),
+    ink: !pressure ? '#20c4de' : q > 0 ? '#b27b40' : '#9f84d6',
+    sign: index === CENTER_INDEX || Math.abs(q) < .002 ? '' : q > 0 ? '+' : '−',
+  };
+});
+
+type Face = typeof correctedFluxes[number];
+function arrow(face: Face, value: number, correction = false) {
+  const main = face.from === CENTER_INDEX || face.to === CENTER_INDEX;
+  const offset = flow === 'compare' ? (correction ? 10 : -10) : 0;
+  const angle = (value < 0 ? 180 : 0) + (face.axis === 'u' ? 0 : 90);
+  // Keep a visible arrowhead on small flows. The bars give the linear scale.
+  const length = main ? 19 + 56 * Math.abs(value / ORIGINAL_SHARED_FLOW) : 10 + 39 * Math.abs(value);
+  const tip = Number((length / 2).toFixed(2));
+  const height = main ? 8 : 4.3;
+  const depth = main ? 11 : 6.3;
+  return {
+    transform: `translate(${face.x * cellSize + offset} ${face.y * cellSize}) rotate(${angle})`,
+    color: correction ? '#ff997c' : face.shared ? '#ffdc8d' : main ? '#c2ebad' : '#98bfbb',
+    width: main ? 4.35 : 2.3, main, correction,
+    shaft: `M${-tip} 0H${tip}`,
+    head: `M${tip - depth} ${-height} L${tip} 0 l${-depth} ${height}`,
+  };
+}
+const faces = flow === 'balanced' ? correctedFluxes : initialFluxes;
+const arrows = faces.flatMap(face => {
+  if (flow === 'still' || Math.abs(face.after) < 1e-7) return [];
+  if (!showNeighbors && face.from !== CENTER_INDEX && face.to !== CENTER_INDEX) return [];
+  return [arrow(face, face.after)];
+});
+if (flow === 'compare') {
+  const inlet = correctedFluxes.find(f => f.shared)!;
+  arrows.push(arrow(inlet, inlet.correction, true));
+}
+---
+<svg class="flow-patch" viewBox={`-1 -1 ${span + 2} ${span + 2}`} width={span + 2} height={span + 2}
+  role="img" aria-label={description} focusable="false">
+  <defs>
+    <pattern id={hatched} width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12L12 0" stroke="#65938c" stroke-opacity=".14" stroke-width="1.4" />
+    </pattern>
+  </defs>
+  <rect width={span} height={span} fill="#13201f" />
+  <rect width={span} height={span} fill={`url(#${hatched})`} />
+  <rect x={cellSize} y={cellSize} width={span - 2 * cellSize} height={span - 2 * cellSize} fill="#192a29" />
+  {cells.filter(cell => Number(cell.opacity) > 0).map(({ x, y, opacity, ink, sign }) => <>
+    <rect x={x} y={y} width={cellSize} height={cellSize} fill={ink} opacity={opacity} />
+    {sign && <text text-anchor="middle" x={x + 18} y={y + 27} fill={sign === '+' ? '#ffe0b9' : '#efe2ff'}
+      paint-order="stroke" stroke="#142620" stroke-width="2" font-size="28" font-weight="600">{sign}</text>}
+  </>)}
+  <path d={`M0 0H${span}V${span}H0Z${lines}`} fill="none" stroke="#4c615a" stroke-width="1.7" />
+  <g transform={`translate(${center.x * cellSize} ${center.y * cellSize})`}>
+    <rect x="1" y="1" width={cellSize - 2} height={cellSize - 2} fill="none" stroke="#ffe5a4" stroke-width="3.1" />
+    <text x="7" y="27" fill="#ffecb9" font-size="24" font-weight="700" paint-order="stroke" stroke="#142620" stroke-width="2">C</text>
+  </g>
+  {arrows.map(a => (
+    <g transform={a.transform} opacity={a.main ? 1 : .62} fill="none" stroke-linecap="round"
+      stroke-linejoin="round" stroke={a.color} stroke-width={a.width}>
+      <path d={a.shaft + a.head} stroke="#051714" stroke-width={a.width + 2.5} opacity=".56" />
+      <path d={a.shaft} stroke-dasharray={a.correction ? '6 7' : undefined} />
+      <path d={a.head} />
+    </g>
+  ))}
+</svg>

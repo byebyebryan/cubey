@@ -1,0 +1,91 @@
+---
+import { asset } from '../data/catalog';
+import { url } from '../lib/urls';
+import plume from '../../media/receipts/smoke-2d-single-plume.json';
+import spin from '../../media/receipts/smoke-2d-vorticity.json';
+
+interface Props {
+  path: string;
+  view: 'flow' | 'projection' | 'curl' | 'confinement';
+}
+const { path, view } = Astro.props;
+const views = {
+  flow: {
+    panels: ['Dye', 'Dye + velocity'],
+    description: 'Dye and sampled velocity arrows in a rising plume',
+    posterTime: plume.assets['smoke-2d-single-plume-flow.webp'].videoSeconds,
+    cue: 'Source on',
+  },
+  projection: {
+    panels: [],
+    description: 'Dye overview and matching close-ups of divergence before and after projection',
+    posterTime: plume.assets['smoke-2d-single-plume-projection.webp'].videoSeconds,
+    cue: 'Compare shoulders',
+  },
+  curl: {
+    panels: ['Dye', 'Signed curl'],
+    description: 'Visible dye alongside signed curl from the same plume',
+    posterTime: spin.deliveryRecipe.posterFrames.curl.seconds,
+    cue: 'Right shoulder',
+  },
+  confinement: {
+    panels: ['Confinement off', 'Confinement on'],
+    description: 'Synchronized dye recordings with vorticity confinement off and on',
+    posterTime: spin.deliveryRecipe.posterFrames.confinement.seconds,
+    cue: 'Compare shoulders',
+  },
+};
+const { description, panels, posterTime, cue } = views[view];
+const { fps, frames, sourceRiseEndSeconds, sourceFadeStartSeconds, sourceOffVideoSeconds } = plume.nativeFixture;
+const id = 'plume-' + view;
+const film = asset('smoke-2d-single-plume-' + view);
+const poster = asset(film.id + '-poster');
+const mobile = view === 'projection' ? asset(film.id + '-mobile') : undefined;
+const mobilePoster = mobile && asset(mobile.id + '-poster');
+// The projection poster must respond to the same media query as the film,
+// even with scripting disabled. A transparent poster reveals the <picture>.
+const transparent = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const cues = [{ time: 0, label: 'Start' }, { time: posterTime, label: cue }];
+if (view === 'flow') cues.push({ time: plume.assets['smoke-2d-single-plume-source-off.webp'].videoSeconds, label: 'Source off' });
+---
+<figure class="plume-film" data-plume-film={view} data-fps={fps}>
+  {panels.length > 0 && <div class="film-labels">{panels.map(label => <span>{label}</span>)}</div>}
+  <div class="film-player">
+    {mobilePoster && <picture class="projection-poster" aria-hidden="true">
+      <source media="(max-width: 650px)" srcset={url(mobilePoster.file, path)} width={mobilePoster.width} height={mobilePoster.height} />
+      <img src={url(poster.file, path)} alt="" width={poster.width} height={poster.height} loading="lazy" />
+    </picture>}
+    <video controls playsinline muted preload="none" id={id} width={film.width} height={film.height}
+      aria-label={description} aria-describedby={id + '-caption'}
+      poster={mobilePoster ? transparent : url(poster.file, path)}
+      style={mobilePoster ? {
+        '--desktop-ratio': film.width + ' / ' + film.height,
+        '--mobile-ratio': mobilePoster.width + ' / ' + mobilePoster.height,
+      } : undefined}>
+      {mobile && <source media="(max-width: 650px)" src={url(mobile.file, path)} type="video/mp4" />}
+      <source src={url(film.file, path)} type="video/mp4" />
+      <a href={url(film.file, path)}>Download the recording</a>
+    </video>
+    <span class="film-loading" role="status"></span>
+  </div>
+  <div class="film-controls" data-film-controls hidden>
+    {view === 'flow' &&
+      <div class="source-status" data-rise={sourceRiseEndSeconds} data-fade={sourceFadeStartSeconds} data-stop={sourceOffVideoSeconds}>
+        <strong>Source on</strong>
+        <span aria-hidden="true"><i></i></span>
+        Pulse strength
+      </div>}
+    <div class="film-transport">
+      <button type="button" data-film-play aria-controls={id}>Play</button>
+      <input type="range" min="0" max={frames - 1} step="1" value={Math.round(posterTime * fps)}
+        aria-label={description + ' time'} aria-controls={id} />
+      <span data-film-time>{posterTime.toFixed(2)} s</span>
+    </div>
+    <div class="film-cues" role="group" aria-label="Jump to a moment in the recording">
+      {cues.map(({ time, label }) => <button type="button" data-seek={time} aria-controls={id} aria-pressed={time === posterTime ? 'true' : 'false'}>
+        {time > 0 ? time + ' s · ' : ''}{label}
+      </button>)}
+    </div>
+  </div>
+  <figcaption id={id + '-caption'}><slot /></figcaption>
+</figure>

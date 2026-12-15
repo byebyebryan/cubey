@@ -45,6 +45,7 @@ const publicScope: Record<string,string> = {
   'gltf-textures': 'This example shows authored UV placement. Cubey also supports PNG/JPEG and BasisU KTX2 textures. Draco/meshopt compression, arbitrary UV sets and material variants are outside the current renderer.',
 };
 const summaries: Record<string,string> = {
+  'smoke-2d':'Follow a speck of dye, balance the flow through a cell and see why a plume curls.',
   'shallow-water':'A surge threads the narrows and spreads through a winding, shallow channel.',
   'terrain-rendering':'Ridges, valleys and fine surface detail take shape through light and self-shadowing.',
   'robot':'A robot takes shape as parts are added, joined and cut.',

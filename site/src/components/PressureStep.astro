@@ -1,168 +1,140 @@
 ---
-import { url } from '../lib/urls';
+import FlowPatch from './FlowPatch.astro';
+import PressureJacobi from './PressureJacobi.astro';
+import PressureMath from './PressureMath.astro';
+import LessonStepControls from './LessonStepControls.astro';
 import {
-  CENTER_INDEX,
-  ORIGINAL_SHARED_FLOW,
-  PATCH_SIZE,
-  cellBalance,
-  faceFluxes,
-  patchCells,
-  patchFaces,
-  pressureHistory,
+  BELOW_INDEX, CENTER_INDEX, PRESSURE_PASSES, cellBalance, correctedFluxes, initialFluxes, pressureHistory,
 } from '../../public/scripts/pressure-patch.js';
+import { DIVERGENCE, formatSignedPressure } from '../../public/scripts/jacobi-grid.js';
 
 interface Props { path: string }
 const { path } = Astro.props;
-
-const signed = (value: number) => Math.abs(value) < 1e-10
-  ? '0.00'
-  : `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(2)}`;
+const initial = cellBalance(initialFluxes);
+const corrected = cellBalance(correctedFluxes);
+const inlet = correctedFluxes.find(face => face.shared)!;
 const amount = (value: number) => Math.abs(value).toFixed(2);
-const arrowAngle = (axis: string, value: number) => axis === 'u'
-  ? (value < 0 ? 180 : 0)
-  : (value < 0 ? -90 : 90);
-const arrowStyle = (face: typeof patchFaces[number], value: number, lane = 0) => ({
-  '--x': `${face.x / PATCH_SIZE * 100}%`,
-  '--y': `${face.y / PATCH_SIZE * 100}%`,
-  '--length': `${1.4 + Math.abs(value) / Math.abs(ORIGINAL_SHARED_FLOW) * 18}%`,
-  '--angle': `${arrowAngle(face.axis, value)}deg`,
-  '--lane-x': `${lane}px`,
-});
-const pressureIndex = (x: number, y: number) => y * PATCH_SIZE + x;
-const initialFluxes = faceFluxes(pressureHistory[0]);
-const finalFluxes = faceFluxes(pressureHistory.at(-1)!);
-const initialTally = cellBalance(initialFluxes);
-const finalTally = cellBalance(finalFluxes);
-type PatchFace = typeof patchFaces[number];
-const finalExitFaces = new Set<PatchFace>(
-  (finalTally.exits as { face: PatchFace }[]).map(({ face }) => face),
-);
-const sharedFace = patchFaces.find(({ shared }) => shared)!;
-const sharedIndex = patchFaces.indexOf(sharedFace);
-const finalShared = finalFluxes[sharedIndex];
-const correctionMagnitude = amount(finalShared.correction);
-const firstCenter = pressureHistory[1][CENTER_INDEX];
-const secondCenter = pressureHistory[2][CENTER_INDEX];
-const secondRight = pressureHistory[2][pressureIndex(3, 2)];
-const firstBelow = pressureHistory[1][sharedFace.to];
-const secondBelow = pressureHistory[2][sharedFace.to];
-const finalCenter = pressureHistory.at(-1)![CENTER_INDEX];
-const finalBelow = pressureHistory.at(-1)![sharedFace.to];
-
+const original = amount(initial.incoming);
+const firstBelow = formatSignedPressure(pressureHistory[1][BELOW_INDEX]);
+const finalPressure = pressureHistory[PRESSURE_PASSES];
+const divergence = amount(DIVERGENCE[CENTER_INDEX]);
 const stages = [
   {
-    id: 'measure', label: 'Measure', title: 'More enters than leaves',
-    pressure: pressureHistory[0], arrows: initialFluxes.map((face) => ({ face, value: face.before })),
-    correction: [],
-    description: `The outlined center cell C receives ${amount(initialTally.incoming)} of upward flow from below. No flow leaves C yet. Pressure stays at zero on the rim.`,
-    copy: 'The upward arrow enters C from below. Nothing exits C yet.',
-    readout: `Cell C · in ${amount(initialTally.incoming)} · out ${amount(initialTally.outgoing)}`,
-    key: 'Each arrow lies on an edge shared by two cells.',
+    id: 'measure', label: 'Measure', flow: 'inlet', pass: undefined, state: 'Before pressure',
+    title: 'More enters than leaves',
+    description: 'One arrow points upward into C from the dyed cell below.',
+    prompt: 'Which way should pressure push on their shared edge?',
   },
   {
-    id: 'pass-1', label: 'Pass 1', title: 'Make the first pressure estimate',
-    pressure: pressureHistory[1], arrows: initialFluxes.map((face) => ({ face, value: face.before })),
-    correction: [],
-    description: `The original upward arrow still enters outlined cell C. Its first pressure estimate is ${signed(firstCenter)} and the cell below is ${signed(firstBelow)}. The hatched rim stays at zero.`,
-    copy: 'Jacobi combines each cell’s flow imbalance with the previous pressures of its four neighbors. All pressures start at zero. Net inflow makes C’s first estimate positive.',
-    readout: `C ${signed(firstCenter)} · below ${signed(firstBelow)}`,
-    key: 'Amber (+) marks higher pressure and violet (−) marks lower pressure. Flow stays fixed during the solve.',
+    id: 'pass-1', label: 'Pass 1', flow: 'inlet', pass: 1, state: 'Flow held fixed',
+    title: 'Estimate the pressure',
+    description: 'The arrow is unchanged. C is amber and its lower neighbor violet.',
+    copy: 'Excess inflow raises the pressure estimate at C. Excess outflow lowers it in the cell below.',
+    prompt: 'The pressure difference would push down. The flow arrow stays fixed.',
   },
   {
-    id: 'pass-2', label: 'Pass 2', title: 'Use revised neighbor estimates',
-    pressure: pressureHistory[2], arrows: initialFluxes.map((face) => ({ face, value: face.before })),
-    correction: [],
-    description: `The original upward arrow still enters outlined cell C. C revises its estimate to ${signed(secondCenter)} and the cell below is ${signed(secondBelow)}. The cell to the right is ${signed(secondRight)}.`,
-    copy: 'The imbalance stays the same. This time the negative pressure below lowers C’s estimate, while C’s earlier positive estimate raises the one to its right.',
-    readout: `C ${signed(firstCenter)} → ${signed(secondCenter)} · right ${signed(secondRight)}`,
-    key: 'Amber (+) is higher pressure and violet (−) is lower. The rim stays at zero.',
+    id: 'pass-2', label: 'Pass 2', flow: 'inlet', pass: 2, state: 'Flow held fixed',
+    title: 'Read the neighbors again',
+    description: 'The same arrow enters C. Pressure estimates have spread into adjacent cells.',
+    copy: 'C reads the lower pressure below and revises its estimate down. Its right neighbor reads C’s earlier estimate and revises its own up.',
+    prompt: 'The estimates have spread. Has the flow changed yet?',
   },
   {
-    id: 'apply', label: 'Apply', title: 'Apply pressure differences',
-    pressure: pressureHistory.at(-1)!, arrows: [{ face: sharedFace, value: finalShared.before }],
-    correction: [{ face: sharedFace, value: finalShared.correction }],
-    description: `After 32 passes, outlined cell C is ${signed(finalCenter)} and the cell below is ${signed(finalBelow)}. The original ${amount(finalShared.before)} upward flow and a ${correctionMagnitude} downward pressure correction share the same edge.`,
-    copy: 'After 32 passes, C’s higher pressure adds a downward correction across the shared edge.',
-    readout: `Original ${amount(finalShared.before)} ↑ · correction ${correctionMagnitude} ↓`,
-    key: 'Amber (+) is higher pressure and violet (−) is lower. The solid arrow shows the original flow and the dashed arrow shows its correction.',
+    id: 'compare', label: 'Compare', flow: 'compare', pass: PRESSURE_PASSES, state: 'Before correction',
+    title: 'Compare the two pressures',
+    description: 'The dashed downward correction opposes the upward flow through the same edge.',
+    copy: `After ${PRESSURE_PASSES} passes, the difference across C’s lower edge gives a downward correction of ${amount(inlet.correction)}. Subtract that from the upward flow of ${original}.`,
+    prompt: 'The dashed arrow previews the change here. Each edge gets its own correction.',
   },
   {
-    id: 'check', label: 'Check', title: 'C balances while fluid keeps moving',
-    pressure: pressureHistory.at(-1)!, arrows: finalFluxes.map((face) => ({ face, value: face.after })),
-    correction: [],
-    description: `The corrected flow still enters outlined cell C from below. C is ${signed(finalCenter)} and the cell below is ${signed(finalBelow)}. Flow leaves through ${finalTally.exits.length} other edges. Inflow is ${amount(finalTally.incoming)} and total outflow is ${amount(finalTally.outgoing)}.`,
-    copy: 'The flow still enters C from below. The three green arrows show where it leaves.',
-    readout: `In ${amount(finalTally.incoming)} · out ${amount(finalTally.outgoing)} · ${finalTally.exits.length} exits`,
-    key: 'Amber (+) is higher pressure and violet (−) is lower. Thin arrows show the flow through neighboring cells.',
+    id: 'apply', label: 'Apply', flow: 'balanced', pass: PRESSURE_PASSES, state: 'After correction',
+    title: 'Fluid can pass through C',
+    description: 'A shorter upward arrow enters C. Three green arrows point out to the left, right and above.',
+    copy: 'Apply the corrections once. Fluid enters from below and leaves through the other three edges.',
+    prompt: 'The two totals match to two decimal places. The dye is still waiting below.',
   },
-];
-
-const stageArrows = (stage: typeof stages[number]) => [
-  ...stage.arrows.map(({ face, value }) => ({ face, value, correction: false })),
-  ...stage.correction.map(({ face, value }) => ({ face, value, correction: true })),
-];
+] as const;
+const barWidth = (value: number) => ({ width: (100 * value / initial.incoming) + '%' });
 ---
-
-<link rel="stylesheet" href={url('/styles/pressure-balance.css', path)} />
-<fieldset class="pressure-station" data-pressure-station aria-describedby="pressure-station-intro">
-  <legend>Pressure projection on a 5 × 5 grid</legend>
-  <p class="pressure-station__intro" id="pressure-station-intro">Pressure differences change the flow across shared edges. Which pressures would bring every cell into balance?</p>
-
-  {stages.map((stage, index) => (
-    <Fragment>
-      <input
-        class="pressure-station__radio"
-        type="radio"
-        name="pressure-stage"
-        id={`pressure-stage-${stage.id}`}
-        checked={index === 0}
-        aria-controls={`pressure-frame-${stage.id}`}
-        aria-describedby={`pressure-caption-${stage.id}`}
-      />
-      <label class="pressure-station__choice" for={`pressure-stage-${stage.id}`}>{stage.label}</label>
-    </Fragment>
-  ))}
-
-  <div class="pressure-station__frames">
-    {stages.map((stage) => (
-      <figure class:list={['pressure-station__figure', `stage-${stage.id}`]} id={`pressure-frame-${stage.id}`}>
-        <figcaption class="pressure-station__caption" id={`pressure-caption-${stage.id}`}>
-          <strong>{stage.title}</strong>
-          <p class="pressure-station__readout">{stage.readout}</p>
-          <p class="pressure-station__copy">{stage.copy}</p>
-          <small>{stage.key}</small>
-        </figcaption>
-        <div class="pressure-station__plot" role="img" aria-label={stage.description}>
-          <div class="pressure-station__cells" aria-hidden="true">
-            {patchCells.map((cell) => {
-              const pressure = stage.pressure[cell.index];
-              const tint = Math.round(75 * Math.min(1, Math.abs(pressure) / 0.34));
-              const label = cell.index === CENTER_INDEX
-                ? 'C'
-                : Math.abs(pressure) > 0.002 ? (pressure > 0 ? '+' : '−') : '';
-              return (
-                <span
-                  class:list={['pressure-station__cell', { 'is-rim': cell.boundary, 'is-center': cell.index === CENTER_INDEX }]}
-                  style={pressure === 0 ? undefined : { '--tint': `${tint}%`, '--ink': pressure > 0 ? '#9f7146' : '#8b77b0' }}
-                >{label}</span>
-              );
-            })}
-          </div>
-          <div class="pressure-station__arrows" aria-hidden="true">
-            {stageArrows(stage).filter(({ value }) => Math.abs(value) > 1e-8).map(({ face, value, correction }) => (
-              <span
-                class:list={['pressure-station__arrow', {
-                  'is-shared': face.shared,
-                  'is-center-edge': face.from === CENTER_INDEX || face.to === CENTER_INDEX,
-                  'is-correction': correction,
-                    'is-exit': stage.id === 'check' && finalExitFaces.has(face),
-                }]}
-                style={arrowStyle(face, value, correction ? 5 : stage.id === 'apply' ? -5 : 0)}
-              ></span>
-            ))}
+<fieldset class="patch-card" data-lesson-timeline data-pressure-station>
+  <legend class="sr-only">Pressure projection on the pushed patch</legend>
+  <LessonStepControls id="pressure-frames" label="Pressure stage" lastStep={stages.length - 1}
+    ticks={stages.map(stage => stage.label)} unit="stage" interval={2850} />
+  <div id="pressure-frames" aria-live="polite" aria-atomic="true">
+    {stages.map((stage, index) => {
+      const applied = stage.flow === 'balanced';
+      const balance = applied ? corrected : initial;
+      return <div data-step-view={index}>
+        <div class="pressure-frame" id={`pressure-frame-${stage.id}`}>
+          <figure>
+            <FlowPatch id={stage.id} flow={stage.flow} pressurePass={stage.pass}
+              showNeighbors={applied} description={stage.description} />
+            <figcaption>
+              {stage.pass === undefined ? <>
+                <span class="patch-key dye">Dye</span><span class="patch-key center">Cell C</span>
+              </> : <>
+                <span class="patch-key higher">Higher (+)</span><span class="patch-key lower">Lower (−)</span>
+              </>}
+            </figcaption>
+          </figure>
+          <div class="pressure-reading">
+            <div class="lesson-kicker">{stage.state}</div>
+            <h3>{stage.title}</h3>
+            <div class="flow-meters" role="group" aria-label="Flow across the four edges of C">
+              <div>
+                <span>Into C</span>
+                <span class="flow-track" aria-hidden="true"><i style={barWidth(balance.incoming)}></i></span>
+                <strong>{amount(balance.incoming)}</strong>
+              </div>
+              <div>
+                <span>Out of C</span>
+                <span class="flow-track exits" aria-hidden="true">
+                  {balance.exits.map(({ outward }) => <i style={barWidth(outward)}></i>)}
+                </span>
+                <strong>{amount(balance.outgoing)}</strong>
+              </div>
+            </div>
+            {stage.id === 'measure'
+              ? <p>On this unit grid, <strong>divergence</strong> is outflow minus inflow. C has −{divergence} and the cell below has +{divergence}.</p>
+              : <p>{stage.copy}</p>}
+            <p class="lesson-prompt">{stage.prompt}</p>
           </div>
         </div>
-      </figure>
-    ))}
+      </div>;
+    })}
   </div>
 </fieldset>
+<details id="jacobi" class="patch-detail">
+  <summary>Why repeat the pressure estimate?</summary>
+  <p>Each cell depends on four neighbors. They need estimates too. In a <strong>Jacobi pass</strong>, every cell reads the previous set of estimates so all cells can update together.</p>
+  <p>For C, add the four neighboring pressures, subtract C’s divergence, then divide by four.</p>
+  <div class="patch-calculations jacobi-pair">
+    <div>
+      <strong>First pass</strong>
+      <span>All four neighbors start at zero.</span>
+      <code>(0 − (−{divergence})) ÷ 4 = {formatSignedPressure(pressureHistory[1][CENTER_INDEX])}</code>
+    </div>
+    <div>
+      <strong>Second pass</strong>
+      <span>The estimate below C is now {firstBelow}.</span>
+      <code>({firstBelow} − (−{divergence})) ÷ 4 ≈ {formatSignedPressure(pressureHistory[2][CENTER_INDEX])}</code>
+    </div>
+  </div>
+  <p>The measured flow stays fixed throughout. After {PRESSURE_PASSES} passes, C is at {formatSignedPressure(finalPressure[CENTER_INDEX])} and the cell below is at {formatSignedPressure(finalPressure[BELOW_INDEX])}. Their difference pushes down by about <strong>{inlet.correction.toFixed(4)}</strong>. We apply that correction once.</p>
+  <p class="patch-note">Here the spacing is one, the hatched rim stays at zero pressure, and pressure is scaled by Δt / ρ.</p>
+  <p><a href="#pressure-jacobi-title">See the GPU read four neighbors and write one result →</a></p>
+</details>
+<PressureJacobi path={path} />
+<PressureMath />
+
+<div class="projection-result">
+  <figure>
+    <FlowPatch id="flow-before" flow="inlet" description="One arrow enters C from the dyed cell below." />
+    <figcaption>Before correction</figcaption>
+  </figure>
+  <figure>
+    <FlowPatch id="flow-after" flow="balanced" description="Dye still waits below C. Fluid enters from below and leaves through the other three edges." />
+    <figcaption>After correction</figcaption>
+  </figure>
+  <p><strong>The arrows changed. The dye hasn’t moved yet.</strong> Fluid now leaves C through three edges.</p>
+</div>

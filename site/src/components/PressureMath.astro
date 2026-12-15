@@ -1,6 +1,6 @@
 <div class="plume-pressure-details">
   <details class="math-derivation" id="pressure-calculation">
-    <summary>How the pressure update follows from local balance</summary>
+    <summary>Derive the pressure update</summary>
     <div>
       <p>After advection, forces and any viscous update, call the intermediate velocity <math><msup><mi>𝐮</mi><mo>*</mo></msup></math>. For the projection step, scale the pressure by the time step and density.</p>
       <math display="block" aria-label="q equals delta t times pressure divided by density. The new velocity equals the intermediate velocity minus the gradient of q.">
@@ -22,7 +22,7 @@
           <mn>4</mn>
         </mfrac>
       </math>
-      <p><strong>In the plume recording.</strong> Cubey stores velocity at cell centers and holds pressure and velocity at zero on the outer cells. The illustration with arrows on edges uses a different layout so you can count the flow across each face. Applying centered divergence to the centered pressure gradient reaches two cells away. The pressure stencil reaches one cell away. That difference and the finite iteration count can leave some divergence. The “After” view recomputes it from the corrected velocity.</p>
+      <p>The illustration places arrows on edges so you can count the flow across each face. The <a href="#projection-residual">plume recording</a> uses a grid with velocities at cell centers.</p>
       <p class="derivation-links">
         <a href="https://github.com/byebyebryan/cubey/tree/main/projects/fluid/sim/smoke_2d/shaders">Cubey’s compute passes</a>
         <a href="https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu">GPU Gems derivation</a>

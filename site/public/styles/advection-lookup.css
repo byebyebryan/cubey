@@ -29,10 +29,14 @@
   background: #b7cb96;
 }
 .advection-lookup__status {
+  display: grid;
   margin: .6rem 0;
   color: var(--muted);
   font-size: .88rem;
 }
+/* Reserve the tallest note so the outlined center stays still between steps. */
+.advection-lookup__status p { grid-area: 1 / 1; }
+.advection-lookup__status [aria-hidden="true"] { visibility: hidden; }
 .advection-lookup__grids {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -172,9 +176,9 @@
   border: 1px solid #526259;
   border-radius: .14rem;
 }
-.advection-lookup[data-lookup-phase="trace"] [data-lookup-blend] { visibility: hidden; }
+.advection-lookup[data-lookup-phase="trace"] [data-lookup-blend],
+.advection-lookup[data-lookup-phase="trace"] [data-lookup-donor-label] { visibility: hidden; }
 .advection-lookup[data-lookup-phase="trace"] [data-lookup-donor],
-.advection-lookup[data-lookup-phase="trace"] [data-lookup-donor-label],
 .advection-lookup[data-lookup-phase="write"] [data-lookup-pending],
 .advection-lookup:not([data-lookup-phase="write"]) [data-lookup-written],
 .advection-lookup:not([data-lookup-phase="write"]) [data-lookup-output] .pressure-grid-arrow {
@@ -188,6 +192,18 @@
   background: radial-gradient(circle at center, #77857a66 1px, transparent 1.5px) #18211c;
 }
 @media (max-width: 660px) {
-  .advection-lookup__grids { grid-template-columns: minmax(0, 1fr); }
+  .advection-lookup__grids { grid-template-columns: minmax(0, 1fr); max-width: 24rem; }
   .advection-lookup__panel { padding: .45rem; }
+  .advection-lookup__center-label { margin-right: .4rem; }
+
+  /* Only swap grids when Trace, Sample and Write are usable. Without the
+     controls, keep both the input and the finished grid in reading order. */
+  .advection-lookup__controls:not([hidden]) ~ .advection-lookup__grids > figure { grid-area: 1 / 1; }
+  [data-lookup-phase="write"] .advection-lookup__controls:not([hidden]) ~ .advection-lookup__grids > figure:first-child,
+  [data-advection-lookup]:not([data-lookup-phase="write"]) .advection-lookup__grids > figure:last-child {
+    visibility: hidden;
+  }
+  .advection-lookup[data-lookup-phase="write"] [data-lookup-output] .advection-timeline__cell.is-target {
+    outline: 2px solid #ceffe9;
+  }
 }

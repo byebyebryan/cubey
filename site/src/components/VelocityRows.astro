@@ -1,0 +1,16 @@
+---
+interface Props {
+  speeds: number[];
+  previous?: number[];
+  samples?: number;
+}
+const { speeds, previous, samples = 1 } = Astro.props;
+---
+<div class="diffusion-grid" aria-hidden="true">
+  {speeds.map((speed, row) => <div class:list={['diffusion-row', {
+    'just-moving': speed > 0 && previous?.[row] === 0,
+  }]}>
+    {Array.from({ length: samples }, () =>
+      <span class="diffusion-cell"><i style={{ '--speed': speed }}></i></span>)}
+  </div>)}
+</div>

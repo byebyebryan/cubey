@@ -3437,6 +3437,29 @@
       }
     },
     {
+      "id": "preview-smoke-2d-single-plume-flow",
+      "file": "/media/preview-smoke-2d-single-plume-flow.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "ac7e489ec9ffdf3f09d34cffeca1ae4aca98b06c70a1e9ef60335dc69fd8d6aa",
+      "bytes": 50723,
+      "caption": "Short silent preview. One smoke plume, with dye and native velocity arrows on a shared timeline.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/smoke-2d-single-plume-flow.mp4",
+        "sourceSha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
+        "sourceRevision": null,
+        "parentAsset": "smoke-2d-single-plume-flow",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
       "id": "preview-stanford-dragon",
       "file": "/media/preview-stanford-dragon.mp4",
       "kind": "video",
@@ -4087,9 +4110,9 @@
       "kind": "image",
       "width": 800,
       "height": 716,
-      "sha256": "4ad3b166718c01cebdb97dee521430a4a80fa974661d5ec8726626aae6bb181d",
-      "bytes": 19036,
-      "caption": "One smoke plume, with dye and native velocity arrows on a shared timeline. Still at 4.5 seconds.",
+      "sha256": "a1f343e8ac5a0992e3e39cc9dba8d1eba60230ba20ce5fb9a7a9ca2647d8c9ac",
+      "bytes": 8744,
+      "caption": "One smoke plume, with dye and native velocity arrows at 1 second while the source is on.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
@@ -4100,7 +4123,29 @@
         "sourceSha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
         "sourceRevision": null,
         "recipe": "site/media/receipts/smoke-2d-single-plume.json",
-        "note": "Lossy WebP extracted from frame 135 (4.5 s), matching the film layout."
+        "note": "Lossy WebP extracted from frame 30 (1 s), matching the film layout."
+      }
+    },
+    {
+      "id": "smoke-2d-single-plume-source-off",
+      "file": "/media/smoke-2d-single-plume-source-off.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 716,
+      "sha256": "6f86f3ac8244fafabe5a5caba0ca713f35db1f04c77438575cb672f61a0340fa",
+      "bytes": 15268,
+      "caption": "One plume at 3 seconds. The source is off and velocity arrows still point upward through the dye.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/smoke-2d-single-plume-flow.mp4",
+        "sourceSha256": "e502e89ca6cce8c5d12f7ae09001c2d3b852dcde2235e95b26aeefa6ffed10a2",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/smoke-2d-single-plume.json",
+        "note": "WebP extracted from frame 90 (3 s). The opening and gallery show the same instant as the source-off cue in the flow film."
       }
     },
     {
@@ -4311,8 +4356,8 @@
       "kind": "image",
       "width": 474,
       "height": 474,
-      "sha256": "18c94b11b3b4dc797f223e340401e11c2e0d8fac6ddbc065ec1e8f5259a8a8ac",
-      "bytes": 57684,
+      "sha256": "9f81ef9855734e6d2cd91ec02cddcadb715d09af32930e7d017aa147112f67c3",
+      "bytes": 52322,
       "caption": "Divergence measured by the native solver before projection.",
       "credit": {
         "label": "Cubey original media · MIT",
@@ -4333,8 +4378,8 @@
       "kind": "image",
       "width": 474,
       "height": 474,
-      "sha256": "2c5e5b5f10b020e78976495096fe8f5c08d115ae31951648d20cd644e303ffa4",
-      "bytes": 47112,
+      "sha256": "8fe2eebee66eea1356d831292937f9e0e0b3aa369e8076965b8fd3521d425917",
+      "bytes": 42318,
       "caption": "Divergence recomputed from native velocity immediately after projection at the same tick.",
       "credit": {
         "label": "Cubey original media · MIT",
@@ -4355,8 +4400,8 @@
       "kind": "image",
       "width": 474,
       "height": 474,
-      "sha256": "46c9750bdc8e8ad8351a337449996462ecef6c66e56f1e4974684d5eb3a67f29",
-      "bytes": 26490,
+      "sha256": "7b036127eabf680a087f1c52920a5f6de6fe0523229b3e508c85286bbf7b1bee",
+      "bytes": 27192,
       "caption": "Solver pressure used for the same tick's velocity correction.",
       "credit": {
         "label": "Cubey original media · MIT",
@@ -4727,6 +4772,11 @@
       "preview": "preview-water-2d-striped-lightbox"
     },
     "smoke-2d": {
+      "poster": "smoke-2d-single-plume-source-off",
+      "film": "smoke-2d-single-plume-flow",
+      "preview": "preview-smoke-2d-single-plume-flow"
+    },
+    "smoke-2d-bowed-plumes": {
       "poster": "smoke-2d-bowed-plumes",
       "film": "smoke-2d-bowed-plumes-film",
       "preview": "preview-smoke-2d-bowed-plumes"

@@ -1,25 +1,38 @@
 ---
 import { url } from '../lib/urls';
+import { advectionTimelines, cellStyle, columns } from '../../public/scripts/advection-grid.js';
 import AdvectionLookup from './AdvectionLookup.astro';
 import AdvectionMath from './AdvectionMath.astro';
 import AdvectionTimeline from './AdvectionTimeline.astro';
-import SinglePlumeLesson from './SinglePlumeLesson.astro';
 interface Props { path: string }
 const { path } = Astro.props;
+const exampleCells = advectionTimelines.tracer[0].field.slice(3 * columns + 2, 3 * columns + 5);
 ---
 
 <section class="lesson-chapter plume-advection-step" id="advection" aria-labelledby="advection-step-title">
   <h2 id="advection-step-title">Follow the velocity field</h2>
-  <AdvectionTimeline mode="tracer" title="The flow carries dye"
-    description="Hold the velocity field steady and watch the dye travel to the right. This transport is called advection. The white probe follows one parcel of fluid through the same field." />
+  <p class="chapter-lead">Each grid point stores a dye concentration and a <strong>velocity</strong> arrow pointing along the flow. Together the arrows form the velocity field.</p>
+  <figure class="advection-grid-key">
+    <div class="pressure-grid-art" style={{ '--columns': exampleCells.length, '--rows': 1 }} aria-hidden="true">
+      {exampleCells.map((cell, index) => (
+        <span class:list={['pressure-grid-cell', 'advection-timeline__cell', { 'advection-grid-key__focus': index === 0 }]} style={cellStyle(cell)}>
+          <span class="pressure-grid-arrow advection-timeline__field-arrow"></span>
+        </span>
+      ))}
+    </div>
+    <figcaption>Bluer cells hold more dye. Longer arrows mean faster flow. Even clear fluid can move.</figcaption>
+  </figure>
+  <AdvectionTimeline mode="tracer" title="The flow carries dye">
+    Keep the arrows fixed. Watch the flow carry dye across the grid. This transport is <strong>advection</strong>.
+  </AdvectionTimeline>
 
-  <AdvectionTimeline mode="transport" title="The flow carries velocity, too"
-    description="Start with the same field and let the fluid carry its own velocity. The pattern of arrows shifts. The outlined cell stays in place as its arrow turns with the arriving flow." />
+  <AdvectionTimeline mode="transport" title="The flow carries velocity, too">
+    Watch the outlined cell. It stays put, but its arrow turns as fluid arrives with a different velocity.
+  </AdvectionTimeline>
   <AdvectionMath kind="transport" />
 
   <AdvectionLookup />
   <AdvectionMath kind="lookup" />
-  <SinglePlumeLesson path={path} view="flow" />
 </section>
 <script is:inline type="module" src={url('/scripts/advection-lookup.js', path)}></script>
 <script is:inline type="module" src={url('/scripts/smoke-advection.js', path)}></script>

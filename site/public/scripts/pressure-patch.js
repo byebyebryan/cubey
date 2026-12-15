@@ -1,14 +1,15 @@
 import {
-  CENTER_CELL,
+  BELOW_INDEX,
+  CENTER_INDEX,
   GRID_SIZE,
+  ORIGINAL_SHARED_FLOW,
   ZERO_PRESSURE,
   updatePressure,
 } from './jacobi-grid.js';
+import { sample, traceBack } from './advection-grid.js';
 
+export { BELOW_INDEX, CENTER_INDEX, ORIGINAL_SHARED_FLOW };
 export const PATCH_SIZE = GRID_SIZE;
-export const CENTER_INDEX = CENTER_CELL.y * PATCH_SIZE + CENTER_CELL.x;
-export const BELOW_INDEX = CENTER_INDEX + PATCH_SIZE;
-export const ORIGINAL_SHARED_FLOW = -1.35;
 export const PRESSURE_PASSES = 32;
 
 export const patchCells = Array.from({ length: PATCH_SIZE * PATCH_SIZE }, (_, index) => {
@@ -82,3 +83,36 @@ export function cellBalance(fluxes, cellIndex = CENTER_INDEX) {
     edges,
   };
 }
+
+export const initialFluxes = faceFluxes(pressureHistory[0]);
+export const correctedFluxes = faceFluxes(pressureHistory[PRESSURE_PASSES]);
+
+// The source has stopped. Average opposite face velocities at each center
+// once, then reuse the advection lesson's backtrace with that field held fixed.
+/** @param {ReturnType<typeof faceFluxes>} fluxes */
+export function carryDye(fluxes) {
+  const start = patchCells.map(({ index, boundary }) => {
+    const cell = { u: 0, v: 0, dye: Number(index === BELOW_INDEX) };
+    if (!boundary) {
+      for (const { face } of cellBalance(fluxes, index).edges) {
+        if (face.axis === 'u') cell.u += face.after / 2;
+        else cell.v += face.after / 2;
+      }
+    }
+    return cell;
+  });
+  const frames = [start];
+  for (let step = 1; step <= 3; step++) {
+    const old = frames[step - 1];
+    frames.push(patchCells.map(cell => {
+      const velocity = start[cell.index];
+      if (cell.boundary) return velocity; // The rim stays clear.
+      const { x, y } = traceBack(cell, velocity);
+      const { dye } = sample(old, x, y, PATCH_SIZE, PATCH_SIZE);
+      return { ...velocity, dye };
+    }));
+  }
+  return frames;
+}
+
+export const dyeFrames = carryDye(correctedFluxes);

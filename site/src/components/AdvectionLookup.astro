@@ -20,15 +20,15 @@ const traceStyle = {
   '--trace-direction': `${Math.atan2(dy, dx)}rad`,
 };
 const phases = [
-  { id: 'trace', label: 'Trace', note: 'Start at the matched center on the new grid. The old-grid velocity there sets the one-step path back to the gold cross.' },
-  { id: 'sample', label: 'Sample', note: 'At the gold cross, blend dye and velocity from four old-grid centers. Closer centers contribute more.' },
-  { id: 'write', label: 'Write', note: 'Write this blend once at the matched center on the new grid. Repeat for every destination, always sampling the same previous grid.' },
+  { id: 'trace', label: 'Trace', note: 'Follow the old velocity back one step from the outlined center to the gold cross.' },
+  { id: 'sample', label: 'Sample', note: 'Blend dye and velocity from the four marked centers. Closer samples count more.' },
+  { id: 'write', label: 'Write', note: 'Write the blend at the outlined center. Each destination reads from the same old grid.' },
 ];
 ---
 
 <section class="advection-lookup" id="advection-lookup-title" data-advection-lookup data-lookup-phase="write" aria-labelledby="advection-lookup-heading">
   <h3 id="advection-lookup-heading">Why the solver traces backward</h3>
-  <p class="pressure-grid-intro">The grid stores dye and velocity at cell centers. A forward trace can land between them, where there’s no single place to write. Start at a new cell’s center instead. Use the old-grid velocity there to trace one time step upstream. Blend the four old-grid samples around the gold cross, then write the result once at that chosen center.</p>
+  <p class="pressure-grid-intro">A forward step can land between cell centers. We can read there by blending nearby values. To write once per cell, start at each destination and trace backward.</p>
 
   <div class="advection-lookup__controls" role="group" aria-label="Show part of the grid update" data-lookup-controls hidden>
     {phases.map(({ id, label }) => (
@@ -36,7 +36,7 @@ const phases = [
     ))}
   </div>
   <div class="advection-lookup__status" role="status">
-    {phases.map(({ id, note }) => <p data-lookup-note={id} hidden={id !== 'write'}>{note}</p>)}
+    {phases.map(({ id, note }) => <p data-lookup-note={id} aria-hidden={id !== 'write'}>{note}</p>)}
   </div>
 
   <div class="advection-lookup__grids" id="advection-lookup-grids">
@@ -54,7 +54,7 @@ const phases = [
         {donors.map(index => <span class="advection-lookup__donor" data-lookup-donor={index} style={cellCenterStyle(index)}></span>)}
       </div>
       <figcaption class="advection-lookup__sample">
-        <span class="advection-lookup__center-label"><i class="advection-lookup__center-key" aria-hidden="true"></i>Same center · old-grid velocity</span>
+        <span class="advection-lookup__center-label"><i class="advection-lookup__center-key" aria-hidden="true"></i>Old velocity</span>
         <span class="advection-lookup__cue-key"><span>Gold cross · upstream point</span><span data-lookup-donor-label>Gold rings · four old-grid samples</span></span>
         <span class="advection-lookup__blend" data-lookup-blend>
           <span class="advection-lookup__swatch advection-timeline__cell" style={cellStyle(next.field[targetIndex])} aria-hidden="true">
@@ -76,11 +76,10 @@ const phases = [
         <span class="advection-lookup__center-match" style={gridPointStyle(target)}></span>
       </div>
       <figcaption>
-        <span class="advection-lookup__center-label"><i class="advection-lookup__center-key" aria-hidden="true"></i>Same center · new-grid destination</span>
+        <span class="advection-lookup__center-label"><i class="advection-lookup__center-key" aria-hidden="true"></i>Destination</span>
         <span data-lookup-pending>Waiting to be filled.</span>
         <span data-lookup-written>All cells receive new values in this update.</span>
       </figcaption>
     </figure>
   </div>
-  <p class="pressure-grid-note">In Smoke 2D, a second advection pass reduces interpolation error before pressure projection.</p>
 </section>

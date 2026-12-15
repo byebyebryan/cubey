@@ -88,8 +88,10 @@ def main():
     crop = np.s_[lo:hi, lo:hi]
     patch_x, patch_y, patch_size = 496, 465, 32
     patch = np.s_[patch_y:patch_y + patch_size, patch_x:patch_x + patch_size]
-    divergence_colors = ["#f3a674", "#101c24", "#67c8ed"]
-    pressure_colors = ["#a88ef4", "#191c28", "#a6e1ba"]
+    # Match the sign convention of signed_scalar_color in the single-plume film.
+    # Pressure has its own violet/amber key, as in the 5x5 Jacobi illustration.
+    divergence_colors = ["#2e82ff", "#14171c", "#f54f30"]
+    pressure_colors = ["#a88ef4", "#191c28", "#f3b369"]
     divergence_limit, pressure_limit = 0.3, 0.6
     views = {
         "dye": (dye.crop((lo, lo, hi, hi)), dye_path),

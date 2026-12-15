@@ -40,7 +40,7 @@ current-source 16:9 native captures. Native images and videos fit without croppi
 subjects or changing their proportions.
 
 Every selected film has a small hover preview in browsing cards; still-only
-selections remain still. The current 21 film-backed selections each have a
+selections remain still. The current 22 film-backed selections each have a
 validated preview. A 350 ms dwell on a fine hover pointer requests a separate,
 silent 640x360 / 18 fps excerpt of up to 3.5 seconds. Each clip is H.264/yuv420p,
 fast-start and at most 400 KB. The encoder raises CRF through 36 when needed and
@@ -123,6 +123,42 @@ Third-party YouTube player resources are also outside this local-file bound.
 Guardian is retired to [the SDF study](../studies/sdf/guardian/README.md). It is
 unlisted in the public catalog; its old route is a retirement notice. Retained
 media credits and capture identities remain unchanged.
+
+## Smoke 2D lesson
+
+The gallery and opening show one plume at 3 seconds, after the source stops.
+“Read the arrows” starts with advection. “Plume film” in the chapter menu
+jumps to the recording, where the 1-second poster shows the source on.
+The [capture notes](../studies/smoke_2d/pressure_projection/README.md) distinguish
+that recording from the 5 × 5 teaching grid.
+
+Keep the three pressure explanations above the before-and-after comparison.
+The pressure slider holds time still, so both patches show the same dye
+with different arrows. The next slider advances the dye three steps.
+
+Before Navier–Stokes, `#viscosity` compares advection, viscosity and damping
+for one step. The optional [three-step study](src/pages/demos/simulation/smoke-2d/viscosity.astro)
+uses the [same row speeds](src/lib/velocity-rows.ts). The equations lead
+to the curl lesson, which compares the two row profiles at `#row-contrast`
+and ends with the confinement films. Bowed Plumes is an optional scene
+after the curl link. Its extra rotational impulse belongs to that scene.
+
+For browser review, try all three pages at 320, 390 and 1440 pixels.
+At 660 pixels and below, Trace and Sample show the old grid. Write shows
+the new grid with the destination in the same spot. Check that the outlined
+cell stays still as you switch steps. Wider layouts show both grids together.
+If the controls fail to load, both grids and the completed write remain visible.
+
+Follow the viscosity term to the inline example, switch between Start and One step,
+then open the extended comparison and return directly to the equations.
+The original `spin/#viscosity` bookmark should open the extended study or
+offer a direct link with scripting disabled. Step with
+the arrow keys, open a calculation by its fragment link and compare the two
+dye patches at every step. Check that the films start on their labeled posters,
+load only on demand, and keep the selected time when rotating a phone.
+Starting a diagram while a film loads should leave the diagram playing.
+With scripting disabled the pressure, dye and row comparisons use radio
+controls, and the films use native players.
 
 ## Content and assets
 
