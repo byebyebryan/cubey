@@ -1,0 +1,48 @@
+---
+import LessonStepControls from './LessonStepControls.astro';
+import { burner, reactionRow } from '../lib/combustion';
+
+const row = reactionRow();
+const warm = reactionRow(true);
+const notes = [
+  'Which bars will change on the first step?',
+  'The middle cell burns a quarter of its fuel. Its orange bar grows as the blue one shrinks.',
+  'A quarter of what’s left burns. That’s less fuel, so the temperature rises by less.',
+  'The cell on the right stays hot. With no fuel of its own, it can’t get any hotter here.',
+  'After four steps, the middle cell has about a third of its fuel left.',
+];
+---
+<fieldset class="reaction" data-lesson-timeline>
+  <legend class="sr-only">Repeat just the reaction in a row of three cells</legend>
+  <LessonStepControls id="reaction-frames" label="Reaction" lastStep={row.length - 1} interval={2400} />
+  <div class="reaction-key">
+    <span>Fuel left</span><span>Temperature</span>
+  </div>
+  <div id="reaction-frames" aria-live="polite" aria-atomic="true">
+    {row.map((cells, stage) =>
+      <figure data-step-view={stage}>
+        <div class="reaction-row">
+          {cells.map((cell, i) => <div class="reaction-cell">
+            {(i === 0 ? [cell, warm[stage][0]] : [cell]).map(({ fuel, heat }, j) => {
+              const status = !fuel ? 'No fuel' : heat < burner.ignition ? 'Too cool' : stage ? 'Burning' : 'Ready';
+              return (
+                <div class:list={{ 'cold-start': i === 0 && j === 0, 'warm-start': j === 1 }}>
+                  <div class="reaction-bars" aria-hidden="true">
+                    <span style={`--amount: ${fuel * 100}%;`}></span>
+                    <span style={`--amount: ${heat * 100}%;`}></span>
+                  </div>
+                  <span class="sr-only">{['Left', 'Middle', 'Right'][i]} cell. Fuel {fuel.toFixed(2)}. Temperature {heat.toFixed(2)}.</span>
+                  <span class="reaction-status">{status}</span>
+                </div>
+              );
+            })}
+          </div>)}
+        </div>
+        <figcaption>{notes[stage]}</figcaption>
+      </figure>
+    )}
+  </div>
+  <label class="reaction-preheat">
+    <input type="checkbox" aria-controls="reaction-frames" /> Start the left cell hot too
+  </label>
+</fieldset>

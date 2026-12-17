@@ -1,0 +1,214 @@
+@media (scripting: enabled) {
+  :root:not([data-lesson-ready]) { overflow-anchor: none; }
+}
+.buoyancy {
+  max-width: 70rem;
+  margin-inline: auto;
+  --amber: #ffbf74;
+  --cool: #a2e6e6;
+}
+.buoyancy p { margin: .85rem 0 0; color: #c4d0c7; line-height: 1.55; }
+.buoyancy strong { color: #f0f4e9; font-weight: 600; }
+.buoyancy a { color: var(--accent); }
+.buoyancy h1 { font-size: clamp(2.55rem, 3.9vw, 3.55rem); text-wrap: balance; }
+.buoyancy h2 { font-size: clamp(1.8rem, 3vw, 2.55rem); }
+.rise-topic {
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 620;
+  color: var(--amber);
+  margin-bottom: .7rem;
+}
+.rise-opening, .lift-section {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 4vw, 3.6rem) 0;
+}
+.rise-intro p { font-size: 1.05rem; max-width: 39ch; }
+.rise-jump { display: inline-block; margin-top: 1.3rem; padding: .45rem 0; }
+.rise-comparison { min-width: 0; }
+.rise-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.rise-label { text-align: center; margin-bottom: .45rem; font-size: .97rem; font-weight: 550; }
+.rise-field {
+  aspect-ratio: var(--shape);
+  background: #0c1c23 var(--frames) no-repeat;
+  background-size: var(--size) var(--size);
+  border-radius: .4rem;
+  outline: 1px solid #344950;
+  overflow: hidden;
+}
+.rise-pair .rise-field { background-position: var(--position, 100% 100%); }
+[data-buoyancy] .rise-pair > div:first-child .rise-field { background-position: 0% 0%; }
+.rise-field svg, .lift-plot svg { display: block; width: 100%; height: auto; }
+.rise-origin { fill: none; stroke: #d7e3da; stroke-width: .7; stroke-dasharray: 1.9 1.9; opacity: .82; }
+.rise-pair[data-start] .rise-origin,
+.rise-comparison:has(.rise-stills:not([hidden]) [data-still="0"]:checked) .rise-origin { visibility: hidden; }
+.rise-velocity { stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.rise-shafts { stroke: #b4f4f6; stroke-width: .68; }
+.rise-outline { stroke: #0a1b24; stroke-width: 1.4; opacity: .9; }
+.rise-controls, .rise-key, .rise-stills {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+.rise-controls, .rise-stills { margin: .85rem 0 .3rem; }
+.rise-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border: 1px solid #6b805e;
+  border-radius: .25rem;
+  background: #263424;
+  color: #e4edd5;
+  min-width: 6rem;
+  min-height: 44px;
+}
+.rise-controls button:hover { background: #344530; }
+.rise-controls button::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border: .38rem solid transparent;
+  border-left: .64rem solid currentColor;
+  border-right: 0;
+}
+.rise-controls button[data-playing]::before { width: .6rem; height: .75rem; border: 0; border-inline: .2rem solid; }
+.rise-controls input { flex: 1; min-width: 0; width: 100%; height: 44px; }
+.rise-comparison input { accent-color: var(--accent); cursor: pointer; margin: 0; }
+.rise-comparison input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rise-time { white-space: nowrap; min-width: 7.1rem; text-align: right; }
+.rise-key {
+  flex-wrap: wrap;
+  gap: .3rem 1.25rem;
+  min-height: 44px;
+  color: #c4d0c7;
+}
+.rise-key span, .rise-key label, .rise-stills label { display: inline-flex; align-items: center; gap: .45rem; }
+.rise-scale i {
+  width: 4.5rem;
+  height: .52rem;
+  border-radius: .12rem;
+  background: linear-gradient(to right, #0c1c23, #652f30 12%, #cd421c 32%, #fc7c24 59%, #ffb941 85%, #ffeeb2);
+  outline: 1px solid #54605c;
+}
+.rise-key label { color: var(--cool); min-height: 44px; margin-left: auto; cursor: pointer; }
+.rise-key input { width: 1rem; height: 1rem; }
+.rise-start::before { content: ''; width: .9em; height: .9em; border: 1.5px dashed; border-radius: 50%; }
+.rise-stills, .lift-steps { padding: 0; min-inline-size: 0; border: 0; margin-inline: 0; }
+.rise-stills { flex-wrap: wrap; gap: 0 .65rem; }
+.rise-stills label { min-height: 44px; cursor: pointer; }
+/* The five evenly spaced stops lie on the diagonal of the 9 × 9 atlas. */
+.rise-comparison:has([data-still="0"]:checked) { --position: 0% 0%; }
+.rise-comparison:has([data-still="1"]:checked) { --position: 25% 25%; }
+.rise-comparison:has([data-still="2"]:checked) { --position: 50% 50%; }
+.rise-comparison:has([data-still="3"]:checked) { --position: 75% 75%; }
+
+.lift-section { border-top: 1px solid var(--line); scroll-margin-top: .6rem; }
+.buoyancy .lift-guide { border-left: 2px solid var(--amber); padding-left: .8rem; color: #f1dfc4; }
+.lift-steps .step-controls.with-ticks { margin-top: 0; }
+.patch-frames { display: grid; grid-template-columns: 1fr; }
+/* All stages share the same space, even with a wrapped caption. */
+.lift-steps .patch-frames figure[data-step-view] {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2rem;
+  visibility: hidden;
+}
+.lift-steps:has(input[type="radio"][value="0"]:checked) .patch-frames [data-step-view="0"],
+.lift-steps:has(input[type="radio"][value="1"]:checked) .patch-frames [data-step-view="1"],
+.lift-steps:has(input[type="radio"][value="2"]:checked) .patch-frames [data-step-view="2"],
+.lift-steps:has(input[type="radio"][value="3"]:checked) .patch-frames [data-step-view="3"],
+.lift-steps:has(input[type="radio"][value="4"]:checked) .patch-frames [data-step-view="4"] { display: grid; visibility: visible; }
+.lift-plot { outline: 1px solid #344950; border-radius: .2rem; overflow: hidden; }
+.lift-marker { stroke: #132528; stroke-width: 4; fill: none; filter: drop-shadow(0 0 2px #fff); }
+.lift-arrows {
+  stroke: #b4f4f6;
+  stroke-width: 3.15;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px #001018) drop-shadow(0 0 1px #001018);
+}
+.lift-arrows.added { stroke: #fffddd; }
+.lift-steps figcaption { color: #c4d0c7; line-height: 1.5; font-size: .98rem; }
+.lift-steps figcaption strong { display: block; font-size: 1.19rem; line-height: 1.22; letter-spacing: -.025em; margin-bottom: .65rem; }
+.lift-key { display: block; margin-bottom: .45rem; font-size: .85rem; color: var(--cool); }
+.lift-key.added { color: #fff1b2; }
+.rise-return {
+  color: var(--accent);
+  background: none;
+  font-size: .95rem;
+  border: 0;
+  padding: .55rem 0;
+  margin-top: .5rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.buoyancy details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.buoyancy summary { padding: 1rem 0; color: #d5e5c8; width: fit-content; }
+.lift-math { max-width: 66ch; margin: 0 0 1.75rem; }
+.lift-math p:first-child { margin-top: 0; }
+.lift-formula { font-family: math, serif; font-size: 1.7rem; }
+.lift-references { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; font-size: .9rem; }
+.buoyancy .rise-finish { display: flex; font-size: 1rem; align-items: center; justify-content: space-between; gap: 1.4rem; }
+.rise-finish h2 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); color: #eff1e8; }
+.rise-finish p { max-width: 58ch; margin-top: .5rem; }
+.rise-finish > a { flex: none; }
+
+@media (max-width: 960px) {
+  .buoyancy { max-width: 40rem; }
+  .rise-opening, .lift-section { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; padding: 1.7rem 0; }
+  .buoyancy h1, .rise-intro p { max-width: none; }
+  .rise-jump { display: none; }
+  .rise-intro p { font-size: 1rem; }
+}
+@media (max-width: 620px), (min-width: 961px) and (max-width: 1050px) {
+  .lift-steps .patch-frames figure[data-step-view] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: min-content 1fr;
+    align-items: start;
+    gap: 1rem;
+  }
+  .lift-plot { width: min(100%, 20rem); margin-inline: auto; }
+  .lift-steps figcaption { width: min(100%, 25rem); margin: 0 auto; }
+  .lift-key { margin-bottom: .3rem; }
+  .lift-steps figcaption strong { margin-bottom: .4rem; }
+}
+@media (max-width: 525px) {
+  .buoyancy h1 { font-size: clamp(2rem, 8.8vw, 2.65rem); }
+  .rise-topic { margin-bottom: .45rem; }
+  .rise-label { font-size: .87rem; }
+  .rise-pair { gap: .55rem; }
+  .rise-controls, .rise-key { gap: .25rem .65rem; font-size: .8rem; }
+  .rise-controls button { min-width: 5.1rem; gap: .4rem; }
+  .rise-controls { margin-top: .7rem; margin-bottom: 0; }
+  .rise-time { min-width: 6.25rem; }
+  .rise-key span, .rise-key label { gap: .35rem; }
+  .rise-scale i { width: 2.6rem; }
+  .rise-key { justify-content: space-between; }
+  .rise-key label { margin-left: 0; }
+  .buoyancy .rise-finish { display: block; }
+  .rise-finish > a { display: block; margin-top: .9rem; }
+}
+@media (max-width: 380px) {
+  .rise-key { font-size: .76rem; gap: .2rem .55rem; }
+  .rise-key label { min-height: 44px; }
+  .rise-scale i { width: 1.8rem; }
+  .rise-key input { width: .9rem; height: .9rem; }
+  .rise-key span, .rise-key label { gap: .25rem; }
+}

@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  target: string;
+  label: string;
+  steps: number;
+  outputEvery: number;
+  initial: number;
+  stills: number[];
+}
+const { id, target, label, steps, outputEvery, initial, stills } = Astro.props;
+---
+<div class="rise-controls" data-playback hidden>
+  <button type="button" aria-controls={target} data-play>Play</button>
+  <label for={id + '-time'} class="sr-only">{label}</label>
+  <input id={id + '-time'} type="range" min="0" max={steps} step={outputEvery} value={initial} aria-controls={target} />
+  <span class="rise-time" aria-hidden="true">Step <span data-tick>{initial}</span> / {steps}</span>
+</div>
+<fieldset class="rise-stills" data-stills>
+  <legend>Compare at step</legend>
+  {stills.map((step, index) => <label>
+    <input type="radio" name={id + '-step'} checked={step === initial} value={step} data-still={index} aria-controls={target} />
+    {step}
+  </label>)}
+</fieldset>

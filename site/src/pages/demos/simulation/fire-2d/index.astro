@@ -1,0 +1,63 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import BuoyancyComparison from '../../../../components/BuoyancyComparison.astro';
+import BuoyancyStep from '../../../../components/BuoyancyStep.astro';
+import { plume, patchStrength } from '../../../../lib/buoyancy';
+import { url } from '../../../../lib/urls';
+
+const path = '/demos/simulation/fire-2d/';
+const smoke = '/demos/simulation/smoke-2d/';
+const title = 'What makes warm air rise?';
+---
+<Layout title={title} path={path} description="Warm a patch of still air. Compare two 2D simulations, then step through buoyancy, pressure and advection on a small grid.">
+  <link rel="stylesheet" href={url('/styles/lesson-steps.css', path)} />
+  <link rel="stylesheet" href={url('/styles/buoyancy.css', path)} />
+  <article class="buoyancy">
+    <header class="rise-opening">
+      <div class="rise-intro">
+        <div class="rise-topic">Fire 2D · Buoyancy</div>
+        <h1>{title}</h1>
+        <p>The <a href={url(smoke + '#source', path)}>smoke plume</a> started with a push. Here both boxes start with the same warm patch in still air.</p>
+        <p>On the left, warmth behaves like dye. With no flow to carry it, the patch stays put. On the right, warmth <strong>changes the flow</strong>.</p>
+        <a class="rise-jump" href="#first-step">See how the flow starts ↓</a>
+      </div>
+      <BuoyancyComparison />
+    </header>
+
+    <section class="lift-section" id="first-step" aria-labelledby="lift-title">
+      <div class="lift-intro">
+        <div class="rise-topic">Inside one update</div>
+        <h2 id="lift-title">Where does the first arrow come from?</h2>
+        <p>Air pressure pushes up harder from below than it pushes down from above. In still air, that difference balances the air’s weight.</p>
+        <p>At the same pressure, a pocket of warmer air weighs less than an equal volume of cooler air. The upward push wins. That’s <strong>buoyancy</strong>.</p>
+        <p class="lift-guide">Watch the marked cell. This small grid uses a stronger lift so you can see one step.</p>
+      </div>
+      <div>
+        <BuoyancyStep />
+        <button type="button" class="rise-return" data-return-flow={plume.steps / 2} aria-controls="plumes" hidden>See the return flow at step {plume.steps / 2} ↑</button>
+      </div>
+    </section>
+
+    <details id="calculation">
+      <summary>How much velocity does buoyancy add?</summary>
+      <div class="lift-math">
+        <p>Call the temperature above ambient <strong>θ</strong>. The background has θ = 0 and the warmest air starts at θ = 1. Each cell contributes an upward change in speed.</p>
+        <p class="lift-formula"><strong>Δv = b θ Δt</strong></p>
+        <p>Here <strong>b</strong> is the maximum upward acceleration and <strong>Δt</strong> is one model step. In the right box, <strong>b = {plume.strength}</strong> cells per step squared. A cell with θ = 0.5 contributes <strong>{plume.strength / 2} cells per step</strong>. In the left box, b = 0.</p>
+        <p>The grid stores vertical velocity on horizontal edges. Each edge gets the average of the contributions from the cells above and below.</p>
+        <p>Buoyancy supplies the <a href={url(smoke + '#navier-stokes', path)}>force term</a>. After this push, <a href={url(smoke + '#pressure', path)}>pressure projection</a> balances the flow through each cell.</p>
+        <p>Now the arrows carry warmth. Each transfer across an edge takes exactly as much from one cell as it gives its neighbor. That keeps the total warmth constant as the patch rolls up.</p>
+        <p>Both boxes use {plume.width} × {plume.height} cells, closed walls and no further heating or cooling. The small grid uses b = {patchStrength}. These are 2D teaching simulations. The colors show temperature above ambient.</p>
+        <p class="lift-references"><a href="https://www.noaa.gov/jetstream/upperair/parcel-theory">Why a warm parcel rises ↗</a> <a href="https://graphics.stanford.edu/papers/smoke/">Visual Simulation of Smoke ↗</a></p>
+      </div>
+    </details>
+    <footer class="rise-finish">
+      <div>
+        <h2>What keeps a flame burning?</h2>
+        <p>Our patch got its heat once. Add a steady supply of fuel, then watch what happens when it stops.</p>
+      </div>
+      <a href={url(path + 'combustion/', path)}>Explore combustion →</a>
+    </footer>
+  </article>
+  <script is:inline type="module" src={url('/scripts/buoyancy.js', path)}></script>
+</Layout>

@@ -1,0 +1,35 @@
+---
+import FieldControls from './FieldControls.astro';
+import VelocityPanel from './VelocityPanel.astro';
+import { spacing } from '../lib/buoyancy-frames';
+import { buildExpansion } from '../lib/expansion-frames';
+import { pulse } from '../lib/expansion';
+
+const { side, fields } = await buildExpansion();
+const { width, height, steps, outputEvery, centerY, radius, duration } = pulse;
+const stills = [0, 1, 2, 3, 4].map(i => steps * i / 4);
+---
+<figure class="rise-comparison" id="burst" data-expansion data-side={side} data-spacing={spacing} data-interval="100">
+  <div class="rise-pair" id="burst-fields" style={`--size: ${side * 100}%; --shape: ${width} / ${height};`}>
+    {fields.map((field, i) =>
+      <VelocityPanel id={`burst-dots-${i}`} title={i ? 'Lift + expansion' : 'Lift only'}
+        width={width} height={height} centerY={centerY} radius={radius} {...field} />)}
+  </div>
+  <figcaption>
+    <span class="sr-only">Both patches start the same size. The one on the right expands for {duration} steps. Both rise and roll in at the edges.</span>
+    <FieldControls id="pulse" target="burst-fields" label="Step in both simulations"
+      steps={steps} outputEvery={outputEvery} initial={steps} stills={stills} />
+    <div class="rise-key">
+      <span class="pulse-color">Warm gas</span>
+      <span class="rise-start">Start</span>
+      <label data-show-vectors hidden>
+        <input type="checkbox" aria-controls="burst-fields" /> Velocity arrows
+      </label>
+    </div>
+    <div class="pulse-cues" data-cues hidden>
+      <span>Watch the arrows at the bottom of the right patch turn upward.</span>
+      <button class="rise-return" type="button" data-return-flow={duration} aria-controls="burst" hidden>Step {duration} · Expanding</button>
+      <button class="rise-return" type="button" data-return-flow={duration + 1} aria-controls="burst" hidden>Step {duration + 1} · Lift only</button>
+    </div>
+  </figcaption>
+</figure>

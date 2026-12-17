@@ -1,0 +1,41 @@
+.pulse-color::before {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffeeb2, #ff993f 45%, #d04a22 70%, transparent);
+}
+.pulse-cues { display: flex; flex-wrap: wrap; gap: .15rem 1.5rem; color: #c4d0c7; font-size: .9rem; margin-top: .65rem; }
+.pulse-cues span { width: 100%; }
+.pulse-cues .rise-return { margin-top: 0; }
+.patch-plot svg { display: block; width: 100%; height: auto; }
+.patch-plot text {
+  fill: #f6ffdf;
+  font-size: 23px;
+  font-weight: 600;
+  text-anchor: middle;
+  stroke: #101e22;
+  stroke-width: 4px;
+  paint-order: stroke fill;
+}
+.patch-focus { stroke: #b9d895; stroke-width: 3px; fill: #1d3033; }
+.patch-arrow {
+  stroke: #8ae1e4;
+  fill: none;
+  stroke-width: 4.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #061414) drop-shadow(0 0 1px #061414);
+}
+.patch-arrow.leaving { stroke: #fff4c5; }
+@media (max-width:620px), (min-width:961px) and (max-width:1050px) {
+  .patch-plot { width: min(100%, 20rem); margin-inline: auto; }
+}
+@media (max-width:525px) {
+  .pulse-cues { justify-content: space-between; gap: 0 .25rem; font-size: .85rem; }
+  .pulse-cues .rise-return { font-size: .82rem; }
+  .pulse-color::before { width: .8rem; height: .8rem; }
+}
+@media (max-width:365px) {
+  .pulse-cues .rise-return { font-size: .77rem; }
+}

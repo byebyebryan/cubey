@@ -1,0 +1,62 @@
+---
+import FieldControls from './FieldControls.astro';
+import { burner } from '../lib/combustion';
+import { closeUp, fuelPatch, fuelScale, type samplePatch } from '../lib/combustion-frames';
+
+interface Props {
+  fields: string[];
+  side: number;
+  samples: ReturnType<typeof samplePatch>[];
+}
+const { fields: [burn, heat, fuel], side, samples } = Astro.props;
+const { width, height, steps, outputEvery, lastFeed } = burner;
+const { x, y, size, compareAt } = fuelPatch;
+const stills = [0, compareAt, lastFeed, 120, steps];
+const views = [
+  { label: 'Fuel left', id: 'fuel', image: fuel },
+  { label: 'Temperature', id: 'heat', image: heat },
+  { label: 'Burning now', id: 'burn', image: burn },
+];
+const readings = samples.map(({ lit, cold, remaining }) => [
+  remaining === 0 ? 'No fuel' : remaining < fuelScale * size * size / 255 ? 'Trace of fuel' : 'Fuel present',
+  cold === 0 ? 'Hot enough' : cold === size * size ? 'Too cool' : 'Cooling',
+  lit === 0 ? 'No burning' : lit === size * size ? 'Burning' : 'Fading',
+]);
+const uniqueRows = [...new Set(readings.map(row => row.join('|')))];
+const states = readings.map(row => uniqueRows.indexOf(row.join('|')));
+const drop = 9;
+const top = height - closeUp.y - closeUp.height;
+const frameStyle = `--size: ${side * 100}%; --shape: ${width} / ${height}; --drop: ${drop * 100 / width}%;
+  --detail: ${closeUp.width} / ${closeUp.height};
+  --crop-x: ${-100 * closeUp.x / closeUp.width}%; --crop-y: ${-100 * closeUp.y / closeUp.height}%;
+  --crop-width: ${100 * width / closeUp.width}%; --crop-height: ${100 * height / closeUp.height}%;
+  --patch-x: ${100 * (x - closeUp.x) / closeUp.width}%; --patch-y: ${100 * (y - closeUp.y) / closeUp.height}%;
+  --patch-size: ${100 * size / closeUp.width}%;`;
+---
+<figure class="rise-comparison fire-study" id="burner" data-combustion data-side={side} data-interval="125" data-cutoff={lastFeed}>
+  <div class="rise-pair" id="fire-fields" style={frameStyle} data-readings={JSON.stringify(uniqueRows.map(row => row.split('|')))} data-states={JSON.stringify(states)}>
+    {views.map(({ label, id, image }, i) => <div class="fire-column" data-field={id} style={`--frames: url("${image}");`}>
+      <div class="rise-label">{label}</div>
+      <div class="fire-map" aria-hidden="true">
+        <div class="rise-field"></div>
+        <svg viewBox={`0 0 ${width} ${height + drop}`} focusable="false">
+          <path d={`M${closeUp.x} ${height - closeUp.y} L0 ${height + drop} H${width} L${closeUp.x + closeUp.width} ${height - closeUp.y}`} />
+          <rect x={closeUp.x} y={top} width={closeUp.width} height={closeUp.height} />
+        </svg>
+      </div>
+      <div class="fire-detail" aria-hidden="true"></div>
+      <div class="fire-reading" data-reading hidden>{readings[lastFeed / outputEvery][i]}</div>
+    </div>)}
+  </div>
+  <figcaption>
+    <span class="sr-only">Each column shows the same plume and a close-up at the same step. The white squares mark one fixed patch. The fuel keeps coming after burning stops in that patch.</span>
+    <FieldControls id="burn" target="fire-fields" label="Step in the burner simulation"
+      steps={steps} outputEvery={outputEvery} initial={lastFeed} stills={stills} />
+    <div class="fire-cues" data-fire-cues hidden>
+      <button type="button" aria-controls="fire-fields" data-replay>From start</button>
+      <button type="button" aria-controls="fire-fields" data-cut>Fuel cutoff</button>
+      <span class="supply-state" data-feed></span>
+    </div>
+    <span data-static-note>At step {compareAt}, all nine cells burn fuel. At step {lastFeed}, they hold more fuel but are too cool to burn.</span>
+  </figcaption>
+</figure>

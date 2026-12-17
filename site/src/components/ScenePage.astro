@@ -39,6 +39,8 @@ const csgCaptions:Record<string,string>={robot:'A saved construction, replayed f
     <div>
       <div class="cues">{e.cues.map(c => <span class="cue">{c}</span>)}</div>
       <a class="source-link" href={sourceURL(e)}>Scene guide &amp; source ↗</a>
+      {e.id==='fire-3d'&&<p class="note"><a href={url('/demos/simulation/fire-2d/combustion/', path)}>Fire 2D · What keeps a flame burning? →</a></p>}
+      {e.id==='explosion-3d'&&<p class="note"><a href={url('/demos/simulation/fire-2d/expansion/', path)}>Fire 2D · Why does a fireball spread out? →</a></p>}
       <details><summary>About this scene</summary><p class="note">{e.scope}</p></details>
     </div>
   </section>}

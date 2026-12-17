@@ -1,0 +1,37 @@
+---
+import { spacing } from '../lib/buoyancy-frames';
+
+interface Props {
+  id: string;
+  title: string;
+  width: number;
+  height: number;
+  centerY: number;
+  radius: number;
+  velocity?: number[][];
+  atlas?: string;
+}
+const { id, title, width, height, centerY, radius, velocity, atlas } = Astro.props;
+---
+<div>
+  <div class="rise-label">{title}</div>
+  <div class="rise-field" aria-hidden="true" style={atlas && `--frames: url("${atlas}");`}>
+    <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height}>
+      <defs>
+        <pattern id={id} width={spacing} height={spacing} patternUnits="userSpaceOnUse">
+          <circle cx={spacing / 2} cy={spacing / 2} r=".24" fill="#8ac7ce" opacity=".38" />
+        </pattern>
+      </defs>
+      <rect width={width} height={height} fill={`url(#${id})`} />
+      {velocity && <>
+        <circle class="rise-origin" cx={width / 2} cy={height - centerY} r={radius} />
+        <g class="rise-velocity" data-vectors={JSON.stringify(velocity)}>
+          {[.48, .75, 1].map(opacity => <g opacity={opacity}>
+            <path class="rise-outline" />
+            <path class="rise-shafts" />
+          </g>)}
+        </g>
+      </>}
+    </svg>
+  </div>
+</div>

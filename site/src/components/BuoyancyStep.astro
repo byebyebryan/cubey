@@ -1,0 +1,76 @@
+---
+import LessonStepControls from './LessonStepControls.astro';
+import { firstLift } from '../lib/buoyancy';
+import { temperatureColor } from '../lib/buoyancy-frames';
+
+const frames = firstLift();
+const ticks = ['Rest', 'Lift', 'Balance', 'Carry', 'Next lift'];
+const notes = [
+  ['Still air', 'The marked cell is the warmest. All velocities start at zero.'],
+  ['Buoyancy adds velocity', 'Warmer cells get a bigger upward push. The arrows change first. The colors stay put.'],
+  ['Pressure redirects the flow', 'Air moves aside above the patch and fills in below. Follow the downward arrows on both sides.'],
+  ['The flow carries warmth', 'Now the arrows stay fixed. The warmest spot moves one row above the marker.'],
+  ['The push follows the warmth', 'Compare with Lift. The strongest push now comes from the cell above the marker.'],
+];
+const size = 56;
+const span = size * frames[0].grid.width;
+const origin = frames[0].grid.heat.indexOf(1);
+
+// Show local increments in the two lift stages. Elsewhere average the
+// projected face velocities at cell centers. Keep the same scale throughout.
+function draw({ grid, added }: typeof frames[number]) {
+  const { width, height, stride, u, v, heat } = grid;
+  return Array.from({ length: width * height }, (_, n) => {
+    const column = n % width, row = Math.floor(n / width);
+    const i = column + row * stride;
+    const x = (column + .5) * size, y = (height - row - .5) * size;
+    const dx = added ? 0 : (u[i] + u[i + 1]) / 2;
+    const dy = added ? -added[i] : -(v[i] + v[i + stride]) / 2;
+    const speed = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    const half = 3.5 + 10.5 * Math.sqrt(speed);
+    const head = Math.min(6, half * .58);
+    return { x, y, origin: i === origin, color: `rgb(${temperatureColor(heat[i]).join(' ')})`,
+      arrow: speed < .01 ? null : {
+        angle: angle.toFixed(1), opacity: Math.min(1, .44 + .87 * Math.sqrt(speed)).toFixed(2),
+        path: `M${-half} 0H${half}M${half - head} ${-head}L${half} 0l${-head} ${head}`,
+      },
+    };
+  });
+}
+---
+<fieldset class="lift-steps" data-lesson-timeline>
+  <legend class="sr-only">Follow buoyancy through a single update and the next push</legend>
+  <LessonStepControls id="lift-frames" label="Update stage" unit="stage" lastStep={frames.length - 1} ticks={ticks} interval={2800} />
+  <div id="lift-frames" class="patch-frames" aria-live="polite" aria-atomic="true">
+    {frames.map((frame, step) => {
+      const cells = draw(frame);
+      const added = Boolean(frame.added);
+      return (
+        <figure data-step-view={step}>
+          <div class="lift-plot">
+            <svg viewBox={`0 0 ${span} ${span}`} width={span} height={span} aria-hidden="true">
+              {cells.map(cell =>
+                <rect x={cell.x - size / 2} y={cell.y - size / 2} width={size} height={size}
+                  fill={cell.color} stroke="#344950" stroke-width="1.4" />)}
+              {cells.filter(cell => cell.origin).map(cell =>
+                <g transform={`translate(${cell.x} ${cell.y})`} class="lift-marker">
+                  {[0, 90, 180, 270].map(angle =>
+                    <path transform={`rotate(${angle})`} d="M-10 -25H-25V-10" />)}
+                </g>)}
+              <g class:list={['lift-arrows', { added }]}>
+                {cells.map(({ x, y, arrow }) => arrow &&
+                  <path transform={`translate(${x} ${y}) rotate(${arrow.angle})`} opacity={arrow.opacity} d={arrow.path} />)}
+              </g>
+            </svg>
+          </div>
+          <figcaption>
+            <span class:list={['lift-key', { added }]}>{added ? '↑ Added velocity' : step === 0 ? '7 × 7 grid' : '↗ Air velocity'}</span>
+            <strong>{notes[step][0]}</strong>
+            <span>{notes[step][1]}</span>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+</fieldset>

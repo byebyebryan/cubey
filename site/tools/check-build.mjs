@@ -2,6 +2,10 @@ import {readFileSync,readdirSync,existsSync,writeFileSync} from 'node:fs';
 import {resolve,dirname,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import ts from 'typescript';
+import { plume } from '../src/lib/buoyancy.ts';
+import { burner } from '../src/lib/combustion.ts';
+import { fuelPatch } from '../src/lib/combustion-frames.ts';
+import { pulse } from '../src/lib/expansion.ts';
 const site=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const dist=resolve(site,'dist');
 const files=readdirSync(dist,{recursive:true}).filter(p=>p.endsWith('.html'));
@@ -127,7 +131,52 @@ for (const [id, html] of [['flow', smokeLesson], ['projection', smokeLesson], ['
   }
 }
 if (!smokeLesson.includes('smoke-2d-single-plume-projection-mobile.mp4')) errors.push('Missing phone projection film.');
-for (const [html, name, last] of [[smokeLesson, 'pressure-frames', 4], [smokeLesson, 'dye-frames', 3], [viscosityLesson, 'diffusion-frames', 3]]) {
+const buoyancy = pages.get('demos/simulation/fire-2d/index.html') ?? '';
+const combustion = pages.get('demos/simulation/fire-2d/combustion/index.html') ?? '';
+const expansion = pages.get('demos/simulation/fire-2d/expansion/index.html') ?? '';
+if (!spinLesson.includes('href="../../fire-2d/"') || !buoyancy.includes('href="../smoke-2d/#source"') ||
+    !buoyancy.includes('href="combustion/"') || !combustion.includes('href="../#first-step"') ||
+    !combustion.includes('href="../../fire-3d/"')) {
+  errors.push('Link curl to buoyancy, buoyancy to combustion and combustion to Fire 3D.');
+}
+if (!combustion.includes('href="../expansion/"') || !expansion.includes('href="../../explosion-3d/"') ||
+    !pages.get('demos/simulation/fire-3d/index.html')?.includes('href="../fire-2d/combustion/"') ||
+    !pages.get('demos/simulation/explosion-3d/index.html')?.includes('href="../fire-2d/expansion/"')) {
+  errors.push('Connect the two Fire 2D studies to the corresponding 3D films in both directions.');
+}
+const burnStills = [...combustion.matchAll(/name="burn-step"[^>]*value="(\d+)"/g)].map(m => +m[1]);
+if ((combustion.match(/data:image\/png;base64,/g) ?? []).length !== 3 ||
+    (combustion.match(/class="fire-detail"/g) ?? []).length !== 3 ||
+    [...combustion.matchAll(/class="fire-column" data-field="(\w+)"/g)].map(m => m[1]).join() !== 'fuel,heat,burn' ||
+    !combustion.includes(`data-compare-at="${fuelPatch.compareAt}"`) ||
+    !combustion.includes(`data-cutoff="${burner.lastFeed}"`) || !combustion.includes('data-playback hidden') ||
+    !combustion.includes('data-watch-cut') || burnStills.join() !== [0, fuelPatch.compareAt, burner.lastFeed, 120, burner.steps].join()) {
+  errors.push('Keep all three combustion fields, the fuel close-up, the fuel cutoff and the five linked stills on one timeline.');
+}
+const stills = [...buoyancy.matchAll(/name="plume-step"[^>]*value="(\d+)"/g)];
+const vectors = JSON.parse(buoyancy.match(/data-vectors="([^"]+)"/)?.[1] ?? '[]');
+const spacing = Number(buoyancy.match(/data-spacing="(\d+)"/)?.[1]);
+if (!buoyancy.includes('data:image/png;base64,') || !buoyancy.includes('data-playback hidden') ||
+    stills.length !== 5 || stills.some((m, i) => Number(m[1]) !== i * plume.steps / 4) ||
+    vectors.length !== plume.steps / plume.outputEvery + 1 ||
+    vectors.some(row => row.length !== 2 * plume.width * plume.height / spacing ** 2)) {
+  errors.push('Keep temperature, velocity samples and the five no-script stops on the same buoyancy timeline.');
+}
+const pulseStills = [...expansion.matchAll(/name="pulse-step"[^>]*value="(\d+)"/g)];
+const pulseVectors = [...expansion.matchAll(/data-vectors="([^"]+)"/g)].map(match => JSON.parse(match[1]));
+const pitch = Number(expansion.match(/data-spacing="(\d+)"/)?.[1]);
+if ((expansion.match(/data:image\/png;base64,/g) ?? []).length !== 2 ||
+    pulseStills.length !== 5 || pulseStills.some((m, i) => Number(m[1]) !== i * pulse.steps / 4) ||
+    pulseVectors.length !== 2 || pulseVectors.some(frames => frames.length !== pulse.steps + 1 ||
+      frames.some(row => row.length !== 2 * pulse.width * pulse.height / pitch ** 2)) ||
+    ![pulse.duration, pulse.duration + 1].every(tick => expansion.includes(`data-return-flow="${tick}"`))) {
+  errors.push('Keep the expansion pair, velocity fields and two stops bracketing the end of expansion in sync.');
+}
+for (const [html, name, last] of [
+  [smokeLesson, 'pressure-frames', 4], [smokeLesson, 'dye-frames', 3],
+  [viscosityLesson, 'diffusion-frames', 3], [buoyancy, 'lift-frames', 4],
+  [combustion, 'reaction-frames', 4], [expansion, 'expansion-frames', 2],
+]) {
   const steps = [...html.matchAll(new RegExp(`name="${name}-time" value="(\\d+)"`, 'g'))];
   if (steps.length !== last + 1 || steps.some((match, i) => +match[1] !== i)) {
     errors.push(`${name} must have a complete fallback for readers without JavaScript.`);

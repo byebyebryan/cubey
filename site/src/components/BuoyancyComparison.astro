@@ -1,0 +1,29 @@
+---
+import VelocityPanel from './VelocityPanel.astro';
+import FieldControls from './FieldControls.astro';
+import { plume } from '../lib/buoyancy';
+import { buildComparison } from '../lib/buoyancy-frames';
+
+const { atlas, arrows, spacing, side } = await buildComparison();
+const { width, height, steps, outputEvery, centerY, radius } = plume;
+const stills = [0, 1, 2, 3, 4].map(i => steps * i / 4);
+---
+<figure class="rise-comparison" id="plumes" data-buoyancy data-side={side} data-spacing={spacing}>
+  <div class="rise-pair" id="warm-air" style={`--frames: url("${atlas}"); --size: ${side * 100}%; --shape: ${width} / ${height};`}>
+    {['Buoyancy off', 'Buoyancy on'].map((label, i) =>
+      <VelocityPanel id={`sample-dots-${i}`} title={label} width={width} height={height}
+        centerY={centerY} radius={radius} velocity={i === 1 ? arrows : undefined} />)}
+  </div>
+  <figcaption>
+    <span class="sr-only">Both patches start in the same spot. Only the patch on the right rises. It spreads at the top and rolls inward at the edges.</span>
+    <FieldControls id="plume" target="warm-air" label="Step in both simulations"
+      steps={steps} outputEvery={outputEvery} initial={steps} stills={stills} />
+    <div class="rise-key">
+      <span class="rise-scale"><span class="sr-only">Temperature</span>Cool <i></i> Warm</span>
+      <span class="rise-start">Start</span>
+      <label data-show-vectors hidden>
+        <input type="checkbox" aria-controls="warm-air" /> Velocity arrows
+      </label>
+    </div>
+  </figcaption>
+</figure>

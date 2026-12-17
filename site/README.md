@@ -160,6 +160,109 @@ Starting a diagram while a film loads should leave the diagram playing.
 With scripting disabled the pressure, dye and row comparisons use radio
 controls, and the films use native players.
 
+## Fire 2D · Buoyancy
+
+The [buoyancy lesson](src/pages/demos/simulation/fire-2d/index.astro) follows
+the curl lesson. Its [2D solver](src/lib/buoyancy.ts) runs at build time.
+Both boxes have 108 × 120 cells, closed walls, a single initial warm patch
+and no initial velocity. The only difference is the upward acceleration per
+unit of normalized excess temperature, zero on the left and 0.04 cells per
+step squared on the right. The patch has no continuing heat source. The
+lesson isolates temperature feedback. The native [Fire 3D model](../projects/fluid/fire_3d/README.md)
+also uses fuel, flame, soot, source velocities and expansion.
+
+Each step backtraces the staggered velocity field, adds lift at horizontal
+faces and projects the flow with red–black over-relaxation. The corrected
+face velocities transport warmth by equal and opposite transfers. These
+use a monotonized central slope limiter and two-stage Runge–Kutta substeps
+with at most half a cell volume flowing out per substep. The 7 × 7 close-up
+uses the same update with stronger lift. Its pale arrows show local velocity
+increments before face averaging. Cyan arrows show the balanced velocity.
+
+The [frame generator](src/lib/buoyancy-frames.ts) saves every other step
+from 0 through 160 in an inline PNG atlas. It checks the passive run before
+reusing its initial image. Each frame has a 9 × 10 sample of the projected
+velocity with components rounded to hundredths of a cell per step.
+Arrow length uses a square-root scale to keep the return flow visible.
+The dashed circle marks the initial half-temperature contour.
+
+Run `npm run verify` in this directory. The [numerical tests](tools/buoyancy.test.mjs)
+check wall flux, balance, total warmth and the marked cell across the first
+update. In a browser, start both runs, scrub to zero, toggle velocity and
+compare Lift with Next lift. The return-flow link should stop the close-up
+and reveal step 80 with velocity arrows. Without JavaScript, compare the
+five stills and all five stages with the radio controls.
+
+## Fire 2D · Combustion and expansion
+
+Continue from buoyancy to [combustion](src/pages/demos/simulation/fire-2d/combustion.astro)
+and [expansion](src/pages/demos/simulation/fire-2d/expansion.astro). Each has
+a link to the related native recording, with a return link on the 3D page.
+These are separate 2D teaching simulations in model units. The native
+[reaction shader](../projects/fluid/sim/pyro_3d/shaders/pyro_3d_combust.comp)
+uses a smooth ignition range and additional material channels. The native
+[divergence shader](../projects/fluid/sim/pyro_3d/shaders/pyro_3d_divergence.comp)
+has its own mode-dependent expansion terms.
+
+### What keeps a flame burning?
+
+The [burner](src/lib/combustion.ts) starts with a warm patch in a closed
+82 × 112 grid. A moving source near the floor adds fuel through step 100.
+The heater is the reaction itself. Oxygen is implicit. At an excess
+temperature of 0.02 or higher, a cell burns a quarter of its current fuel.
+The same amount is added to its temperature in these units. All three fields
+sample immediately after reaction, before lift and transport. Velocity
+carries the remaining fuel and warmth. Each step cools the latter by 0.6%.
+The three cells repeat the same reaction with everything else held still.
+
+The [three fields](src/lib/combustion-frames.ts) record every other step
+from 0 through 160. Left to right, blue shows remaining fuel up to 0.64,
+orange shows temperature above ambient up to 1.7 and gold shows the amount
+burned this step up to 0.14. Each uses its own fixed square root scale.
+Each close-up reuses its full field at the same time. Its 15 × 11 crop
+starts at (23, 2), measured from the lower left with zero-based indices.
+The white squares mark the same cells at x = 29–31 and y = 6–8. The gas
+passing through those cells changes. The squares stay fixed.
+
+The guided replay shows steps 40–100 and pauses at the last addition
+of fuel. At 40, all nine cells burn. By step 68, all are below ignition.
+At 100 they hold 4.6 times as much fuel as at 40. The labels and reported
+totals use the unrounded fields. Below one increment of the fuel scale
+on average, the label reads “Trace of fuel”. The close-ups originally
+replaced the temperature view, which made the loss of heat hard to check.
+Showing all three fields under one slider keeps the evidence visible.
+
+In an earlier trial the initial warmth moved out of reach of the fuel.
+The resulting unlit pocket made it hard to distinguish a loss of ignition
+from a cutoff. The lower source keeps the reaction near the floor. Extra
+thermal diffusion blurred the curls, so this example uses transport and
+cooling alone between reactions.
+
+### Why does a fireball spread out?
+
+Both [runs](src/lib/expansion.ts) start from the same warm gas marker
+on a 96 × 120 grid, with the same buoyancy and open boundaries. Both use
+zero exterior pressure. For steps 1 to 20 the right run asks for net
+outflow per cell of 0.09 times the local marker. Otherwise the target is
+zero. The projection subtracts the target from the measured divergence.
+The 3 × 3 close-up reveals a single solved field with just the center
+expanding, no buoyancy and no transport. Arrow length is proportional to
+flow across the face. One share is 0.1 cell volumes per step.
+
+The marker follows warm gas as it fills more cells. In conservative flux
+form the update adds `m div(u)` to transport the intensive marker `m`.
+Ambient inflow has marker zero. This is an illustrative volume source
+without a compressible wave or a chemical reaction. The two
+[recordings](src/lib/expansion-frames.ts) sample all 81 steps, with
+velocity arrows on the same 12-cell spacing as buoyancy.
+
+Run `npm run verify` for the reaction, conservation, open boundary,
+flow split and recorded comparisons. In a browser, compare cutoff and
+replay, change the left cell’s initial warmth at a fixed step, then
+compare steps 20 and 21 at the lower rim of the right patch. Starting
+either player pauses the other. Check keyboard, touch, reduced motion,
+and the five stills and cell controls with scripts blocked.
+
 ## Content and assets
 
 - `src/pages/`, `src/components/`, `src/layouts/`: presentation and canonical routes.

@@ -1,0 +1,66 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import ExpansionComparison from '../../../../components/ExpansionComparison.astro';
+import ExpansionPatch from '../../../../components/ExpansionPatch.astro';
+import { pulse } from '../../../../lib/expansion';
+import { url } from '../../../../lib/urls';
+
+const path = '/demos/simulation/fire-2d/expansion/';
+const title = 'Why does a fireball spread out?';
+const { duration, rate } = pulse;
+---
+<Layout title={title} path={path} description="Compare lift with a brief outward expansion. Follow the flow from a single expanding cell to the open edges of the grid.">
+  <link rel="stylesheet" href={url('/styles/lesson-steps.css', path)} />
+  <link rel="stylesheet" href={url('/styles/buoyancy.css', path)} />
+  <link rel="stylesheet" href={url('/styles/expansion.css', path)} />
+  <article class="buoyancy expansion">
+    <header class="rise-opening">
+      <div class="rise-intro">
+        <div class="rise-topic">Fire 2D · Expansion</div>
+        <h1>{title}</h1>
+        <p>Our <a href={url('/demos/simulation/fire-2d/combustion/', path)}>burner</a> kept heating the air. Now heat a patch all at once. As the gas expands, it pushes the surrounding air in every direction.</p>
+        <p><a href={url('/demos/simulation/fire-2d/', path)}>Buoyancy</a> lifts both patches. Only the one on the right expands, and only for the first {duration} steps.</p>
+        <p class="lift-guide">Start at step 0. Watch the sides of each patch before you follow the rise.</p>
+      </div>
+      <ExpansionComparison />
+    </header>
+    <section class="lift-section" id="outflow" aria-labelledby="outflow-title">
+      <div class="lift-intro">
+        <div class="rise-topic">Inside the pressure solve</div>
+        <h2 id="outflow-title">Where does the extra volume go?</h2>
+        <p>In the <a href={url('/demos/simulation/smoke-2d/#pressure', path)}>smoke lesson</a>, pressure balanced the flow into and out of each cell.</p>
+        <p>Here we change the target. The orange cell has to let <strong>more out than comes in</strong>. Its neighbors still balance.</p>
+        <p class="lift-guide">Freeze time and leave out lift. Follow the flow through the right edge of the orange cell.</p>
+      </div>
+      <ExpansionPatch />
+    </section>
+    <details id="calculation">
+      <summary>What changes in the pressure calculation?</summary>
+      <div class="lift-math">
+        <p>Net outflow per unit volume is <strong>divergence</strong>. Its target is zero in a balancing cell. In an expanding cell the target is a positive rate, <strong>s</strong>.</p>
+        <p>The small grid’s center adds 0.4 cell volumes per step. Each side passes 0.1. The right cell receives 0.1 and sends 0.05 straight on and 0.025 each way vertically. Its net outflow is zero.</p>
+        <p>Start with the <a href={url('/demos/simulation/smoke-2d/#pressure-calculation', path)}>pressure equation from Smoke 2D</a>. With velocity <strong>𝐮*</strong> before correction and scaled pressure <strong>q</strong>, subtract the target from the measured divergence.</p>
+        <p class="lift-formula">
+          <math aria-label="The Laplacian of q equals the divergence of the uncorrected velocity minus the target expansion rate.">
+            <msup><mo>∇</mo><mn>2</mn></msup><mi>q</mi><mo>=</mo><mo>∇</mo><mo>·</mo><msup><mi>𝐮</mi><mo>*</mo></msup><mo>−</mo><mi>s</mi>
+          </math>
+        </p>
+        <p>The pressure solver can keep its usual neighbor updates. It now corrects only the difference from the target. Both grids have open edges so the extra gas can leave.</p>
+        <p>In the large grids a marker <strong>m</strong> follows warm gas. It starts at 1 in the core and 0 outside. On the right, s = {rate} m per step through step {duration}. The marker covers more cells as the gas expands.</p>
+        <p>At step {duration + 1}, s returns to zero. The rising gas can still change shape and roll at the edges. This graphics model prescribes expansion and omits shock waves.</p>
+        <p class="lift-references">
+          <a href="https://graphics.stanford.edu/papers/fire-sg02/">Modeling expansion in fire animation ↗</a>
+          <a href="https://github.com/byebyebryan/cubey/blob/63181c2e/projects/fluid/sim/pyro_3d/shaders/pyro_3d_divergence.comp">3D divergence shader ↗</a>
+        </p>
+      </div>
+    </details>
+    <footer class="rise-finish">
+      <div>
+        <h2>Follow the second burst</h2>
+        <p>In Explosion 3D, the first burst leaves air moving. Watch the next one spread into that flow.</p>
+      </div>
+      <a href={url('/demos/simulation/explosion-3d/', path)}>Watch Explosion 3D →</a>
+    </footer>
+  </article>
+  <script is:inline type="module" src={url('/scripts/buoyancy.js', path)}></script>
+</Layout>

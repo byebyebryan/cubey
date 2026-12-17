@@ -1,0 +1,72 @@
+---
+import LessonStepControls from './LessonStepControls.astro';
+import { expansionPatch } from '../lib/expansion';
+
+const { grid } = expansionPatch();
+const { stride, width, height } = grid;
+const ticks = ['Center', 'Right cell', 'Whole grid'];
+const notes = [
+  ['Four equal flows', 'The orange cell expands. The same amount of gas leaves through each side. Follow the arrow pointing right.'],
+  ['One share in, one share out', 'Half goes straight through. A quarter goes up and a quarter goes down. This cell stays in balance.'],
+  ['Open edges let air out', 'Every cell around the center passes on as much as it receives. Together, the outer edges let out the extra volume from the center.'],
+];
+const size = 108, pad = 34;
+const span = size * width + 2 * pad;
+const cells = Array.from({ length: width * height }, (_, index) => ({
+  x: pad + (index % width) * size, y: pad + Math.floor(index / width) * size,
+}));
+const share = grid.u[2 + stride];
+
+// Faces use grid coordinates with y upward. Reveal a single solution.
+// Flow magnitude maps linearly to shaft length, including at the exits.
+function arrow(x: number, y: number, vertical: boolean, value: number) {
+  const cx = pad + size * x, cy = pad + size * (height - y);
+  const center = Math.abs(x - 1.5) + Math.abs(y - 1.5) === .5;
+  const next = Math.abs(x - 2.5) + Math.abs(y - 1.5) === .5;
+  const length = Math.round(78 * Math.abs(value / share));
+  const head = Math.min(length * .34, 12);
+  const angle = (value < 0 ? 180 : 0) - (vertical ? 90 : 0);
+  return {
+    center, next, cx, cy, vertical, angle,
+    label: center ? '1' : vertical ? '¼' : '½',
+    path: `M${-length / 2} 0H${length / 2}M${length / 2 - head} -${head * .72}L${length / 2} 0l${-head} ${head * .72}`,
+  };
+}
+
+const faces: ReturnType<typeof arrow>[] = [];
+for (let y = 0; y < height; ++y) {
+  for (let x = 0; x <= width; ++x) faces.push(arrow(x, y + .5, false, grid.u[x + y * stride]));
+}
+for (let y = 0; y <= height; ++y) {
+  for (let x = 0; x < width; ++x) faces.push(arrow(x + .5, y, true, grid.v[x + y * stride]));
+}
+---
+<fieldset class="lift-steps patch-steps" data-lesson-timeline>
+  <legend class="sr-only">Reveal the flow through a three by three grid at one instant</legend>
+  <LessonStepControls id="expansion-frames" label="Part of the grid" unit="stage" lastStep={2} ticks={ticks} interval={3500} />
+  <div id="expansion-frames" class="patch-frames" aria-live="polite" aria-atomic="true">
+    {notes.map(([title, note], n) =>
+      <figure data-step-view={n}>
+        <div class="patch-plot">
+          <svg viewBox={`0 0 ${span} ${span}`} width={span} height={span} aria-hidden="true">
+            {cells.map(({ x, y }, i) =>
+              <rect x={x} y={y} width={size} height={size} fill={i === 4 ? '#cf6226' : '#10262d'} stroke="#49626a" stroke-width="1.5" />)}
+            {n === 1 && <rect class="patch-focus" x={cells[5].x + 4} y={cells[5].y + 4} width={size - 8} height={size - 8} />}
+            {faces.filter(a => n === 2 || a.center || (n === 1 && a.next)).map(a =>
+              <g opacity={n === 1 && !a.next ? .27 : 1}>
+                <path class:list={['patch-arrow', { leaving: a.center }]} d={a.path}
+                  transform={`translate(${a.cx} ${a.cy}) rotate(${a.angle})`} />
+                {n === 1 && a.next && <text x={a.vertical ? a.cx : a.cx - 21}
+                  y={a.cy + (a.vertical ? (a.cy < span / 2 ? -22 : 38) : -15)}>{a.label}</text>}
+              </g>)}
+          </svg>
+        </div>
+        <figcaption>
+          <span class="lift-key">One instant · 3 × 3 grid</span>
+          <strong>{title}</strong>
+          <span>{note}</span>
+        </figcaption>
+      </figure>
+    )}
+  </div>
+</fieldset>
