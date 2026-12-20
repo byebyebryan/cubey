@@ -1,0 +1,182 @@
+---
+import { lessonPath, scenePath, type Lesson } from '../../data/fluids';
+import { asset } from '../../data/catalog';
+import { url } from '../../lib/urls';
+import { samples, delivery, recordings } from '../../../media/receipts/gas-scenes.json';
+import { balance, cellScene, flowLabel, net } from '../../../public/scripts/six-faces.js';
+
+interface Props { path: string; study: Lesson }
+const { path, study } = Astro.props;
+const { steps, point, order, grid } = samples.faces;
+const start = steps.findIndex(s => s.tick === samples.ray.tick);
+const frame = steps[start];
+const { sides, depth } = balance(frame.after);
+const maxFlow = 1.5;
+const firstTick = recordings.plumes.lastTick - delivery['smoke-3d-bowed-plumes-film'].frames + 1;
+const sequence = steps.map(s => ({
+  ...s, image: url(asset('smoke-3d-step-' + s.tick).file, path),
+  seconds: (s.tick - firstTick) / parseInt(delivery['smoke-3d-bowed-plumes-film'].fps),
+}));
+---
+<article class="depth-study" data-depth-study data-start={start} data-limit={maxFlow} data-steps={JSON.stringify(sequence)}>
+  <header>
+    <div class="eyebrow">Optional study · Flow in 3D</div>
+    <h1>{study.question}</h1>
+    <p>Look at one layer of the smoke grid. Air leaves the center cell on all four sides. Where can it get in?</p>
+  </header>
+
+  <div id="cell" class="example">
+    <div class="stage">
+      <div class="stage-title">
+        <strong id="view-title">One flat slice</strong>
+        <div class="legend"><span>Out</span><span>In</span></div>
+      </div>
+      <svg viewBox="0 0 644 420" id="face-grid" role="img" aria-label="Four arrows point out of the highlighted cell." set:html={cellScene(0, frame.after)}/>
+      <div class="turn" data-turn hidden>
+        <button id="rotate" type="button" aria-controls="face-grid">Turn the grid</button>
+        <span>2D</span><input type="range" id="view" value="0" min="0" max="100" step="1" aria-controls="face-grid" aria-label="Turn from a flat slice to a 3D view" /><span>3D</span>
+      </div>
+    </div>
+    <div class="reading">
+      <div class="finder">
+        <div class="target">
+          <img src={sequence[start].image} width="400" height="225" id="location" alt="The marked cell is near the center of the curling smoke." />
+          <i id="locator" style={{left:frame.screen[0]*100 + '%',top:frame.screen[1]*100 + '%'}}></i>
+        </div>
+        <div><h3>One fixed cell</h3><p id="moment">Step {frame.tick} · {sequence[start].seconds.toFixed(2)} s</p><p>After projection</p></div>
+      </div>
+      <div class="gauge">
+        <div>Four sides <b id="side-value">{flowLabel(sides)}</b></div>
+        <span><i id="side-bar" style={{width:sides/maxFlow*100 + '%'}}></i></span>
+      </div>
+      <div class="gauge end">
+        <div>Front and back <b id="depth-value">{flowLabel(depth)}</b></div>
+        <span><i id="depth-bar" style={{width:Math.abs(depth)/maxFlow*100 + '%'}}></i></span>
+      </div>
+      <p class="unit">Net flow in cell volumes per step</p>
+      <div class="answer">
+        <h3 id="finding">Two faces are hidden</h3>
+        <p id="explain">Air can enter through the front and back. With all six faces counted, inflow and outflow nearly balance.</p>
+      </div>
+    </div>
+    <div id="balance" hidden>
+      <div>
+        <h2>Does it stay balanced?</h2>
+        <p>Play nine steps at the same cell. Watch the left arrow reverse, then the bottom one. Compare the two bars as the arrows change.</p>
+      </div>
+      <div class="timeline">
+        <button type="button" id="play-steps">Play steps</button>
+        <input id="step" aria-label="Simulation step around the fold" aria-controls="face-grid location" type="range" min="0" max={steps.length-1} step="1" value={start}/>
+        <span id="count">{start+1} / {steps.length}</span>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </div>
+  </div>
+  <div data-depth-fallback>
+    <h2>The other two faces</h2>
+    <svg viewBox="0 0 644 420" role="img" aria-label="Air enters through the front and back faces of the same cell." set:html={cellScene(100, frame.after)}/>
+  </div>
+  <details id="numbers">
+    <summary>Read the six values at <span id="step-title">step {frame.tick}</span></summary>
+    <div class="values">
+      <table>
+        <caption>Flow through each face in cell volumes per step</caption>
+        <thead><tr><th>Face</th><th>Before pressure</th><th>After pressure</th></tr></thead>
+        <tbody>
+          {[...order,'net'].map((face,i) =>
+            <tr><th scope="row">{face}</th>
+              <td data-before>{flowLabel(frame.before[i] ?? net(frame.before),4)}</td>
+              <td data-after>{flowLabel(frame.after[i] ?? net(frame.after),4)}</td>
+            </tr>)}
+        </tbody>
+      </table>
+      <div>
+        <p>Pressure reduces the net flow through this cell from <strong id="raw">{flowLabel(net(frame.before),4)}</strong> to <strong id="corrected">{flowLabel(net(frame.after),4)}</strong>. A finite number of passes leaves a small imbalance.</p>
+        <p>Each bar adds up one group of faces. Any air coming in cancels some of the air going out. Both bars use the same linear scale. The arrows use a square root scale with a small minimum length so slow flow stays visible.</p>
+      </div>
+    </div>
+  </details>
+  <details id="method">
+    <summary>What changes in the pressure solve?</summary>
+    <p>In <a href={url(lessonPath('flow')+'#pressure',path)}>the 2D grid</a>, each interior cell checks four neighbors. A cube has two more. Every Jacobi pass now needs the pressure one layer ahead and one layer behind as well.</p>
+    <p class="equation">New estimate = (six neighboring pressures added together − net outflow) ÷ 6</p>
+    <p>This formula uses grid units and scaled pressure. Each pass in this recording takes 90% of the new estimate and keeps 10% of the old one. After 26 passes, the simulation subtracts the pressure difference across each face from its velocity.</p>
+    <h3>From the film to these arrows</h3>
+    <p>The diagram uses velocity samples from <a href={url(scenePath('smoke-3d')+'#orbit',path)}>Smoke 3D</a> at cell ({point.join(', ')}) in a {grid.join(' × ')} grid, counting from zero. The ring marks that cell in the film. The grid starts face-on, while the camera looks at the plume from a slight angle.</p>
+    <p>For each axis, the solver subtracts the velocity one grid point lower from the velocity here. Those six contributions set the directions and sizes of the arrows. The film shows dye, which can be carried through this cell by the air.</p>
+    <p><a href={url('/metadata/flow-3d.json',path)} download>Download the nine readings and a second example →</a></p>
+  </details>
+</article>
+<script is:inline type="module" src={url('/scripts/depth-study.js', path)}></script>
+<style>
+  .depth-study { --out:#ff996f; --in:#75c3ff; padding-bottom:2rem; }
+  header { padding:clamp(1.6rem,3vw,2.5rem) 0 1.8rem; }
+  h1 { font-size:clamp(2.2rem,4.4vw,3.85rem); margin:.4rem 0 .8rem; }
+  h2 { font-size:1.55rem; }
+  h3 { font-size:1.25rem; letter-spacing:-.02em; }
+  p { color:#bdcbc4; max-width:68ch; }
+  header p { font-size:clamp(1.05rem,1.65vw,1.25rem); max-width:56ch; }
+  .example,.values,#balance { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:2rem clamp(1.5rem,4vw,4rem); }
+  .example { margin-bottom:1.75rem; }
+  .stage-title,.turn,.legend,.legend span,.finder,.timeline,.gauge div { display:flex; align-items:center; gap:.8rem; }
+  .stage-title,.gauge div { justify-content:space-between; }
+  .stage-title { margin-bottom:.6rem; }
+  .legend,.turn,.timeline { font-size:.88rem; color:#c8d6d1; }
+  .legend span { gap:.4rem; }
+  .legend span::before { content:""; width:.62rem; height:.62rem; background:var(--out); border-radius:50%; }
+  .legend span + span::before { background:var(--in); }
+  svg { display:block; width:100%; height:auto; background:#101e28; border:1px solid #395261; border-radius:.4rem; }
+  [data-depth-fallback] svg { width:min(100%,40rem); margin-block:.8rem; }
+  .turn { margin-top:.7rem; }
+  button { min-height:44px; min-width:7rem; color:var(--accent); border:1px solid #648051; background:#243523; border-radius:.32rem; padding:.4rem .8rem; font-size:.9rem; }
+  button:hover { background:#395039; }
+  input { width:0; min-width:0; flex:1; height:44px; margin:0; accent-color:var(--accent); cursor:pointer; }
+  #reset { min-width:44px; padding:0; background:transparent; border:0; }
+  .finder { border-bottom:1px solid var(--line); padding-bottom:1.3rem; }
+  .finder p,.unit { font-size:.86rem; }
+  .target { width:44%; position:relative; }
+  .target img { border-radius:.28rem; }
+  .target i { position:absolute; width:10%; aspect-ratio:1; border-radius:50%; transform:translate(-50%,-50%); border:2px solid white; box-shadow:0 0 0 1px #153641; }
+  .gauge { margin-top:1rem; }
+  .gauge span { display:block; background:#293d35; border-radius:8px; overflow:hidden; margin-top:.38rem; }
+  .gauge i { display:block; height:.6rem; background:var(--out); border-radius:inherit; }
+  .end i { background:var(--in); }
+  .gauge b { color:var(--out); font-weight:500; }
+  .end b { color:var(--in); }
+  .unit { margin-top:.6rem; }
+  .reading,.timeline,td { font-variant-numeric:tabular-nums; }
+  .answer,#balance { border-top:1px solid var(--line); padding-top:1.25rem; }
+  .answer { margin-top:1.2rem; min-height:9rem; }
+  .answer p, #balance p { margin-top:.45rem; }
+  #balance { grid-column:1/-1; grid-template-columns:1.25fr 1fr; }
+  details { padding:.35rem 0; border:0; margin:0; border-top:1px solid var(--line); }
+  summary { min-height:46px; color:var(--accent); }
+  details p, .values { margin:.9rem 0; }
+  details h3 { margin-top:1.5rem; }
+  details a { color:var(--accent); }
+  .equation { background:var(--panel); color:var(--white,#ecf4ea); padding:1rem; }
+  .values { grid-template-columns:1fr 1fr; }
+  table { border-collapse:collapse; font-size:.94rem; }
+  th,td { padding:.48rem; text-align:right; border-bottom:1px solid var(--line); }
+  th:first-child,caption { text-align:left; text-transform:capitalize; }
+  caption { text-transform:none; color:var(--muted); font-size:.84rem; }
+  @media(max-width:920px) {
+    .example { grid-template-columns:minmax(0,1.36fr) minmax(0,1fr); }
+    .answer { min-height:0; }
+    #balance,.values { grid-template-columns:minmax(0,1fr); row-gap:.6rem; }
+  }
+  @media(max-width:740px) {
+    .example { grid-template-columns:minmax(0,1fr); row-gap:.8rem; }
+    .stage { grid-row:1; }
+    #balance { grid-row:2; font-size:.91rem; padding-top:.8rem; gap:.25rem; }
+    #balance h2 { font-size:1.23rem; }
+    .reading { display:flex; flex-direction:column; font-size:.91rem; }
+    .finder { order:1; border:0; padding:.85rem 0 0; }
+    .target { max-width:9rem; }
+    .turn,.timeline { gap:.55rem; }
+    .gauge { margin-top:.55rem; }
+    .answer { margin-top:.7rem; padding-top:.7rem; }
+    button { min-width:5.1rem; padding:.3rem .5rem; font-size:.84rem; }
+    td,th { font-size:.8rem; padding:.35rem .15rem; }
+  }
+</style>

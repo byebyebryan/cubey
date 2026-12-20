@@ -1,0 +1,33 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=15, rgba16f) uniform writeonly image3D nextVelocity;
+layout(binding=16, rg16f) uniform writeonly image3D nextDye;
+
+// Bound a round-trip advection correction by the eight donor samples.
+vec4 bounded(sampler3D field, vec3 origin, vec4 value) {
+    ivec3 p = ivec3(floor(origin * extent() - 0.5));
+    vec4 lo = readCell(field,p), hi = lo;
+    for (int i = 1; i < 8; ++i) {
+        ivec3 offset = ivec3(i & 1, (i >> 1) & 1, i >> 2);
+        vec4 donor = readCell(field, p + offset);
+        lo = min(lo, donor);
+        hi = max(hi, donor);
+    }
+    return clamp(value, lo, hi);
+}
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    vec3 uv = normalizedCell();
+    vec3 back = trace(uv,-1.0);
+    vec3 forward = trace(uv,1.0);
+    vec4 v = readCell(advectedVelocity,p), m = readCell(advectedDye,p);
+    v += 0.36 * (readCell(velocity,p) - textureLod(advectedVelocity,forward,0.0));
+    if (m.x + m.y > 0.00002) {
+        m += 0.47 * (readCell(dye,p) - textureLod(advectedDye,forward,0.0));
+        m = bounded(dye,back,m);
+    }
+    imageStore(nextVelocity,p,bounded(velocity,back,v));
+    imageStore(nextDye,p,m);
+}

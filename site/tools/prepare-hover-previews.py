@@ -440,7 +440,7 @@ def atomic_write(path, data):
 def commit(candidate, receipt, outputs, extra_files=None):
     """Install staged media and atomically publish a complete candidate ledger."""
     extra_files = extra_files or []
-    manifest_bytes = (json.dumps(candidate, indent=2) + '\n').encode()
+    manifest_bytes = (json.dumps(candidate, indent=2, ensure_ascii=False) + '\n').encode()
     receipt_bytes = (json.dumps(receipt, indent=2) + '\n').encode()
     files = [(source, SITE / 'public' / next(a['file'].lstrip('/') for a in candidate['assets'] if a['id'] == identifier))
              for identifier, source in outputs.items()]

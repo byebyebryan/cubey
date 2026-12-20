@@ -21,8 +21,8 @@
       "subtitle": "Water, smoke, fire and explosions.",
       "question": "What does motion look like when fields and particles interact?",
       "order": 2,
-      "page_model": "Four primary simulation cards followed by two 2D fluid study cards, all with dimension badges.",
-      "display_title": "Water. Smoke. Fire.",
+      "page_model": "Group the gas scenes by family, followed by the three water scenes. Keep the visual lessons in their own index.",
+      "display_title": "Fluids in motion.",
       "prominence": "primary"
     },
     {
@@ -151,7 +151,7 @@
       "poster": "docs/media/showcase/fire-3d.png",
       "related": [
         "explosion-3d",
-        "smoke-2d"
+        "smoke-3d"
       ],
       "kind": "demo",
       "boundary": "Dense-grid pyro presentation; no general combustion-accuracy claim.",
@@ -187,7 +187,7 @@
       "poster": null,
       "related": [
         "fire-3d",
-        "smoke-2d"
+        "smoke-3d"
       ],
       "kind": "demo",
       "boundary": "Shares the native pyro solver with Fire 3D, with distinct impulse timing and source policy.",
@@ -242,7 +242,7 @@
     {
       "id": "smoke-2d",
       "family": "simulation",
-      "title": "Smoke & dye 2D",
+      "title": "Smoke 2D",
       "owner": "projects/fluid/smoke_2d",
       "dimension": "2D",
       "summary": "Amber and cyan plumes collide and curl apart in a two-dimensional flow.",
@@ -260,20 +260,131 @@
       "media": null,
       "poster": null,
       "related": [
-        "water-2d",
-        "fire-3d"
+        "fire-2d",
+        "explosion-2d"
       ],
       "kind": "demo",
-      "editorial_role": "study",
       "boundary": "A 2D incompressible dye/velocity demonstration, distinct from free-surface liquid.",
       "extensions": [],
       "asset_status": "selected-native-web-media",
-      "planned_route": "/demos/simulation/smoke-2d/",
+      "planned_route": "/demos/simulation/bowed-plumes/",
       "variants_are": "Candidate capture/editorial views; expose only selected, useful native media in the public site",
       "selected_media": {
         "manifest": "site/media/manifest.json",
         "poster": "smoke-2d-bowed-plumes",
         "film": "smoke-2d-bowed-plumes-film"
+      }
+    },
+    {
+      "id": "smoke-3d",
+      "family": "simulation",
+      "title": "Smoke 3D",
+      "owner": "projects/fluid/smoke_3d",
+      "dimension": "3D",
+      "summary": "Amber and cyan roll around one another at different depths.",
+      "cues": [
+        "Two dyes",
+        "Confinement",
+        "Volume lighting"
+      ],
+      "variants": [
+        "Amber",
+        "Cyan",
+        "Dye slice",
+        "Velocity slice",
+        "Layer"
+      ],
+      "source": "projects/fluid/smoke_3d/README.md",
+      "media": null,
+      "poster": null,
+      "related": [
+        "fire-3d",
+        "explosion-3d"
+      ],
+      "kind": "demo",
+      "boundary": "The film plays at 80% speed. Two dyes share one velocity field on a 384 × 256 × 224 grid. A short, deliberate twist bends the seam. Both dyes cast shadows.",
+      "extensions": [],
+      "asset_status": "selected-native-web-media",
+      "planned_route": "/demos/simulation/smoke-3d/",
+      "variants_are": "Native field views and scene controls",
+      "selected_media": {
+        "manifest": "site/media/manifest.json",
+        "poster": "smoke-3d-bowed-plumes",
+        "film": "smoke-3d-bowed-plumes-film"
+      }
+    },
+    {
+      "id": "fire-2d",
+      "family": "simulation",
+      "title": "Fire 2D",
+      "owner": "projects/fluid/fire_2d",
+      "dimension": "2D",
+      "summary": "A crossdraft bends the flame above a burner. Follow the last curl as the fuel runs out.",
+      "cues": [
+        "Fuel transport",
+        "Ignition",
+        "Buoyancy"
+      ],
+      "variants": [
+        "Fuel",
+        "Heat",
+        "Burn",
+        "Velocity"
+      ],
+      "source": "projects/fluid/fire_2d/README.md",
+      "media": null,
+      "poster": null,
+      "related": [
+        "smoke-2d",
+        "explosion-2d"
+      ],
+      "kind": "demo",
+      "boundary": "The burner starts warm. Its fuel feed ends at step 200. The plate retains some heat from each reaction. This visual model uses a threshold for ignition and a simplified fuel budget.",
+      "extensions": [],
+      "asset_status": "selected-native-web-media",
+      "planned_route": "/demos/simulation/last-flame/",
+      "variants_are": "Native field views and scene controls",
+      "selected_media": {
+        "manifest": "site/media/manifest.json",
+        "poster": "fire-2d-last-flame",
+        "film": "fire-2d-last-flame-film"
+      }
+    },
+    {
+      "id": "explosion-2d",
+      "family": "simulation",
+      "title": "Explosion 2D",
+      "owner": "projects/fluid/explosion_2d",
+      "dimension": "2D",
+      "summary": "A brief expansion pushes a warm patch outward before it rises.",
+      "cues": [
+        "Expansion",
+        "Pressure projection",
+        "Open edges"
+      ],
+      "variants": [
+        "Heat",
+        "Velocity",
+        "Target",
+        "Divergence"
+      ],
+      "source": "projects/fluid/explosion_2d/README.md",
+      "media": null,
+      "poster": null,
+      "related": [
+        "fire-2d",
+        "smoke-2d"
+      ],
+      "kind": "demo",
+      "boundary": "The grid starts with a single warm patch. We ask for local outflow through step 20 and zero net outflow per cell afterward. The model omits shock waves.",
+      "extensions": [],
+      "asset_status": "selected-native-web-media",
+      "planned_route": "/demos/simulation/first-bloom/",
+      "variants_are": "Native field views and scene controls",
+      "selected_media": {
+        "manifest": "site/media/manifest.json",
+        "poster": "explosion-2d-first-bloom",
+        "film": "explosion-2d-first-bloom-film"
       }
     },
     {

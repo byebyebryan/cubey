@@ -1,0 +1,1 @@
+cubey_add_gas_2d(explosion_2d)

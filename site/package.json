@@ -10,7 +10,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0",
-    "check": "astro check && node --test tools/hover-preview.test.mjs tools/hover-preview-contract.test.mjs tools/sdf-story.test.mjs tools/pressure-grid.test.mjs tools/advection-grid.test.mjs tools/velocity-rows.test.mjs tools/buoyancy.test.mjs tools/combustion.test.mjs tools/expansion.test.mjs && node tools/check-content.mjs",
+    "check": "astro check && node --test tools/hover-preview.test.mjs tools/hover-preview-contract.test.mjs tools/sdf-story.test.mjs tools/pressure-grid.test.mjs tools/advection-grid.test.mjs tools/velocity-rows.test.mjs tools/buoyancy.test.mjs tools/combustion.test.mjs tools/expansion.test.mjs tools/gas-scenes.test.mjs && node tools/check-content.mjs",
     "verify": "npm run check && npm run build && node tools/check-build.mjs"
   },
   "dependencies": {

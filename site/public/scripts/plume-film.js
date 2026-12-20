@@ -11,6 +11,9 @@ for (const figure of document.querySelectorAll('[data-plume-film]')) {
   const range = controls.querySelector('input');
   const readout = controls.querySelector('[data-film-time]');
   const cues = [...controls.querySelectorAll('[data-seek]')];
+  const labels = figure.dataset.frameLabels ? JSON.parse(figure.dataset.frameLabels) : null;
+  const sample = controls.querySelector('[data-sample]');
+  const dye = figure.dataset.dye ? JSON.parse(figure.dataset.dye) : null;
   const pulse = controls.querySelector('.source-status');
   const sources = [...video.querySelectorAll('source')];
   const mobile = sources[0].media && matchMedia(sources[0].media);
@@ -39,11 +42,18 @@ for (const figure of document.querySelectorAll('[data-plume-film]')) {
   }
 
   function show(position) {
-    frame = Math.min(last, position);
+    frame = Math.min(last, Math.round(position));
     const seconds = frame / fps;
     range.value = String(frame);
-    range.setAttribute('aria-valuetext', seconds.toFixed(2) + ' seconds');
-    readout.textContent = seconds.toFixed(2) + ' s';
+    const label = labels?.[frame];
+    if (dye) {
+      const [amber, cyan] = dye[frame];
+      sample.textContent = cyan > 2 * amber ? 'Mostly cyan' : amber > 2 * cyan ? 'Mostly amber' : 'Both dyes';
+      sample.style.setProperty('--dye', cyan > 2 * amber ? '#69e2e6' : amber > 2 * cyan ? '#ffc182' : '#ebebd5');
+    }
+    const value = label ?? seconds.toFixed(2) + ' seconds';
+    range.setAttribute('aria-valuetext', sample ? value + ', ' + sample.textContent : value);
+    readout.textContent = label ?? seconds.toFixed(2) + ' s';
     for (const cue of cues) cue.setAttribute('aria-pressed', String(Number(cue.dataset.seek) === seconds));
     if (pulse) showPulse();
   }
@@ -77,7 +87,7 @@ for (const figure of document.querySelectorAll('[data-plume-film]')) {
   }
 
   async function load() {
-    // These short silent recordings are under 2 MB. Loading one on demand
+    // These short, silent recordings load on demand. A local blob
     // also allows frame seeking on static mirrors without HTTP range support.
     loading?.abort();
     const request = new AbortController();

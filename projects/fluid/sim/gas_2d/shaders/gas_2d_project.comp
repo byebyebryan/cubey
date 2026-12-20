@@ -1,0 +1,14 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "gas_2d.glsl"
+layout(local_size_x=8, local_size_y=8) in;
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (outside(p)) return;
+    float q = pressure[at(p)];
+    vec2 u = pred[at(p)].flow.xy - (vec2(q) - vec2(pressure[at(p-X)], pressure[at(p-Y)]));
+    if (pc.stepInfo.z == 1u) q += field[at(p)].flow.w;
+    field[at(p)] = Cell(source[at(p)].matter, vec4(u, source[at(p)].flow.z, flame() ? source[at(p)].flow.w : q));
+}

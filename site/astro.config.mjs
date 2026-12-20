@@ -5,5 +5,7 @@ export default defineConfig({
   trailingSlash: 'always',
   site: process.env.SITE_ORIGIN,
   base: process.env.SITE_BASE || '/',
-  build: { format: 'directory' },
+  // Keep scoped styles portable when the same build is mounted under a
+  // different prefix. Shared public styles already use page-relative URLs.
+  build: { format: 'directory', inlineStylesheets: 'always' },
 });

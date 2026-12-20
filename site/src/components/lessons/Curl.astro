@@ -1,40 +1,35 @@
 ---
-import Layout from '../../../../layouts/Layout.astro';
-import SpinSpecks from '../../../../components/SpinSpecks.astro';
-import SpeckPlot from '../../../../components/SpeckPlot.astro';
-import PlumeFilm from '../../../../components/PlumeFilm.astro';
-import ConfinementGrid from '../../../../components/ConfinementGrid.astro';
-import { url } from '../../../../lib/urls';
-import { deliveryRecipe } from '../../../../../media/receipts/smoke-2d-vorticity.json';
+import { scenePath, type Lesson } from '../../data/fluids';
+import SpinSpecks from '../SpinSpecks.astro';
+import SpeckPlot from '../SpeckPlot.astro';
+import PlumeFilm from '../PlumeFilm.astro';
+import ConfinementGrid from '../ConfinementGrid.astro';
+import { url } from '../../lib/urls';
+import { deliveryRecipe } from '../../../media/receipts/smoke-2d-vorticity.json';
 
+interface Props { path: string; study: Lesson }
+const { path, study } = Astro.props;
+const title = study.question;
 const { curl, confinement } = deliveryRecipe.posterFrames;
-const lesson = '/demos/simulation/smoke-2d/';
-const path = lesson + 'spin/';
+const lesson = '/lessons/fluids/flow/';
 const equations = url(lesson + '#navier-stokes', path);
 ---
-<Layout title="How does a plume curl?" description="Follow two specks of dye, find local spin in a rising plume, and see how the simulation reinforces its small rolls." path={path}>
   <link rel="stylesheet" href={url('/styles/smoke-lesson.css', path)} />
   <link rel="stylesheet" href={url('/styles/smoke-spin.css', path)} />
   <link rel="stylesheet" href={url('/styles/lesson-steps.css', path)} />
   <link rel="stylesheet" href={url('/styles/plume-film.css', path)} />
   <article class="smoke-spin">
     <!-- Bookmarks from the original lesson still work without scripting. -->
-    <a id="viscosity" data-moved-study href={url(lesson + 'viscosity/', path)}>Open the viscosity and damping study →</a>
+    <a id="viscosity" data-moved-study href={url('/lessons/fluids/viscosity/', path)}>Open the viscosity and damping study →</a>
     <header class="spin-opening">
-      <a href={url(lesson, path)}>← Smoke 2D lesson</a>
-      <h1>How does a plume curl?</h1>
+      <h1>{title}</h1>
       <p>One speck shows motion. Compare two specks on opposite sides of a point to see whether the fluid turns there.</p>
     </header>
     <div class="lesson-layout">
-      <nav class="lesson-contents" aria-label="How a plume curls">
-        <span>In this lesson</span>
-        <a href="#spin-center">Two specks</a>
-        <a href="#curl">Curl in the plume</a>
-        <a href="#confinement-grid">Confinement</a>
-        <a href="#prediction">Test the idea</a>
-        <a href="#confinement">Compare the rolls</a>
-        <a href={equations} class="lesson-contents-next">← Equations</a>
-      </nav>
+    <nav class="lesson-contents" aria-label="On this page">
+      <span>On this page</span>
+      {Object.entries(study.sections).map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
       <div class="lesson-story">
         <SpinSpecks path={path} />
         <section id="curl" aria-labelledby="curl-heading">
@@ -95,15 +90,10 @@ const equations = url(lesson + '#navier-stokes', path);
               The finer folds survive with confinement. Only its strength changes, from 0 on the left to 5 on the right.
             </PlumeFilm>
           </div>
+          <p>In <a href={url(scenePath('smoke-3d')+'#orbit',path)}>Bowed Plumes in 3D</a>, a separate twist bends the whole seam. Confinement helps the small rolls along it survive.</p>
           <p class="spin-back"><a href={equations}>← Return to the Navier–Stokes equations</a></p>
         </section>
-        <a class="lesson-next" href={url('/demos/simulation/fire-2d/', path)}>
-          <span class="lesson-kicker">Next · Buoyancy</span>
-          <strong>What makes warm air rise? →</strong>
-          <span>Warm a patch of still air and watch where the first arrows appear.</span>
-        </a>
       </div>
     </div>
   </article>
   <script is:inline type="module" src={url('/scripts/smoke-lesson.js', path)}></script>
-</Layout>

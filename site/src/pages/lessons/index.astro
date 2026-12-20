@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Picture from '../../components/Picture.astro';
+import LessonIcon from '../../components/LessonIcon.astro';
+import { chapters, lessons, lessonPath } from '../../data/fluids';
+import { url } from '../../lib/urls';
+const path = '/lessons/';
+const flow = url(lessonPath('flow'), path);
+---
+<Layout title="Lessons" path={path} description="Follow the flow of a fluid or look inside a solid with interactive illustrations and native recordings.">
+  <header class="page-title"><h1>Visual lessons.</h1></header>
+  <section id="fluids" class="section library">
+    <div>
+      <h2>Fluid simulation</h2>
+      <p>Start with one moving speck. Follow the same ideas into a curling plume, a flame and a fireball.</p>
+      <a class="primary-link" href={flow}>Start with flow →</a>
+      <div class="quick">
+        <a href={flow + '#pressure'}>Pressure projection</a>
+        <a href={flow + '#navier-stokes'}>Navier–Stokes equations</a>
+        <a href={url('/demos/simulation/',path)}>Watch the demos ↗</a>
+      </div>
+    </div>
+    <nav aria-label="Fluid lessons">
+      {lessons.map(l => (
+        <a class:list={['library-row', {optional:l.parent}]} href={url(lessonPath(l.topic),path)}>
+          <span class="ordinal" aria-hidden="true">{l.parent ? '↳' : String(chapters.indexOf(l)+1).padStart(2,'0')}</span>
+          <LessonIcon topic={l.topic} />
+          <span class="topic">{l.title}{l.parent && <small>Optional</small>}</span>
+          <span class="question">{l.question}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+  <section class="section library">
+    <h2>Solid modeling</h2>
+    <a class="solid" href={url('/demos/sdf/inside-a-solid/',path)}>
+      <Picture id="csg-observatory-section" path={path} alt="A cut through the observatory."/>
+      <div><h3>Building and cutting a solid →</h3><p>Open the observatory and try the operations behind a signed distance field.</p></div>
+    </a>
+  </section>
+</Layout>
+<style>
+  .page-title { padding-block:clamp(2rem,4vw,4rem); }
+  .library { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.35fr); gap:clamp(2rem,5vw,5rem); }
+  .library h2 { font-size:clamp(1.6rem,2.65vw,2.2rem); }
+  .library p { color:var(--muted); margin-top:.75rem; max-width:44ch; }
+  .primary-link { display:inline-block; margin-top:1.2rem; }
+  .quick { display:flex; flex-direction:column; align-items:start; margin-top:1.35rem; }
+  .quick a { color:var(--accent); display:inline-flex; min-height:44px; align-items:center; font-size:.92rem; text-decoration:none; }
+  .quick a:hover, .solid:hover h3 { text-decoration:underline; }
+  .library-row { display:grid; grid-template-columns:1.75rem 4rem minmax(8rem,.56fr) 1.4fr 1.3rem; align-items:center; gap:.85rem; padding:.75rem .5rem; text-decoration:none; min-height:5.4rem; }
+  .library-row :global(svg) { display:block; min-width:0; width:100%; height:auto; max-width:4rem; }
+  .library-row+.library-row { border-top:1px solid var(--line); }
+  .library-row:hover { background:var(--panel); }
+  .library-row > :last-child { color:var(--accent); }
+  .ordinal { color:var(--muted); font:.85rem ui-monospace, monospace; }
+  .topic { font-size:1.25rem; letter-spacing:-.03em; }
+  .topic small { color:var(--muted); font-size:.78rem; margin-left:.5rem; letter-spacing:normal; }
+  .question { color:#ced8d1; }
+  .optional { background:#17211e; min-height:4rem; }
+  .optional :global(svg) { width:75%; justify-self:end; }
+  .optional .topic, .optional .question { font-size:.95rem; }
+  .solid { display:grid; grid-template-columns:minmax(0,1fr) 2fr; gap:1.5rem; align-items:center; text-decoration:none; }
+  @media(max-width:950px) {
+    .library { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+    .quick { flex-direction:row; flex-wrap:wrap; gap:0 1.1rem; margin-top:.7rem; }
+  }
+  @media(max-width:650px) {
+    .library-row { grid-template-columns:1.3rem 2.5rem minmax(0,1fr) 1rem; gap:.1rem .55rem; padding:.9rem 0; }
+    .library-row > :is(:first-child,:last-child), .library-row :global(svg) { grid-row:1 / 3; }
+    .library-row > :last-child { grid-column:4; }
+    .library-row :global(svg) { grid-column:2; max-width:2.5rem; }
+    .topic,.question { grid-column:3; }
+    .question { font-size:.9rem; }
+    .solid { grid-template-columns:1fr; }
+  }
+</style>

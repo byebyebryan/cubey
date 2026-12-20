@@ -1,0 +1,13 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=18, r16f) uniform writeonly image3D rhs;
+
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    vec3 positive = readCell(advectedVelocity,p).xyz;
+    vec3 negative = vec3(readCell(advectedVelocity,p-X).x, readCell(advectedVelocity,p-Y).y,
+                         readCell(advectedVelocity,p-Z).z);
+    imageStore(rhs,p,vec4(dot(positive-negative, vec3(1.0))));
+}

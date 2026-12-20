@@ -44,7 +44,13 @@ function total(field: Float64Array, start = 0) {
   return field.subarray(start).reduce((sum, value) => sum + value, 0);
 }
 
-export async function buildFire() {
+// A chapter and its legacy route share the same deterministic recording.
+let frames: ReturnType<typeof renderFrames> | undefined;
+export function buildFire() {
+  return frames ??= renderFrames();
+}
+
+async function renderFrames() {
   const { width, height, steps, outputEvery, lastFeed } = burner;
   const side = Math.ceil(Math.sqrt(steps / outputEvery + 1));
   const burn = fieldAtlas(width, height, side, burnColor);

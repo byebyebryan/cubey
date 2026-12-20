@@ -4720,6 +4720,581 @@
         "recipe": "site/media/receipts/water-3d-daylight.json",
         "note": "Native eight-second dam-break capture with continuous afternoon lighting."
       }
+    },
+    {
+      "id": "explosion-2d-fields",
+      "file": "/media/explosion-2d-fields.webp",
+      "kind": "image",
+      "width": 1216,
+      "height": 640,
+      "sha256": "fb6598ce4e3c4bac6dfc20d3426126b0fe323d7edba80c32be93eb8a2a299c9b",
+      "bytes": 25598,
+      "caption": "The same warm patch with lift alone and with a short expansion.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "explosion-2d-fields-film.mp4",
+        "sourceSha256": "40bbeff710d9ed0b8c018d2be78b9c2c9551bd2ba6c8f271396926d77e66834d",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "explosion-2d-fields-film",
+      "file": "/media/explosion-2d-fields-film.mp4",
+      "kind": "video",
+      "width": 1216,
+      "height": 640,
+      "sha256": "40bbeff710d9ed0b8c018d2be78b9c2c9551bd2ba6c8f271396926d77e66834d",
+      "bytes": 1671189,
+      "caption": "The same warm patch with lift alone and with a short expansion.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "lift.mp4 + pulse.mp4",
+        "sourceSha256": "27970ca980ad6952e3d4544614fed8ab97647fdbb35d749cc37f43a64bd07e32",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Synchronized crops. Hash of concatenated source digest strings in screen order."
+      }
+    },
+    {
+      "id": "explosion-2d-first-bloom",
+      "file": "/media/explosion-2d-first-bloom.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "34e10df97f0846731a6180d0fe5cce929ee372ff4505862a4b70f657770b1140",
+      "bytes": 13570,
+      "caption": "A warm pulse spreads in every direction before buoyancy lifts it.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "explosion-2d-first-bloom-film.mp4",
+        "sourceSha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "explosion-2d-first-bloom-film",
+      "file": "/media/explosion-2d-first-bloom-film.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
+      "bytes": 654491,
+      "caption": "A warm pulse spreads in every direction before buoyancy lifts it.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "bloom.mp4",
+        "sourceSha256": "56253809fd1b29c285c798c9197db6acd7b70950fe0d4bd195661194ab6d2e85",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "fire-2d-fields",
+      "file": "/media/fire-2d-fields.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 582,
+      "sha256": "c132c68f520c0e392a123c6fb83dc4dc516df8f45979a9025d42d66fcc4a969a",
+      "bytes": 12528,
+      "caption": "Fuel left, temperature and fuel consumed during one step, shown in sync.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "fire-2d-fields-film.mp4",
+        "sourceSha256": "cdbc2c6af40b69d42a6b5703aebc44318a66af4a353c61a36e687e4de366eb52",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "fire-2d-fields-film",
+      "file": "/media/fire-2d-fields-film.mp4",
+      "kind": "video",
+      "width": 1584,
+      "height": 720,
+      "sha256": "cdbc2c6af40b69d42a6b5703aebc44318a66af4a353c61a36e687e4de366eb52",
+      "bytes": 880199,
+      "caption": "Fuel left, temperature and fuel consumed during one step, shown in sync.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "fuel.mp4 + heat.mp4 + burn.mp4",
+        "sourceSha256": "e1bf3833e0e68acc16774a6fe8a7797f9993ac76bb42e1c63c323e8e540f4f76",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Synchronized crops. Hash of concatenated source digest strings in screen order."
+      }
+    },
+    {
+      "id": "fire-2d-last-flame",
+      "file": "/media/fire-2d-last-flame.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "a372908fbb83d73c12057fadbfc654ca8fe8ae54ab174a383efd0d4a4dcf1fa9",
+      "bytes": 12672,
+      "caption": "A crossdraft bends the flame. The last curl lifts away when the fuel stops.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "fire-2d-last-flame-film.mp4",
+        "sourceSha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "fire-2d-last-flame-film",
+      "file": "/media/fire-2d-last-flame-film.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
+      "bytes": 898818,
+      "caption": "A crossdraft bends the flame. The last curl lifts away when the fuel stops.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "flame.mp4",
+        "sourceSha256": "bfb9c9d499907ff3e07d9d73afc1e92dbf27b04ce2df5b04c91ba811a2f4c56e",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "preview-explosion-2d",
+      "file": "/media/preview-explosion-2d.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "117b005214d1c8ff44c527094c10eb3a119bed1db677571187f866298816268b",
+      "bytes": 61784,
+      "caption": "Short silent preview. A warm pulse spreads in every direction before buoyancy lifts it.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/explosion-2d-first-bloom-film.mp4",
+        "sourceSha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "parentAsset": "explosion-2d-first-bloom-film",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
+      "id": "preview-fire-2d",
+      "file": "/media/preview-fire-2d.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "e4ce3fdabbb2479665f03f2dcdae882bcf39cbb39563e1323fbb1444ea9e87c8",
+      "bytes": 76473,
+      "caption": "Short silent preview. A crossdraft bends the flame. The last curl lifts away when the fuel stops.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/fire-2d-last-flame-film.mp4",
+        "sourceSha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "parentAsset": "fire-2d-last-flame-film",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
+      "id": "preview-smoke-3d",
+      "file": "/media/preview-smoke-3d.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "d44534e2f9988be84e74f74801ebd9e7718de2021c83fcc913f1170a3d5c32fd",
+      "bytes": 83337,
+      "caption": "Short silent preview. Two plumes approach at different depths and curl around each other.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "parentAsset": "smoke-3d-bowed-plumes-film",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
+      "id": "smoke-3d-bowed-plumes",
+      "file": "/media/smoke-3d-bowed-plumes.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "321f76b1ae354ffa9de712aad7e7260fe6af1649aeeea734e26c16ec19bc111c",
+      "bytes": 15486,
+      "caption": "Two plumes approach at different depths and curl around each other.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-bowed-plumes-film",
+      "file": "/media/smoke-3d-bowed-plumes-film.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+      "bytes": 1272064,
+      "caption": "Two plumes approach at different depths and curl around each other.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "plumes.mp4",
+        "sourceSha256": "871f5c9b60daacc429c65c331423f5f7dd3d4f072da4fc8792c0686ff3a5d139",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-layers",
+      "file": "/media/smoke-3d-layers.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "b7feb0848cf75a02979dc10e01b33e9f51274de0ac04d5cbdfcb37e84fc3ee24",
+      "bytes": 12800,
+      "caption": "A camera-facing slice moves deeper into the same fold.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-layers-film.mp4",
+        "sourceSha256": "4b8d6e89c0b63a9b1d3edfb318614c39accd699a4df410275fee344c7a04e3e0",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-layers-film",
+      "file": "/media/smoke-3d-layers-film.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4b8d6e89c0b63a9b1d3edfb318614c39accd699a4df410275fee344c7a04e3e0",
+      "bytes": 428699,
+      "caption": "A camera-facing slice moves deeper into the same fold.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "layers.mp4",
+        "sourceSha256": "5c64acedea7cf5da4dadb8f96e8ca0e3c07c8ba156804d78060f601284d40424",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-orbit",
+      "file": "/media/smoke-3d-orbit.webp",
+      "kind": "image",
+      "width": 1024,
+      "height": 576,
+      "sha256": "e2471d6d27d0ad385aae5239f01f15648c32a9574b452a4050682649a6f1dc67",
+      "bytes": 11898,
+      "caption": "A full turn around the frozen fold at step 118.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-orbit-film.mp4",
+        "sourceSha256": "3a633b5a425358e0d2988b4e53736456ee59db43eff3e149e7aba6966af2c754",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-orbit-film",
+      "file": "/media/smoke-3d-orbit-film.mp4",
+      "kind": "video",
+      "width": 1024,
+      "height": 576,
+      "sha256": "3a633b5a425358e0d2988b4e53736456ee59db43eff3e149e7aba6966af2c754",
+      "bytes": 534206,
+      "caption": "A full turn around the frozen fold at step 118.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "orbit.mp4",
+        "sourceSha256": "3726d5bec49a38c0548f91c0e13cbac7aac34828be97eba45c20a176e82a17f9",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-114",
+      "file": "/media/smoke-3d-step-114.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "c6f7fc17d8a88e0ef91172fe14275ffc4fe3f43cf431662fb5e0db001d0e2d16",
+      "bytes": 3878,
+      "caption": "The Bowed Plumes volume at simulation step 114.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-115",
+      "file": "/media/smoke-3d-step-115.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "4159e190b05f6d13fd62323f4b5147a4419d0516540ec355591c086390b0363e",
+      "bytes": 3886,
+      "caption": "The Bowed Plumes volume at simulation step 115.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-116",
+      "file": "/media/smoke-3d-step-116.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "29fb8495725a0804dcc9fb53dd1e505ea9ff146d8db78f7bce3289fcbe72c72e",
+      "bytes": 4044,
+      "caption": "The Bowed Plumes volume at simulation step 116.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-117",
+      "file": "/media/smoke-3d-step-117.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "22b28d7888cae5e8985c891ad6fb856fac16fdd485c50d029405256a46c66f36",
+      "bytes": 4086,
+      "caption": "The Bowed Plumes volume at simulation step 117.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-118",
+      "file": "/media/smoke-3d-step-118.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "fef0623b9e914ad9623fdeca0cd92669c8a015360f3e32fea3a10c8161622355",
+      "bytes": 4148,
+      "caption": "The Bowed Plumes volume at simulation step 118.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-119",
+      "file": "/media/smoke-3d-step-119.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "a1eb8ab290662188b5e9417202f521f9c796e48216f0bed7d97804c31cc3cccd",
+      "bytes": 4180,
+      "caption": "The Bowed Plumes volume at simulation step 119.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-120",
+      "file": "/media/smoke-3d-step-120.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "3bcf32b2e34fd2d8074f928dfb9dd06d335c8fa9f82e590c914b1208660ab47f",
+      "bytes": 4224,
+      "caption": "The Bowed Plumes volume at simulation step 120.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-121",
+      "file": "/media/smoke-3d-step-121.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "1fece1677fc07af8a55dc7b456d396bde34bfac557e5adef58aa5ee1209dd31b",
+      "bytes": 4204,
+      "caption": "The Bowed Plumes volume at simulation step 121.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
+    },
+    {
+      "id": "smoke-3d-step-122",
+      "file": "/media/smoke-3d-step-122.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 226,
+      "sha256": "53773e2372a5d32c813c3c48ab18dece5076eba1a8cf056c8c930448e74dbd36",
+      "bytes": 4338,
+      "caption": "The Bowed Plumes volume at simulation step 122.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "smoke-3d-bowed-plumes-film.mp4",
+        "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "recipe": "site/media/receipts/gas-scenes.json",
+        "note": "Native frame or film. The source revision is a project digest."
+      }
     }
   ],
   "selections": {
@@ -4771,12 +5346,12 @@
       "film": "water-2d-striped-lightbox-film",
       "preview": "preview-water-2d-striped-lightbox"
     },
-    "smoke-2d": {
+    "single-plume": {
       "poster": "smoke-2d-single-plume-source-off",
       "film": "smoke-2d-single-plume-flow",
       "preview": "preview-smoke-2d-single-plume-flow"
     },
-    "smoke-2d-bowed-plumes": {
+    "smoke-2d": {
       "poster": "smoke-2d-bowed-plumes",
       "film": "smoke-2d-bowed-plumes-film",
       "preview": "preview-smoke-2d-bowed-plumes"
@@ -4864,6 +5439,21 @@
       "poster": "raytracing-dragon-sampled",
       "film": "raytracing-dragon-sampled-film",
       "preview": "preview-stanford-dragon-sampled"
+    },
+    "fire-2d": {
+      "poster": "fire-2d-last-flame",
+      "film": "fire-2d-last-flame-film",
+      "preview": "preview-fire-2d"
+    },
+    "explosion-2d": {
+      "poster": "explosion-2d-first-bloom",
+      "film": "explosion-2d-first-bloom-film",
+      "preview": "preview-explosion-2d"
+    },
+    "smoke-3d": {
+      "poster": "smoke-3d-bowed-plumes",
+      "film": "smoke-3d-bowed-plumes-film",
+      "preview": "preview-smoke-3d"
     }
   }
 }

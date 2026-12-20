@@ -1,26 +1,56 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import PageTitle from '../../../components/PageTitle.astro';
 import Card from '../../../components/Card.astro';
-import {primarySimulationEntries,simulationStudyEntries} from '../../../data/catalog';
+import Preview from '../../../components/Preview.astro';
+import { byId } from '../../../data/catalog';
+import { groups, lesson, lessonPath, scenePath, water } from '../../../data/fluids';
+import { url } from '../../../lib/urls';
 const path='/demos/simulation/';
-const waterDemos = new Set(['water-3d', 'shallow-water']);
-const lineup = [
-  ...primarySimulationEntries.filter(entry => !waterDemos.has(entry.id)),
-  ...primarySimulationEntries.filter(entry => waterDemos.has(entry.id)),
-];
 ---
-<Layout title="Simulation" description="Water, fire and expanding plumes, with 2D fluid studies in dye transport and free-surface flow." path={path}>
-  <PageTitle subject="Simulation" title="Water. Smoke. Fire." intro="Splashes, flames and expanding plumes, with focused studies of dye transport and free-surface flow." path={path}/>
-  <section class="section" id="simulation-lineup">
-    <div class="grid cards two">
-      {lineup.map(e => <Card entry={e} path={path}/>)}
+<Layout title="Simulation" description="Watch smoke, flames, expanding fireballs and water in motion. Explore the native scenes or follow a visual lesson." path={path}>
+  <header class="gallery-heading">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/demos/',path)}>Demos</a> / <span aria-current="page">Simulation</span></nav>
+      <h1>Fluids in motion.</h1>
+    </div>
+    <a class="primary-link" href={url('/lessons/#fluids',path)}>Fluid lessons →</a>
+  </header>
+  <section class="section" id="simulation-lineup" aria-labelledby="fluid-studies">
+    <div class="section-head"><h2 id="fluid-studies">Smoke, fire and explosions</h2></div>
+    <div class="gas-families">
+      {groups.map(group => <div class="gas-pair">
+        {group.map(film => <article class="gas-card" data-entry={film.id}>
+          <Preview entry={film.id} path={path}/>
+          <div class="gas-links">
+            <h3><a href={url(scenePath(film.id),path)}>{byId[film.id].title} ↗</a></h3>
+            <a href={url(lessonPath(film.primary, film.id),path)}>Lesson · {lesson(film.primary).title} →</a>
+          </div>
+          <p>{film.cue}</p>
+        </article>)}
+      </div>)}
     </div>
   </section>
-  <section class="section" id="fluid-studies">
-    <div class="section-head"><h2>2D Fluid Studies</h2></div>
-    <div class="grid cards two">
-      {simulationStudyEntries.map(e => <Card entry={e} path={path}/>)}
-    </div>
+  <section class="section" id="water">
+    <div class="section-head"><h2>Water</h2></div>
+    <div class="grid cards">{water.map(e => <Card entry={e} path={path}/>)}</div>
   </section>
 </Layout>
+<style>
+  .gallery-heading, .gas-links { display:flex; justify-content:space-between; align-items:center; gap:0 .5rem; flex-wrap:wrap; }
+  .gallery-heading { padding-block:clamp(2rem,4vw,4rem); align-items:end; gap:1rem; }
+  .gallery-heading .crumbs { margin-bottom:.8rem; }
+  .gallery-heading h1 { font-size:clamp(2.5rem,5.5vw,4.1rem); }
+  .gas-families, #water .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem 1.5rem; }
+  .gas-pair { display:grid; grid-template-rows:subgrid; grid-row:1 / span 2; }
+  .gas-card { min-width:0; }
+  .gas-links { margin-top:.7rem; }
+  .gas-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; }
+  .gas-links a:hover { text-decoration:underline; }
+  .gas-links > a { font-size:.88rem; color:var(--accent); }
+  .gas-card p { color:var(--muted); max-width:42ch; }
+  @media(max-width:820px) {
+    .gas-families, #water .grid { grid-template-columns:minmax(0,1fr); }
+    .gas-pair { grid-row:auto; grid-template-rows:auto; gap:1.5rem; }
+    .gas-pair + .gas-pair { border-top:1px solid var(--line); padding-top:2rem; }
+  }
+</style>

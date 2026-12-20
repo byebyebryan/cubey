@@ -1,21 +1,21 @@
 ---
-import Layout from '../../../../layouts/Layout.astro';
-import BuoyancyComparison from '../../../../components/BuoyancyComparison.astro';
-import BuoyancyStep from '../../../../components/BuoyancyStep.astro';
-import { plume, patchStrength } from '../../../../lib/buoyancy';
-import { url } from '../../../../lib/urls';
+import { scenePath, type Lesson } from '../../data/fluids';
+import BuoyancyComparison from '../BuoyancyComparison.astro';
+import BuoyancyStep from '../BuoyancyStep.astro';
+import { plume, patchStrength } from '../../lib/buoyancy';
+import { url } from '../../lib/urls';
 
-const path = '/demos/simulation/fire-2d/';
-const smoke = '/demos/simulation/smoke-2d/';
-const title = 'What makes warm air rise?';
+interface Props { path: string; study: Lesson }
+const { path, study } = Astro.props;
+const title = study.question;
+const smoke = '/lessons/fluids/flow/';
 ---
-<Layout title={title} path={path} description="Warm a patch of still air. Compare two 2D simulations, then step through buoyancy, pressure and advection on a small grid.">
   <link rel="stylesheet" href={url('/styles/lesson-steps.css', path)} />
   <link rel="stylesheet" href={url('/styles/buoyancy.css', path)} />
   <article class="buoyancy">
-    <header class="rise-opening">
+    <header class="rise-opening" id="start">
       <div class="rise-intro">
-        <div class="rise-topic">Fire 2D · Buoyancy</div>
+        <div class="rise-topic">Buoyancy</div>
         <h1>{title}</h1>
         <p>The <a href={url(smoke + '#source', path)}>smoke plume</a> started with a push. Here both boxes start with the same warm patch in still air.</p>
         <p>On the left, warmth behaves like dye. With no flow to carry it, the patch stays put. On the right, warmth <strong>changes the flow</strong>.</p>
@@ -51,13 +51,6 @@ const title = 'What makes warm air rise?';
         <p class="lift-references"><a href="https://www.noaa.gov/jetstream/upperair/parcel-theory">Why a warm parcel rises ↗</a> <a href="https://graphics.stanford.edu/papers/smoke/">Visual Simulation of Smoke ↗</a></p>
       </div>
     </details>
-    <footer class="rise-finish">
-      <div>
-        <h2>What keeps a flame burning?</h2>
-        <p>Our patch got its heat once. Add a steady supply of fuel, then watch what happens when it stops.</p>
-      </div>
-      <a href={url(path + 'combustion/', path)}>Explore combustion →</a>
-    </footer>
+    <p class="scene-application">Follow the rising heat after the burner shuts off in <a href={url(scenePath('fire-2d')+'#cutoff',path)}>Fire 2D →</a></p>
   </article>
   <script is:inline type="module" src={url('/scripts/buoyancy.js', path)}></script>
-</Layout>

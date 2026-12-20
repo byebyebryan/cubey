@@ -1,10 +1,9 @@
 # Cubey presentation site
 
 The component-authored showcase lives here. It presents Cubey as a personal
-graphics/simulation workshop and its supporting engine: visual demos first,
-with concise context and useful connections. The first detailed visual chapter,
-“Building and cutting a solid,” connects SDF construction, materials and a short
-development history. Further chapters remain editorial choices. The public site is hosted at
+graphics and simulation workshop and its supporting engine. Demos open on
+recorded scenes. Lessons teach fluid simulation and solid modeling through
+small interactive examples and recordings. The public site is hosted at
 [dev.byebyebryan.com/cubey/](https://dev.byebyebryan.com/cubey/).
 
 Ray tracing is a first-class subject: the dragon leads the home hero and the
@@ -40,7 +39,7 @@ current-source 16:9 native captures. Native images and videos fit without croppi
 subjects or changing their proportions.
 
 Every selected film has a small hover preview in browsing cards; still-only
-selections remain still. The current 22 film-backed selections each have a
+selections remain still. The current 25 film-backed selections each have a
 validated preview. A 350 ms dwell on a fine hover pointer requests a separate,
 silent 640x360 / 18 fps excerpt of up to 3.5 seconds. Each clip is H.264/yuv420p,
 fast-start and at most 400 KB. The encoder raises CRF through 36 when needed and
@@ -124,9 +123,30 @@ Guardian is retired to [the SDF study](../studies/sdf/guardian/README.md). It is
 unlisted in the public catalog; its old route is a retirement notice. Retained
 media credits and capture identities remain unchanged.
 
-## Smoke 2D lesson
+## Simulation gallery and fluid lessons
 
-The gallery and opening show one plume at 3 seconds, after the source stops.
+The [scene and lesson map](src/data/fluids.ts) pairs Smoke, Fire and Explosion
+in two and three dimensions. Water stays together below them. The home and
+Demos overviews keep their curated selection. The gallery's Smoke 2D card
+opens Bowed Plumes. Its contact inspection stays with the scene.
+
+The lesson index at `/lessons/#fluids` leads to Flow, Curl, Buoyancy,
+Combustion and Expansion. Viscosity and Flow in 3D branch from Flow.
+[One lesson shell](src/components/FluidLesson.astro) generates the sticky
+chapter list, mobile section menu, return link and pager. Canonical routes
+live under `/lessons/fluids/`. The older Smoke 2D and Fire 2D URLs render
+the same bodies with canonical links and working fragment targets.
+
+From a demo, `?from=` carries a known scene ID through the chapters. Without
+scripts or with an unknown ID, the link opens the study's default scene.
+Check Fire 3D → Combustion → Curl → Fire 3D, the two branches from Flow,
+browser Back, phone menus, keyboard controls and the old `#bowed-contact`
+bookmark. The [gas scene recording notes](../docs/notes/fluid-gas-scenes.md)
+cover the new native films and the two inspections of the Smoke 3D volume.
+
+## Flow, viscosity and curl
+
+The opening of Flow shows one plume at 3 seconds, after the source stops.
 “Read the arrows” starts with advection. “Plume film” in the chapter menu
 jumps to the recording, where the 1-second poster shows the source on.
 The [capture notes](../studies/smoke_2d/pressure_projection/README.md) distinguish
@@ -137,11 +157,10 @@ The pressure slider holds time still, so both patches show the same dye
 with different arrows. The next slider advances the dye three steps.
 
 Before Navier–Stokes, `#viscosity` compares advection, viscosity and damping
-for one step. The optional [three-step study](src/pages/demos/simulation/smoke-2d/viscosity.astro)
-uses the [same row speeds](src/lib/velocity-rows.ts). The equations lead
-to the curl lesson, which compares the two row profiles at `#row-contrast`
-and ends with the confinement films. Bowed Plumes is an optional scene
-after the curl link. Its extra rotational impulse belongs to that scene.
+for one step. The optional [three-step study](src/components/lessons/Viscosity.astro)
+uses the [same row speeds](src/lib/velocity-rows.ts). Curl uses two specks
+to explain local rotation and ends with the matched confinement films.
+The extra rotational impulse in Bowed Plumes belongs to that scene.
 
 For browser review, try all three pages at 320, 390 and 1440 pixels.
 At 660 pixels and below, Trace and Sample show the old grid. Write shows
@@ -160,9 +179,9 @@ Starting a diagram while a film loads should leave the diagram playing.
 With scripting disabled the pressure, dye and row comparisons use radio
 controls, and the films use native players.
 
-## Fire 2D · Buoyancy
+## Buoyancy
 
-The [buoyancy lesson](src/pages/demos/simulation/fire-2d/index.astro) follows
+The [buoyancy lesson](src/components/lessons/Buoyancy.astro) follows
 the curl lesson. Its [2D solver](src/lib/buoyancy.ts) runs at build time.
 Both boxes have 108 × 120 cells, closed walls, a single initial warm patch
 and no initial velocity. The only difference is the upward acceleration per
@@ -193,12 +212,12 @@ compare Lift with Next lift. The return-flow link should stop the close-up
 and reveal step 80 with velocity arrows. Without JavaScript, compare the
 five stills and all five stages with the radio controls.
 
-## Fire 2D · Combustion and expansion
+## Combustion and expansion
 
-Continue from buoyancy to [combustion](src/pages/demos/simulation/fire-2d/combustion.astro)
-and [expansion](src/pages/demos/simulation/fire-2d/expansion.astro). Each has
-a link to the related native recording, with a return link on the 3D page.
-These are separate 2D teaching simulations in model units. The native
+Continue from buoyancy to [combustion](src/components/lessons/Combustion.astro)
+and [expansion](src/components/lessons/Expansion.astro). Each links to the
+corresponding 2D comparison and a 3D film. These teaching simulations run in
+model units and have separate inputs from the native projects. The 3D
 [reaction shader](../projects/fluid/sim/pyro_3d/shaders/pyro_3d_combust.comp)
 uses a smooth ignition range and additional material channels. The native
 [divergence shader](../projects/fluid/sim/pyro_3d/shaders/pyro_3d_divergence.comp)
@@ -271,7 +290,7 @@ and the five stills and cell controls with scripts blocked.
   native owners, supported extension groups and editorial connections. Its
   variant lists remain editorial possibilities, not automatically generated UI.
 - `media/manifest.json`: selected media, byte hashes, parent identities,
-  attribution and capture references. All 24 active entries need native posters. Guardian media remains in the ledger as historical capture evidence.
+  attribution and capture references. All 27 active entries need native posters. Guardian media remains in the ledger as historical capture evidence.
 - `media/receipts/`, `media/sources/`, `media/licenses/`: pinned current/historical
   capture inputs, model downloads and exact imported-asset notices.
 - [Selected media and attribution](media/README.md): ledger semantics and the

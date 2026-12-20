@@ -56,7 +56,13 @@ export function vectors({ width, height, stride, u, v }: Grid) {
 
 // Compute the pair at build time. A single atlas keeps scrubbing immediate,
 // with no requests or simulation work on the reader's device.
-export async function buildComparison() {
+// A chapter and its legacy route share the same deterministic recording.
+let frames: ReturnType<typeof renderFrames> | undefined;
+export function buildComparison() {
+  return frames ??= renderFrames();
+}
+
+async function renderFrames() {
   const { width, height } = plume;
   const count = plume.steps / plume.outputEvery + 1;
   const side = Math.ceil(Math.sqrt(count));

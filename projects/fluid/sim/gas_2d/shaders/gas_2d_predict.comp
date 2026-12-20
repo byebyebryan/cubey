@@ -1,0 +1,19 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "gas_2d.glsl"
+layout(local_size_x=8, local_size_y=8) in;
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (outside(p)) return;
+    vec2 uv = velocity(p);
+    // Each face has one stored component. Interpolate the perpendicular one.
+    vec2 vx = vec2(uv.x, 0.5 * (center(p).y + center(p - X).y));
+    vec2 vy = vec2(0.5 * (center(p).x + center(p - Y).x), uv.y);
+    vec2 advected = vec2(flowAt(vec2(p) - vx).x, flowAt(vec2(p) - vy).y);
+    float spin = 0.5 * (center(p + X).y - center(p - X).y
+                      - center(p + Y).x + center(p - Y).x);
+    pred[at(p)] = Cell(edge(p) ? vec4(0) : material(vec2(p) - center(p)),
+                       vec4(0.994 * advected, spin, 0));
+}

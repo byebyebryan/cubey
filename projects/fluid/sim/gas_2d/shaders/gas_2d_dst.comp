@@ -1,0 +1,55 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "gas_2d.glsl"
+
+// Type-I sine transform of each interior row or column. Odd reflection across
+// pressure-zero endpoints turns it into a real sequence of length 2N. Only
+// one line is resident per group, so no transpose or global butterfly passes.
+layout(local_size_x=128) in;
+shared vec2 line[2048];
+const float pi = 3.141592653589793;
+
+float eigenvalue(int k, int n) {
+    float s = sin(0.5 * pi * float(k) / float(n));
+    return -4.0 * s * s;
+}
+
+void main() {
+    uint pass = pc.stepInfo.z;
+    bool row = pass == 0u || pass == 3u;
+    int lengthN = row ? grid().x : grid().y;
+    int lineID = int(gl_WorkGroupID.x) + 1;
+    int pitch = grid().x + 1;
+    int start = row ? lineID * pitch : lineID;
+    int stride = row ? 1 : pitch;
+    int lane = int(gl_LocalInvocationID.x);
+    int shift = 31 - findMSB(lengthN);
+    for (int i = lane; i < lengthN; i += 128) {
+        float v = pressure[start + i * stride];
+        int a = int(bitfieldReverse(uint(i)) >> shift);
+        int b = int(bitfieldReverse(uint(i == 0 ? lengthN : 2 * lengthN - i)) >> shift);
+        line[a] = vec2(v, 0);
+        line[b] = vec2(-v, 0);
+    }
+    barrier();
+    for (int halfLen = 1; halfLen <= lengthN; halfLen *= 2) {
+        for (int i = lane; i < lengthN; i += 128) {
+            int k = i & (halfLen - 1);
+            int lo = 2 * i - k;
+            int hi = lo + halfLen;
+            float angle = -pi * float(k) / float(halfLen);
+            vec2 w = vec2(cos(angle), sin(angle));
+            vec2 even = line[lo], odd = line[hi];
+            vec2 rotated = odd.x * w + odd.y * vec2(-w.y, w.x);
+            line[lo] = even + rotated;
+            line[hi] = even - rotated;
+        }
+        barrier();
+    }
+    for (int i = lane + 1; i < lengthN; i += 128) {
+        float result = -line[i].y * (pass < 2u ? 0.5 : 1.0 / float(lengthN));
+        if (pass == 1u) result /= eigenvalue(lineID, grid().x) + eigenvalue(i, grid().y);
+        pressure[start + i * stride] = result;
+    }
+}

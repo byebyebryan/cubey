@@ -1,22 +1,20 @@
 ---
-import { sourceURL, type Entry } from '../data/catalog';
-import { url } from '../lib/urls';
-import { assets as plume } from '../../media/receipts/smoke-2d-single-plume.json';
-import AdvectionStep from './AdvectionStep.astro';
-import FluidSource from './FluidSource.astro';
-import DyeCarry from './DyeCarry.astro';
-import PressureStep from './PressureStep.astro';
-import SmokeEquations from './SmokeEquations.astro';
-import SinglePlumeLesson from './SinglePlumeLesson.astro';
-import ViscosityStep from './ViscosityStep.astro';
-import BowedPlumesInspection from './BowedPlumesInspection.astro';
-import Media from './Media.astro';
-import Picture from './Picture.astro';
+import { lessonPath, type Lesson } from '../../data/fluids';
+import { url } from '../../lib/urls';
+import { assets as plume } from '../../../media/receipts/smoke-2d-single-plume.json';
+import AdvectionStep from '../AdvectionStep.astro';
+import FluidSource from '../FluidSource.astro';
+import DyeCarry from '../DyeCarry.astro';
+import PressureStep from '../PressureStep.astro';
+import SmokeEquations from '../SmokeEquations.astro';
+import SinglePlumeLesson from '../SinglePlumeLesson.astro';
+import ViscosityStep from '../ViscosityStep.astro';
+import Picture from '../Picture.astro';
 
-interface Props { path: string; entry: Entry }
-const { path, entry } = Astro.props;
+interface Props { path: string; study: Lesson }
+const { path, study } = Astro.props;
+const title = study.question;
 const openingTime = plume['smoke-2d-single-plume-source-off.webp'].videoSeconds;
-const spin = url('/demos/simulation/smoke-2d/spin/', path);
 ---
 
 <link rel="stylesheet" href={url('/styles/smoke-pressure.css', path)} />
@@ -31,7 +29,7 @@ const spin = url('/demos/simulation/smoke-2d/spin/', path);
 <article class="smoke-lesson pressure-study" data-pressure-study aria-labelledby="pressure-title">
   <header class="lesson-opening">
     <div>
-      <h1 id="pressure-title">How does fluid move on a grid?</h1>
+      <h1 id="pressure-title">{title}</h1>
       <p>A source at the ring added blue dye and pushed the fluid upward. Now it’s off.</p>
       <p class="opening-question">Why is the dye still rising?</p>
     </div>
@@ -46,17 +44,9 @@ const spin = url('/demos/simulation/smoke-2d/spin/', path);
     </figure>
   </header>
   <div class="lesson-layout">
-    <nav class="lesson-contents" aria-label="Lesson chapters">
-      <span>In this lesson</span>
-      <a href="#advection">Advection</a>
-      <a href="#source">Sources &amp; forces</a>
-      <a href="#pressure">Pressure projection</a>
-      <a href="#carry">Carry the dye</a>
-      <a href="#plume">Plume film</a>
-      <a href="#viscosity">Viscosity</a>
-      <a href="#navier-stokes">Equations</a>
-      <a class="lesson-contents-next" href={spin}>How does a plume curl? →</a>
-      <a href="#showcase">Bowed Plumes</a>
+    <nav class="lesson-contents" aria-label="On this page">
+      <span>On this page</span>
+      {Object.entries(study.sections).map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
     </nav>
     <div class="lesson-story">
       <AdvectionStep path={path} />
@@ -69,28 +59,12 @@ const spin = url('/demos/simulation/smoke-2d/spin/', path);
           <p>Pause time. The colors switch from dye to pressure as we refine the estimates. Watch the arrows.</p>
         </header>
         <PressureStep path={path} />
+        <p class="plume-detail"><a href={url(lessonPath('depth'), path)}>Try it in 3D. Where can air enter if all four arrows point out? →</a></p>
       </section>
       <DyeCarry />
       <SinglePlumeLesson path={path} />
       <ViscosityStep path={path} />
       <SmokeEquations />
-      <a class="lesson-next" href={spin}>
-        <span class="lesson-kicker">Next · Local rotation</span>
-        <strong>How does a plume curl? →</strong>
-        <span>Can two specks travel straight while the fluid between them turns?</span>
-      </a>
-      <section class="lesson-chapter" id="showcase" aria-labelledby="bowed-plumes-title">
-        <div class="lesson-kicker recording">Optional scene · Two sources</div>
-        <h2 id="bowed-plumes-title">Bowed Plumes</h2>
-        <p class="chapter-lead">At contact, a brief rotational push turns both wakes. Follow the folds where amber and cyan meet.</p>
-        <Media entry="smoke-2d-bowed-plumes" path={path} title="Bowed Plumes" />
-        <BowedPlumesInspection path={path} />
-        <details class="scene-guide" id="bowed-guide">
-          <summary>About this scene</summary>
-          <p>{entry.scope}</p>
-          <a href={sourceURL(entry)}>Scene guide &amp; source ↗</a>
-        </details>
-      </section>
     </div>
   </div>
 </article>

@@ -1,0 +1,18 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=19, r16f) uniform writeonly image3D nextA;
+layout(binding=20, r16f) uniform writeonly image3D nextB;
+
+float jacobi(sampler3D field, ivec3 p) {
+    float sum = readCell(field,p-X).r + readCell(field,p+X).r
+              + readCell(field,p-Y).r + readCell(field,p+Y).r
+              + readCell(field,p-Z).r + readCell(field,p+Z).r;
+    return mix((sum-readCell(imbalance,p).r)/6.0, readCell(field,p).r, 0.1);
+}
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    if (pc.stepInfo.z == 0u) imageStore(nextB,p,vec4(jacobi(pressureA,p)));
+    else imageStore(nextA,p,vec4(jacobi(pressureB,p)));
+}

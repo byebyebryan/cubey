@@ -1,0 +1,26 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "gas_2d.glsl"
+layout(local_size_x=8, local_size_y=8) in;
+
+// Horizontal and vertical bloom in rendering scratch. No lighting feeds
+// back into the material or velocity arrays.
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (outside(p)) return;
+    bool row = pc.stepInfo.z == 0u;
+    vec2 glow = vec2(0);
+    float total = 0.0;
+    for (int i = -16; i <= 16; ++i) {
+        float weight = exp(-0.012 * float(i*i));
+        ivec2 nearP = p + (row ? X : Y) * int(round(0.56 * scale() * float(i)));
+        ivec2 farP = p + (row ? X : Y) * int(round(2.5 * scale() * float(i)));
+        vec2 v = row ? vec2(field[at(nearP)].matter.x, field[at(farP)].matter.x)
+                     : vec2(pred[at(nearP)].matter.x, pred[at(farP)].matter.y);
+        glow += weight * v;
+        total += weight;
+    }
+    if (row) pred[at(p)].matter.xy = glow / total;
+    else source[at(p)].matter.xy = glow / total;
+}

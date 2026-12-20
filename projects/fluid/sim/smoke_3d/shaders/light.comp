@@ -1,0 +1,20 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=21, rg16f) uniform writeonly image3D opticalDepth;
+
+void main() {
+    vec3 uv = normalizedCell();
+    vec2 depth = vec2(0);
+    if (density(uv) > 0.00001) {
+        vec3 cell = extent().x / (288.0 * extent());
+        vec3 key = normalize(vec3(-0.38,0.85,0.34)) * cell;
+        vec3 rim = normalize(vec3(0.82,0.44,-0.92)) * cell;
+        for (int i = 0; i < 28; ++i) {
+            float t = 0.45 + 1.9*float(i);
+            depth += vec2(density(uv+key*t), density(uv+rim*t));
+        }
+    }
+    imageStore(opticalDepth,ivec3(gl_GlobalInvocationID),vec4(depth,0,0));
+}

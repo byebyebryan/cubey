@@ -1,0 +1,1819 @@
+{
+  "source": {
+    "projectFiles": {
+      "projects/fluid/CMakeLists.txt": "2a3171847f67e7a55094499dc42c74783e478fe0ef41e7d50a29e3613a9860f9",
+      "projects/fluid/explosion_2d/CMakeLists.txt": "20aeaa381600d614829e1bfa0a489d6cc07e2a6bb4ffccf4829ae2b503166b9d",
+      "projects/fluid/explosion_2d/main.cpp": "9235f9e936d08fd2b9107417ebf6cd9419f694992e4b54206c99b4edb264faee",
+      "projects/fluid/fire_2d/CMakeLists.txt": "73e9e7422de33f36f5c373d5a67dfd291e2e179f27644873fc3cf89dc5818e0f",
+      "projects/fluid/fire_2d/main.cpp": "7c7787e117bff5d667b9fba94c4c41a0400727f14b3b812d8c8361f27d477bb9",
+      "projects/fluid/sim/common/dense_volume.h": "29077f2f7065069551d64c8057cc832cafd47251ed9bfed56b516ed6e61cbec4",
+      "projects/fluid/sim/gas/gas.glsl": "cedb03c5a287dcd998b75de60465ca595ee0c1a2016f7708518d6834702fe010",
+      "projects/fluid/sim/gas/gas.vert": "72f6ac2572046a95877bdd6624f1b11bc19ecdddebb5ddf91210d09c604efeff",
+      "projects/fluid/sim/gas/gas_app.cpp": "ecd429aea8270dbacca59d765f0c13d5e70b08b014b805f130e678b0faf1b2e1",
+      "projects/fluid/sim/gas/gas_scene.cpp": "08a294c39f34ba408636ad710a091da6845fdfd2bb4b1877e0ab950518a6dcc5",
+      "projects/fluid/sim/gas/gas_scene.h": "e8d04afc6f190d421aef890c7a9e19828b900532fe9228b9ceee22efdccfa88c",
+      "projects/fluid/sim/gas_2d/gas_2d.cpp": "3605dc428ff02372cca8d7b5c7560de2877662020fa8b2d93ede0879a8882dcb",
+      "projects/fluid/sim/gas_2d/gas_2d.h": "6d95a5baabba1530118a94e0720396283e4ff33a81496cea15fd23465068b43e",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d.frag": "bf62cb6a95e701ecfd7159f016db59045e1adf49ba6807132e8f6ab4fc5920ea",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d.glsl": "9f882a056488007cbd031196b83bc5f1a3719a1cab68e49f44ba82f0a0618818",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_dst.comp": "370e2da2f69d2d28799e45aab7458ac21d9b5218a5ae5030e478d711bf4315a7",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_force.comp": "0cfde0aa439af242318e46d032b2f0cb581e43b7bf819f44f9aff457a77a5ef0",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_glow.comp": "6dc7af681fcdd1dfbcc3dfe541cbd8babe21fcdfd5da2bbeeebf8ee43b4985de",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_predict.comp": "2b6484e186f4407387c1a81cd52b0d8d3630932283c340ca818272eec4e71ae5",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_project.comp": "88bff78c1f8e981492a6ec0e44332dcd19a4b3a4adf5be289fa25d1546c88d6d",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_react.comp": "4c0389ce9f144f23805b39a322400ab5172d6bae79402848c29ede13d4976f61",
+      "projects/fluid/sim/smoke_3d/shaders/correct.comp": "1bce855d92f943d975b85c99b86fe2d928c693c13e8ca816bbffdc7a15140346",
+      "projects/fluid/sim/smoke_3d/shaders/curl.comp": "12917335a9d409883cae0a398f8686bca6bb69056a85956501871b87cbb9b34d",
+      "projects/fluid/sim/smoke_3d/shaders/divergence.comp": "6a3184c0ffb01805e2b212bb69afb5be0b12f1918858ed0541c682ffd594fc15",
+      "projects/fluid/sim/smoke_3d/shaders/feeds.comp": "ff26394d4cad9ab2d4a2e85ebefbd854333a66d117927e33cc8ed5bc260f1682",
+      "projects/fluid/sim/smoke_3d/shaders/light.comp": "8a2b6e045f3f017f47add8101c1b0eb6d596bbd508720e879ad905e36b078678",
+      "projects/fluid/sim/smoke_3d/shaders/predict.comp": "d8229be2bbf4aecedd3051431fec688fb80ad80cd891302f95b5b125e71ecce8",
+      "projects/fluid/sim/smoke_3d/shaders/pressure.comp": "b181c614ed09ea57977101942c977f01fbb50c26ee6a29c6931b909f90b7fbe1",
+      "projects/fluid/sim/smoke_3d/shaders/project.comp": "fd70fd1a14617555be80aa2255734606a40c66504ecc7b01ecd8c8bd734c9060",
+      "projects/fluid/sim/smoke_3d/shaders/smoke_3d.frag": "349ccc80efc4869073a1828532494af17a2e3b5a5f87983e3ddb4fef6319cc1c",
+      "projects/fluid/sim/smoke_3d/shaders/volume.glsl": "a2b0cc5080e6a6d194a7719d4bf3ea9b75ee08e894e64f2e57826324384e031d",
+      "projects/fluid/sim/smoke_3d/smoke_3d.cpp": "98b5be5631335657d325699a1c22cfb422aca1946a0b7c167b4d01badf0ecbe9",
+      "projects/fluid/sim/smoke_3d/smoke_3d.h": "3a71806a7c4f8cc2e0a1810b486b0183d0bff82b155bf8ba4315c527675a4bc4",
+      "projects/fluid/smoke_3d/CMakeLists.txt": "01391c3999a10657cf4bdfcc868366369d7e4dfdb26e36b848b14d3bb043a04b",
+      "projects/fluid/smoke_3d/main.cpp": "e68b484efc4bf684d8bd63300b91651dc2080ed4336c02e3b367a7f267a385dd"
+    },
+    "projectSha256": "77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+    "baseRevision": "117f6bda0e5bd0278139841bb9df655066dda9e1",
+    "compiledShaders": {
+      "fire_2d": {
+        "gas.vert.spv": "979dbef96c86a5eabc69d5695e430965854261cecfd9304e547a6f12e821f65c",
+        "gas_2d.frag.spv": "deecbfc7cc2b76adb60165f172c0008f16aa25cc25b5e2d57db753fc08c00399",
+        "gas_2d_dst.comp.spv": "19bb273194481aee0148c2fd5cb058c902d66e5fbf4a61f2a0e590f4ca248139",
+        "gas_2d_force.comp.spv": "5587f02d6d80eebef5b83402fcd66fdaff7354b419d75f740abb22dda23b3443",
+        "gas_2d_glow.comp.spv": "ab5f9114d2b514e428564a2ebc5e540ce9460125db7bfb81a55b3f630798366a",
+        "gas_2d_predict.comp.spv": "799a3b6a99ad3155da6c4eb920a27e8666349fffd60bc4027f16fbab9ab2df33",
+        "gas_2d_project.comp.spv": "52e49784d263386a9cdde554655f572e96a58c31a754a5a4e8566a677adb1c70",
+        "gas_2d_react.comp.spv": "e47f397ca5f6782cd93ae3ce32a4818c91df8e8554b2da5d52dcbde952acea63"
+      },
+      "explosion_2d": {
+        "gas.vert.spv": "979dbef96c86a5eabc69d5695e430965854261cecfd9304e547a6f12e821f65c",
+        "gas_2d.frag.spv": "deecbfc7cc2b76adb60165f172c0008f16aa25cc25b5e2d57db753fc08c00399",
+        "gas_2d_dst.comp.spv": "19bb273194481aee0148c2fd5cb058c902d66e5fbf4a61f2a0e590f4ca248139",
+        "gas_2d_force.comp.spv": "5587f02d6d80eebef5b83402fcd66fdaff7354b419d75f740abb22dda23b3443",
+        "gas_2d_glow.comp.spv": "ab5f9114d2b514e428564a2ebc5e540ce9460125db7bfb81a55b3f630798366a",
+        "gas_2d_predict.comp.spv": "799a3b6a99ad3155da6c4eb920a27e8666349fffd60bc4027f16fbab9ab2df33",
+        "gas_2d_project.comp.spv": "52e49784d263386a9cdde554655f572e96a58c31a754a5a4e8566a677adb1c70",
+        "gas_2d_react.comp.spv": "e47f397ca5f6782cd93ae3ce32a4818c91df8e8554b2da5d52dcbde952acea63"
+      },
+      "smoke_3d": {
+        "correct.comp.spv": "760670d626f5ff43f828b1a872d93532086967ccce479b573dd139646f2a6edb",
+        "curl.comp.spv": "d24f2a381dd48bb3ce4ff4c18ff1a18cb9a60ad3b8b7140a5656f575d79108c0",
+        "divergence.comp.spv": "2366ab4d467bff2762ae146e201fcab5ed2adaa4b8f9db4eb69713a8732fa51f",
+        "feeds.comp.spv": "3d0b69ff9721e28de0f1f7bf59b84f1be0fef3f7c60745a26709da2324c95c0e",
+        "gas.vert.spv": "979dbef96c86a5eabc69d5695e430965854261cecfd9304e547a6f12e821f65c",
+        "light.comp.spv": "19a50d09c7cf74c491ad329c851669cca189045d6c4e4dbddd921fc1c260bfd3",
+        "predict.comp.spv": "da8473b69ad4ddc58727a4252e0f290f9ad94dd6d8e8ff9345270b5af66a9ed0",
+        "pressure.comp.spv": "12877ac109f453729e905d8e2f12e5a954d0c2caf37585583d1048322887bd6b",
+        "project.comp.spv": "c142e812527fb1167bafbe9496f3202cd58bee1eb291523248ff29ed4c913d17",
+        "smoke_3d.frag.spv": "2c45ef68dbfc9b9372c7a41be1559243dd3ef2bfedeb7a2c778157d67ba106b8"
+      }
+    },
+    "note": "The project digest identifies the native sources at recording time. The base revision alone does not include these changes."
+  },
+  "recordings": {
+    "flame": {
+      "app": "fire_2d",
+      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--capture",
+        "video",
+        "--fps",
+        "30",
+        "--frames",
+        "189",
+        "--pre-roll",
+        "65",
+        "--grid-height",
+        "512",
+        "--draft",
+        "1.25",
+        "--cutoff",
+        "200",
+        "--dump-dir",
+        "flame",
+        "--dump-first",
+        "200",
+        "--dump-last",
+        "201",
+        "--output",
+        "flame.mp4"
+      ],
+      "output": "flame.mp4",
+      "sha256": "bfb9c9d499907ff3e07d9d73afc1e92dbf27b04ce2df5b04c91ba811a2f4c56e",
+      "lastTick": 254,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "grid-200.f32": "a38c07af1d25edbba22201f0d70eefcf2943eed0f5dabf28ad73cd839ab0555b",
+        "grid-201.f32": "8f71a40303fe6c8263652e9a422a7dc0eabb77782f7d1d05b74b341ba962904e"
+      }
+    },
+    "heat": {
+      "app": "fire_2d",
+      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--capture",
+        "video",
+        "--fps",
+        "15",
+        "--frames",
+        "91",
+        "--pre-roll",
+        "164",
+        "--grid-height",
+        "512",
+        "--draft",
+        "1.25",
+        "--cutoff",
+        "200",
+        "--debug-view",
+        "heat",
+        "--dump-dir",
+        "heat",
+        "--dump-first",
+        "240",
+        "--dump-last",
+        "240",
+        "--output",
+        "heat.mp4"
+      ],
+      "output": "heat.mp4",
+      "sha256": "8ea11fde2704ea3609036ed322f8bd9124de028d371b21e03f6af082d4d92fe7",
+      "lastTick": 255,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "grid-240.f32": "4aff63623dd9396ca259955b20ecfda625d9db036e7f566f0320404bf9cb0270"
+      }
+    },
+    "burn": {
+      "app": "fire_2d",
+      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--capture",
+        "video",
+        "--fps",
+        "15",
+        "--frames",
+        "91",
+        "--pre-roll",
+        "164",
+        "--grid-height",
+        "512",
+        "--draft",
+        "1.25",
+        "--cutoff",
+        "200",
+        "--debug-view",
+        "burn",
+        "--dump-dir",
+        "burn",
+        "--dump-first",
+        "240",
+        "--dump-last",
+        "240",
+        "--output",
+        "burn.mp4"
+      ],
+      "output": "burn.mp4",
+      "sha256": "9966e7f383267c92a47dad2ef0b2ccc9301578d0e56acaf845a768e849a76bca",
+      "lastTick": 255,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "grid-240.f32": "4aff63623dd9396ca259955b20ecfda625d9db036e7f566f0320404bf9cb0270"
+      }
+    },
+    "fuel": {
+      "app": "fire_2d",
+      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--capture",
+        "video",
+        "--fps",
+        "15",
+        "--frames",
+        "91",
+        "--pre-roll",
+        "164",
+        "--grid-height",
+        "512",
+        "--draft",
+        "1.25",
+        "--cutoff",
+        "200",
+        "--debug-view",
+        "fuel",
+        "--dump-dir",
+        "fuel",
+        "--dump-first",
+        "240",
+        "--dump-last",
+        "240",
+        "--output",
+        "fuel.mp4"
+      ],
+      "output": "fuel.mp4",
+      "sha256": "f3707a494d9f97a737621dffaaef4d2b4636b1dc598cf20eee62684689c9ae1a",
+      "lastTick": 255,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "grid-240.f32": "4aff63623dd9396ca259955b20ecfda625d9db036e7f566f0320404bf9cb0270"
+      }
+    },
+    "bloom": {
+      "app": "explosion_2d",
+      "binarySha256": "2ed018dd575c63af0e7c485e6231a1ef82a19fb2fc77a3712078d3bfa9b05736",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--capture",
+        "video",
+        "--fps",
+        "30",
+        "--frames",
+        "156",
+        "--pre-roll",
+        "0",
+        "--grid-height",
+        "512",
+        "--dump-dir",
+        "bloom",
+        "--dump-first",
+        "19",
+        "--dump-last",
+        "21",
+        "--output",
+        "bloom.mp4"
+      ],
+      "output": "bloom.mp4",
+      "sha256": "56253809fd1b29c285c798c9197db6acd7b70950fe0d4bd195661194ab6d2e85",
+      "lastTick": 156,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "grid-19.f32": "bc552efa0df7342d4111368048d8518892e5c59002d11c5786e3a018cbe56494",
+        "grid-20.f32": "191fb1a487f1cb20387464773ebd5222b611fd061191d90c688d97354937df3e",
+        "grid-21.f32": "8efeec8e7ec2cff88292c0e1be07d90818ffc51a58b0ca45c9de4b48b077b52e"
+      }
+    },
+    "lift": {
+      "app": "explosion_2d",
+      "binarySha256": "2ed018dd575c63af0e7c485e6231a1ef82a19fb2fc77a3712078d3bfa9b05736",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--capture",
+        "video",
+        "--fps",
+        "10",
+        "--frames",
+        "64",
+        "--pre-roll",
+        "0",
+        "--grid-height",
+        "512",
+        "--debug-view",
+        "velocity",
+        "--no-expansion",
+        "--dump-dir",
+        "lift",
+        "--dump-first",
+        "1",
+        "--dump-last",
+        "1",
+        "--output",
+        "lift.mp4"
+      ],
+      "output": "lift.mp4",
+      "sha256": "144d423268056936e6b727d39dd17e99531fb0d3871439dc76240b9fec4638c9",
+      "lastTick": 64,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "grid-1.f32": "5e72a8b023076acc533675cc3d7f0f46828d78c1fd2361833eabb5854de3f34d"
+      }
+    },
+    "pulse": {
+      "app": "explosion_2d",
+      "binarySha256": "2ed018dd575c63af0e7c485e6231a1ef82a19fb2fc77a3712078d3bfa9b05736",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--capture",
+        "video",
+        "--fps",
+        "10",
+        "--frames",
+        "64",
+        "--pre-roll",
+        "0",
+        "--grid-height",
+        "512",
+        "--debug-view",
+        "velocity",
+        "--dump-dir",
+        "pulse",
+        "--dump-first",
+        "1",
+        "--dump-last",
+        "1",
+        "--output",
+        "pulse.mp4"
+      ],
+      "output": "pulse.mp4",
+      "sha256": "beea8a49c52a552eb4d4a274e52caf3eac91a08b0fda9b116f056850d8d3d68d",
+      "lastTick": 64,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "grid-1.f32": "5f4562dc9677531309227685b346e4384e01c8980d9bdb47729f63ea24b6fdb4"
+      }
+    },
+    "plumes": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1920",
+        "--height",
+        "1080",
+        "--capture",
+        "video",
+        "--fps",
+        "30",
+        "--frames",
+        "162",
+        "--pre-roll",
+        "27",
+        "--grid-width",
+        "384",
+        "--yaw",
+        "10",
+        "--pitch",
+        "6",
+        "--depth-offset",
+        "-0.033",
+        "--dump-dir",
+        "plumes",
+        "--dump-first",
+        "114",
+        "--dump-last",
+        "122",
+        "--output",
+        "plumes.mp4"
+      ],
+      "output": "plumes.mp4",
+      "sha256": "871f5c9b60daacc429c65c331423f5f7dd3d4f072da4fc8792c0686ff3a5d139",
+      "lastTick": 189,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "dye-114.f16": "5701c3fa8f7f2bb501f11c0f119d87b28faaa20d57b5fe842481976f6d4bf9a8",
+        "dye-115.f16": "144d20c5e6405f477a4d00160e4473f0dd7bf879c14343529a49f01643fdcc4d",
+        "dye-116.f16": "a4a2830a0336133e0409c16debb86c0cadb7b3b18ef7b9fa18d2d9bb817eadda",
+        "dye-117.f16": "05d241ad797f2922b5f9beef8b5bdeda288a90335aeae360fb7287640367c0c4",
+        "dye-118.f16": "56ccd1c329fc076a6227c991c31f20dcb2ca21d0b76aaa5f890956a11201249f",
+        "dye-119.f16": "83dff718b9e7bc6edfdce4b47d66d61ce19afb7ad1d47a3cc7c17eb057a44396",
+        "dye-120.f16": "6becb21a10d7f166c0fdd78cadbca934e0c3a3a81c6859150bc28de34193fa01",
+        "dye-121.f16": "31ca28c19fe7a077805494646fe8ef3c054ac1282c8ea87521eb14a155fcfe0c",
+        "dye-122.f16": "2d3fd4fa4ed123fafc8d04501d4ddeb65b6b6f5f45075513602216e845c127e9",
+        "light-114.f16": "e52bf8aa2d9b0638b3d66fda2b37bdb1ec550033272b65c5e71fa086c3faa52d",
+        "light-115.f16": "48050aacf54a7d8a844b218be84cc21c47957b9799037e119b1478d2f479394e",
+        "light-116.f16": "34e78860d3bc0560773102b9414366d86bfa70587b631abb1cce6db57b378a57",
+        "light-117.f16": "a49634bc369f1b0566bd86d46fdac2c59c706a6b4dd728ecfcce517a76e15804",
+        "light-118.f16": "3ac379fb84ec805e6b48590628cf114623a9790495313ab94574a0a07c28c094",
+        "light-119.f16": "7e8707781fa947fbf1a768e345a6d23351323c81939d92219c6d015d72f5bf41",
+        "light-120.f16": "273ecc90c1fc7746154978507a82cfcc994569522a2b08299fb5d46767e4b62d",
+        "light-121.f16": "255777c7dc84cdb356afd6a4b272b25d14c8e5ea65968563c48e21d21c7100d2",
+        "light-122.f16": "7962ae6d5bd8a202fe7f47e9334e8695fc57ed2ab31dd49ed49759a2fafb0046",
+        "tentative-114.f16": "82a9d5a03bf9ebb7a3bd319c8818f9c754c7b7a35d951202783d07a3872e1bf3",
+        "tentative-115.f16": "7ef3a54eecf696aecc08ddccc4d49c5981110e6fef125d8a1cf1dc2a3fafc586",
+        "tentative-116.f16": "5dbfa62aa55c8ff343dc00b334f67036cb5f10eef43a2e7112c069654ba81f4e",
+        "tentative-117.f16": "5309964ee2d9bb8fefd6fce0a795838d0ce4d1c0cf5f8e849fd3d939cd01859c",
+        "tentative-118.f16": "58991db8321d26ae0333117860ea1a45dba2d9b1b2130237053fb0ab2a3821da",
+        "tentative-119.f16": "75c74e93dde6791d805c57809ec6dd4b73b8bad470e1dfcb1d76ecaa1b4b9078",
+        "tentative-120.f16": "e176b99111cfa973cd14e8bd7201e7013edf0e7a8fc0e32de0b08016f1fbd372",
+        "tentative-121.f16": "1aff58fc553f28707a3ff47f0d5c87173bfc0dac5bc5e1ff9dbf92492c792577",
+        "tentative-122.f16": "d1388cb25c03bf2e2e8b019eb7b9219b42821bedf4e734366106c00c61573203",
+        "velocity-114.f16": "428abf5109a636a9e77f56466ccde106c561918b00d375064802527270765ec0",
+        "velocity-115.f16": "a82b3597b054b0a36b03fba52b7b8aecd8c4d188b9f6810670fdc0d71273eadf",
+        "velocity-116.f16": "0f2e4a2e298c17f7628eec0ca5001a406dd0b1eb58121d18864e32e9fa39241b",
+        "velocity-117.f16": "ec023af29a45f424acdbaded85442533797af8d94e5cf4b377dfd05130d040cf",
+        "velocity-118.f16": "5826f7fdf85290da97cec80f138bf37e05362234a4d2f1c94b238bc1e7e6acd3",
+        "velocity-119.f16": "3e59d9eb9db43f31d62612a5323ffb8343e82026b88c1ae68582888ab62f3937",
+        "velocity-120.f16": "c28ef9fd813e2731b14722b25230c1475df6587325af03b0d7de0280751e1fbc",
+        "velocity-121.f16": "9a44b42a27c7e5832e7a2a7f3ffd43553620a3acb4239680ea404360c1eb194d",
+        "velocity-122.f16": "cfd5fe698448c14a469f7b171fa54abcffbc5a894a9bda322e31bddab9b3eb78"
+      }
+    },
+    "orbit": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1024",
+        "--height",
+        "576",
+        "--capture",
+        "video",
+        "--fps",
+        "24",
+        "--frames",
+        "121",
+        "--pre-roll",
+        "118",
+        "--grid-width",
+        "384",
+        "--yaw",
+        "10",
+        "--pitch",
+        "6",
+        "--depth-offset",
+        "-0.033",
+        "--freeze",
+        "--orbit",
+        "360",
+        "--dump-dir",
+        "orbit",
+        "--dump-first",
+        "118",
+        "--dump-last",
+        "118",
+        "--output",
+        "orbit.mp4"
+      ],
+      "output": "orbit.mp4",
+      "sha256": "3726d5bec49a38c0548f91c0e13cbac7aac34828be97eba45c20a176e82a17f9",
+      "lastTick": 118,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "dye-118.f16": "56ccd1c329fc076a6227c991c31f20dcb2ca21d0b76aaa5f890956a11201249f",
+        "light-118.f16": "3ac379fb84ec805e6b48590628cf114623a9790495313ab94574a0a07c28c094",
+        "tentative-118.f16": "58991db8321d26ae0333117860ea1a45dba2d9b1b2130237053fb0ab2a3821da",
+        "velocity-118.f16": "5826f7fdf85290da97cec80f138bf37e05362234a4d2f1c94b238bc1e7e6acd3"
+      }
+    },
+    "layers": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--capture",
+        "video",
+        "--fps",
+        "12",
+        "--frames",
+        "57",
+        "--pre-roll",
+        "118",
+        "--grid-width",
+        "384",
+        "--yaw",
+        "10",
+        "--pitch",
+        "6",
+        "--depth-offset",
+        "-0.033",
+        "--freeze",
+        "--debug-view",
+        "layer",
+        "--layer-depth",
+        "8",
+        "--sweep",
+        "-28",
+        "--dump-dir",
+        "layers",
+        "--dump-first",
+        "118",
+        "--dump-last",
+        "118",
+        "--output",
+        "layers.mp4"
+      ],
+      "output": "layers.mp4",
+      "sha256": "5c64acedea7cf5da4dadb8f96e8ca0e3c07c8ba156804d78060f601284d40424",
+      "lastTick": 118,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "dye-118.f16": "56ccd1c329fc076a6227c991c31f20dcb2ca21d0b76aaa5f890956a11201249f",
+        "light-118.f16": "3ac379fb84ec805e6b48590628cf114623a9790495313ab94574a0a07c28c094",
+        "tentative-118.f16": "58991db8321d26ae0333117860ea1a45dba2d9b1b2130237053fb0ab2a3821da",
+        "velocity-118.f16": "5826f7fdf85290da97cec80f138bf37e05362234a4d2f1c94b238bc1e7e6acd3"
+      }
+    },
+    "control": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--frames",
+        "128",
+        "--pre-roll",
+        "0",
+        "--grid-width",
+        "240",
+        "--depth-offset",
+        "0",
+        "--twist",
+        "0",
+        "--dump-dir",
+        "control",
+        "--dump-first",
+        "128",
+        "--dump-last",
+        "128",
+        "--output",
+        "control.png"
+      ],
+      "output": "control.png",
+      "sha256": "3f144fd802003c8356295d61e3f9f7c5da38f9c48099b95090fd82108c4705ea",
+      "lastTick": 128,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto",
+      "rawFields": {
+        "dye-128.f16": "bb85dfb1030089f2772f0240ecc51cb0917e484bafa749d4b1f4f3455ef86610",
+        "light-128.f16": "61502313d689fa5704acc87e1e37b28534b052d82750b38e872e52d5d740deea",
+        "tentative-128.f16": "23e01344c07e3c0f57b4bbbde1964579d167f5486a144368cfb1fdaccd0f964a",
+        "velocity-128.f16": "94f12ec3f7b95930e3f7824bd50f24b9d8a91aacf5da94bc6e5ff67564721e02"
+      }
+    },
+    "offset-front": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--frames",
+        "1",
+        "--pre-roll",
+        "118",
+        "--freeze",
+        "--grid-width",
+        "384",
+        "--yaw",
+        "10",
+        "--pitch",
+        "6",
+        "--depth-offset",
+        "-0.033",
+        "--output",
+        "offset-front.png"
+      ],
+      "output": "offset-front.png",
+      "sha256": "ecab7e6888475cfb70b80804af694d0ebf05453b3284c70f954132a43ad2f267",
+      "lastTick": 118,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto"
+    },
+    "offset-side": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--frames",
+        "1",
+        "--pre-roll",
+        "118",
+        "--freeze",
+        "--grid-width",
+        "384",
+        "--yaw",
+        "100",
+        "--pitch",
+        "6",
+        "--depth-offset",
+        "-0.033",
+        "--output",
+        "offset-side.png"
+      ],
+      "output": "offset-side.png",
+      "sha256": "cc79a85cfefe39f9ca3b083c33f98dc9e388c8fd59e83257f7e6d9d8ecbb7a9e",
+      "lastTick": 118,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto"
+    },
+    "flat-front": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--frames",
+        "1",
+        "--pre-roll",
+        "118",
+        "--freeze",
+        "--grid-width",
+        "384",
+        "--yaw",
+        "10",
+        "--pitch",
+        "6",
+        "--depth-offset",
+        "0",
+        "--output",
+        "flat-front.png"
+      ],
+      "output": "flat-front.png",
+      "sha256": "7dd09fda56352bc98ae25ce7d2638b25d2aeed5526e26a36b9b35fe9acd3526f",
+      "lastTick": 118,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto"
+    },
+    "flat-side": {
+      "app": "smoke_3d",
+      "binarySha256": "97f4fb23c330d14ed5c22a878afa9beb6371434fa51a8e2106115b0161b01d4d",
+      "device": "NVIDIA GeForce RTX 5070 Ti",
+      "arguments": [
+        "--headless",
+        "--require-validation",
+        "--width",
+        "1280",
+        "--height",
+        "720",
+        "--frames",
+        "1",
+        "--pre-roll",
+        "118",
+        "--freeze",
+        "--grid-width",
+        "384",
+        "--yaw",
+        "100",
+        "--pitch",
+        "6",
+        "--depth-offset",
+        "0",
+        "--output",
+        "flat-side.png"
+      ],
+      "output": "flat-side.png",
+      "sha256": "20d374fe803b84f2f77c075134aed3fb89a5416f98a6ad12e3341464163deed6",
+      "lastTick": 118,
+      "antiAliasing": "requested=auto effective=off reason=headless-auto"
+    }
+  },
+  "delivery": {
+    "fire-2d-last-flame-film": {
+      "inputs": [
+        "flame.mp4"
+      ],
+      "arguments": [
+        "-an",
+        "-vf",
+        "scale=1280:720:flags=lanczos,settb=1/30,setpts=N",
+        "-r",
+        "30",
+        "-fps_mode",
+        "cfr",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "30",
+        "-movflags",
+        "+faststart"
+      ],
+      "sha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
+      "file": "fire-2d-last-flame-film.mp4",
+      "bytes": 898818,
+      "frames": 189,
+      "fps": "30/1"
+    },
+    "fire-2d-last-flame": {
+      "inputs": [
+        "fire-2d-last-flame-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,67),scale=1280:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "a372908fbb83d73c12057fadbfc654ca8fe8ae54ab174a383efd0d4a4dcf1fa9",
+      "file": "fire-2d-last-flame.webp",
+      "bytes": 12672,
+      "frame": 67
+    },
+    "explosion-2d-first-bloom-film": {
+      "inputs": [
+        "bloom.mp4"
+      ],
+      "arguments": [
+        "-an",
+        "-vf",
+        "scale=1280:720:flags=lanczos,settb=1/30,setpts=N",
+        "-r",
+        "30",
+        "-fps_mode",
+        "cfr",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "30",
+        "-movflags",
+        "+faststart"
+      ],
+      "sha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
+      "file": "explosion-2d-first-bloom-film.mp4",
+      "bytes": 654491,
+      "frames": 156,
+      "fps": "30/1"
+    },
+    "explosion-2d-first-bloom": {
+      "inputs": [
+        "explosion-2d-first-bloom-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,55),scale=1280:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "34e10df97f0846731a6180d0fe5cce929ee372ff4505862a4b70f657770b1140",
+      "file": "explosion-2d-first-bloom.webp",
+      "bytes": 13570,
+      "frame": 55
+    },
+    "smoke-3d-bowed-plumes-film": {
+      "inputs": [
+        "plumes.mp4"
+      ],
+      "arguments": [
+        "-an",
+        "-vf",
+        "scale=1280:720:flags=lanczos,settb=1/24,setpts=N",
+        "-r",
+        "24",
+        "-fps_mode",
+        "cfr",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "30",
+        "-movflags",
+        "+faststart"
+      ],
+      "sha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
+      "file": "smoke-3d-bowed-plumes-film.mp4",
+      "bytes": 1272064,
+      "frames": 162,
+      "fps": "24/1"
+    },
+    "smoke-3d-bowed-plumes": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,90),scale=1280:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "321f76b1ae354ffa9de712aad7e7260fe6af1649aeeea734e26c16ec19bc111c",
+      "file": "smoke-3d-bowed-plumes.webp",
+      "bytes": 15486,
+      "frame": 90
+    },
+    "fire-2d-fields-film": {
+      "inputs": [
+        "fuel.mp4",
+        "heat.mp4",
+        "burn.mp4"
+      ],
+      "arguments": [
+        "-an",
+        "-filter_complex",
+        "[0:v]crop=528:720:404:0[p0];[1:v]crop=528:720:404:0[p1];[2:v]crop=528:720:404:0[p2];[p0][p1][p2]hstack=inputs=3",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "12",
+        "-movflags",
+        "+faststart"
+      ],
+      "sha256": "cdbc2c6af40b69d42a6b5703aebc44318a66af4a353c61a36e687e4de366eb52",
+      "file": "fire-2d-fields-film.mp4",
+      "bytes": 880199,
+      "frames": 91,
+      "fps": "15/1"
+    },
+    "fire-2d-fields": {
+      "inputs": [
+        "fire-2d-fields-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,0),scale=1280:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "c132c68f520c0e392a123c6fb83dc4dc516df8f45979a9025d42d66fcc4a969a",
+      "file": "fire-2d-fields.webp",
+      "bytes": 12528,
+      "frame": 0
+    },
+    "explosion-2d-fields-film": {
+      "inputs": [
+        "lift.mp4",
+        "pulse.mp4"
+      ],
+      "arguments": [
+        "-an",
+        "-filter_complex",
+        "[0:v]crop=608:640:336:50[p0];[1:v]crop=608:640:336:50[p1];[p0][p1]hstack=inputs=2",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-g",
+        "12",
+        "-movflags",
+        "+faststart"
+      ],
+      "sha256": "40bbeff710d9ed0b8c018d2be78b9c2c9551bd2ba6c8f271396926d77e66834d",
+      "file": "explosion-2d-fields-film.mp4",
+      "bytes": 1671189,
+      "frames": 64,
+      "fps": "10/1"
+    },
+    "explosion-2d-fields": {
+      "inputs": [
+        "explosion-2d-fields-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,0),scale=1216:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "fb6598ce4e3c4bac6dfc20d3426126b0fe323d7edba80c32be93eb8a2a299c9b",
+      "file": "explosion-2d-fields.webp",
+      "bytes": 25598,
+      "frame": 0
+    },
+    "smoke-3d-orbit-film": {
+      "inputs": [
+        "orbit.mp4"
+      ],
+      "arguments": [
+        "-an",
+        "-c:v",
+        "copy",
+        "-movflags",
+        "+faststart"
+      ],
+      "sha256": "3a633b5a425358e0d2988b4e53736456ee59db43eff3e149e7aba6966af2c754",
+      "file": "smoke-3d-orbit-film.mp4",
+      "bytes": 534206,
+      "frames": 121,
+      "fps": "24/1"
+    },
+    "smoke-3d-orbit": {
+      "inputs": [
+        "smoke-3d-orbit-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,0),scale=1024:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "e2471d6d27d0ad385aae5239f01f15648c32a9574b452a4050682649a6f1dc67",
+      "file": "smoke-3d-orbit.webp",
+      "bytes": 11898,
+      "frame": 0
+    },
+    "smoke-3d-layers-film": {
+      "inputs": [
+        "layers.mp4"
+      ],
+      "arguments": [
+        "-an",
+        "-c:v",
+        "copy",
+        "-movflags",
+        "+faststart"
+      ],
+      "sha256": "4b8d6e89c0b63a9b1d3edfb318614c39accd699a4df410275fee344c7a04e3e0",
+      "file": "smoke-3d-layers-film.mp4",
+      "bytes": 428699,
+      "frames": 57,
+      "fps": "12/1"
+    },
+    "smoke-3d-layers": {
+      "inputs": [
+        "smoke-3d-layers-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,0),scale=1280:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "b7feb0848cf75a02979dc10e01b33e9f51274de0ac04d5cbdfcb37e84fc3ee24",
+      "file": "smoke-3d-layers.webp",
+      "bytes": 12800,
+      "frame": 0
+    },
+    "smoke-3d-step-114": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,86),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "c6f7fc17d8a88e0ef91172fe14275ffc4fe3f43cf431662fb5e0db001d0e2d16",
+      "file": "smoke-3d-step-114.webp",
+      "bytes": 3878,
+      "frame": 86
+    },
+    "smoke-3d-step-115": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,87),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "4159e190b05f6d13fd62323f4b5147a4419d0516540ec355591c086390b0363e",
+      "file": "smoke-3d-step-115.webp",
+      "bytes": 3886,
+      "frame": 87
+    },
+    "smoke-3d-step-116": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,88),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "29fb8495725a0804dcc9fb53dd1e505ea9ff146d8db78f7bce3289fcbe72c72e",
+      "file": "smoke-3d-step-116.webp",
+      "bytes": 4044,
+      "frame": 88
+    },
+    "smoke-3d-step-117": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,89),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "22b28d7888cae5e8985c891ad6fb856fac16fdd485c50d029405256a46c66f36",
+      "file": "smoke-3d-step-117.webp",
+      "bytes": 4086,
+      "frame": 89
+    },
+    "smoke-3d-step-118": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,90),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "fef0623b9e914ad9623fdeca0cd92669c8a015360f3e32fea3a10c8161622355",
+      "file": "smoke-3d-step-118.webp",
+      "bytes": 4148,
+      "frame": 90
+    },
+    "smoke-3d-step-119": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,91),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "a1eb8ab290662188b5e9417202f521f9c796e48216f0bed7d97804c31cc3cccd",
+      "file": "smoke-3d-step-119.webp",
+      "bytes": 4180,
+      "frame": 91
+    },
+    "smoke-3d-step-120": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,92),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "3bcf32b2e34fd2d8074f928dfb9dd06d335c8fa9f82e590c914b1208660ab47f",
+      "file": "smoke-3d-step-120.webp",
+      "bytes": 4224,
+      "frame": 92
+    },
+    "smoke-3d-step-121": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,93),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "1fece1677fc07af8a55dc7b456d396bde34bfac557e5adef58aa5ee1209dd31b",
+      "file": "smoke-3d-step-121.webp",
+      "bytes": 4204,
+      "frame": 93
+    },
+    "smoke-3d-step-122": {
+      "inputs": [
+        "smoke-3d-bowed-plumes-film.mp4"
+      ],
+      "arguments": [
+        "-vf",
+        "select=eq(n\\,94),scale=400:-2:flags=lanczos",
+        "-frames:v",
+        "1",
+        "-c:v",
+        "libwebp",
+        "-quality",
+        "86"
+      ],
+      "sha256": "53773e2372a5d32c813c3c48ab18dece5076eba1a8cf056c8c930448e74dbd36",
+      "file": "smoke-3d-step-122.webp",
+      "bytes": 4338,
+      "frame": 94
+    }
+  },
+  "ffmpeg": "ffmpeg version n9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "samples": {
+    "burner": {
+      "matchedTick": 240,
+      "peakBurn200": 0.1242000013589859,
+      "peakBurn240": 0.0187523253262043,
+      "peakHeat240": 0.552678644657135
+    },
+    "expansion": {
+      "initialMaterialIdentical": true,
+      "lift": {
+        "requested": 0.0,
+        "boundary": 2.7863361395930042e-08,
+        "maxError": 1.4901161193847656e-08,
+        "minV": -0.045527856796979904,
+        "maxV": 0.11681622266769409
+      },
+      "pulse": {
+        "requested": 435.27709143900813,
+        "boundary": 435.27708203095244,
+        "maxError": 4.544854164123535e-07,
+        "minV": -1.9323105812072754,
+        "maxV": 1.9981204271316528
+      },
+      "tick20": {
+        "requested": 3816.4383047674523,
+        "boundary": 3816.4383339979686,
+        "maxError": 1.6193371266126633e-06,
+        "minV": -6.247952938079834,
+        "maxV": 6.717040061950684
+      },
+      "tick21": {
+        "requested": 0.0,
+        "boundary": 6.844991003163159e-05,
+        "maxError": 1.8998980522155762e-07,
+        "minV": -0.5289164185523987,
+        "maxV": 1.3881800174713135
+      }
+    },
+    "ray": {
+      "pixel": [
+        407,
+        375
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "tick": 118,
+      "shadedRGB": [
+        111,
+        199,
+        204
+      ],
+      "nearRGB": [
+        43,
+        174,
+        190
+      ],
+      "farRGB": [
+        196,
+        140,
+        73
+      ],
+      "firstDepth": 8,
+      "step": -0.5,
+      "amberCyan": [
+        [
+          0.0015679,
+          0.0725771
+        ],
+        [
+          0.0027279,
+          0.0925795
+        ],
+        [
+          0.004175,
+          0.1108625
+        ],
+        [
+          0.0058621,
+          0.1255383
+        ],
+        [
+          0.0076594,
+          0.1380183
+        ],
+        [
+          0.0092964,
+          0.1505309
+        ],
+        [
+          0.0107615,
+          0.1628924
+        ],
+        [
+          0.0120217,
+          0.1737818
+        ],
+        [
+          0.0131499,
+          0.1824618
+        ],
+        [
+          0.0145253,
+          0.1877855
+        ],
+        [
+          0.0159967,
+          0.1906845
+        ],
+        [
+          0.0179229,
+          0.1917987
+        ],
+        [
+          0.0207965,
+          0.1898638
+        ],
+        [
+          0.0247926,
+          0.1858733
+        ],
+        [
+          0.0310844,
+          0.175654
+        ],
+        [
+          0.0376528,
+          0.1635953
+        ],
+        [
+          0.0441051,
+          0.1456061
+        ],
+        [
+          0.0487996,
+          0.1313966
+        ],
+        [
+          0.0493824,
+          0.1257689
+        ],
+        [
+          0.0487193,
+          0.1235589
+        ],
+        [
+          0.0449228,
+          0.1310717
+        ],
+        [
+          0.0413928,
+          0.1388416
+        ],
+        [
+          0.0382867,
+          0.1480284
+        ],
+        [
+          0.0366873,
+          0.1533836
+        ],
+        [
+          0.0398846,
+          0.1440682
+        ],
+        [
+          0.0441991,
+          0.1299972
+        ],
+        [
+          0.052389,
+          0.098391
+        ],
+        [
+          0.0608345,
+          0.0661857
+        ],
+        [
+          0.0675386,
+          0.0419262
+        ],
+        [
+          0.0739933,
+          0.0191041
+        ],
+        [
+          0.0758696,
+          0.0104778
+        ],
+        [
+          0.0771624,
+          0.0037859
+        ],
+        [
+          0.0772258,
+          0.0030357
+        ],
+        [
+          0.0777551,
+          0.0023268
+        ],
+        [
+          0.0791112,
+          0.0018812
+        ],
+        [
+          0.0807558,
+          0.0009585
+        ],
+        [
+          0.0812426,
+          0.0027485
+        ],
+        [
+          0.0812167,
+          0.0043637
+        ],
+        [
+          0.0801061,
+          0.0068132
+        ],
+        [
+          0.0786594,
+          0.0084721
+        ],
+        [
+          0.0745591,
+          0.0079518
+        ],
+        [
+          0.069263,
+          0.007516
+        ],
+        [
+          0.0646064,
+          0.0090466
+        ],
+        [
+          0.0605501,
+          0.0123895
+        ],
+        [
+          0.0592458,
+          0.0181251
+        ],
+        [
+          0.0588848,
+          0.0246268
+        ],
+        [
+          0.0582144,
+          0.0265014
+        ],
+        [
+          0.0565844,
+          0.0266666
+        ],
+        [
+          0.0569935,
+          0.0243341
+        ],
+        [
+          0.058734,
+          0.0208025
+        ],
+        [
+          0.0636487,
+          0.0164041
+        ],
+        [
+          0.0714158,
+          0.0109037
+        ],
+        [
+          0.0788587,
+          0.0067643
+        ],
+        [
+          0.0865825,
+          0.0028221
+        ],
+        [
+          0.0908959,
+          0.0012034
+        ],
+        [
+          0.089465,
+          0.0042022
+        ],
+        [
+          0.0848021,
+          0.0083044
+        ]
+      ]
+    },
+    "faces": {
+      "point": [
+        198,
+        149,
+        111
+      ],
+      "grid": [
+        384,
+        256,
+        224
+      ],
+      "steps": [
+        {
+          "tick": 114,
+          "before": [
+            -0.6884765625,
+            0.822265625,
+            0.2132568359375,
+            -0.063720703125,
+            -0.9853515625,
+            0.297607421875
+          ],
+          "after": [
+            -0.4658203125,
+            0.73828125,
+            0.308837890625,
+            -0.052001953125,
+            -0.9443359375,
+            0.403076171875
+          ],
+          "dye": [
+            0.0,
+            0.1324462890625
+          ],
+          "screen": [
+            0.519945577202737,
+            0.3835048019932909
+          ]
+        },
+        {
+          "tick": 115,
+          "before": [
+            -0.476806640625,
+            0.6650390625,
+            0.1829833984375,
+            -0.03314208984375,
+            -0.87060546875,
+            -0.0234832763671875
+          ],
+          "after": [
+            -0.222900390625,
+            0.6298828125,
+            0.278564453125,
+            0.02740478515625,
+            -0.81201171875,
+            0.08782958984375
+          ],
+          "dye": [
+            0.0,
+            0.10675048828125
+          ],
+          "screen": [
+            0.5198592826548067,
+            0.3840088185151421
+          ]
+        },
+        {
+          "tick": 116,
+          "before": [
+            -0.2474365234375,
+            0.4736328125,
+            0.151611328125,
+            0.040802001953125,
+            -0.7880859375,
+            -0.31689453125
+          ],
+          "after": [
+            0.0025634765625,
+            0.5244140625,
+            0.241455078125,
+            0.079833984375,
+            -0.6923828125,
+            -0.16259765625
+          ],
+          "dye": [
+            0.0,
+            0.0963134765625
+          ],
+          "screen": [
+            0.5197688667286398,
+            0.38453690657771006
+          ]
+        },
+        {
+          "tick": 117,
+          "before": [
+            -0.05975341796875,
+            0.31689453125,
+            0.12353515625,
+            0.092041015625,
+            -0.73095703125,
+            -0.4951171875
+          ],
+          "after": [
+            0.186279296875,
+            0.42431640625,
+            0.22900390625,
+            0.144775390625,
+            -0.64111328125,
+            -0.3505859375
+          ],
+          "dye": [
+            0.0,
+            0.09515380859375
+          ],
+          "screen": [
+            0.5196746339938789,
+            0.38508728729535424
+          ]
+        },
+        {
+          "tick": 118,
+          "before": [
+            0.0985107421875,
+            0.1990966796875,
+            0.109619140625,
+            0.141845703125,
+            -0.86572265625,
+            -0.58251953125
+          ],
+          "after": [
+            0.352294921875,
+            0.325927734375,
+            0.215087890625,
+            0.235595703125,
+            -0.73095703125,
+            -0.42041015625
+          ],
+          "dye": [
+            0.0,
+            0.093994140625
+          ],
+          "screen": [
+            0.5195768853571029,
+            0.3856582031771243
+          ]
+        },
+        {
+          "tick": 119,
+          "before": [
+            0.195556640625,
+            0.106201171875,
+            0.10150146484375,
+            0.2152099609375,
+            -1.095703125,
+            -0.58984375
+          ],
+          "after": [
+            0.474853515625,
+            0.248779296875,
+            0.1795654296875,
+            0.379150390625,
+            -0.875,
+            -0.419921875
+          ],
+          "dye": [
+            0.0,
+            0.09283447265625
+          ],
+          "screen": [
+            0.5194759171241254,
+            0.38624792360353966
+          ]
+        },
+        {
+          "tick": 120,
+          "before": [
+            0.22900390625,
+            0.041015625,
+            0.083984375,
+            0.325927734375,
+            -1.2265625,
+            -0.54541015625
+          ],
+          "after": [
+            0.51025390625,
+            0.1875,
+            0.111328125,
+            0.53662109375,
+            -0.966796875,
+            -0.39892578125
+          ],
+          "dye": [
+            0.0,
+            0.0916748046875
+          ],
+          "screen": [
+            0.5193720201590754,
+            0.3868547497381143
+          ]
+        },
+        {
+          "tick": 121,
+          "before": [
+            0.2685546875,
+            -0.0181884765625,
+            0.035675048828125,
+            0.453369140625,
+            -1.2724609375,
+            -0.5244140625
+          ],
+          "after": [
+            0.5283203125,
+            0.1224365234375,
+            0.000518798828125,
+            0.68359375,
+            -0.9560546875,
+            -0.4013671875
+          ],
+          "dye": [
+            0.0,
+            0.09075927734375
+          ],
+          "screen": [
+            0.5192654791391966,
+            0.3874770188798124
+          ]
+        },
+        {
+          "tick": 122,
+          "before": [
+            0.312255859375,
+            -0.07904052734375,
+            -0.05511474609375,
+            0.5634765625,
+            -1.1767578125,
+            -0.490478515625
+          ],
+          "after": [
+            0.51123046875,
+            0.05963134765625,
+            -0.1781005859375,
+            0.7802734375,
+            -0.7705078125,
+            -0.426025390625
+          ],
+          "dye": [
+            0.0,
+            0.09039306640625
+          ],
+          "screen": [
+            0.5191565719033835,
+            0.38811310826802364
+          ]
+        }
+      ],
+      "order": [
+        "left",
+        "right",
+        "bottom",
+        "top",
+        "back",
+        "front"
+      ],
+      "units": "cell volumes per tick, positive out",
+      "control": {
+        "point": [
+          123,
+          75,
+          34
+        ],
+        "grid": [
+          240,
+          160,
+          140
+        ],
+        "tick": 128,
+        "before": [
+          0.361083984375,
+          0.07684326171875,
+          0.08087158203125,
+          0.10455322265625,
+          -0.57958984375,
+          -0.331298828125
+        ],
+        "after": [
+          0.396240234375,
+          0.06781005859375,
+          0.08892822265625,
+          0.1650390625,
+          -0.491455078125,
+          -0.22802734375
+        ],
+        "dye": [
+          0.0,
+          0.0703125
+        ],
+        "screen": [
+          0.5437731829361163,
+          0.5071613628792506
+        ]
+      }
+    }
+  }
+}

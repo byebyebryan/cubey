@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { byId } from '../data/catalog';
+import { chapters, films, lesson, lessons, lessonPath, scenePath, type Lesson } from '../data/fluids';
+import { url } from '../lib/urls';
+import Flow from './lessons/Flow.astro';
+import Viscosity from './lessons/Viscosity.astro';
+import Depth from './lessons/Depth.astro';
+import Curl from './lessons/Curl.astro';
+import Buoyancy from './lessons/Buoyancy.astro';
+import Combustion from './lessons/Combustion.astro';
+import Expansion from './lessons/Expansion.astro';
+
+interface Props { study: Lesson; path: string }
+const {study, path} = Astro.props;
+const {topic, parent, scene} = study;
+const Body = {flow: Flow, depth: Depth, curl: Curl, viscosity: Viscosity, buoyancy: Buoyancy, combustion: Combustion, expansion: Expansion}[topic];
+const index = chapters.findIndex(l => l.topic === topic);
+const previous = chapters[index - 1];
+const next = chapters[index + 1];
+const canonical = lessonPath(topic);
+const library = url('/lessons/#fluids', path);
+const scenes = films.map(f => ({id: f.id, label: byId[f.id].title, href: url(scenePath(f.id), path)}));
+const links = lessons.map(l => url(lessonPath(l.topic), path));
+const moved = ['showcase', 'bowed-plumes-title', 'bowed-guide', 'bowed-contact', 'projection-title',
+  'smoke-field-dye', 'smoke-field-velocity', 'smoke-field-divergence', 'smoke-field-pressure'];
+---
+<Layout title={study.question} description={study.description} path={path} canonicalPath={canonical}>
+  <link rel="stylesheet" href={url('/styles/fluid-nav.css',path)} />
+  <div class="study-rail" data-scenes={JSON.stringify(scenes)} data-topics={JSON.stringify(links)}>
+    <div class="study-bar">
+      <a class="study-index" href={library}>Fluid lessons</a>
+      <nav class="study-chapters" aria-label="Fluid lessons">
+        {chapters.map((l,i) => <a href={url(lessonPath(l.topic), path)} aria-current={l.topic === topic ? 'page' : undefined}>
+          <span>{i + 1}</span> {l.title}
+        </a>)}
+      </nav>
+      <details class="study-menu">
+        <summary>{parent ? 'Study' : `${index + 1} / ${chapters.length}`} · {study.title}</summary>
+        <div class="study-panel">
+          <nav aria-label="On this page">
+            <strong>On this page</strong>
+            {Object.entries(study.sections).map(([id, text]) => <a href={`#${id}`}>{text}</a>)}
+          </nav>
+          <nav aria-label="Fluid lessons">
+            <a class="study-index" href={library}>All fluid lessons →</a>
+            {lessons.map(l => <a href={url(lessonPath(l.topic), path)} aria-current={l.topic === topic ? 'page' : undefined}>
+              <span>{l.parent ? '↳' : chapters.indexOf(l) + 1}</span> {l.title}
+            </a>)}
+          </nav>
+        </div>
+      </details>
+      <a class="study-return" data-scene-return href={url(scenePath(scene),path)}>Watch {byId[scene].title} →</a>
+    </div>
+  </div>
+  <script is:inline type="module" src={url('/scripts/fluid-nav.js', path)}></script>
+  <div class="study-body">
+    <Body study={study} path={path} />
+    {path !== canonical && topic === 'flow' &&
+      <aside class="moved-scene">
+        {moved.map(id => <a id={id} data-moved-study href={url(scenePath('smoke-2d') + '#' + id, path)}>Open Bowed Plumes and inspect the contact frame →</a>)}
+      </aside>}
+    <nav class="study-pager" aria-label="Continue reading">
+      {parent ? <a href={url(lessonPath(parent.topic) + '#' + parent.section, path)}>← Back to {lesson(parent.topic).title}</a> :
+        <>
+          {previous ? <a href={url(lessonPath(previous.topic), path)}>← {previous.title}</a> : <a href={library}>← All fluid lessons</a>}
+          {next ? <a class="study-next" href={url(lessonPath(next.topic), path)}><span>Next · {next.title}</span>{next.question} →</a> :
+            <a href={url('/demos/simulation/',path)}>Explore the simulation demos →</a>}
+        </>}
+    </nav>
+  </div>
+</Layout>

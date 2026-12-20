@@ -1,5 +1,7 @@
 #include "pyro_3d_gpu_resources.h"
 
+#include "../common/dense_volume.h"
+
 #include <cubey/render/primitive_mesh.h>
 #include <cubey/vulkan/buffer.h>
 
@@ -19,6 +21,8 @@
 
 namespace cubey::projects::fluid::pyro_3d {
 namespace {
+
+using common::volume_texture_config;
 
 constexpr VkFormat kFluidVectorVolumeFormat = VK_FORMAT_R16G16B16A16_SFLOAT;
 constexpr VkFormat kFluidScalarVolumeFormat = VK_FORMAT_R32_SFLOAT;
@@ -86,19 +90,6 @@ void validate_volume_format_features(const cubey::vulkan::Device& device, VkForm
         throw std::runtime_error(std::string("pyro 3D ") + label +
                                  " format does not support sampled storage images");
     }
-}
-
-[[nodiscard]] cubey::render::Texture3DConfig volume_texture_config(VkExtent3D extent,
-                                                                   VkFormat format, bool sampled) {
-    return {
-        .extent = extent,
-        .format = format,
-        .create_sampler = sampled,
-        .sampler =
-            {
-                .address_mode = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
-            },
-    };
 }
 
 [[nodiscard]] cubey::render::Texture3DConfig

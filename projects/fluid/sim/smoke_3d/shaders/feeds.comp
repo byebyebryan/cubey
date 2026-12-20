@@ -1,0 +1,55 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=13, rgba16f) uniform writeonly image3D tentative;
+layout(binding=12, rg16f) uniform writeonly image3D pigment;
+
+float envelope(float t, float a, float b, float c, float d) {
+    return smoothstep(a,b,t) * (1.0 - smoothstep(c,d,t));
+}
+float strength(ivec3 p) { return readCell(spin,p).a; }
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    vec3 uv = normalizedCell();
+    vec3 pos = (uv - 0.5) * extent() / extent().x;
+    float scale = extent().x / 288.0;
+    float t = timeNow();
+    vec3 grad = vec3(strength(p+X)-strength(p-X), strength(p+Y)-strength(p-Y),
+                     strength(p+Z)-strength(p-Z));
+    vec3 force = cross(grad / (length(grad)+0.00001), readCell(spin,p).xyz);
+    vec3 v = readCell(correctedVelocity,p).xyz * exp(-0.008) + 0.202 * force;
+    vec2 m = readCell(correctedDye,p).xy * exp(-0.012);
+
+    // Two short feeds share one air velocity. Their slight depth separation
+    // closes on the approach, leaving the two colors on opposite faces.
+    float depth = pc.options.x;
+    for (int i = 0; i < 2; ++i) {
+        bool amber = i == 0;
+        float bend = amber ? smoothstep(0.42,2.90,t) : smoothstep(0.88,3.29,t);
+        float feed = amber ? envelope(t,0.0,0.35,2.24,3.41) : envelope(t,0.44,0.89,2.61,3.93);
+        vec3 nozzle = amber ? vec3(-0.289+0.125*bend, -0.117+0.033*bend, depth)
+                            : vec3(0.273-0.118*bend, 0.136-0.048*bend, -depth);
+        vec3 aim = amber ? vec3(1.5-0.52*bend, 0.58+0.33*bend, -4.6*depth)
+                         : vec3(-1.52-0.13*bend, -0.84+0.29*bend, 4.6*depth);
+        float radius = amber ? 0.023-0.003*bend : 0.019+0.003*bend;
+        vec3 r = (pos-nozzle)/radius;
+        if (dot(r,r) < 10.0) {
+            float w = feed * exp(-1.52 * dot(r,r));
+            vec3 j = 5.0*r + t*vec3(6,-3,4);
+            vec3 wobble = sin(j.yzx+cos(j)) + 0.56*cos(j.zxy*1.73-j.yzx);
+            v = mix(v, scale*(4.08*normalize(aim)+0.24*wobble), 1.0-exp(-0.78*w));
+            m[i] = min(1.0, m[i] + 0.17*w);
+        }
+    }
+
+    // An authored, dye-free impulse. Independent of vorticity confinement.
+    float turn = envelope(t,2.66,2.94,3.30,3.95) * pc.options.y;
+    vec3 axis = normalize(vec3(0.24,pc.options.z,-1));
+    vec3 arm = pos - vec3(0.005,0,0);
+    v += turn * exp(-dot(arm,arm)/0.020) * scale * 1.18 * cross(axis,arm);
+    vec3 edge = min(uv,1.0-uv);
+    float fade = smoothstep(0.0,0.042,min(min(edge.x,edge.y),edge.z));
+    imageStore(tentative,p,vec4(v * (0.7+0.3*fade), 0));
+    imageStore(pigment,p,vec4(m*fade,0,0));
+}

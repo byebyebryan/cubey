@@ -1,29 +1,56 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Media from './Media.astro';
+import GasInspection from './GasInspection.astro';
 import Card from './Card.astro';
 import ObservatoryCutaway from './ObservatoryCutaway.astro';
 import ExplosionCubeStudy from './ExplosionCubeStudy.astro';
-import SmokePressureStudy from './SmokePressureStudy.astro';
+import BowedPlumesInspection from './BowedPlumesInspection.astro';
+import { films, lesson, lessonPath, scenePath } from '../data/fluids';
 import SdfStoryLink from './SdfStoryLink.astro';
-import {subjects,byId,sourceURL,connections,type Entry} from '../data/catalog';
+import {subjects,byId,sourceURL,connections,selected,type Entry} from '../data/catalog';
 import {url} from '../lib/urls';
 interface Props {entry:Entry;path:string}
 const {entry:e,path}=Astro.props;const family=subjects.find(f=>f.id===e.family)!;
 const connection=connections.find(c=>c.id==='water-to-terrain')!;
 const reasons=(e as Entry & {related_reasons?:Record<string,string>}).related_reasons;
-const smokeLesson = e.id === 'smoke-2d';
-const TitleContainer = smokeLesson ? 'div' : 'section';
+const film = films.find(f => f.id === e.id);
+const pair = film && films.find(f => f.family === film.family && f !== film);
+const inspection = film && (film.id === 'smoke-3d' || film.id === 'explosion-2d' || film.id === 'fire-2d') ? film.id : undefined;
+const bowed = e.id === 'smoke-2d';
 const csgCaptions:Record<string,string>={robot:'A saved construction, replayed from its first shapes to the finished robot.',observatory:'A camera arc around the finished observatory.', 'canal-mill':'A camera arc around the mill, wheel and canal.',courtyard:'A camera arc around the courtyard, stair and still basin.'};
 ---
 <Layout title={e.title} description={e.summary} path={path}>
-  <TitleContainer class:list={['page-title', {'smoke-breadcrumb': smokeLesson}]}>
+  <section class:list={['page-title', {'gas-scene':film}]} id={bowed ? 'showcase' : undefined}>
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href={url('/demos/', path)}>Demos</a><span aria-hidden="true">/</span>
       <a href={url(`/demos/${e.family}/`, path)}>{family.title}</a><span aria-hidden="true">/</span>
       <span aria-current="page">{e.title}</span>
     </nav>
-    {!smokeLesson && <div class="scene-layout">
+    {film ?
+      <div class="film-overview">
+        <div class="film-intro">
+          <h1>{e.title}</h1>
+          <h2 id={bowed ? 'bowed-plumes-title' : undefined}>{film.name}</h2>
+          <p>{film.cue}</p>
+        </div>
+        <div class="film-picture">
+          <Media entry={e.id} path={path} title={e.title} eager />
+          <div class="film-actions">
+            {inspection === 'smoke-3d' && <><a href="#orbit">Turn the fold ↓</a><a href="#layers">Look inside ↓</a></>}
+            {inspection === 'fire-2d' && <a href="#cutoff">Inspect the burner ↓</a>}
+            {inspection === 'explosion-2d' && <a href="#pulse">Compare the arrows ↓</a>}
+            {bowed && <a href="#bowed-contact">Inspect the contact ↓</a>}
+            {pair && <a class="pair-link" href={url(scenePath(pair.id),path)}>Compare {byId[pair.id].title} →</a>}
+          </div>
+        </div>
+        <div class="film-links">
+          <span class="eyebrow">Visual lesson · {lesson(film.primary).title}</span>
+          <a class="film-question" href={url(lessonPath(film.primary,film.id),path)}>{lesson(film.primary).question} →</a>
+          <a class="second-lesson" href={url(lessonPath(film.secondary,film.id),path)}>Also explore {lesson(film.secondary).title.toLowerCase()} →</a>
+        </div>
+      </div> :
+      <div class="scene-layout">
       <div>
         <span class="eyebrow">{e.dimension === '2.5D' ? 'Surface flow' : e.dimension} / {family.title}</span>
         <h1>{e.title}</h1>
@@ -33,20 +60,54 @@ const csgCaptions:Record<string,string>={robot:'A saved construction, replayed f
         <Media entry={e.id} path={path} title={e.title} eager caption={csgCaptions[e.id]} />
       </div>
     </div>}
-  </TitleContainer>
-  {!smokeLesson && <section class="section scene-detail">
+  </section>
+  {inspection && <GasInspection scene={inspection} path={path}/>}
+  {bowed &&
+    <div class="pressure-study" data-pressure-study>
+      <link rel="stylesheet" href={url('/styles/smoke-pressure.css',path)}/>
+      <BowedPlumesInspection path={path}/>
+      <script is:inline type="module" src={url('/scripts/smoke-lesson.js',path)}></script>
+    </div>}
+  <section class="section scene-detail">
     <div class="aside-label">In this scene</div>
     <div>
       <div class="cues">{e.cues.map(c => <span class="cue">{c}</span>)}</div>
       <a class="source-link" href={sourceURL(e)}>Scene guide &amp; source ↗</a>
-      {e.id==='fire-3d'&&<p class="note"><a href={url('/demos/simulation/fire-2d/combustion/', path)}>Fire 2D · What keeps a flame burning? →</a></p>}
-      {e.id==='explosion-3d'&&<p class="note"><a href={url('/demos/simulation/fire-2d/expansion/', path)}>Fire 2D · Why does a fireball spread out? →</a></p>}
-      <details><summary>About this scene</summary><p class="note">{e.scope}</p></details>
+      <details id={bowed ? 'bowed-guide' : undefined}>
+        <summary>{film ? 'Recording and native controls' : 'About this scene'}</summary>
+        <p class="note">{e.scope}</p>
+        {film && <p class="note">{film.controls}</p>}
+        {film && <a class="source-link" href={url(`/credits/#${selected(e.id).poster}`,path)}>Capture credits</a>}
+      </details>
     </div>
-  </section>}
+  </section>
   {e.id==='observatory'&&<section class="section"><ObservatoryCutaway path={path}/></section>}
   {e.family==='sdf'&&<SdfStoryLink path={path}/>}
   {e.id==='explosion-3d'&&<ExplosionCubeStudy path={path}/>}
-  {smokeLesson && <SmokePressureStudy path={path} entry={e} />}
   {e.related.length>0 && <section class="section"><div class="section-head"><h2>{e.id==='shallow-water'?'Where this led.':'Keep exploring.'}</h2></div>{e.id==='shallow-water'&&<div class="related-context" data-connection="water-to-terrain"><p>{connection.summary}</p><p class="note">{connection.public_boundary}</p></div>}<div class="grid cards">{e.related.map(id=><Card entry={byId[id]} path={path} reason={reasons?.[id]}/>)}</div></section>}
 </Layout>
+
+<style>
+  .gas-scene { padding-block:clamp(1.45rem,3vw,2.7rem); }
+  .film-overview { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.82fr); column-gap:clamp(2rem,5vw,5rem); }
+  .film-picture { grid-area:1 / 2 / 3 / 3; align-self:center; }
+  .film-intro { align-self:end; }
+  .film-intro h1 { font-size:clamp(2.3rem,4.1vw,3.8rem); }
+  .film-intro h2 { font-size:1.45rem; margin-block:1.25rem .55rem; }
+  .film-intro p { color:var(--muted); max-width:42ch; }
+  .film-links { margin-top:1.55rem; padding-top:1.25rem; border-top:1px solid var(--line); }
+  .film-links a,.pair-link { display:block; text-decoration:none; }
+  .film-links a:hover,.pair-link:hover { text-decoration:underline; }
+  .film-question { text-wrap:balance; font-size:clamp(1.25rem,1.8vw,1.6rem); line-height:1.3; margin:.45rem 0; letter-spacing:-.02em; }
+  .film-actions { display:flex; flex-wrap:wrap; align-items:center; column-gap:1rem; }
+  .film-actions a { text-decoration:none; min-height:44px; }
+  .film-actions a:hover { text-decoration:underline; }
+  .pair-link { margin-left:auto; }
+  .film-actions a,.second-lesson { color:var(--accent); font-size:.92rem; padding-block:.6rem; }
+  @media(max-width:820px) {
+    .film-overview { grid-template-columns:1fr; }
+    .film-picture { grid-area:auto; margin-top:1rem; }
+    .film-links { margin-top:1rem; }
+    .film-intro h2 { margin-block:.7rem .4rem; }
+  }
+</style>

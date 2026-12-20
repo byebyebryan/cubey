@@ -1,0 +1,10 @@
+---
+import FluidLesson from '../../../components/FluidLesson.astro';
+import { lessons, lessonPath } from '../../../data/fluids';
+
+export function getStaticPaths() {
+  return lessons.map(study => ({ params: {lesson: study.topic}, props: {study} }));
+}
+const {study} = Astro.props;
+---
+<FluidLesson study={study} path={lessonPath(study.topic)} />

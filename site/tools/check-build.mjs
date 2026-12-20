@@ -70,10 +70,10 @@ function sectionMarkup(page, id) {
   return pages.get(page)?.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`))?.[1] ?? '';
 }
 
-const primarySimulation = ['water-3d', 'fire-3d', 'explosion-3d', 'shallow-water'];
 const pairedSimulation = ['fire-3d', 'explosion-3d', 'water-3d', 'shallow-water'];
-const studyIds = ['water-2d', 'smoke-2d'];
-const smokePage = 'demos/simulation/smoke-2d/index.html';
+const gasIds = ['smoke-2d', 'smoke-3d', 'fire-2d', 'fire-3d', 'explosion-2d', 'explosion-3d'];
+const waterIds = ['water-2d', 'shallow-water', 'water-3d'];
+const smokePage = 'lessons/fluids/flow/index.html';
 const smokeLesson = pages.get(smokePage) ?? '';
 const lessonOrder = [
   'smoke-2d-single-plume-source-off.webp', 'id="advection-step-title"', 'class="advection-grid-key"',
@@ -82,11 +82,11 @@ const lessonOrder = [
   'id="pressure-frames"', 'id="jacobi"', 'id="pressure-jacobi-title"', 'id="pressure-calculation"',
   'class="projection-result"', 'id="flow-before-rim"', 'id="flow-after-rim"',
   'id="carry"', 'id="dye-frames"', 'id="first-lookup"', 'id="plume-flow-title"', 'id="plume-application-title"',
-  'id="viscosity"', 'id="row-frames"', 'href="viscosity/"', 'id="navier-stokes"',
-  'class="lesson-next"', 'id="showcase"', 'smoke-2d-bowed-plumes-film.mp4',
+  'id="viscosity"', 'id="row-frames"', 'class="row-study-link" href="../viscosity/"', 'id="navier-stokes"',
+  'class="study-next" href="../curl/"',
 ].map(marker => smokeLesson.indexOf(marker));
 if (lessonOrder.some((position, i) => position < 0 || (i > 0 && position <= lessonOrder[i - 1]))) {
-  errors.push('In Smoke 2D, keep the corrected arrows next to the dye step, viscosity before the equations and curl before Bowed Plumes.');
+  errors.push('In Flow, keep the corrected arrows next to the dye step, viscosity before the equations and curl at the end.');
 }
 const opening = smokeLesson.match(/<header class="lesson-opening">([\s\S]*?)<\/header>/)?.[1] ?? '';
 const chapters = smokeLesson.match(/<nav class="lesson-contents"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
@@ -100,16 +100,16 @@ if (lookupSteps.join(' ') !== 'trace sample write' || !lookup.includes('data-loo
     !lookup.includes('data-lookup-note="write" aria-hidden="false"')) {
   errors.push('The backtrace needs three controls and both grids with the final write visible before scripting starts.');
 }
-const spinLesson = pages.get('demos/simulation/smoke-2d/spin/index.html') ?? '';
+const spinLesson = pages.get('lessons/fluids/curl/index.html') ?? '';
 const spinOrder = ['spin-center', 'curl', 'confinement-grid', 'prediction', 'confinement']
   .map(id => spinLesson.indexOf(`id="${id}"`));
 if (spinOrder.some((position, i) => position < 0 || (i > 0 && position <= spinOrder[i - 1]))) {
   errors.push('Revisit the two specks after the confinement grid and before the native on/off comparison.');
 }
-const viscosityLesson = pages.get('demos/simulation/smoke-2d/viscosity/index.html') ?? '';
-if (!smokeLesson.includes('class="lesson-next" href="spin/"') ||
+const viscosityLesson = pages.get('lessons/fluids/viscosity/index.html') ?? '';
+if (!smokeLesson.includes('class="study-next" href="../curl/"') ||
     !sectionMarkup(smokePage, 'navier-stokes').includes('href="#viscosity"') ||
-    !viscosityLesson.includes('href="../#viscosity"') || !viscosityLesson.includes('href="../#navier-stokes"')) {
+    !viscosityLesson.includes('href="../flow/#viscosity"') || !viscosityLesson.includes('href="../flow/#navier-stokes"')) {
   errors.push('Link viscosity to the one-step illustration and let the three-step study resume at the equations.');
 }
 const rowComparison = sectionMarkup(smokePage, 'viscosity');
@@ -131,17 +131,17 @@ for (const [id, html] of [['flow', smokeLesson], ['projection', smokeLesson], ['
   }
 }
 if (!smokeLesson.includes('smoke-2d-single-plume-projection-mobile.mp4')) errors.push('Missing phone projection film.');
-const buoyancy = pages.get('demos/simulation/fire-2d/index.html') ?? '';
-const combustion = pages.get('demos/simulation/fire-2d/combustion/index.html') ?? '';
-const expansion = pages.get('demos/simulation/fire-2d/expansion/index.html') ?? '';
-if (!spinLesson.includes('href="../../fire-2d/"') || !buoyancy.includes('href="../smoke-2d/#source"') ||
-    !buoyancy.includes('href="combustion/"') || !combustion.includes('href="../#first-step"') ||
-    !combustion.includes('href="../../fire-3d/"')) {
+const buoyancy = pages.get('lessons/fluids/buoyancy/index.html') ?? '';
+const combustion = pages.get('lessons/fluids/combustion/index.html') ?? '';
+const expansion = pages.get('lessons/fluids/expansion/index.html') ?? '';
+if (!spinLesson.includes('href="../buoyancy/"') || !buoyancy.includes('href="../flow/#source"') ||
+    !buoyancy.includes('href="../combustion/"') || !combustion.includes('href="../buoyancy/#first-step"') ||
+    !combustion.includes('href="../../../demos/simulation/fire-3d/"')) {
   errors.push('Link curl to buoyancy, buoyancy to combustion and combustion to Fire 3D.');
 }
-if (!combustion.includes('href="../expansion/"') || !expansion.includes('href="../../explosion-3d/"') ||
-    !pages.get('demos/simulation/fire-3d/index.html')?.includes('href="../fire-2d/combustion/"') ||
-    !pages.get('demos/simulation/explosion-3d/index.html')?.includes('href="../fire-2d/expansion/"')) {
+if (!combustion.includes('href="../expansion/"') || !expansion.includes('href="../../../demos/simulation/explosion-3d/"') ||
+    !pages.get('demos/simulation/fire-3d/index.html')?.includes('href="../../../lessons/fluids/combustion/?from=fire-3d"') ||
+    !pages.get('demos/simulation/explosion-3d/index.html')?.includes('href="../../../lessons/fluids/expansion/?from=explosion-3d"')) {
   errors.push('Connect the two Fire 2D studies to the corresponding 3D films in both directions.');
 }
 const burnStills = [...combustion.matchAll(/name="burn-step"[^>]*value="(\d+)"/g)].map(m => +m[1]);
@@ -185,9 +185,9 @@ for (const [html, name, last] of [
 const simulationPage = 'demos/simulation/index.html';
 for (const [page, section, expected] of [
   ['index.html', 'simulation-lineup', pairedSimulation],
-  ['demos/index.html', 'simulation-lineup', primarySimulation],
-  [simulationPage, 'simulation-lineup', pairedSimulation],
-  [simulationPage, 'fluid-studies', studyIds],
+  ['demos/index.html', 'simulation-lineup', pairedSimulation],
+  [simulationPage, 'simulation-lineup', gasIds],
+  [simulationPage, 'water', waterIds],
 ]) {
   const entries = [...sectionMarkup(page, section).matchAll(/\bdata-entry="([^"]+)"/g)].map(match => match[1]);
   if (entries.join(',') !== expected.join(',')) {
@@ -195,13 +195,60 @@ for (const [page, section, expected] of [
   }
 }
 const simulationHtml = pages.get(simulationPage) ?? '';
-const gallery = sectionMarkup(simulationPage, 'fluid-studies');
-if (!gallery.includes('Visual lesson') || !gallery.includes('smoke-2d-single-plume-source-off.webp') ||
-    !gallery.includes('/smoke-2d-single-plume-flow.mp4') || gallery.includes('smoke-2d-bowed-plumes')) {
-  errors.push('The simulation gallery must introduce the visual lesson with the single plume.');
+const gallery = sectionMarkup(simulationPage, 'simulation-lineup');
+const bowed = pages.get('demos/simulation/bowed-plumes/index.html') || '';
+if (!gallery.includes('id="fluid-studies"') || !gallery.includes('smoke-2d-bowed-plumes.webp') ||
+    !gallery.includes('smoke-2d-bowed-plumes-film.mp4') || !gallery.includes('preview-smoke-2d-bowed-plumes') ||
+    gallery.includes('single-plume') || !bowed.includes('id="bowed-contact"') ||
+    !bowed.includes('smoke-2d-bowed-plumes-film.mp4') || smokeLesson.includes('bowed-plumes-film.mp4')) {
+  errors.push('Keep Bowed Plumes in the gallery and its diagnostics on the scene page. Flow needs the single plume.');
 }
-if (simulationHtml.indexOf('id="fluid-studies"') <= simulationHtml.indexOf('id="simulation-lineup"')) {
-  errors.push(`${simulationPage}: 2D studies must follow the primary lineup`);
+if (simulationHtml.indexOf('id="water"') <= simulationHtml.indexOf('id="simulation-lineup"')) {
+  errors.push('Show the three water demos together after the gas scenes.');
+}
+const lessonsIndex = pages.get('lessons/index.html') || '';
+if (!lessonsIndex.includes('id="fluids"') || !lessonsIndex.includes('sdf/inside-a-solid/')) errors.push('Missing lesson index or solid modeling link');
+for (const [slug, old] of Object.entries({
+  flow:'smoke-2d', viscosity:'smoke-2d/viscosity', curl:'smoke-2d/spin',
+  buoyancy:'fire-2d', combustion:'fire-2d/combustion', expansion:'fire-2d/expansion',
+})) {
+  const canonical = pages.get(`lessons/fluids/${slug}/index.html`) || '';
+  const alias = pages.get(`demos/simulation/${old}/index.html`) || '';
+  if (!lessonsIndex.includes(`href="fluids/${slug}/"`) || !canonical.includes('data-scene-return') ||
+      !canonical.includes('class="study-menu"') || !canonical.includes('class="study-pager"') ||
+      !alias.includes('rel="canonical"') || !alias.includes(`/lessons/fluids/${slug}/`) ||
+      alias.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] !== canonical.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1]) {
+    errors.push(`Missing chapter navigation or compatibility page for ${slug}`);
+  }
+}
+const depthStudy = pages.get('lessons/fluids/depth/index.html') ?? '';
+if (!lessonsIndex.includes('href="fluids/depth/"') || !smokeLesson.includes('href="../depth/"') ||
+    !depthStudy.includes('data-depth-study') || !depthStudy.includes('data-depth-fallback') ||
+    !depthStudy.includes('href="../flow/#pressure"') || !depthStudy.includes('flow-3d.json')) {
+  errors.push('The 3D balance study needs both entry points, a static diagram, readings and a way back to pressure.');
+}
+for (const [id, page, pair, topic, diagnostic] of [
+  ['smoke-2d','bowed-plumes','smoke-3d','flow','id="bowed-contact"'],
+  ['smoke-3d','smoke-3d','bowed-plumes','curl','fluids/depth/?from=smoke-3d'],
+  ['fire-2d','last-flame','fire-3d','combustion','fire-2d-fields-film.mp4'],
+  ['fire-3d','fire-3d','last-flame','combustion','fire-3d-wide-rolling-film'],
+  ['explosion-2d','first-bloom','explosion-3d','expansion','explosion-2d-fields-film.mp4'],
+  ['explosion-3d','explosion-3d','first-bloom','expansion','explosion-3d-two-burst-dusk-film'],
+]) {
+  const scene = pages.get(`demos/simulation/${page}/index.html`) ?? '';
+  const lesson = `lessons/fluids/${topic}/?from=${id}`;
+  if (!scene.includes(`href="../${pair}/"`) || !scene.includes(lesson) || !gallery.includes(lesson) ||
+      !scene.includes(diagnostic) || !scene.includes('Recording and native controls')) {
+    errors.push(`Missing pair, explanation or guide for ${id}`);
+  }
+}
+const volume = pages.get('demos/simulation/smoke-3d/index.html') ?? '';
+for (const mode of ['orbit','layers']) {
+  const view = sectionMarkup('demos/simulation/smoke-3d/index.html', mode);
+  if (!volume.includes(`href="#${mode}"`) || !view.includes(`smoke-3d-${mode}-film.mp4`) ||
+      !view.includes('<video controls') || !view.includes('data-film-controls hidden')) {
+    errors.push(`Missing Smoke 3D ${mode} inspection or native fallback`);
+  }
 }
 const directoryBase = new URL(`https://static.test${prefix}demos/`);
 const studyHref = new URL('simulation/#fluid-studies', directoryBase).href;

@@ -1,0 +1,113 @@
+---
+import { asset } from '../data/catalog';
+import { url } from '../lib/urls';
+import { delivery, samples } from '../../media/receipts/gas-scenes.json';
+
+interface Props {
+  path: string;
+  view: 'fire-2d-fields' | 'explosion-2d-fields' | 'smoke-3d-orbit' | 'smoke-3d-layers';
+}
+const {path, view} = Astro.props;
+const settings: Record<Props['view'], {
+  panels: string[];
+  action: string;
+  label: (i:number) => string;
+  stops: [number,string][];
+}> = {
+  'fire-2d-fields': {
+    panels: ['Fuel left', 'Temperature', 'Burned this step'],
+    action: 'Burner simulation step',
+    label: i => `${165+i} · ${i < 36 ? 'Feed on' : 'Feed off'}`,
+    stops: [[0,'Feeding'], [35,'Last feed'], [36,'Feed off'], [75,'Cooling']],
+  },
+  'explosion-2d-fields': {
+    panels: ['Lift alone', 'Lift + expansion'],
+    action: 'Fireball simulation step',
+    label: i => `${1+i} · ${i < 20 ? 'Pulse on' : 'Pulse off'}`,
+    stops: [[0,'Start'], [19,'Last push'], [20,'Pulse off'], [54,'Rising']],
+  },
+  'smoke-3d-orbit': {
+    panels: [], action: 'Camera turn around the frozen plumes',
+    label: i => `${i*3}°`,
+    stops: [[0,'Front'], [30,'Side'], [60,'Back'], [90,'Other side']],
+  },
+  'smoke-3d-layers': {
+    panels: ['Camera view', 'One thin slice'], action: 'Slice depth from near to far',
+    label: i => `Layer ${i+1} / ${samples.ray.amberCyan.length}`,
+    stops: [[0,'Near'], [28,'Middle'], [56,'Far']],
+  },
+};
+const {panels, action, label, stops} = settings[view];
+const layers = view === 'smoke-3d-layers';
+const poster = asset(view);
+const id = `${view}-film` as const;
+const film = asset(id);
+const {frames, fps: ratio} = delivery[id];
+const fps = parseInt(ratio);
+const {pixel, size} = samples.ray;
+const marker = { left: (pixel[0]+.5)/size[0]*100 + '%', top: (pixel[1]+.5)/size[1]*100 + '%' };
+const front = asset('smoke-3d-bowed-plumes');
+---
+<figure class:list={['plume-film', 'gas-recording', {layers}]} data-plume-film={view} data-fps={fps}
+  data-frame-labels={JSON.stringify(Array.from({length: frames}, (_,i) => label(i)))}
+  data-dye={layers ? JSON.stringify(samples.ray.amberCyan) : undefined}>
+  {panels.length > 0 && <div class="film-labels" style={{'--panels':panels.length}}>{panels.map(name => <span>{name}</span>)}</div>}
+  <div class="views">
+    {layers && <div class="still">
+      <span class="mobile-label">Camera view</span>
+      <div class="film-player">
+        <img src={url(front.file,path)} width={front.width} height={front.height} alt="Cyan smoke in front of the amber plume. A ring marks the sample." loading="lazy" />
+        <i aria-hidden="true" class="ring" style={marker}></i>
+      </div>
+    </div>}
+    <div>
+      {layers && <span class="mobile-label">One thin slice</span>}
+      <div class="film-player">
+        <video controls playsinline muted preload="none" id={id} width={film.width} height={film.height}
+          aria-label={film.caption} aria-describedby={id + '-caption'} poster={url(poster.file, path)}>
+          <source src={url(film.file, path)} type="video/mp4" />
+          <a href={url(film.file, path)}>Download the recording</a>
+        </video>
+        {layers && <i aria-hidden="true" class="ring" style={marker}></i>}
+        {!layers && panels.slice(1).map((_,i) => <i class="divider" aria-hidden="true" style={{left:(i+1)/panels.length*100 + '%'}}></i>)}
+        <span class="film-loading" role="status"></span>
+      </div>
+    </div>
+  </div>
+  <div class="film-controls" data-film-controls hidden>
+    <div class="film-transport">
+      <button type="button" data-film-play aria-controls={id}>Play</button>
+      <input type="range" min="0" max={frames - 1} step="1" value="0" aria-label={action} aria-controls={id} />
+      <span data-film-time>{label(0)}</span>
+    </div>
+    <div class="film-cues">
+      {stops.map(([i, name]) => <button type="button" data-seek={i/fps} aria-controls={id}>{name}</button>)}
+      {layers && <span data-sample>Mostly cyan</span>}
+    </div>
+  </div>
+  <figcaption id={id + '-caption'}><slot /></figcaption>
+</figure>
+<style>
+  .film-labels { grid-template-columns:repeat(var(--panels), 1fr); align-items:end; line-height:1.25; }
+  .layers .views { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .mobile-label { display:none; }
+  .views video,.views img { max-height:none; }
+  .film-transport [data-film-time] { min-width:7.5em; text-align:right; }
+  [data-plume-film="smoke-3d-orbit"] [data-film-time] { min-width:3em; }
+  .divider { position:absolute; top:0; bottom:0; border-left:1px solid #58706d; pointer-events:none; }
+  video[controls] ~ .divider { bottom:3rem; }
+  .ring { position:absolute; border:2px solid white; transform:translate(-50%,-50%); height:auto; width:4.6%; min-width:15px; aspect-ratio:1; border-radius:50%; pointer-events:none; box-shadow:0 0 0 1px #102635,0 0 6px #102635bb,inset 0 0 0 1px #102635; }
+  [data-sample] { font-size:.9rem; display:flex; align-items:center; gap:.45rem; color:var(--dye); margin-left:auto; }
+  [data-sample]::before { content:""; width:.8em; height:.8em; background:var(--dye); border-radius:50%; }
+  @media (max-width:650px) {
+    .layers .views { grid-template-columns:1fr; }
+    .layers .film-labels { display:none; }
+    .mobile-label { display:block; font-size:.82rem; margin-bottom:.3rem; }
+    .film-labels { font-size:clamp(.72rem,3vw,.87rem); }
+    .film-cues button { flex:1 0 auto; }
+    [data-plume-film="fire-2d-fields"] .film-cues { display:grid; grid-template-columns:repeat(4,1fr); }
+    [data-plume-film="fire-2d-fields"] .film-cues button { line-height:1.15; padding-inline:.18rem; }
+    .film-transport [data-film-time] { font-size:.78rem; }
+    [data-sample] { flex-basis:100%; justify-content:center; margin-top:.3rem; }
+  }
+</style>

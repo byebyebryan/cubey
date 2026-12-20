@@ -10,6 +10,13 @@ is a small set of focused projects, each with different scaling assumptions:
 
 - `projects/fluid/smoke_2d`: incompressible grid-fluid lab for advection,
   pressure solves, vorticity, and possible 2D free-surface experiments.
+- `projects/fluid/smoke_3d` carries two passive dyes on a dense volume. The
+  projection uses paired one-sided differences and six pressure neighbors.
+- `projects/fluid/fire_2d` and `projects/fluid/explosion_2d` share staggered
+  transport and an open-boundary sine-transform pressure solve. The former
+  consumes fuel and retains heat at the burner. The latter prescribes net
+  outflow for one short pulse. All three use a shared 30 Hz playback host.
+  See [recordings, sample locations and checks](../notes/fluid-gas-scenes.md).
 - `projects/fluid/water_2d`: 2D APIC free-surface liquid baseline with a
   PIC/FLIP fallback, particles for liquid motion, and a MAC grid for pressure
   projection.

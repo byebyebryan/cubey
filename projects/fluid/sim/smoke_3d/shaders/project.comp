@@ -1,0 +1,11 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=11, rgba16f) uniform writeonly image3D nextVelocity;
+float q(ivec3 p) { return readCell(pressureA,p).r; }
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    vec3 grad = vec3(q(p+X), q(p+Y), q(p+Z)) - q(p);
+    imageStore(nextVelocity,p,vec4(readCell(advectedVelocity,p).xyz - grad,0));
+}

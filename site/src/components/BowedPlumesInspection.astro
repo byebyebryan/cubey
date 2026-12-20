@@ -38,7 +38,8 @@ const pressureScale = {
 
 <details class="bowed-appendix" id="bowed-contact" style={signedScale}>
   <summary>Inspect the Bowed Plumes contact frame</summary>
-  <p class="appendix-intro">The same diagnostics at the moment the two plumes meet in the showcase film.</p>
+  <p class="appendix-intro">At contact, compare how much fluid enters and leaves each cell in the marked patch.
+    <a href={url('/lessons/fluids/flow/?from=smoke-2d#pressure',path)}>See how pressure balances the flow →</a></p>
   <div class="inspect-grid">
     <div class="inspect-fields">
       <div class="field-controls" role="group" aria-label="Choose a field" data-field-controls hidden>
@@ -130,7 +131,7 @@ const pressureScale = {
     <figcaption>
       <p>Mean absolute divergence across the crop fell from <strong>{divergence.meanBefore.toPrecision(3)}</strong> to <strong>{divergence.meanAfter.toPrecision(3)}</strong> in solver units.</p>
       <p>The marked patch still has net inflow. The bright band where the wakes meet persists after the correction.</p>
-      <p class="capture-note">Both panels use the same crop, tick and signed color scale. Blue and red mean the same as in the single plume. The wider range here preserves detail at contact. Values beyond the scale use its endpoint colors.</p>
+      <p class="capture-note">Both panels use the same crop, tick and signed color scale. Blue means more fluid enters. Red means more leaves. Values beyond the scale use its endpoint colors.</p>
     </figcaption>
   </figure>
 

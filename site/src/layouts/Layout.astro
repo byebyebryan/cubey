@@ -1,8 +1,9 @@
 ---
 import { url } from '../lib/urls';
-interface Props { title: string; description?: string; path: string }
-const {title,description='A personal graphics and simulation workshop, and the engine behind it. Explore rendering, fluids, landscapes, sky, materials and authored forms.',path}=Astro.props;
-const canonical=Astro.site ? new URL((import.meta.env.BASE_URL+path.replace(/^\//,'')).replace(/\/+/g,'/'),Astro.site) : undefined;
+interface Props { title: string; description?: string; path: string; canonicalPath?: string }
+const {title,description='A personal graphics and simulation workshop, and the engine behind it. Explore rendering, fluids, landscapes, sky, materials and authored forms.',path,canonicalPath=path}=Astro.props;
+const canonical=Astro.site ? new URL((import.meta.env.BASE_URL+canonicalPath.replace(/^\//,'')).replace(/\/+/g,'/'),Astro.site) : undefined;
+const reading = canonicalPath.startsWith('/lessons/') || path === '/demos/sdf/inside-a-solid/';
 ---
 <!doctype html>
 <html lang="en">
@@ -13,7 +14,7 @@ const canonical=Astro.site ? new URL((import.meta.env.BASE_URL+path.replace(/^\/
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#111715" />
     <title>{title} — Cubey</title>
-    {canonical && <link rel="canonical" href={canonical} />}
+    {(canonical || path!==canonicalPath) && <link rel="canonical" href={canonical || url(canonicalPath, path)} />}
     <meta property="og:title" content={`${title} — Cubey`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -28,13 +29,14 @@ const canonical=Astro.site ? new URL((import.meta.env.BASE_URL+path.replace(/^\/
       <header class="site-header">
         <a class="brand" href={url('/',path)} aria-label="Cubey home">Cubey</a>
         <nav aria-label="Main">
-          <a href={url('/demos/',path)} aria-current={path==='/demos/'?'page':path.startsWith('/demos/')?'location':undefined}>Demos</a>
+          <a href={url('/demos/',path)} aria-current={path==='/demos/'?'page':!reading && path.startsWith('/demos/')?'location':undefined}>Demos</a>
+          <a href={url('/lessons/',path)} aria-current={path==='/lessons/'?'page':reading?'location':undefined}>Lessons</a>
           <a href={url('/about/',path)} aria-current={path==='/about/'?'page':undefined}>About</a>
           <a href="https://github.com/byebyebryan/cubey">Source ↗</a>
         </nav>
       </header>
       <main id="main-content" tabindex="-1"><slot /></main>
-      <footer><span>Cubey · a personal graphics &amp; simulation workshop</span><nav aria-label="Footer"><a href={url('/demos/',path)}>Demos</a><a href={url('/credits/',path)}>Media &amp; credits</a><a href="https://github.com/byebyebryan/cubey/blob/main/docs/getting-started.md">Build and run ↗</a></nav></footer>
+      <footer><span>Cubey · a personal graphics &amp; simulation workshop</span><nav aria-label="Footer"><a href={url('/demos/',path)}>Demos</a><a href={url('/lessons/',path)}>Lessons</a><a href={url('/credits/',path)}>Media &amp; credits</a><a href="https://github.com/byebyebryan/cubey/blob/main/docs/getting-started.md">Build and run ↗</a></nav></footer>
     </div>
   </body>
 </html>

@@ -10,6 +10,20 @@ Original Cubey media retains the repository's MIT policy. Imported models retain
 their own licenses and authors. Their notices are preserved below and displayed
 with the relevant captures on the site's Credits page.
 
+## Gas scene recordings
+
+The [gas receipt](receipts/gas-scenes.json) pins the source file set, compiled
+shaders, native arguments and outputs for Fire 2D, Explosion 2D and Smoke 3D.
+Their `sourceRevision` values use `sha256:` followed by a digest of the project
+file map. The capture base commit alone does not identify that source. For
+composites, `sourceSha256` hashes the concatenated hexadecimal input digests
+in left-to-right panel order. Inputs and transforms are in `delivery`.
+
+The [reproduction guide](../../docs/notes/fluid-gas-scenes.md) covers the
+24 fps smoke edit, matched field views, film timing, native samples and tests.
+The 2D field comparisons show equal crops of the original recordings. The
+camera and depth comparisons keep the volume frozen at step 118.
+
 ## Presentation capture defaults
 
 Use **1920×1080 at 30 fps** for new 16:9 native masters. Choose the frame count

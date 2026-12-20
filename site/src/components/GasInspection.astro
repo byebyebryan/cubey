@@ -1,0 +1,93 @@
+---
+import GasRecording from './GasRecording.astro';
+import { lessonPath } from '../data/fluids';
+import { url } from '../lib/urls';
+
+interface Props { path: string; scene: 'fire-2d' | 'explosion-2d' | 'smoke-3d' }
+const {path, scene} = Astro.props;
+---
+<link rel="stylesheet" href={url('/styles/plume-film.css',path)} />
+{scene === 'fire-2d' &&
+  <section class="section inspection" id="cutoff" aria-labelledby="cutoff-title">
+    <header>
+      <span class="eyebrow">Native fields · Half speed</span>
+      <h2 id="cutoff-title">What stays hot when the fuel stops?</h2>
+      <p>Start at the base. The burner feeds fuel through step 200. Step forward once to shut it off.</p>
+      <p>The flame can keep burning fuel already in the air. Follow the curl upward. The yellow fades while the orange still traces its shape.</p>
+    </header>
+    <GasRecording path={path} view="fire-2d-fields">
+      Three views of the same steps. Cyan shows fuel still available. Orange shows temperature above ambient. Yellow shows how much fuel burned in that step.
+    </GasRecording>
+    <details class="plume-detail">
+      <summary>How to read the colors</summary>
+      <p>Each view has its own fixed scale. Brightness increases with the square root of the value to keep faint wisps visible. The scales reach full brightness at 1.35 units of fuel, 2 units of excess temperature and 0.125 units of fuel burned per step.</p>
+      <p>The native burner stores some reaction heat in a stationary plate. The <a href={url(lessonPath('combustion',scene),path)}>combustion lesson</a> uses a smaller teaching grid to isolate what happens to one patch of fuel.</p>
+    </details>
+  </section>}
+{scene === 'explosion-2d' &&
+  <section class="section inspection" id="pulse" aria-labelledby="pulse-title">
+    <header>
+      <span class="eyebrow">Native velocity · One-third speed</span>
+      <h2 id="pulse-title">Why does hot air move down?</h2>
+      <p>Both runs start with the same warm patch and the same lift. On the right, the hot region also expands for 20 steps.</p>
+      <p>Watch the arrows below the patch at the last push. Step forward once. The outward push ends, and the moving air starts to turn.</p>
+    </header>
+    <GasRecording path={path} view="explosion-2d-fields">
+      Each arrow samples the corrected velocity. Brighter, longer arrows mean faster flow. Both runs use the same scale.
+    </GasRecording>
+    <details class="plume-detail">
+      <summary>What changed between the two runs?</summary>
+      <p>Both begin with heat and still air. On the right, the pressure solve lets more air leave each expanding cell than enters it. The extra flow escapes through the open edges.</p>
+      <p>From step 21 the target is zero net outflow in each cell. Air can still cross the cell if just as much enters elsewhere. The <a href={url(lessonPath('expansion',scene),path)}>expansion lesson</a> shows the calculation.</p>
+    </details>
+  </section>}
+{scene === 'smoke-3d' && <>
+  <section class="section inspection" id="orbit" aria-labelledby="orbit-title">
+    <header>
+      <span class="eyebrow">Native volume · Step 118</span>
+      <h2 id="orbit-title">Where did the amber go?</h2>
+      <p>Here’s the fold at 3.75 seconds in the film. From the front, cyan covers most of it. Turn the camera to see how much amber wraps around the back.</p>
+      <p>Time stays still as the camera turns. A brief twist in the flow helped bend the seam.</p>
+      <a href="#layers">Look through one point ↓</a>
+    </header>
+    <GasRecording path={path} view="smoke-3d-orbit">
+      The camera makes one full turn. Both dyes move in the same air and both block light.
+    </GasRecording>
+  </section>
+  <section class="section inspection sightline" id="layers" aria-labelledby="layers-title">
+    <header>
+      <span class="eyebrow">Native volume · Same step</span>
+      <h2 id="layers-title">What’s behind one pixel?</h2>
+      <p>The rings mark the same spot on screen. Move the slice away from the camera. Which color is hiding behind the cyan?</p>
+    </header>
+    <GasRecording path={path} view="smoke-3d-layers">
+      The camera combines light from many depths. The slice shows the two dyes at just one depth. Watch the color inside the ring. The slice turns amber while the camera view stays cyan.
+    </GasRecording>
+    <details class="plume-detail">
+      <summary>How the two views line up</summary>
+      <p>The camera stays fixed. A plane parallel to the screen moves half a cell at a time, starting eight cells in front of the volume’s center and ending twenty behind it. These 57 samples cover only the fold.</p>
+      <p>At each depth we blend the eight closest grid samples along the marked sightline. The color label names the dye with more than twice the concentration of the other. Otherwise it shows both. The slice leaves out shadows and lighting.</p>
+    </details>
+    <div class="study-link">
+      <h3>What about the air between layers?</h3>
+      <p>The dye shows where the smoke is. To see where the air goes, look at the flow through a single cell in this frozen plume.</p>
+      <a class="primary-link" href={url(lessonPath('depth',scene),path)}>Turn the grid and find the missing flow →</a>
+    </div>
+  </section>
+</>}
+<script is:inline type="module" src={url('/scripts/plume-film.js',path)}></script>
+<style>
+  .inspection { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.82fr); gap:1.2rem clamp(2rem,5vw,5rem); align-items:start; scroll-margin-top:8px; }
+  .inspection h2 { margin:.6rem 0 1rem; font-size:clamp(1.75rem,2.8vw,2.6rem); }
+  .inspection p { color:#c1cec6; max-width:62ch; margin-block:.8rem; }
+  .inspection header a { color:var(--accent); display:inline-flex; min-height:44px; align-items:center; }
+  .inspection .plume-detail { grid-column:2; margin:0; }
+  .sightline { grid-template-columns:1fr; }
+  .sightline .plume-detail { grid-column:1; }
+  .sightline .study-link { border-top:1px solid var(--line); padding-top:1.35rem; }
+  .study-link h3 { font-size:1.35rem; margin:0; }
+  @media(max-width:820px) {
+    .inspection { grid-template-columns:minmax(0,1fr); gap:.75rem; }
+    .inspection .plume-detail { grid-column:1; }
+  }
+</style>

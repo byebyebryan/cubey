@@ -1,0 +1,87 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "gas_2d.glsl"
+layout(local_size_x=8, local_size_y=8) in;
+
+vec3 corrected(ivec2 p) {
+    vec2 v = center(p);
+    ivec2 a = ivec2(floor(vec2(p) - v));
+    vec4 q0 = field[at(a)].matter, q1 = field[at(a + X)].matter;
+    vec4 q2 = field[at(a + Y)].matter, q3 = field[at(a + X + Y)].matter;
+    vec2 dest = vec2(p) + v;
+    ivec2 b = ivec2(floor(dest));
+    vec4 reverse = mix4(pred[at(b)].matter, pred[at(b + X)].matter, pred[at(b + Y)].matter,
+                        pred[at(b + X + Y)].matter, fract(dest));
+    // Limit the return-trip correction to the four donor values.
+    vec4 c = pred[at(p)].matter + 0.42 * (field[at(p)].matter - reverse);
+    return clamp(c, min(min(q0,q1), min(q2,q3)), max(max(q0,q1), max(q2,q3))).xyz;
+}
+
+vec2 confinement(ivec2 p) {
+    vec2 n = abs(vec2(pred[at(p + X)].flow.z, pred[at(p + Y)].flow.z))
+           - abs(vec2(pred[at(p - X)].flow.z, pred[at(p - Y)].flow.z));
+    float spin = pred[at(p)].flow.z;
+    return (flame() ? 0.205 : 0.18) * spin * vec2(n.y, -n.x) * inversesqrt(dot(n,n) + 1e-5);
+}
+
+vec4 reaction(vec3 old, vec2 pos, float n, ivec2 p, out float plate) {
+    float x = pos.x - 175.0;
+    float nozzle = (1.0 - smoothstep(23.0, 31.0, abs(x)))
+                 * (1.0 - smoothstep(3.0, 7.0, abs(pos.y - 24.0)));
+    float feed = nozzle * (0.89 + 0.21 * sin(x*0.25 + n*0.14) + 0.21 * sin(x*0.55 - n*0.24)
+                                + 0.21 * cos(x*0.06 + n*0.12));
+    float fuel = min(1.35, old.y + pc.options.x * 0.33 * feed);
+    float adjacent = 0.25 * (pred[at(p-X)].matter.x + pred[at(p+X)].matter.x +
+                             pred[at(p-Y)].matter.x + pred[at(p+Y)].matter.x);
+    float heat = mix(old.x, adjacent, 0.18);
+    // The fixed burner stores part of the released heat. It can ignite
+    // incoming fuel while the hot gas itself is carried away. The only
+    // external heat input is the first tick, even with a continuous feed.
+    plate = field[at(p)].flow.w;
+    if (pc.stepInfo.x == 1u) plate = pc.options.y * 0.55 * nozzle;
+    float transfer = 0.14 * nozzle * plate;
+    heat += transfer;
+    float burn = heat + nozzle * plate > 0.085 ? 0.092 * fuel : 0.0;
+    float stored = 0.24 * nozzle * 1.06 * burn;
+    plate = 0.989 * (plate - transfer) + stored;
+    return vec4(max(0.0, 0.953 * heat + 1.06 * burn - stored - 0.0009), fuel - burn,
+                0.984 * old.z + 0.42 * burn, burn);
+}
+
+vec4 pulse(vec3 old, vec2 pos, float n) {
+    if (pc.stepInfo.x == 1u) {
+        // A single warm patch with a scalloped rim. No injected momentum.
+        vec2 d = pos - vec2(200, 91);
+        float a = dot(d,d) > 0.0 ? atan(d.y,d.x) : 0.0;
+        float r = 14.2 + 1.4*sin(a*7.0) + 1.5*sin(a*4.0+1.1) + cos(a*11.0) + 0.8*cos(a*17.0);
+        float z = smoothstep(-2.0, 2.0, r - length(d));
+        float thread = sin(0.55*d.x - 0.23*d.y + 0.96*cos(0.52*d.y));
+        float grain = cos(0.78*d.x + 0.6*d.y + 1.3*sin(0.42*d.x));
+        float heat = 1.68 + 0.49*thread + 0.29*grain;
+        old = vec3(z * heat, 0, z * (0.84 + 0.16 * thread));
+    }
+    return vec4(max(0.0, old.x * 0.986 - (n > 20.0 ? 0.0023 : 0.0)), 0, old.z * 0.996, 0);
+}
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (outside(p)) return;
+    float n = float(pc.stepInfo.x);
+    vec2 pos = world(p);
+    vec2 u = pred[at(p)].flow.xy;
+    vec4 m = vec4(0);
+    float plate = 0.0;
+    if (!edge(p)) {
+        vec3 a = corrected(p);
+        m = flame() ? reaction(a,pos,n,p,plate) : pulse(a,pos,n);
+        vec2 f = confinement(p);
+        u += 0.5 * (f + vec2(confinement(p-X).x, confinement(p-Y).y));
+    }
+    if (flame()) {
+        float wind = pc.options.z * scale() * (0.61 + 0.39 * sin(n*0.047) + 0.66 * sin(n*0.052));
+        u.x = mix(u.x, wind, 0.023 * clamp((pos.y - 20.0) / 65.0, 0.0, 1.0));
+    }
+    float target = flame() ? 0.0 : pc.options.w * m.z;
+    source[at(p)] = Cell(m, vec4(u, target, plate));
+}

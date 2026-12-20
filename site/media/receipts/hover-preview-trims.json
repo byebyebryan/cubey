@@ -17,13 +17,25 @@
       "startSeconds": 4.5,
       "crf": 26
     },
-    "smoke-2d": {
+    "single-plume": {
       "startSeconds": 1,
       "crf": 26
     },
-    "smoke-2d-bowed-plumes": {
+    "smoke-2d": {
       "startSeconds": 0.8,
       "crf": 26
+    },
+    "smoke-3d": {
+      "startSeconds": 1.9,
+      "crf": 24
+    },
+    "fire-2d": {
+      "startSeconds": 1.1,
+      "crf": 23
+    },
+    "explosion-2d": {
+      "startSeconds": 0,
+      "crf": 23
     },
     "clouds": {
       "startSeconds": 1,

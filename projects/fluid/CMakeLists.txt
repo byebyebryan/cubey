@@ -24,6 +24,65 @@ if (BUILD_TESTING)
     add_test(NAME fluid_common_tests COMMAND cubey_project_fluid_common_tests)
 endif()
 
+add_library(cubey_project_gas STATIC
+    sim/gas/gas_app.cpp
+    sim/gas/gas_scene.cpp
+)
+target_include_directories(cubey_project_gas PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/sim/gas")
+target_link_libraries(cubey_project_gas
+    PUBLIC cubey::cubey cubey::host
+    PRIVATE cubey_project_warnings
+)
+
+add_library(cubey_project_gas_2d STATIC sim/gas_2d/gas_2d.cpp)
+target_link_libraries(cubey_project_gas_2d PUBLIC cubey_project_gas PRIVATE cubey_project_warnings)
+target_include_directories(cubey_project_gas_2d PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/sim/gas_2d")
+
+function(cubey_add_gas_2d name)
+    set(sim "${CMAKE_CURRENT_SOURCE_DIR}/../sim")
+    cubey_add_app_target(
+        cubey_project_${name}
+        OUTPUT_NAME ${name}
+        SHADER_DEFINE CUBEY_GAS_SHADER_DIR
+        WINDOWED_SMOKE_TEST ${name}_reaches_glfw
+        WINDOWED_SMOKE_PATTERN "${name}: .*rendering gas simulation"
+        SOURCES main.cpp
+        SHADERS
+            ../sim/gas/gas.vert
+            ../sim/gas_2d/shaders/gas_2d.frag
+            ../sim/gas_2d/shaders/gas_2d_predict.comp
+            ../sim/gas_2d/shaders/gas_2d_react.comp
+            ../sim/gas_2d/shaders/gas_2d_force.comp
+            ../sim/gas_2d/shaders/gas_2d_dst.comp
+            ../sim/gas_2d/shaders/gas_2d_project.comp
+            ../sim/gas_2d/shaders/gas_2d_glow.comp
+        SHADER_INCLUDE_DIRS "${sim}/gas" "${sim}/gas_2d/shaders"
+        SHADER_DEPENDS "${sim}/gas/gas.glsl" "${sim}/gas_2d/shaders/gas_2d.glsl"
+    )
+    target_link_libraries(cubey_project_${name} PRIVATE cubey_project_gas_2d)
+    if (BUILD_TESTING)
+        cubey_add_windowed_sync_test(${name}_windowed_sync cubey_project_${name})
+        cubey_add_png_smoke_test(${name}_headless_writes_png cubey_project_${name}
+            "${CMAKE_CURRENT_BINARY_DIR}/${name}.png" --frames 12)
+        if (CUBEY_HAS_LIBAV)
+            cubey_add_video_smoke_test(${name}_headless_writes_video cubey_project_${name}
+                "${CMAKE_CURRENT_BINARY_DIR}/${name}.mp4")
+        endif()
+    endif()
+endfunction()
+
+add_subdirectory(fire_2d)
+add_subdirectory(explosion_2d)
+add_subdirectory(smoke_3d)
+if (BUILD_TESTING)
+    add_test(NAME gas_2d_fields COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/gas_2d.py"
+        "$<TARGET_FILE:cubey_project_fire_2d>" "$<TARGET_FILE:cubey_project_explosion_2d>")
+    add_test(NAME smoke_3d_fields COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke_3d.py" "$<TARGET_FILE:cubey_project_smoke_3d>")
+    set_tests_properties(gas_2d_fields smoke_3d_fields PROPERTIES TIMEOUT 240 SKIP_RETURN_CODE 77 LABELS "headless;gpu")
+endif()
+
 add_subdirectory(fluid_25d)
 add_subdirectory(smoke_2d)
 add_subdirectory(water_2d)

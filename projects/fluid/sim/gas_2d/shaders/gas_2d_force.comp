@@ -1,0 +1,20 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "gas_2d.glsl"
+layout(local_size_x=8, local_size_y=8) in;
+
+vec2 tentative(ivec2 p) {
+    if (pc.stepInfo.z == 1u) return velocity(p);
+    float warm = 0.5 * (source[at(p)].matter.x + source[at(p-Y)].matter.x);
+    return source[at(p)].flow.xy + vec2(0, scale() * (flame() ? 0.087 : 0.029) * warm);
+}
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (outside(p)) return;
+    vec2 v = tentative(p);
+    float imbalance = tentative(p+X).x - v.x + tentative(p+Y).y - v.y;
+    pred[at(p)].flow = vec4(v, 0, 0);
+    pressure[at(p)] = edge(p) ? 0.0 : imbalance - source[at(p)].flow.z;
+}

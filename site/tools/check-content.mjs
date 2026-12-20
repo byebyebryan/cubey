@@ -91,9 +91,9 @@ checkSmokeAsset('single-plume-source-off', opening);
 if (opening.sourceSha256 !== flow?.sha256 || opening.frameIndex !== opening.videoSeconds * fps ||
     opening.frameIndex >= frames || (opening.frameIndex + 1) / fps < stop ||
     opening.videoSeconds !== spin.deliveryRecipe.posterFrames.curl.seconds ||
-    media.selections['smoke-2d']?.poster !== 'smoke-2d-single-plume-source-off' ||
-    media.selections['smoke-2d']?.film !== flow?.id) {
-  errors.push('The gallery and lesson must open on the source-off cue from the native flow film.');
+    media.selections['single-plume']?.poster !== 'smoke-2d-single-plume-source-off' ||
+    media.selections['single-plume']?.film !== flow?.id) {
+  errors.push('The flow lesson must open on the source-off cue from the native flow film.');
 }
 if (!(0 < rise && rise <= sourceTime && sourceTime <= fade && fade < stop && stop < frames / fps) ||
     plume.assets['smoke-2d-single-plume-projection.webp'].frameIndex !== plume.assets['smoke-2d-single-plume-projection-mobile.webp'].frameIndex) {
@@ -105,7 +105,7 @@ if (contact.presentation.divergence.colors.join() !== '#2e82ff,#14171c,#f54f30')
 const supported=new Set([...readFileSync(resolve(root,'docs/architecture/gltf-assets.md'),'utf8').matchAll(/^\| `(KHR_[^`]+)` \| supported/gm)].map(m=>m[1]));
 const mapped=new Set(content.entries.flatMap(e=>e.extensions));
 if(supported.size!==mapped.size||[...supported].some(id=>!mapped.has(id)))errors.push('Supported glTF extension map changed');
-if(content.families.length!==8||content.entries.length!==24||new Set(content.entries.map(e=>e.owner)).size!==14)errors.push('Reviewed subject/demo/native-owner roster changed');
+if(content.families.length!==8||content.entries.length!==27||new Set(content.entries.map(e=>e.owner)).size!==17)errors.push('Reviewed subject/demo/native-owner roster changed');
 const csgIds=['observatory','robot','canal-mill','courtyard'];
 if(ids.has('guardian')||content.entries.filter(e=>e.family==='sdf').map(e=>e.id).join(',')!==csgIds.join(','))errors.push('The active CSG showcase must contain the approved quartet; Guardian is a retained study');
 if(content.families.some(f=>f.id==='fractals')||content.entries.some(e=>e.family==='fractals'))errors.push('Deferred fractals returned to the public catalog');
@@ -197,7 +197,14 @@ delete intact['authored-scene'];delete section['authored-scene'];
 if(JSON.stringify(intact)!==JSON.stringify(section))errors.push('Observatory cutaway camera/lighting settings differ');
 if(sha(readFileSync(resolve(root,csgRoster.cutaway.sectionScene)))!==csgRoster.cutaway.approvedSectionSha256)errors.push('Approved observatory section changed');
 for(const id of ['csg-observatory-intact','csg-observatory-section'])if(!csgReceipt.assets[id])errors.push(`Missing matched cutaway capture: ${id}`);
-if(content.entries.filter(e=>e.family==='simulation').length!==6)errors.push('Simulation collection is incomplete');
+const simulationIds = ['explosion-2d','explosion-3d','fire-2d','fire-3d','shallow-water','smoke-2d','smoke-3d','water-2d','water-3d'];
+const simulations = content.entries.filter(e => e.family === 'simulation');
+if (simulations.map(e => e.id).sort().join() !== simulationIds.join()) errors.push('Simulation collection is incomplete');
+for (const entry of simulations) {
+  const selection = media.selections[entry.id];
+  if (selection?.poster !== entry.selected_media?.poster || selection?.film !== entry.selected_media?.film)
+    errors.push(`Selection and content map differ for ${entry.id}`);
+}
 for(const c of content.connections)for(const id of [...c.from_entries,...c.to_entries])if(!ids.has(id))errors.push(`Unknown connection ${c.id}/${id}`);
 const result={passed:errors.length===0,errors,subjects:content.families.length,entries:content.entries.length,nativeOwners:new Set(content.entries.map(e=>e.owner)).size,gltfExtensions:mapped.size,assets:assets.size,bytes:media.assets.reduce((n,a)=>n+a.bytes+(a.thumbnailBytes||0),0)};
 console.log(JSON.stringify(result,null,2));

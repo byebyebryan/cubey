@@ -1,0 +1,12 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=13, rgba16f) uniform writeonly image3D nextVelocity;
+layout(binding=14, rg16f) uniform writeonly image3D nextDye;
+void main() {
+    vec3 origin = trace(normalizedCell(), -1.0);
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    imageStore(nextVelocity, p, textureLod(velocity, origin, 0.0));
+    imageStore(nextDye, p, textureLod(dye, origin, 0.0));
+}

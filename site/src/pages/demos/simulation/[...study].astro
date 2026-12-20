@@ -1,0 +1,11 @@
+---
+import FluidLesson from '../../../components/FluidLesson.astro';
+import { lessons, legacyPath } from '../../../data/fluids';
+
+// Serve old bookmarks from the same lesson bodies, even without scripts.
+export function getStaticPaths() {
+  return lessons.filter(l => l.legacy).map(study => ({ params: {study: study.legacy}, props: {study} }));
+}
+const {study} = Astro.props;
+---
+<FluidLesson study={study} path={legacyPath(study)} />

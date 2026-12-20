@@ -1,7 +1,13 @@
 import { fieldAtlas, vectors } from './buoyancy-frames.ts';
 import { expansionFrames, pulse } from './expansion.ts';
 
-export async function buildExpansion() {
+// A chapter and its legacy route share the same deterministic recording.
+let frames: ReturnType<typeof renderFrames> | undefined;
+export function buildExpansion() {
+  return frames ??= renderFrames();
+}
+
+async function renderFrames() {
   const { width, height, steps } = pulse;
   const side = Math.ceil(Math.sqrt(steps + 1));
   const panels = [0, 1].map(() => ({

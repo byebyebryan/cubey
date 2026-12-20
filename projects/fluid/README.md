@@ -7,6 +7,13 @@ to each demo until shared code is clearly useful.
 Current projects:
 
 - `smoke_2d`: 2D incompressible smoke/dye simulation.
+- [`smoke_3d`](smoke_3d/README.md) carries amber and cyan in one dense volume.
+  Pause to orbit the fold or move a slice along the camera’s line of sight.
+- [`fire_2d`](fire_2d/README.md) and [`explosion_2d`](explosion_2d/README.md)
+  share an open grid in `sim/gas_2d`. One follows a burner through fuel cutoff.
+  The other compares lift alone with a short expansion. The three new projects
+  share playback and capture in `sim/gas`. See the
+  [native measurements and scene recordings](../../docs/notes/fluid-gas-scenes.md).
 - `water_2d`: 2D APIC free-surface liquid simulation on a MAC grid, with a
   PIC/FLIP fallback, reset presets, hose/drain material flow, obstacle shapes,
   and particle-splat surface rendering plus live frame/memory diagnostics.

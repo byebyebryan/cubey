@@ -4,8 +4,9 @@
 fluid simulation used to exercise the project/runtime boundary before moving to
 larger simulation work.
 
-The [Smoke 2D showcase](https://dev.byebyebryan.com/cubey/demos/simulation/smoke-2d/)
-owns the visual overview; this guide covers native behavior and reproduction.
+The [Smoke 2D showcase](https://dev.byebyebryan.com/cubey/demos/simulation/bowed-plumes/)
+opens on Bowed Plumes. The [Flow lesson](https://dev.byebyebryan.com/cubey/lessons/fluids/flow/)
+uses a single rising plume. This guide covers native behavior and reproduction.
 
 The project is intentionally more substantial than an example, but it still owns
 its simulation policy locally. Cubey provides the Vulkan/runtime pieces; this

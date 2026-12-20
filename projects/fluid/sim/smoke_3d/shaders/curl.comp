@@ -1,0 +1,12 @@
+#version 450
+#extension GL_GOOGLE_include_directive : require
+
+#include "volume.glsl"
+layout(binding=17, rgba16f) uniform writeonly image3D curl;
+vec3 v(ivec3 p) { return readCell(correctedVelocity,p).xyz; }
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    vec3 dx = v(p+X)-v(p-X), dy = v(p+Y)-v(p-Y), dz = v(p+Z)-v(p-Z);
+    vec3 omega = 0.5 * vec3(dy.z-dz.y, dz.x-dx.z, dx.y-dy.x);
+    imageStore(curl,p,vec4(omega,length(omega)));
+}

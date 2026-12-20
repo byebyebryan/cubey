@@ -1,28 +1,28 @@
 ---
-import Layout from '../../../../layouts/Layout.astro';
-import CombustionComparison from '../../../../components/CombustionComparison.astro';
-import ReactionRow from '../../../../components/ReactionRow.astro';
-import { burner } from '../../../../lib/combustion';
-import { buildFire, burnScale, heatScale, fuelScale, fuelPatch, guideRow } from '../../../../lib/combustion-frames';
-import { url } from '../../../../lib/urls';
+import { scenePath, type Lesson } from '../../data/fluids';
+import CombustionComparison from '../CombustionComparison.astro';
+import ReactionRow from '../ReactionRow.astro';
+import { burner } from '../../lib/combustion';
+import { buildFire, burnScale, heatScale, fuelScale, fuelPatch, guideRow } from '../../lib/combustion-frames';
+import { url } from '../../lib/urls';
 
-const path = '/demos/simulation/fire-2d/combustion/';
-const title = 'What keeps a flame burning?';
+interface Props { path: string; study: Lesson }
+const { path, study } = Astro.props;
+const title = study.question;
 const fire = await buildFire();
 const { lastFeed, steps, outputEvery } = burner;
 const earlier = fire.samples[fuelPatch.compareAt / outputEvery];
 const atCutoff = fire.samples[lastFeed / outputEvery];
 ---
-<Layout title={title} path={path} description="Compare fuel, temperature and burning in one 2D plume. Follow a patch as it cools, then see what happens when the fuel supply stops.">
   <link rel="stylesheet" href={url('/styles/lesson-steps.css', path)} />
   <link rel="stylesheet" href={url('/styles/buoyancy.css', path)} />
   <link rel="stylesheet" href={url('/styles/combustion.css', path)} />
   <article class="buoyancy combustion">
-    <header class="rise-opening">
+    <header class="rise-opening" id="start">
       <div class="rise-intro">
-        <div class="rise-topic">Fire 2D · Combustion</div>
+        <div class="rise-topic">Combustion</div>
         <h1>{title}</h1>
-        <p>A burner adds fuel near the base. As <a href={url('/demos/simulation/fire-2d/', path)}>hot air rises</a>, the flow carries fuel and heat.</p>
+        <p>A burner adds fuel near the base. As <a href={url('/lessons/fluids/buoyancy/', path)}>hot air rises</a>, the flow carries fuel and heat.</p>
         <p>Watch the white squares in the close-ups. They mark the same nine cells as gas flows through them.</p>
         <p class="lift-guide">Why does this patch stop burning?</p>
         <button type="button" class="watch-edge" data-compare-at={fuelPatch.compareAt} aria-controls="burner" hidden>Watch steps {fuelPatch.compareAt}–{lastFeed}</button>
@@ -43,7 +43,7 @@ const atCutoff = fire.samples[lastFeed / outputEvery];
       <h2 id="cut-title">Why does the plume keep rising?</h2>
       <div>
         <p>High in the plume, the opposite happens. The gas is hot, but there’s very little fuel left to burn.</p>
-        <p>After step {lastFeed}, the supply stops and the flame fades. The hot air still gets a <a href={url('/demos/simulation/fire-2d/#first-step', path)}>buoyant push</a> as it cools.</p>
+        <p>After step {lastFeed}, the supply stops and the flame fades. The hot air still gets a <a href={url('/lessons/fluids/buoyancy/#first-step', path)}>buoyant push</a> as it cools.</p>
         <button type="button" class="rise-return" data-watch-cut aria-controls="burner" hidden>Replay from the fuel cutoff ↑</button>
       </div>
     </section>
@@ -55,20 +55,14 @@ const atCutoff = fire.samples[lastFeed / outputEvery];
         <p>In the middle cell, F starts at 0.80 and θ at 0.16. The first step burns 0.20, leaving 0.60 fuel and raising θ to 0.36. Next time only 0.15 burns. These are model units.</p>
         <p>All the cells can do this calculation in parallel. They need no neighbor reads for the reaction.</p>
         <p>The burner starts warm and adds fuel through step {lastFeed}. All three fields show the instant after the reaction. From left to right, the fixed scales run from zero to {fuelScale} for fuel left (F′), {heatScale} for temperature (θ′) and {burnScale} for fuel burned this step (B). Each uses a square root mapping to reveal faint patches.</p>
-        <p>Buoyancy and <a href={url('/demos/simulation/smoke-2d/#pressure', path)}>pressure</a> update the flow. The same velocities carry F′ and θ′. Each cell then loses {burner.cooling * 100}% of its excess temperature to cooling. The next reaction computes a fresh B.</p>
+        <p>Buoyancy and <a href={url('/lessons/fluids/flow/#pressure', path)}>pressure</a> update the flow. The same velocities carry F′ and θ′. Each cell then loses {burner.cooling * 100}% of its excess temperature to cooling. The next reaction computes a fresh B.</p>
         <p>In the close-up, the nine boxed cells hold {(atCutoff.remaining / earlier.remaining).toFixed(1)} times as much fuel at step {lastFeed} as at step {fuelPatch.compareAt}. All nine burned fuel at the earlier step. By the cutoff every one is below the ignition temperature.</p>
         <p>At step {lastFeed}, the region above the bottom {guideRow} rows holds {Math.round(fire.heatAbove * 100)}% of the warmth and accounts for {(fire.burnAbove * 100).toFixed(2)}% of the burning. Across the whole grid at step {steps}, burning has dropped to {(fire.burnLeft * 100).toFixed(2)}% of its cutoff rate and {Math.round(fire.heatLeft * 100)}% of the warmth remains.</p>
         <p class="lift-references"><a href="https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-30-real-time-simulation-and-rendering-3d-fluids">Fire in graphics simulations ↗</a>
           <a href="https://github.com/byebyebryan/cubey/blob/63181c2e/projects/fluid/sim/pyro_3d/shaders/pyro_3d_combust.comp">Fire 3D reaction shader ↗</a></p>
       </div>
     </details>
-    <footer class="rise-finish">
-      <div>
-        <h2>What if the gas expands?</h2>
-        <p>Watch two fuel feeds take turns in <a href={url('/demos/simulation/fire-3d/', path)}>Fire 3D</a>. Then try heating a whole patch of gas at once.</p>
-      </div>
-      <a href={url('/demos/simulation/fire-2d/expansion/', path)}>Explore expansion →</a>
-    </footer>
+
+    <p class="scene-application">Compare the <a href={url(scenePath('fire-2d') + '#cutoff',path)}>last flame in Fire 2D</a> with <a href={url(scenePath('fire-3d'), path)}>two alternating feeds in Fire 3D →</a></p>
   </article>
   <script is:inline type="module" src={url('/scripts/combustion.js', path)}></script>
-</Layout>
