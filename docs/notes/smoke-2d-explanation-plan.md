@@ -91,7 +91,7 @@ appendix with the showcase film. It measures one solver step at tick 110.
 
 ### From two specks to a rolling plume
 
-The equations link to a [companion lesson](../../site/src/pages/demos/simulation/smoke-2d/spin.astro).
+The equations link to a [companion lesson](../../site/src/components/lessons/Curl.astro).
 Follow a center dot moving one square right per step in both grids. When the rows move together, the specks keep pace with the dot and local spin is zero. With a faster upper row, the upper speck gains half a square on the dot per step and the lower speck falls half a square behind. Draw one teal semicircle about the dot, from the lower half of the gold connector to a solid arrowhead on the upper half. Rotate it with the connector. Its sweep shows the sense of spin. The upright grid lines give a reference for reading the connector’s tilt. For this linear shear with zero vertical speed, half the curl gives 0.25 radians per step clockwise. The gold connector also stretches, so its accumulated tilt is a different measurement.
 
 Use whole-step sliders and finite playback for the specks, the confinement grid and the viscosity comparison. Native step choices keep all three interactive when scripting is unavailable.

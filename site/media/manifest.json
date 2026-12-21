@@ -3419,9 +3419,9 @@
       "kind": "video",
       "width": 640,
       "height": 360,
-      "sha256": "9d46ae43932de59e1ea04ec53b4fa72ea897cb40ca844aaa768bf3fb9ca1cda1",
-      "bytes": 39512,
-      "caption": "Short silent preview. The Bowed Plumes wakes approach, turn at contact and spread.",
+      "sha256": "aa7a34d6d40f32c38275e76dae3ea31f7dc7c61403d3753ad9984f1c45ae9a6b",
+      "bytes": 44714,
+      "caption": "Short silent preview. Two wakes meet and turn. The edge of the disc shows through the thinning dye.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
@@ -3429,8 +3429,8 @@
       },
       "provenance": {
         "source": "site/public/media/smoke-2d-bowed-plumes-film.mp4",
-        "sourceSha256": "6a687412a70f792e3b9b5b5d65c0efc6dc2d68c718c6696e32f3e1770737eb79",
-        "sourceRevision": "8489f9c0c8cd3702665e884675fd4adf3a02894e",
+        "sourceSha256": "d781ab7d84b8e21a0f0bb4fb879594a616cf93e59e28a3a14bfbf246b37954ee",
+        "sourceRevision": "sha256:018817e0008474b8fbccbfab9704805fbcdd1abf468d2cf4e21166c819668a37",
         "parentAsset": "smoke-2d-bowed-plumes-film",
         "recipe": "site/media/receipts/hover-previews.json",
         "note": "Silent video derivative of the selected web film; no native capture or render was made."
@@ -4063,24 +4063,24 @@
       "kind": "image",
       "width": 1280,
       "height": 720,
-      "sha256": "4e18e1577f2ccc2f23d80a75b3b82b100225dbfeb51cd2dc1483f0977a21278d",
-      "bytes": 16762,
-      "caption": "Amber and cyan dye fold around the meeting point in Bowed Plumes.",
+      "sha256": "1abbc0166561845f26dd49020b6b0cde776c2a8a398a7fb8ed8f91371042fad8",
+      "bytes": 22096,
+      "caption": "Amber and cyan dye fold over a navy disc on warm paper.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
         "author": "Bryan"
       },
       "provenance": {
-        "source": "outputs/site/bowed-plumes-release-YQU2F6/poster.png",
-        "sourceSha256": "e684e9086b0d36d67d9835396101b5ebfde50e28a9dbf985811bd8bfe43b5ef4",
-        "sourceRevision": "8489f9c0c8cd3702665e884675fd4adf3a02894e",
+        "source": "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/poster.png",
+        "sourceSha256": "509c6058ac8a331c7597f4de6464cb93b44b4b81442d0f705e820085b4e64159",
+        "sourceRevision": "sha256:018817e0008474b8fbccbfab9704805fbcdd1abf468d2cf4e21166c819668a37",
         "recipe": "site/media/receipts/smoke-2d-bowed-plumes.json",
         "note": "Decoded at frame 121 of the selected film (native frame 157)."
       },
       "thumbnail": "/media/smoke-2d-bowed-plumes-640.webp",
-      "thumbnailSha256": "68e235518604eeef081f137869f6fa72d1f4357a887c51462341636e0d5ff1e9",
-      "thumbnailBytes": 5490
+      "thumbnailSha256": "b6e72b3e94327fb8c64f289191bae92cc01580c344a605f1431821b53905f85a",
+      "thumbnailBytes": 7828
     },
     {
       "id": "smoke-2d-single-plume-flow",
@@ -4444,18 +4444,18 @@
       "kind": "video",
       "width": 1280,
       "height": 720,
-      "sha256": "6a687412a70f792e3b9b5b5d65c0efc6dc2d68c718c6696e32f3e1770737eb79",
-      "bytes": 657422,
-      "caption": "The Bowed Plumes wakes approach, turn at contact and spread.",
+      "sha256": "d781ab7d84b8e21a0f0bb4fb879594a616cf93e59e28a3a14bfbf246b37954ee",
+      "bytes": 675634,
+      "caption": "Two wakes meet and turn. The edge of the disc shows through the thinning dye.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
         "author": "Bryan"
       },
       "provenance": {
-        "source": "outputs/site/bowed-plumes-release-YQU2F6/film.mp4",
-        "sourceSha256": "6a687412a70f792e3b9b5b5d65c0efc6dc2d68c718c6696e32f3e1770737eb79",
-        "sourceRevision": "8489f9c0c8cd3702665e884675fd4adf3a02894e",
+        "source": "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/film.mp4",
+        "sourceSha256": "d781ab7d84b8e21a0f0bb4fb879594a616cf93e59e28a3a14bfbf246b37954ee",
+        "sourceRevision": "sha256:018817e0008474b8fbccbfab9704805fbcdd1abf468d2cf4e21166c819668a37",
         "recipe": "site/media/receipts/smoke-2d-bowed-plumes.json",
         "note": "Native recording edited to open after 36 frames at 30 fps."
       }
@@ -4738,7 +4738,7 @@
       "provenance": {
         "source": "explosion-2d-fields-film.mp4",
         "sourceSha256": "40bbeff710d9ed0b8c018d2be78b9c2c9551bd2ba6c8f271396926d77e66834d",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -4760,7 +4760,7 @@
       "provenance": {
         "source": "lift.mp4 + pulse.mp4",
         "sourceSha256": "27970ca980ad6952e3d4544614fed8ab97647fdbb35d749cc37f43a64bd07e32",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Synchronized crops. Hash of concatenated source digest strings in screen order."
       }
@@ -4771,9 +4771,9 @@
       "kind": "image",
       "width": 1280,
       "height": 720,
-      "sha256": "34e10df97f0846731a6180d0fe5cce929ee372ff4505862a4b70f657770b1140",
-      "bytes": 13570,
-      "caption": "A warm pulse spreads in every direction before buoyancy lifts it.",
+      "sha256": "5572c37bf65b8dda36da0068adb33b89ad86872210d464486cbcd78b8d093e68",
+      "bytes": 15480,
+      "caption": "The flash fades as dark smoke curls over the top of the rising cloud.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
@@ -4781,8 +4781,8 @@
       },
       "provenance": {
         "source": "explosion-2d-first-bloom-film.mp4",
-        "sourceSha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceSha256": "54047240995904f82871cafa067ff752d3ac091aae473e6079ca57a2d398d9c9",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -4793,9 +4793,9 @@
       "kind": "video",
       "width": 1280,
       "height": 720,
-      "sha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
-      "bytes": 654491,
-      "caption": "A warm pulse spreads in every direction before buoyancy lifts it.",
+      "sha256": "54047240995904f82871cafa067ff752d3ac091aae473e6079ca57a2d398d9c9",
+      "bytes": 710424,
+      "caption": "The flash fades as dark smoke curls over the top of the rising cloud.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
@@ -4803,8 +4803,8 @@
       },
       "provenance": {
         "source": "bloom.mp4",
-        "sourceSha256": "56253809fd1b29c285c798c9197db6acd7b70950fe0d4bd195661194ab6d2e85",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceSha256": "77ed2989f2769932f0d2587b2e6a966df5d49c0ad07b51d1af208aa114ba2526",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -4826,7 +4826,7 @@
       "provenance": {
         "source": "fire-2d-fields-film.mp4",
         "sourceSha256": "cdbc2c6af40b69d42a6b5703aebc44318a66af4a353c61a36e687e4de366eb52",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -4848,7 +4848,7 @@
       "provenance": {
         "source": "fuel.mp4 + heat.mp4 + burn.mp4",
         "sourceSha256": "e1bf3833e0e68acc16774a6fe8a7797f9993ac76bb42e1c63c323e8e540f4f76",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Synchronized crops. Hash of concatenated source digest strings in screen order."
       }
@@ -4859,8 +4859,8 @@
       "kind": "image",
       "width": 1280,
       "height": 720,
-      "sha256": "a372908fbb83d73c12057fadbfc654ca8fe8ae54ab174a383efd0d4a4dcf1fa9",
-      "bytes": 12672,
+      "sha256": "0edfb32811210e3738de080abe793b011c3ba4386b2e4da57ca3d41b3ee50bce",
+      "bytes": 18420,
       "caption": "A crossdraft bends the flame. The last curl lifts away when the fuel stops.",
       "credit": {
         "label": "Cubey original media · MIT",
@@ -4869,8 +4869,8 @@
       },
       "provenance": {
         "source": "fire-2d-last-flame-film.mp4",
-        "sourceSha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceSha256": "c7a2d39e169f4af579b0d922c6d5e337161a7e79cae7295324f76473b3965f09",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -4881,8 +4881,8 @@
       "kind": "video",
       "width": 1280,
       "height": 720,
-      "sha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
-      "bytes": 898818,
+      "sha256": "c7a2d39e169f4af579b0d922c6d5e337161a7e79cae7295324f76473b3965f09",
+      "bytes": 1227243,
       "caption": "A crossdraft bends the flame. The last curl lifts away when the fuel stops.",
       "credit": {
         "label": "Cubey original media · MIT",
@@ -4891,8 +4891,8 @@
       },
       "provenance": {
         "source": "flame.mp4",
-        "sourceSha256": "bfb9c9d499907ff3e07d9d73afc1e92dbf27b04ce2df5b04c91ba811a2f4c56e",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceSha256": "2602f9078d6ff7b2cbc8088d69fc7d87771cf0bfb383f5f2a9e383e885b153f1",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -4903,9 +4903,9 @@
       "kind": "video",
       "width": 640,
       "height": 360,
-      "sha256": "117b005214d1c8ff44c527094c10eb3a119bed1db677571187f866298816268b",
-      "bytes": 61784,
-      "caption": "Short silent preview. A warm pulse spreads in every direction before buoyancy lifts it.",
+      "sha256": "8e46068a79434d0698e33150c6b883725fe757d0f1cecfa2634dc25396ada647",
+      "bytes": 66836,
+      "caption": "Short silent preview. The flash fades as dark smoke curls over the top of the rising cloud.",
       "credit": {
         "label": "Cubey original media · MIT",
         "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
@@ -4913,8 +4913,8 @@
       },
       "provenance": {
         "source": "site/public/media/explosion-2d-first-bloom-film.mp4",
-        "sourceSha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceSha256": "54047240995904f82871cafa067ff752d3ac091aae473e6079ca57a2d398d9c9",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "parentAsset": "explosion-2d-first-bloom-film",
         "recipe": "site/media/receipts/hover-previews.json",
         "note": "Silent video derivative of the selected web film; no native capture or render was made."
@@ -4926,8 +4926,8 @@
       "kind": "video",
       "width": 640,
       "height": 360,
-      "sha256": "e4ce3fdabbb2479665f03f2dcdae882bcf39cbb39563e1323fbb1444ea9e87c8",
-      "bytes": 76473,
+      "sha256": "decfb0efee4176e2465290c9a350c38eda1e8039b63534146664801afd022b8b",
+      "bytes": 94196,
       "caption": "Short silent preview. A crossdraft bends the flame. The last curl lifts away when the fuel stops.",
       "credit": {
         "label": "Cubey original media · MIT",
@@ -4936,8 +4936,8 @@
       },
       "provenance": {
         "source": "site/public/media/fire-2d-last-flame-film.mp4",
-        "sourceSha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceSha256": "c7a2d39e169f4af579b0d922c6d5e337161a7e79cae7295324f76473b3965f09",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "parentAsset": "fire-2d-last-flame-film",
         "recipe": "site/media/receipts/hover-previews.json",
         "note": "Silent video derivative of the selected web film; no native capture or render was made."
@@ -4960,7 +4960,7 @@
       "provenance": {
         "source": "site/public/media/smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "parentAsset": "smoke-3d-bowed-plumes-film",
         "recipe": "site/media/receipts/hover-previews.json",
         "note": "Silent video derivative of the selected web film; no native capture or render was made."
@@ -4983,7 +4983,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5005,7 +5005,7 @@
       "provenance": {
         "source": "plumes.mp4",
         "sourceSha256": "871f5c9b60daacc429c65c331423f5f7dd3d4f072da4fc8792c0686ff3a5d139",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5027,7 +5027,7 @@
       "provenance": {
         "source": "smoke-3d-layers-film.mp4",
         "sourceSha256": "4b8d6e89c0b63a9b1d3edfb318614c39accd699a4df410275fee344c7a04e3e0",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5049,7 +5049,7 @@
       "provenance": {
         "source": "layers.mp4",
         "sourceSha256": "5c64acedea7cf5da4dadb8f96e8ca0e3c07c8ba156804d78060f601284d40424",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5071,7 +5071,7 @@
       "provenance": {
         "source": "smoke-3d-orbit-film.mp4",
         "sourceSha256": "3a633b5a425358e0d2988b4e53736456ee59db43eff3e149e7aba6966af2c754",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5093,7 +5093,7 @@
       "provenance": {
         "source": "orbit.mp4",
         "sourceSha256": "3726d5bec49a38c0548f91c0e13cbac7aac34828be97eba45c20a176e82a17f9",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5115,7 +5115,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5137,7 +5137,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5159,7 +5159,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5181,7 +5181,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5203,7 +5203,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5225,7 +5225,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5247,7 +5247,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5269,7 +5269,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }
@@ -5291,7 +5291,7 @@
       "provenance": {
         "source": "smoke-3d-bowed-plumes-film.mp4",
         "sourceSha256": "83560ed10b3f2a2426cbea1e7edef55eec665dc2b90863c15caf44cd63068017",
-        "sourceRevision": "sha256:77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
+        "sourceRevision": "sha256:a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
         "recipe": "site/media/receipts/gas-scenes.json",
         "note": "Native frame or film. The source revision is a project digest."
       }

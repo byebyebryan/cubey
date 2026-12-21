@@ -70,10 +70,12 @@ def capture(build, out):
     for view in ("heat", "burn", "fuel"):
         record(view, "fire_2d", 91, first=165, width=1280, fps=15,
                extra=[*burner, "--debug-view", view], dump=(240, 240))
-    record("bloom", "explosion_2d", 156, width=1920, extra=grid, dump=(19, 21))
+    # The film eases out of the flash. Only the controlled pair switches
+    # expansion off at step 21. Record that transition from both profiles.
+    record("bloom", "explosion_2d", 156, width=1920, extra=grid, dump=(20, 36))
     for key, expansion in [("lift", ["--no-expansion"]), ("pulse", [])]:
-        record(key, "explosion_2d", 64, fps=10, extra=[*grid, "--debug-view", "velocity", *expansion],
-               dump=(1, 1))
+        record(key, "explosion_2d", 64, fps=10,
+               extra=[*grid, "--comparison", "--debug-view", "velocity", *expansion], dump=(1, 21))
     volume = ["--grid-width", "384", "--yaw", "10", "--pitch", "6", "--depth-offset", "-0.033"]
     record("plumes", "smoke_3d", 162, first=28, width=1920, extra=volume, dump=(114, 122))
     record("orbit", "smoke_3d", 121, first=119, width=1024, fps=24,

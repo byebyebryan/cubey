@@ -20,6 +20,13 @@
 
 namespace cubey::projects::fluid::smoke_2d {
 
+struct Smoke2DRenderPushConstants {
+    std::array<float, 4> grid_debug{};
+    // UV scale in units of the shorter screen edge. Zero keeps the plain dye view.
+    std::array<float, 2> disc_scale{};
+};
+static_assert(sizeof(Smoke2DRenderPushConstants) == sizeof(float) * 6U);
+
 namespace gpu_resource_detail {
 // Project-private simulation products and target-dependent presentation resources.
 struct GlobalResources {

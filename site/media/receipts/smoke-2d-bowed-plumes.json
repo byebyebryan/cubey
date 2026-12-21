@@ -1,73 +1,111 @@
 {
   "scene": "Bowed Plumes",
   "scope": "Integrated Smoke 2D scene capture. No performance claim.",
-  "sourceRevision": "8489f9c0c8cd3702665e884675fd4adf3a02894e",
-  "startedUtc": "2026-11-20T09:15:29.446936+00:00",
+  "sourceRevision": "sha256:018817e0008474b8fbccbfab9704805fbcdd1abf468d2cf4e21166c819668a37",
+  "source": {
+    "baseRevision": "c0d3c6b75f9b7d2a4228e59be793d76749309e5b",
+    "projectFiles": {
+      "projects/fluid/CMakeLists.txt": "2a3171847f67e7a55094499dc42c74783e478fe0ef41e7d50a29e3613a9860f9",
+      "projects/fluid/sim/common/fluid_config_schema.h": "cdb971d6cc1a01e260daf3643bdd4c50a756454d8d5189b97c4cc523c52fead4",
+      "projects/fluid/sim/common/fluid_source_buffer.h": "eedd6a2671a1c621c3019df4c89418a356440653d442aeaa6b452221bfb925bf",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d.vert": "b46282b7c442019cb6e74a7f82371c45907d262a92c6eecd549ffcf75f17d323",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_advect_correct.comp": "b5e8cc83502cc42ed2582e4d0ed5c0219a49658c54d95ba3f150ce9d347b4a26",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_advect_predict.comp": "958add98b40d2b4d295e09d4c6e769c56ad9daa66ac1da652cb92116126bdb8f",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_curl.comp": "cdae28fd341753b615766fae6f5fe381880a5ddd1c0a588b1320186eb5df1431",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_divergence.comp": "c7c96ff1e4ac2b94b35369e659ac02edb4fb3af15f87ed1c4094f39799fa41e0",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_inject.comp": "4ba09fb578093d92fa3a7a95a104b4da091c8996f80446dd623dd82b0ea0d931",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_pressure.comp": "d81d782f179519103a9ab5149076e0434e20fcd5f46ea9abe87d35fe997cfba8",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_pressure_rbgs.comp": "b84d9fdf35ac04795f678f4f1436d7ea4661fa778ec3d10b7f1035e8c3f32568",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_projection.comp": "bf314ed9f2a5bfb619cd0ae2fdcd4dd0256d3eeb61706a5b9672be38299ea7c5",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_render.frag": "3774893d9fdeaf5b95173405f7380ea5b1365203a9b02f5e2eea5e9d32f1f0b4",
+      "projects/fluid/sim/smoke_2d/shaders/smoke_2d_vorticity.comp": "036989d9ad83ff81bdd30820648dd3fa661adea970c05565e5243af75fa7bdf0",
+      "projects/fluid/sim/smoke_2d/smoke_2d_app.cpp": "1992e3a0ce9924819d92f92e73691126fd752a1cee9c1fc6ae1dc05383d5a46e",
+      "projects/fluid/sim/smoke_2d/smoke_2d_app.h": "8c9956a31789c5e547f657ee77ec840a098c826bae6dc6d3e26fa59e4dd3287f",
+      "projects/fluid/sim/smoke_2d/smoke_2d_commands.cpp": "c267172cb3f0ffe1a1901d0fbfb1e3fac85520f47abae02ee69c8d20bd3242b9",
+      "projects/fluid/sim/smoke_2d/smoke_2d_commands.h": "6eaa5b50f0d732d38f64e73c91245d18938a0ba4ea7b8ef29d97f98fddab0c54",
+      "projects/fluid/sim/smoke_2d/smoke_2d_config.h": "07874473d988eb9d11e0a3c633ba2ea2a856c80f513c5cc2a5496f5fc907ebd6",
+      "projects/fluid/sim/smoke_2d/smoke_2d_diagnostics.cpp": "b83b754caef30ef19daf03b1c6ef8eed499635409295c095f0390c5e2ee1eb76",
+      "projects/fluid/sim/smoke_2d/smoke_2d_diagnostics.h": "d6ce2db27f21b014e0edb32fe35e4dace79070cdf90421f7b6156a40ce12dbe8",
+      "projects/fluid/sim/smoke_2d/smoke_2d_gpu_resources.cpp": "08b745a2dd854581e00a44241e28277cd79f82a2161fa7fb30e0fb4aa7cb31c4",
+      "projects/fluid/sim/smoke_2d/smoke_2d_gpu_resources.h": "01ef26986a4549eaa9f0d249bd06cfca22127e972ff9ce6d9606350cc42bc1da",
+      "projects/fluid/sim/smoke_2d/smoke_2d_injectors.cpp": "eb028cdaec3b5679cb2c5df849fce5af45d115cde9e5060b9f6523c3fa24bdb5",
+      "projects/fluid/sim/smoke_2d/smoke_2d_injectors.h": "6de86dfb2ac0ebaa6d1a0cfb932c4973679dd49b9a8917205e08102e070f452e",
+      "projects/fluid/sim/smoke_2d/smoke_2d_ui.cpp": "c2f230e8809e2b5a9d8c626f6c995800ab28798c71984ba9afcb779ceab521b1",
+      "projects/fluid/sim/smoke_2d/smoke_2d_ui.h": "ef1287809fa7d3a41d09047cbe4a3b8b321e717ddd120137d2452f295f6b3ffb",
+      "projects/fluid/smoke_2d/CMakeLists.txt": "e7150a9bac2f76c74b0a0148e8aef20a5d1a8c816e8e14cd0c022e0e98183d5c",
+      "projects/fluid/smoke_2d/main.cpp": "2dc6c6967c5046b52b3ee17af64531ccc26e1f990ae0bafef4c6ab2ffb58c15c",
+      "projects/fluid/smoke_2d/smoke_2d_project_config.h": "68a311e2de03bc3a80c1a63df7e4db0939aa532e614b0d56b5ab3a4a791088bc",
+      "shaders/cubey/color_space.glsl": "206d711b35ad2375f1152e40af1958a88681d232a9fee56f775038b8c27b8832"
+    },
+    "projectSha256": "018817e0008474b8fbccbfab9704805fbcdd1abf468d2cf4e21166c819668a37",
+    "note": "The sorted project file digest map identifies the recorded source. The base revision excludes local changes."
+  },
+  "startedUtc": "2026-12-21T22:06:00.537765+00:00",
   "binary": {
-    "path": "build/dev/projects/fluid/smoke_2d/smoke_2d",
-    "sha256": "8d054573e6dc066eb28966ffd3c617e34e664d35b9ec58463b93c60c3c648d08",
-    "bytes": 25414320
+    "path": "build/release/projects/fluid/smoke_2d/smoke_2d",
+    "sha256": "ddd83ed90fd92383feab5c12a703ce3994c8763fb606eb1dfb824ea2e5b5ebd7",
+    "bytes": 3726464
   },
   "shaders": [
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d.vert.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d.vert.spv",
       "sha256": "26c234ac7ec90b56ba819dc766e667a128794169fbb3fbacfda77deb2b303570",
       "bytes": 1276
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_advect_correct.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_advect_correct.comp.spv",
       "sha256": "68a0ffd5225e783cc683776bcd7a803ef8ef7bfc0ec5735c2273faf0a2d26c57",
       "bytes": 17884
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_advect_predict.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_advect_predict.comp.spv",
       "sha256": "5bd32d3be148ce09708c53b1765a6eef788fc309988994dee044dd985a10745f",
       "bytes": 7836
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_curl.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_curl.comp.spv",
       "sha256": "c36d66555563aed252f1c769da0d9249f8cf5c32ded21a5fd3b9572ca780e99b",
       "bytes": 4924
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_divergence.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_divergence.comp.spv",
       "sha256": "b230359a321c527b168c2001c74bd1fc6252776c95e3cfacfc1ac8d1cb98b776",
       "bytes": 6088
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_inject.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_inject.comp.spv",
       "sha256": "27cf6408947ae8406c2730ee25f62eb361a704cf3ecb0858bcebe9ce758814f1",
       "bytes": 7612
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_pressure.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_pressure.comp.spv",
       "sha256": "cd60cca2789c922138f38d028996b6aa940c9d81b4231fc6e500a9ad66a45771",
       "bytes": 5464
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_pressure_rbgs.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_pressure_rbgs.comp.spv",
       "sha256": "c197bca3d37b356d0e17b5002baf4a28ed743b704bad2d922a2a8041242e08b0",
       "bytes": 5512
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_projection.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_projection.comp.spv",
       "sha256": "d2e678aa814ba703ff7598ce98a011c8f8b036b8741f95e165bb6dfdac01d7a4",
       "bytes": 6120
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_render.frag.spv",
-      "sha256": "d6af74f425173553886a1f1c6bca46e048d54074957c9475f7f2b658ced6dcd1",
-      "bytes": 25252
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_render.frag.spv",
+      "sha256": "ca3016b6da37b8159b8eda6ae03f6939b6cd5b5084dc21b3357f06243f279d29",
+      "bytes": 29184
     },
     {
-      "path": "build/dev/projects/fluid/smoke_2d/shaders/smoke_2d_vorticity.comp.spv",
+      "path": "build/release/projects/fluid/smoke_2d/shaders/smoke_2d_vorticity.comp.spv",
       "sha256": "a0e34e903ad9f818e69b2f521495a6e6339718c2c7342f8063a0d90ea8dfd6f9",
       "bytes": 7504
     }
   ],
   "nativeCapture": {
     "command": [
-      "build/dev/projects/fluid/smoke_2d/smoke_2d",
+      "build/release/projects/fluid/smoke_2d/smoke_2d",
       "--smoke-scene",
       "bowed-plumes",
       "--headless",
@@ -85,20 +123,20 @@
       "--anti-aliasing",
       "off",
       "--output",
-      "/home/bryan/code/cubey/outputs/site/bowed-plumes-release-YQU2F6/native.mp4"
+      "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/native.mp4"
     ],
     "validation": {
       "required": true,
       "VK_LAYER_VALIDATE_SYNC": "1"
     },
     "log": {
-      "path": "outputs/site/bowed-plumes-release-YQU2F6/native.log",
-      "sha256": "466bf6c5a200f6e8999d842f33214b3a74f648d75072ea30c32743dc5e7170ea",
-      "bytes": 236
+      "path": "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/native.log",
+      "sha256": "1836589e9098c63da99e76df47bb695e4b3a696e34fdacf33e490a0a502d5e11",
+      "bytes": 230
     },
     "status": [
       "anti_aliasing: requested=off effective=off reason=explicit-off",
-      "headless_video: NVIDIA GeForce RTX 5070 Ti wrote /home/bryan/code/cubey/outputs/site/bowed-plumes-release-YQU2F6/native.mp4 at 1920x1080, 255 frames @ 30 fps via libav h264"
+      "headless_video: NVIDIA GeForce RTX 5070 Ti wrote outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/native.mp4 at 1920x1080, 255 frames @ 30 fps via libav h264"
     ],
     "grid": {
       "width": 1024,
@@ -107,9 +145,9 @@
     "view": "dye",
     "antiAliasing": "off",
     "file": {
-      "path": "outputs/site/bowed-plumes-release-YQU2F6/native.mp4",
-      "sha256": "a6a21b9f57fbe1d5d50c7a90978101d691aaf64b9927fee566755fcd67e29eb5",
-      "bytes": 2292697
+      "path": "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/native.mp4",
+      "sha256": "cfe57c596dfeee57f9b4ee68a9c15ffc50bf664e64007ac5a7c2b7f76dc0d44e",
+      "bytes": 2371832
     },
     "streams": [
       {
@@ -131,7 +169,7 @@
       "-v",
       "error",
       "-i",
-      "/home/bryan/code/cubey/outputs/site/bowed-plumes-release-YQU2F6/native.mp4",
+      "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/native.mp4",
       "-an",
       "-vf",
       "trim=start_frame=36,setpts=PTS-STARTPTS,scale=1280:720:flags=lanczos",
@@ -145,13 +183,13 @@
       "yuv420p",
       "-movflags",
       "+faststart",
-      "/home/bryan/code/cubey/outputs/site/bowed-plumes-release-YQU2F6/film.mp4"
+      "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/film.mp4"
     ],
     "trimmedOpeningFrames": 36,
     "file": {
-      "path": "outputs/site/bowed-plumes-release-YQU2F6/film.mp4",
-      "sha256": "6a687412a70f792e3b9b5b5d65c0efc6dc2d68c718c6696e32f3e1770737eb79",
-      "bytes": 657422
+      "path": "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/film.mp4",
+      "sha256": "d781ab7d84b8e21a0f0bb4fb879594a616cf93e59e28a3a14bfbf246b37954ee",
+      "bytes": 675634
     },
     "streams": [
       {
@@ -173,41 +211,47 @@
       "-v",
       "error",
       "-i",
-      "/home/bryan/code/cubey/outputs/site/bowed-plumes-release-YQU2F6/film.mp4",
+      "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/film.mp4",
       "-vf",
       "select=eq(n\\,121)",
       "-frames:v",
       "1",
-      "/home/bryan/code/cubey/outputs/site/bowed-plumes-release-YQU2F6/poster.png"
+      "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/poster.png"
     ],
     "webFilmFrameIndex": 121,
     "nativeFrameIndex": 157,
     "file": {
-      "path": "outputs/site/bowed-plumes-release-YQU2F6/poster.png",
-      "sha256": "e684e9086b0d36d67d9835396101b5ebfde50e28a9dbf985811bd8bfe43b5ef4",
-      "bytes": 211932
-    }
+      "path": "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/poster.png",
+      "sha256": "509c6058ac8a331c7597f4de6464cb93b44b4b81442d0f705e820085b4e64159",
+      "bytes": 257604
+    },
+    "prepareCommand": [
+      "node",
+      "site/tools/prepare-image.mjs",
+      "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/poster.png",
+      "outputs/site/fluid-backdrop-implementation-X1sxcHyv/bowed/delivery/smoke-2d-bowed-plumes.webp"
+    ]
   },
   "delivery": {
     "smoke-2d-bowed-plumes": {
       "path": "site/public/media/smoke-2d-bowed-plumes.webp",
-      "sha256": "4e18e1577f2ccc2f23d80a75b3b82b100225dbfeb51cd2dc1483f0977a21278d",
-      "bytes": 16762
+      "sha256": "1abbc0166561845f26dd49020b6b0cde776c2a8a398a7fb8ed8f91371042fad8",
+      "bytes": 22096
     },
     "smoke-2d-bowed-plumes-film": {
       "path": "site/public/media/smoke-2d-bowed-plumes-film.mp4",
-      "sha256": "6a687412a70f792e3b9b5b5d65c0efc6dc2d68c718c6696e32f3e1770737eb79",
-      "bytes": 657422
+      "sha256": "d781ab7d84b8e21a0f0bb4fb879594a616cf93e59e28a3a14bfbf246b37954ee",
+      "bytes": 675634
     },
     "preview-smoke-2d-bowed-plumes": {
       "path": "site/public/media/preview-smoke-2d-bowed-plumes.mp4",
-      "sha256": "9d46ae43932de59e1ea04ec53b4fa72ea897cb40ca844aaa768bf3fb9ca1cda1",
-      "bytes": 39512
+      "sha256": "aa7a34d6d40f32c38275e76dae3ea31f7dc7c61403d3753ad9984f1c45ae9a6b",
+      "bytes": 44714
     },
     "thumbnail": {
       "path": "site/public/media/smoke-2d-bowed-plumes-640.webp",
-      "sha256": "68e235518604eeef081f137869f6fa72d1f4357a887c51462341636e0d5ff1e9",
-      "bytes": 5490
+      "sha256": "b6e72b3e94327fb8c64f289191bae92cc01580c344a605f1431821b53905f85a",
+      "bytes": 7828
     }
   }
 }

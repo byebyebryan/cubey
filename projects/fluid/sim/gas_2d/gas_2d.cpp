@@ -11,6 +11,14 @@
 namespace cubey::projects::fluid::gas {
 namespace {
 
+// Matches stepInfo.w in gas_2d.glsl. The presentation and the velocity
+// diagnostics must both use the profile selected at the start of the run.
+enum Profile : std::uint32_t {
+    BurnerFlame,
+    PulseComparison,
+    RollingCap
+};
+
 enum Kernel : std::size_t {
     Predict,
     React,
@@ -29,7 +37,7 @@ class Gas2D final : public Scene {
     explicit Gas2D(Burner kind, const std::filesystem::path& shader_dir)
         : Scene(
               kind == Burner::Flame ? "fire_2d" : "explosion_2d",
-              kind == Burner::Flame ? "Fire 2D | Last flame" : "Explosion 2D | First bloom",
+              kind == Burner::Flame ? "Fire 2D | Last flame" : "Explosion 2D | Rolling cap",
               kind == Burner::Flame
                   ? std::vector<std::string>{"beauty", "fuel", "heat", "burn", "velocity"}
                   : std::vector<std::string>{"beauty", "heat", "velocity", "target", "divergence"},
@@ -53,9 +61,14 @@ class Gas2D final : public Scene {
                              {.has_min = true, .has_max = true, .min = 0, .max = 2}),
                       draft_);
         } else {
-            builder.bind(option("expansion", "Expansion", "Request outflow on ticks 1 through 20.",
-                                ValueType::Bool),
-                         expand_);
+            builder
+                .bind(option("comparison", "Comparison",
+                             "Isolate lift and a 20-tick pulse without the rolling cap's gusts.",
+                             ValueType::Bool),
+                      comparison_requested_)
+                .bind(option("expansion", "Expansion", "Request net outflow in the warm patch.",
+                             ValueType::Bool),
+                      expand_);
         }
     }
 
@@ -84,9 +97,16 @@ class Gas2D final : public Scene {
             else
                 ImGui::Text("Feeding through tick %u.", cutoff_);
         } else {
+            host::imgui_checkbox("Comparison", &comparison_requested_,
+                                 "On reset, isolate lift and a 20-tick pulse.");
             host::imgui_checkbox("Expansion (V)", &expand_,
                                  "Reset to compare the same warm patch.");
-            if (!expand_)
+            if (comparison_ != comparison_requested_)
+                ImGui::TextUnformatted("Press R to start the selected scene.");
+            else if (!comparison_)
+                ImGui::TextUnformatted(expand_ ? "Rolling cap. The pulse tapers away."
+                                               : "No expansion. Lift and gusts remain.");
+            else if (!expand_)
                 ImGui::TextUnformatted("Lift only. Reset to compare.");
             else if (tick > 20)
                 ImGui::TextUnformatted("Pulse ended. The wake keeps moving.");
@@ -130,6 +150,7 @@ class Gas2D final : public Scene {
     }
 
     void reset(VkCommandBuffer cmd) override {
+        comparison_ = comparison_requested_;
         for (const auto& field : fields_)
             vkCmdFillBuffer(cmd, field.handle(), 0, field.size(), 0);
         vulkan::record_transfer_write_barrier(
@@ -139,10 +160,13 @@ class Gas2D final : public Scene {
 
     Constants constants(std::uint32_t tick) const override {
         const bool feeding = feed_ && (cutoff_ == 0U || tick <= cutoff_);
+        const auto profile = flame_ ? BurnerFlame : (comparison_ ? PulseComparison : RollingCap);
+        const bool expanding =
+            expand_ && (profile == RollingCap || (profile == PulseComparison && tick <= 20U));
         return {.grid = {width_, height_},
-                .step = {tick, view, 0, flame_ ? 0U : 1U},
+                .step = {tick, view, 0, profile},
                 .options = {feeding ? 1.0F : 0.0F, ignite_ ? 1.0F : 0.0F, draft_,
-                            expand_ && tick <= 20U ? 0.155F : 0.0F}};
+                            expanding ? 1.0F : 0.0F}};
     }
 
     void step(VkCommandBuffer cmd, std::uint32_t tick) override {
@@ -183,6 +207,7 @@ class Gas2D final : public Scene {
     std::string height_option_ = "256";
     std::uint32_t height_ = 256, width_ = 512;
     bool feed_ = true, ignite_ = true, expand_ = true;
+    bool comparison_requested_ = false, comparison_ = false;
     std::uint32_t cutoff_ = 200;
     float draft_ = 1.25F;
     std::vector<vulkan::Buffer> fields_;

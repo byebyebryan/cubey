@@ -12,16 +12,16 @@
       "projects/fluid/sim/gas/gas_app.cpp": "ecd429aea8270dbacca59d765f0c13d5e70b08b014b805f130e678b0faf1b2e1",
       "projects/fluid/sim/gas/gas_scene.cpp": "08a294c39f34ba408636ad710a091da6845fdfd2bb4b1877e0ab950518a6dcc5",
       "projects/fluid/sim/gas/gas_scene.h": "e8d04afc6f190d421aef890c7a9e19828b900532fe9228b9ceee22efdccfa88c",
-      "projects/fluid/sim/gas_2d/gas_2d.cpp": "3605dc428ff02372cca8d7b5c7560de2877662020fa8b2d93ede0879a8882dcb",
+      "projects/fluid/sim/gas_2d/gas_2d.cpp": "48a9e5df7c30d3c79788a895c0e623058262ee9672085b8777e75d695f3ce946",
       "projects/fluid/sim/gas_2d/gas_2d.h": "6d95a5baabba1530118a94e0720396283e4ff33a81496cea15fd23465068b43e",
-      "projects/fluid/sim/gas_2d/shaders/gas_2d.frag": "bf62cb6a95e701ecfd7159f016db59045e1adf49ba6807132e8f6ab4fc5920ea",
-      "projects/fluid/sim/gas_2d/shaders/gas_2d.glsl": "9f882a056488007cbd031196b83bc5f1a3719a1cab68e49f44ba82f0a0618818",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d.frag": "600674a5c229062551d9599f92d25c58d0af2840dcc01a8a0326da4c10d6dcbf",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d.glsl": "08750dd993e3ec7d0c4e9d2ea0ff87cc48d9bf0694f74d5de339a7df7530bc70",
       "projects/fluid/sim/gas_2d/shaders/gas_2d_dst.comp": "370e2da2f69d2d28799e45aab7458ac21d9b5218a5ae5030e478d711bf4315a7",
-      "projects/fluid/sim/gas_2d/shaders/gas_2d_force.comp": "0cfde0aa439af242318e46d032b2f0cb581e43b7bf819f44f9aff457a77a5ef0",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_force.comp": "6e0a4ff99d907418839f9a2fbbb9906ee16b8292f3bbe197808af20c5aae304f",
       "projects/fluid/sim/gas_2d/shaders/gas_2d_glow.comp": "6dc7af681fcdd1dfbcc3dfe541cbd8babe21fcdfd5da2bbeeebf8ee43b4985de",
       "projects/fluid/sim/gas_2d/shaders/gas_2d_predict.comp": "2b6484e186f4407387c1a81cd52b0d8d3630932283c340ca818272eec4e71ae5",
       "projects/fluid/sim/gas_2d/shaders/gas_2d_project.comp": "88bff78c1f8e981492a6ec0e44332dcd19a4b3a4adf5be289fa25d1546c88d6d",
-      "projects/fluid/sim/gas_2d/shaders/gas_2d_react.comp": "4c0389ce9f144f23805b39a322400ab5172d6bae79402848c29ede13d4976f61",
+      "projects/fluid/sim/gas_2d/shaders/gas_2d_react.comp": "2c6f7d8d5c150d05f63e1e19a0077f677b9b9d409f672c8b086a9b350ad6adcc",
       "projects/fluid/sim/smoke_3d/shaders/correct.comp": "1bce855d92f943d975b85c99b86fe2d928c693c13e8ca816bbffdc7a15140346",
       "projects/fluid/sim/smoke_3d/shaders/curl.comp": "12917335a9d409883cae0a398f8686bca6bb69056a85956501871b87cbb9b34d",
       "projects/fluid/sim/smoke_3d/shaders/divergence.comp": "6a3184c0ffb01805e2b212bb69afb5be0b12f1918858ed0541c682ffd594fc15",
@@ -37,28 +37,28 @@
       "projects/fluid/smoke_3d/CMakeLists.txt": "01391c3999a10657cf4bdfcc868366369d7e4dfdb26e36b848b14d3bb043a04b",
       "projects/fluid/smoke_3d/main.cpp": "e68b484efc4bf684d8bd63300b91651dc2080ed4336c02e3b367a7f267a385dd"
     },
-    "projectSha256": "77fd74db23a7e1c210d4872f2ae53a8ae50164a2fd532a92a45a7be2a4daca1e",
-    "baseRevision": "117f6bda0e5bd0278139841bb9df655066dda9e1",
+    "projectSha256": "a7b4ee0e390d9c7e3b51917edea29b1055ccfa601861e47d51262d99e90d8b2b",
+    "baseRevision": "c0d3c6b75f9b7d2a4228e59be793d76749309e5b",
     "compiledShaders": {
       "fire_2d": {
         "gas.vert.spv": "979dbef96c86a5eabc69d5695e430965854261cecfd9304e547a6f12e821f65c",
-        "gas_2d.frag.spv": "deecbfc7cc2b76adb60165f172c0008f16aa25cc25b5e2d57db753fc08c00399",
+        "gas_2d.frag.spv": "989052ab0fe8314418c39627c02500898acb38424d1e0cd5f16299dbf7c6e268",
         "gas_2d_dst.comp.spv": "19bb273194481aee0148c2fd5cb058c902d66e5fbf4a61f2a0e590f4ca248139",
-        "gas_2d_force.comp.spv": "5587f02d6d80eebef5b83402fcd66fdaff7354b419d75f740abb22dda23b3443",
+        "gas_2d_force.comp.spv": "81bbd982d4cec5cdd5fbbb53b58b69c9d330cca8ffd1b6e70d7c4f239a542155",
         "gas_2d_glow.comp.spv": "ab5f9114d2b514e428564a2ebc5e540ce9460125db7bfb81a55b3f630798366a",
         "gas_2d_predict.comp.spv": "799a3b6a99ad3155da6c4eb920a27e8666349fffd60bc4027f16fbab9ab2df33",
         "gas_2d_project.comp.spv": "52e49784d263386a9cdde554655f572e96a58c31a754a5a4e8566a677adb1c70",
-        "gas_2d_react.comp.spv": "e47f397ca5f6782cd93ae3ce32a4818c91df8e8554b2da5d52dcbde952acea63"
+        "gas_2d_react.comp.spv": "9c162496d6cc3806cbdacbb358b7774711de0bdc251fd75dd48d77acd1eef064"
       },
       "explosion_2d": {
         "gas.vert.spv": "979dbef96c86a5eabc69d5695e430965854261cecfd9304e547a6f12e821f65c",
-        "gas_2d.frag.spv": "deecbfc7cc2b76adb60165f172c0008f16aa25cc25b5e2d57db753fc08c00399",
+        "gas_2d.frag.spv": "989052ab0fe8314418c39627c02500898acb38424d1e0cd5f16299dbf7c6e268",
         "gas_2d_dst.comp.spv": "19bb273194481aee0148c2fd5cb058c902d66e5fbf4a61f2a0e590f4ca248139",
-        "gas_2d_force.comp.spv": "5587f02d6d80eebef5b83402fcd66fdaff7354b419d75f740abb22dda23b3443",
+        "gas_2d_force.comp.spv": "81bbd982d4cec5cdd5fbbb53b58b69c9d330cca8ffd1b6e70d7c4f239a542155",
         "gas_2d_glow.comp.spv": "ab5f9114d2b514e428564a2ebc5e540ce9460125db7bfb81a55b3f630798366a",
         "gas_2d_predict.comp.spv": "799a3b6a99ad3155da6c4eb920a27e8666349fffd60bc4027f16fbab9ab2df33",
         "gas_2d_project.comp.spv": "52e49784d263386a9cdde554655f572e96a58c31a754a5a4e8566a677adb1c70",
-        "gas_2d_react.comp.spv": "e47f397ca5f6782cd93ae3ce32a4818c91df8e8554b2da5d52dcbde952acea63"
+        "gas_2d_react.comp.spv": "9c162496d6cc3806cbdacbb358b7774711de0bdc251fd75dd48d77acd1eef064"
       },
       "smoke_3d": {
         "correct.comp.spv": "760670d626f5ff43f828b1a872d93532086967ccce479b573dd139646f2a6edb",
@@ -78,7 +78,7 @@
   "recordings": {
     "flame": {
       "app": "fire_2d",
-      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "binarySha256": "57cf8bd1528158f7d7a2e95e4e9751a36da23cf4877ac75453eb5e3bf5cbf802",
       "device": "NVIDIA GeForce RTX 5070 Ti",
       "arguments": [
         "--headless",
@@ -111,7 +111,7 @@
         "flame.mp4"
       ],
       "output": "flame.mp4",
-      "sha256": "bfb9c9d499907ff3e07d9d73afc1e92dbf27b04ce2df5b04c91ba811a2f4c56e",
+      "sha256": "2602f9078d6ff7b2cbc8088d69fc7d87771cf0bfb383f5f2a9e383e885b153f1",
       "lastTick": 254,
       "antiAliasing": "requested=auto effective=off reason=headless-auto",
       "rawFields": {
@@ -121,7 +121,7 @@
     },
     "heat": {
       "app": "fire_2d",
-      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "binarySha256": "57cf8bd1528158f7d7a2e95e4e9751a36da23cf4877ac75453eb5e3bf5cbf802",
       "device": "NVIDIA GeForce RTX 5070 Ti",
       "arguments": [
         "--headless",
@@ -165,7 +165,7 @@
     },
     "burn": {
       "app": "fire_2d",
-      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "binarySha256": "57cf8bd1528158f7d7a2e95e4e9751a36da23cf4877ac75453eb5e3bf5cbf802",
       "device": "NVIDIA GeForce RTX 5070 Ti",
       "arguments": [
         "--headless",
@@ -209,7 +209,7 @@
     },
     "fuel": {
       "app": "fire_2d",
-      "binarySha256": "7529735a8eca64a23698afc43b94bedc4457740affef5351e47bcf46dcf8dda8",
+      "binarySha256": "57cf8bd1528158f7d7a2e95e4e9751a36da23cf4877ac75453eb5e3bf5cbf802",
       "device": "NVIDIA GeForce RTX 5070 Ti",
       "arguments": [
         "--headless",
@@ -253,7 +253,7 @@
     },
     "bloom": {
       "app": "explosion_2d",
-      "binarySha256": "2ed018dd575c63af0e7c485e6231a1ef82a19fb2fc77a3712078d3bfa9b05736",
+      "binarySha256": "d50271de873ce4988a33c87daa3b7c48e3158adedf9c8d97d56524f7a8274920",
       "device": "NVIDIA GeForce RTX 5070 Ti",
       "arguments": [
         "--headless",
@@ -275,25 +275,39 @@
         "--dump-dir",
         "bloom",
         "--dump-first",
-        "19",
+        "20",
         "--dump-last",
-        "21",
+        "36",
         "--output",
         "bloom.mp4"
       ],
       "output": "bloom.mp4",
-      "sha256": "56253809fd1b29c285c798c9197db6acd7b70950fe0d4bd195661194ab6d2e85",
+      "sha256": "77ed2989f2769932f0d2587b2e6a966df5d49c0ad07b51d1af208aa114ba2526",
       "lastTick": 156,
       "antiAliasing": "requested=auto effective=off reason=headless-auto",
       "rawFields": {
-        "grid-19.f32": "bc552efa0df7342d4111368048d8518892e5c59002d11c5786e3a018cbe56494",
-        "grid-20.f32": "191fb1a487f1cb20387464773ebd5222b611fd061191d90c688d97354937df3e",
-        "grid-21.f32": "8efeec8e7ec2cff88292c0e1be07d90818ffc51a58b0ca45c9de4b48b077b52e"
+        "grid-20.f32": "4914bd7be17bb3fbd06fd7049a40d4cfdf85019c332fea3ab70e711c1f0f5649",
+        "grid-21.f32": "e1f1d10ca43b11b001324b80a384da9be8b56702429af47e73e5041f802a08e7",
+        "grid-22.f32": "bee6553848df3757caa7653c90c119e318e60b6602c7c32e9525a7923494a0b1",
+        "grid-23.f32": "b9e020f67f79bbc49ecec97422cab5e3e77ea7e287d94dd740899101cf208810",
+        "grid-24.f32": "0c8e0f5c5464f8eaa8556f8e33499f082f065ceaec7e46dd1a800964053a1509",
+        "grid-25.f32": "afb9a3beed1f964f7a2f6f14fc3684f437ec0a061bdda3f291cc4bf369dce7da",
+        "grid-26.f32": "0185f2cf080ba84038b661716c655deeb75c84ad6bde0db47c5d8825ffbc4129",
+        "grid-27.f32": "10b9750389f13a76acab486f738cb0e2a924fc66a670f8fe49493a0a2c1951e7",
+        "grid-28.f32": "7709c4afd6e284a38e8c6ac7d0a88953e9f0eeac43995761787e38315688d4bf",
+        "grid-29.f32": "5880e1d90a0c2ce5367bcaa1ba0e1d4e555c16e54802f02b3112a4f904f6ee77",
+        "grid-30.f32": "f2c8bb90560f5be3e0916f7cb52aa5a1fb52251ef8344529eeff67d8af396acb",
+        "grid-31.f32": "af5ec8773b9310bbef25d08d3caf3bdb09faec29028dd10bb4df529438044a4a",
+        "grid-32.f32": "4150b698fe36882fc06c7a5db6c271226ca3183ac02e50d7863b199435194ea8",
+        "grid-33.f32": "3b2799ebe3d75166aefbb0b25d5a4ac6553acb5ab4d384d9d6e0b9326a8f3674",
+        "grid-34.f32": "7c989115d7a85947c7241bab0f1c6ec706e5cd64f069d214a0ced7bd033b138a",
+        "grid-35.f32": "5c27deb2adae0ccb1b9558935143f459bf206ae95467f9a6931473bea09eb63e",
+        "grid-36.f32": "7c54ec10118e9eaa5dd1ba88d51aca009e8820708c2d4f234950b0f2972d93d3"
       }
     },
     "lift": {
       "app": "explosion_2d",
-      "binarySha256": "2ed018dd575c63af0e7c485e6231a1ef82a19fb2fc77a3712078d3bfa9b05736",
+      "binarySha256": "d50271de873ce4988a33c87daa3b7c48e3158adedf9c8d97d56524f7a8274920",
       "device": "NVIDIA GeForce RTX 5070 Ti",
       "arguments": [
         "--headless",
@@ -312,6 +326,7 @@
         "0",
         "--grid-height",
         "512",
+        "--comparison",
         "--debug-view",
         "velocity",
         "--no-expansion",
@@ -320,7 +335,7 @@
         "--dump-first",
         "1",
         "--dump-last",
-        "1",
+        "21",
         "--output",
         "lift.mp4"
       ],
@@ -329,12 +344,32 @@
       "lastTick": 64,
       "antiAliasing": "requested=auto effective=off reason=headless-auto",
       "rawFields": {
-        "grid-1.f32": "5e72a8b023076acc533675cc3d7f0f46828d78c1fd2361833eabb5854de3f34d"
+        "grid-1.f32": "5e72a8b023076acc533675cc3d7f0f46828d78c1fd2361833eabb5854de3f34d",
+        "grid-10.f32": "3c82d2ef3c5b7659c5f9afb41f20fc76d90fa3f7c99fde54c1e667fb642f38a2",
+        "grid-11.f32": "cd4aec893e4d28d8c8b735f37ae567528a91f5082cd98ff6fadf4135f12785bc",
+        "grid-12.f32": "d4965d8e330cc996e12d7901aa223e214d0959438844456d301a3eac862824c9",
+        "grid-13.f32": "7f33e94d1d940f58c688fce8a80f46e256dce72513793c5432361fd8b5b069bc",
+        "grid-14.f32": "84272a59aaf7cfd8210ff56bed7d12c439f68742097332c2e75037449f2eb7a9",
+        "grid-15.f32": "9bebbfeffaaad57bfcdf5482f0449092b60586b92cd5a9f1fd99ee5a4e4d345e",
+        "grid-16.f32": "41f84cf681fb895de6ce2d7e3ab19147b711bd0ed3c28119852febe92744f3fe",
+        "grid-17.f32": "2e14d31d98d319b78c7ea914984a3c3fa104c5ac4a5cb4a5dfd3fc4e5f442198",
+        "grid-18.f32": "ae0e6b2ccdf4147960327f49d25191bc930295d9a4dd84e525e8b95a64d52997",
+        "grid-19.f32": "2375e7f32590b443818716ad9a854612e11e7f07a7b934b876295c4d9651ccd5",
+        "grid-2.f32": "d11e44c9cad26d10c6d1d54c9968d92932dcad29edf8b8d472f848c8dbf3ede6",
+        "grid-20.f32": "a789da3dfef70cef0cdc026065fa1ccba9f304abcbaadf9e11bd9a1275eaff6b",
+        "grid-21.f32": "81ca16733e8e57a2cb75c97ef48a3a45c6b2db8df063c1bd705e8092a2e99acd",
+        "grid-3.f32": "e154ef89800ab9d073cacb373d9eba7075db4e5a74f723d0773ab79a35c4f2c1",
+        "grid-4.f32": "e974be28eee5cca870e57cab22020704df0d7729b3bd5ef4135840753df02194",
+        "grid-5.f32": "6919781c77548ef8f0912904dc9a2a89e928609e05235bf64562ffa916022fe7",
+        "grid-6.f32": "2492b0f42b7d41640bfc132f714c451e257931ccf5cef30b639a695d9557fa8b",
+        "grid-7.f32": "a1465104da026d114ee7c9a6cc33c82263d40fe58072652e580b0373af656ea2",
+        "grid-8.f32": "a3ece892de11db4911687b36b9023f30062e1d82928b10384e30601c5ecc2fa1",
+        "grid-9.f32": "0996c4b7a80fa0c5bea7ba3e7b83736a2e1d352ab457083c83d6db0e2bc96724"
       }
     },
     "pulse": {
       "app": "explosion_2d",
-      "binarySha256": "2ed018dd575c63af0e7c485e6231a1ef82a19fb2fc77a3712078d3bfa9b05736",
+      "binarySha256": "d50271de873ce4988a33c87daa3b7c48e3158adedf9c8d97d56524f7a8274920",
       "device": "NVIDIA GeForce RTX 5070 Ti",
       "arguments": [
         "--headless",
@@ -353,6 +388,7 @@
         "0",
         "--grid-height",
         "512",
+        "--comparison",
         "--debug-view",
         "velocity",
         "--dump-dir",
@@ -360,7 +396,7 @@
         "--dump-first",
         "1",
         "--dump-last",
-        "1",
+        "21",
         "--output",
         "pulse.mp4"
       ],
@@ -369,7 +405,27 @@
       "lastTick": 64,
       "antiAliasing": "requested=auto effective=off reason=headless-auto",
       "rawFields": {
-        "grid-1.f32": "5f4562dc9677531309227685b346e4384e01c8980d9bdb47729f63ea24b6fdb4"
+        "grid-1.f32": "5f4562dc9677531309227685b346e4384e01c8980d9bdb47729f63ea24b6fdb4",
+        "grid-10.f32": "624d4db8e5ae8e3f7349437231bfb55aa0a340631f5b8abeab1072afd860264b",
+        "grid-11.f32": "3f2468e578e26d79071e5fba1c622797fa33db5218ba6848c9728c9d081c561e",
+        "grid-12.f32": "458faf3dd19a58429abd17d1e67ce18921fd963ca40b6adbfcc8287f1a86cc3f",
+        "grid-13.f32": "9c2275f034487576757b9aacd794ccea9d923d92929c2c7ea3731807dfc77b66",
+        "grid-14.f32": "cc2e289cdb5c34be789c5f788ad9bc3f28d5eb3ccd9f04fbc710e615613ce5b7",
+        "grid-15.f32": "cbf3da30ecfcacd6dfc21694cb9e64c0b5f6eb597981c90979f6b247a6cf53a6",
+        "grid-16.f32": "cb9668c8168a2bc8f32a34ce42672c6a218edc944f18fdfbaf408a7c2e21d4d2",
+        "grid-17.f32": "a9597865e006839ea947659761ab0048e03eb32d4f1c380cf65e73e63ef5ff90",
+        "grid-18.f32": "a058650e01d2b902054df564844c466e93e5d02d445fcfdef3da3d178e41e237",
+        "grid-19.f32": "bc552efa0df7342d4111368048d8518892e5c59002d11c5786e3a018cbe56494",
+        "grid-2.f32": "e08571ed709fe9c554a9a90dc185bc30db569360ae4eda396aac016d590a5d17",
+        "grid-20.f32": "191fb1a487f1cb20387464773ebd5222b611fd061191d90c688d97354937df3e",
+        "grid-21.f32": "8efeec8e7ec2cff88292c0e1be07d90818ffc51a58b0ca45c9de4b48b077b52e",
+        "grid-3.f32": "818df4c07ae7a51a6a098d0350e1442777d9acc2868a6a0c02135588ceb227a9",
+        "grid-4.f32": "8b1a19f604ec1a95a9430a25debc866106cb97864b610fb098d02bc2aee83fab",
+        "grid-5.f32": "5c1ed78b5199bfef41ede4fcdbb0ee0eb48635c52643b13c5be2804d677ed962",
+        "grid-6.f32": "5649dce1d435e3ff1e6e557c50e03fc78df8dc693aa486c859460d192f803619",
+        "grid-7.f32": "969acba44aace83aae19cf003e411177584556ad0585f4a86cc9e9cb1e04d57f",
+        "grid-8.f32": "ba4fcedbf1f34cc21c11cb9eda996b1395fb2d104018f3d9bb4e05b1e172d138",
+        "grid-9.f32": "859222c2aa396250d13b1be426a5386450f1844e9c74433829825d0d09d9da44"
       }
     },
     "plumes": {
@@ -751,9 +807,9 @@
         "-movflags",
         "+faststart"
       ],
-      "sha256": "580f9b89076d241e3f589070bd3d5013690e5dba505a578421c76fdd4734873e",
+      "sha256": "c7a2d39e169f4af579b0d922c6d5e337161a7e79cae7295324f76473b3965f09",
       "file": "fire-2d-last-flame-film.mp4",
-      "bytes": 898818,
+      "bytes": 1227243,
       "frames": 189,
       "fps": "30/1"
     },
@@ -771,9 +827,9 @@
         "-quality",
         "86"
       ],
-      "sha256": "a372908fbb83d73c12057fadbfc654ca8fe8ae54ab174a383efd0d4a4dcf1fa9",
+      "sha256": "0edfb32811210e3738de080abe793b011c3ba4386b2e4da57ca3d41b3ee50bce",
       "file": "fire-2d-last-flame.webp",
-      "bytes": 12672,
+      "bytes": 18420,
       "frame": 67
     },
     "explosion-2d-first-bloom-film": {
@@ -801,9 +857,9 @@
         "-movflags",
         "+faststart"
       ],
-      "sha256": "33163cc9b11f4c80003f6da3ffffa3c9cbaa68c089a9173c75f5f09c8e2c9de6",
+      "sha256": "54047240995904f82871cafa067ff752d3ac091aae473e6079ca57a2d398d9c9",
       "file": "explosion-2d-first-bloom-film.mp4",
-      "bytes": 654491,
+      "bytes": 710424,
       "frames": 156,
       "fps": "30/1"
     },
@@ -813,7 +869,7 @@
       ],
       "arguments": [
         "-vf",
-        "select=eq(n\\,55),scale=1280:-2:flags=lanczos",
+        "select=eq(n\\,20),scale=1280:-2:flags=lanczos",
         "-frames:v",
         "1",
         "-c:v",
@@ -821,10 +877,10 @@
         "-quality",
         "86"
       ],
-      "sha256": "34e10df97f0846731a6180d0fe5cce929ee372ff4505862a4b70f657770b1140",
+      "sha256": "5572c37bf65b8dda36da0068adb33b89ad86872210d464486cbcd78b8d093e68",
       "file": "explosion-2d-first-bloom.webp",
-      "bytes": 13570,
-      "frame": 55
+      "bytes": 15480,
+      "frame": 20
     },
     "smoke-3d-bowed-plumes-film": {
       "inputs": [
@@ -1252,6 +1308,35 @@
         "maxError": 1.8998980522155762e-07,
         "minV": -0.5289164185523987,
         "maxV": 1.3881800174713135
+      }
+    },
+    "rollingCap": {
+      "tick20": {
+        "requested": 1058.0481060523814,
+        "boundary": 1058.0480933963554,
+        "maxError": 9.424984455108643e-07,
+        "minV": -2.572741746902466,
+        "maxV": 4.80112361907959,
+        "meanRadiusCells": 54.82232340477744,
+        "outwardCellsPerTick": 1.4415982257503608
+      },
+      "tick21": {
+        "requested": 1037.064913169794,
+        "boundary": 1037.0648406987311,
+        "maxError": 1.0654330253601074e-06,
+        "minV": -2.5154802799224854,
+        "maxV": 4.901301860809326,
+        "meanRadiusCells": 56.18208710968999,
+        "outwardCellsPerTick": 1.3913177389533748
+      },
+      "tick36": {
+        "requested": 497.0386933369961,
+        "boundary": 497.0386944829079,
+        "maxError": 9.51811671257019e-07,
+        "minV": -2.503659248352051,
+        "maxV": 4.407713890075684,
+        "meanRadiusCells": 71.10498218441158,
+        "outwardCellsPerTick": 0.6518622073233785
       }
     },
     "ray": {

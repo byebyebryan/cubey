@@ -5,7 +5,7 @@ Raw images are contiguous, x fastest. Source locations differ between the
 """
 from array import array
 from itertools import product
-from math import cos, floor, prod, radians, sin
+from math import cos, floor, hypot, prod, radians, sin
 from struct import unpack
 import subprocess
 import sys
@@ -124,6 +124,27 @@ def balance(fields):
     return {"requested": requested, "boundary": flux, "maxError": error, "minV": min(v), "maxV": max(v)}
 
 
+def plume_motion(fields):
+    """Measure spreading relative to the moving tracer centroid, in grid units."""
+    tracer, u, v = fields[2], fields[4], fields[5]
+    pitch = 1025
+    cells = [(i, z) for i, z in enumerate(tracer) if z > 0.0001]
+    mass = sum(z for _, z in cells)
+    require(mass > 0, "Missing smoke in the rolling cap")
+    cx = sum((i % pitch) * z for i, z in cells) / mass
+    cy = sum((i // pitch) * z for i, z in cells) / mass
+    radius = outward = 0.0
+    for i, z in cells:
+        dx, dy = i % pitch - cx, i // pitch - cy
+        r = hypot(dx, dy)
+        # Average the two opposing face velocities to get the center velocity.
+        vx, vy = (u[i] + u[i+1]) / 2, (v[i] + v[i+pitch]) / 2
+        radius += z * r
+        if r:
+            outward += z * (dx * vx + dy * vy) / r
+    return {**balance(fields), "meanRadiusCells": radius / mass, "outwardCellsPerTick": outward / mass}
+
+
 def measure(folder, records, delivery):
     for key in ("heat", "burn"):
         require(records[key]["rawFields"] == records["fuel"]["rawFields"], "Unmatched burner runs")
@@ -138,8 +159,13 @@ def measure(folder, records, delivery):
     on, off = read_grid(folder, "pulse", 1), read_grid(folder, "lift", 1)
     require(on[:4] == off[:4] and max(off[6]) == 0 and max(on[6]) > 0,
             "Pulse comparison needs identical initial material and distinct targets")
-    last, released = balance(read_grid(folder, "bloom", 20)), balance(read_grid(folder, "bloom", 21))
+    last, released = balance(read_grid(folder, "pulse", 20)), balance(read_grid(folder, "pulse", 21))
     require(last["requested"] > 0 and released["requested"] == 0, "Wrong pulse cutoff")
+    cap = {f"tick{tick}": plume_motion(read_grid(folder, "bloom", tick)) for tick in (20, 21, 36)}
+    speed = cap["tick20"]["outwardCellsPerTick"]
+    require(speed > 0 and 0.9 * speed < cap["tick21"]["outwardCellsPerTick"] < speed
+            and cap["tick36"]["meanRadiusCells"] > cap["tick21"]["meanRadiusCells"] + 5,
+            "The rolling cap should keep spreading as the flash fades")
     center = [198, 149, 111]
     control = [123, 75, 34]
     steps = [six_faces(folder / "plumes", center, 384, tick) for tick in range(114, 123)]
@@ -150,6 +176,7 @@ def measure(folder, records, delivery):
                    "peakBurn240": max(late[3]), "peakHeat240": max(late[0])},
         "expansion": {"initialMaterialIdentical": True, "lift": balance(off), "pulse": balance(on),
                       "tick20": last, "tick21": released},
+        "rollingCap": cap,
         "ray": sightline(folder, delivery),
         "faces": {"point": center, "grid": [384, 256, 224], "steps": steps,
                   "order": ["left", "right", "bottom", "top", "back", "front"],

@@ -8,14 +8,24 @@ The simulation gallery pairs two dimensions of each effect. Start with the films
 | [Smoke 3D](../../projects/fluid/smoke_3d/README.md) | Orbit the fold, then move a layer along one sightline. | Curl and the six-face study. |
 | [Fire 2D](../../projects/fluid/fire_2d/README.md) | Compare unspent fuel, heat and the amount burned at cutoff. | Combustion and Buoyancy. |
 | [Fire 3D](../../projects/fluid/fire_3d/README.md) | Two fuel feeds alternate in the Rolling study. | Compare the last hot curl with a continuously fed plume. |
-| [Explosion 2D](../../projects/fluid/explosion_2d/README.md) | Compare the same warm start with and without expansion. | Expansion and Buoyancy. |
+| [Explosion 2D](../../projects/fluid/explosion_2d/README.md) | Watch the flash give way to rising smoke. Then isolate expansion in the arrow study. | Expansion and Buoyancy. |
 | [Explosion 3D](../../projects/fluid/explosion_3d/README.md) | The second burst enters the wake of the first. | Look for expanding flow and rolls. |
 
 The existing Fire 3D film uses the wide study. The dusk Explosion 3D film ends injection after two bursts and retains its separate daylight airflow study. Their capture settings and the single-plume lessons are unchanged. The new native targets use Cubey's Vulkan host. The browser teaching simulations and earlier motion sketches are separate producers.
 
+## Reading the 2D backgrounds
+
+Water's stripes make a small ripple visible. Each of the other 2D films uses a different reference. The display shaders read the simulated fields and leave them unchanged.
+
+- **Bowed Plumes.** The navy disc shows through thin dye. Its edge disappears under the dense fold. Use the shorter edge of the render target to size the disc, since the square simulation grid can fill a wide window. Orbit and the single-plume lessons keep their own presentations.
+- **Last flame.** Follow a blue slat above the burner. Two softened temperature differences, sampled at radii of 4.4 and 8.7 scene units, displace the background. This exaggerates heat shimmer. Cold regions can skip the extra reads using the existing glow field. The velocity arrows retain their plain background.
+- **Rolling cap.** The gap above the low ridges widens as the cloud rises. A higher horizon crosses the folds and a second light competes with the flash. The landscape stays out of the velocity and comparison views.
+
+For Smoke 2D, use the [native capture command](../../projects/fluid/smoke_2d/README.md#commands) with the release executable. The [Bowed Plumes receipt](../../site/media/receipts/smoke-2d-bowed-plumes.json) records the project file digests, compiled shaders, recording and delivery commands. Trim the first 36 of 255 frames and decode the poster from frame 121 of the film (native frame 157, zero-based). Keep the film at 30 fps. Regenerate the [hover clips](../../site/README.md) from the selected films.
+
 ## Record and check the three new scenes
 
-Run from the repository root with the release toolchain, Vulkan validation, libav, Python 3.11+ and FFmpeg with libx264 and libwebp. Allow roughly 6 GiB for local raw fields. Use fresh output directories.
+Run from the repository root with the release toolchain, Vulkan validation, libav, Python 3.11+ and FFmpeg with libx264 and libwebp. Allow roughly 7 GiB for local raw fields. Use fresh output directories.
 
 ```sh
 cmake --preset release
@@ -35,7 +45,7 @@ The [preparation script](../../site/tools/prepare-gas-media.py) checks input ide
 | --- | --- | ---: | ---: |
 | Last flame | 66–254 | 189 | 30 |
 | Fuel, temperature and burning | 165–255 | 91 | 15 |
-| First bloom | 1–156 | 156 | 30 |
+| Rolling cap | 1–156 | 156 | 30 |
 | Lift and expansion | 1–64 | 64 | 10 |
 | Bowed Plumes in 3D | 28–189 | 162 | 24 |
 | Orbit | 118 throughout | 121 | 24 |
@@ -46,7 +56,9 @@ The smoke edit keeps all 162 frames and slows playback to 80%. Step 118 lands at
 ## Native checks and design decisions
 
 - **Fire.** The first ignition-only trial lifted away and went dark by step 120, despite continuing fuel. Retaining up to 24% of the local reaction heat in a fixed burner plate keeps the base lit. The start supplies external heat only on step 1. A crossdraft of 1.25 makes the last curl easy to follow. Step 200 is the last feed. Peak fuel use per step falls from 0.1242 at step 200 to 0.01875 at step 240, while peak excess temperature is still 0.55268. Three independent field recordings have identical state digests at step 240. These are dimensionless simulation values.
-- **Explosion.** Both runs begin with the same heat and tracer. The source adds no momentum. At step 20, the 1023 × 511 interior grid requests a total outward flux of 3816.43830 cell areas per step. The boundary sum is 3816.43833, with maximum per-cell discrepancy 1.62 × 10⁻⁶. Step 21 requests zero. Its boundary sum is 6.84 × 10⁻⁵ and its maximum discrepancy is 1.90 × 10⁻⁷. The model prescribes expansion, with no shock physics. The solver performs a second pressure solve on the residual to reduce subtraction error.
+- **Rolling cap.** The 2D film starts from one hot, smoke-bearing patch. At step n the expansion rate is `0.214 × exp(−0.064 × (n − 1)) × (1 − smoothstep(32, 49, n))`. A central push ends at step 31 and the uneven stirring ends at step 55. The glow decays with `exp(−2.38 × seconds)` while the heat and tracer continue to move. This is an authored flash with no fuel reaction or second burst. The gallery keeps the original `first-bloom` URL and media identifiers.
+- **Motion check.** In the old film the abrupt cutoff reduced mean outward speed from 4.11 to 0.004 cells per step. Showing smoke sooner left the pause intact. With the tapered pulse, speed falls from 1.44 to 1.39 across steps 20 and 21. Mean radius grows from 56.18 to 71.10 cells by step 36. The [measurement](../../site/tools/gas_evidence.py) averages opposite face velocities, projects each onto the outward direction from the tracer centroid and takes a tracer-weighted mean. The radius uses the same weights. Both omit cells with tracer ≤ 0.0001. Read `samples.rollingCap` for the film.
+- **Lift and expansion.** Both velocity recordings use `--comparison` and start in still air with identical heat and tracer. They omit the central push and stirring. Only the left recording uses `--no-expansion`. In the right recording the rate is 0.155 for 20 steps. At step 20, the 1023 × 511 interior grid requests a total outward flux of 3816.43830 cell areas per step. The boundary sum is 3816.43833, with maximum per-cell discrepancy 1.62 × 10⁻⁶. Step 21 requests zero. Its boundary sum is 6.84 × 10⁻⁵ and its maximum discrepancy is 1.90 × 10⁻⁷. These two readings in `samples.expansion` come from the right recording. Both profiles use a second pressure solve on the residual and omit shock physics.
 - **Smoke.** Compare `flat-front` and `flat-side` to `offset-front` and `offset-side`. Both use step 118, 384 × 256 × 224 cells, pitch 6° and yaw 10° or 100°. The flat setup produces a paler contact region when seen from the side. Opposite offsets of 0.033 grid widths and inward aim keep an amber cap above the cyan fold. Both runs include the same brief, dye-free twist. Changing this impulse is independent of the confinement calculation.
 - **Color.** The film, orbit and layer recordings have identical velocity, provisional velocity, dye and light digests at step 118. At zero-based pixel (407, 375) in the 1280 × 720 film, the shaded RGB sample is (111, 199, 204). The decoded slice changes from (43, 174, 190) to (196, 140, 73). The corresponding trilinear concentrations (amber, cyan) are (0.00157, 0.07258) and (0.08480, 0.00830). The [sampling code](../../site/tools/gas_evidence.py) uses the same camera basis, framing and pixel center as the renderer. The layer plane moves from +8 to −20 cells along the camera axis in half-cell increments.
 - **Flow.** At (198, 149, 111), step 118, the four in-plane faces send 1.128906 cell volumes out per step. The depth pair brings 1.151367 in. The magnitude of the net imbalance falls from 0.899170 to 0.022461 after 26 weighted pressure passes and correction. The left and bottom components change sign during the nine steps. The cell was chosen to make all four outward arrows visible at once. Its locator and the color probe answer different questions and sample different positions.
@@ -67,18 +79,20 @@ For headless runs, set `--headless --capture video --fps 30 --frames 100 --width
 
 | Scene and grid option | Pre-roll | Simulation median / p95 | Rendering median / p95 |
 | --- | ---: | ---: | ---: |
-| Fire 2D `--grid-height 512` | 90 | 0.741 / 0.800 | 0.018 / 0.020 |
-| Explosion 2D `--grid-height 512` | 0 | 0.980 / 1.027 | 0.017 / 0.019 |
+| Fire 2D `--grid-height 512` | 90 | 0.741 / 0.777 | 0.055 / 0.057 |
+| Explosion 2D · Rolling cap `--grid-height 512` | 0 | 0.965 / 1.013 | 0.036 / 0.038 |
 | Smoke 3D `--grid-width 240` | 72 | 1.508 / 1.534 | 0.640 / 0.668 |
 | Smoke 3D `--grid-width 384` | 72 | 7.747 / 7.787 | 1.237 / 1.285 |
 | Smoke 3D `--grid-width 384 --freeze --orbit 360` | 118 | Frozen | 0.999 / 1.086 |
+
+The 2D rows show the second of three headless runs. Before adding the backdrops, the same second runs measured 0.018 ms for the median Fire draw and 0.025 ms for Explosion. The slats added 0.037 ms and the ridges added 0.011 ms on this device.
 
 For windowed runs, use the default grid and `--frames 300 --width 1280 --height 720` in a virtual X11 display with immediate presentation. Omit the first five reported intervals of each kind. The 30 Hz clock can skip or group simulation updates. Each simulation sample covers one frame with work, so the two columns have different sample counts. Neither table measures display frame rate.
 
 | Scene | Pre-roll | Simulation median / p95 (samples) | Rendering median / p95 (samples) |
 | --- | ---: | ---: | ---: |
-| Fire 2D | 72 | 0.173 / 0.187 (210) | 0.049 / 0.053 (293) |
-| Explosion 2D | 6 | 0.223 / 0.246 (183) | 0.041 / 0.052 (293) |
+| Fire 2D | 72 | 0.178 / 0.192 (221) | 0.058 / 0.068 (293) |
+| Explosion 2D · Rolling cap | 6 | 0.223 / 0.238 (222) | 0.062 / 0.070 (293) |
 | Smoke 3D | 72 | 1.513 / 2.247 (173) | 0.607 / 0.664 (293) |
 
 ## Review a new build

@@ -1,7 +1,7 @@
 """GPU reference cases for the open 2D grid. No image analysis dependencies."""
 
 from array import array
-from math import isfinite
+from math import exp, isfinite
 from pathlib import Path
 import subprocess
 import sys
@@ -74,22 +74,42 @@ def reaction():
     check_projection(after)
 
 
-def expansion():
-    on, = run(PULSE, 1, 1)
-    off, = run(PULSE, 1, 1, "--no-expansion")
+def comparison():
+    on, = run(PULSE, 1, 1, "--comparison")
+    off, = run(PULSE, 1, 1, "--comparison", "--no-expansion")
     assert on[:4] == off[:4] and max(off[6]) == 0
     assert min(on[5]) < -0.2 and max(on[4]) > 0.2
     for state in (on, off):
         check_projection(state)
-    last, released = run(PULSE, 20, 21)
+    last, released = run(PULSE, 20, 21, "--comparison")
     assert min(last[5]) < -1 and max(last[4]) > 1
     assert max(abs(0.155 * s - t) for s, t in zip(last[2], last[6])) < 1e-6
     assert max(released[6]) == 0 and max(released[5]) > 0.1
     check_projection(last)
     check_projection(released)
-    replay, = run(PULSE, 21, 21, "--debug-view", "velocity")
+    replay, = run(PULSE, 21, 21, "--comparison", "--debug-view", "velocity")
     assert replay == released
+    return on
+
+
+def rolling_cap(reference):
+    first, = run(PULSE, 1, 1)
+    off, = run(PULSE, 1, 1, "--no-expansion")
+    assert first[:4] == off[:4] == reference[:4] and max(off[6]) == 0
+    check_projection(off)
+    # The film keeps expanding across the comparison's abrupt release.
+    before, after = run(PULSE, 20, 21)
+    last, done = run(PULSE, 48, 49)
+    for tick, state in [(1, first), (20, before), (21, after), (48, last), (49, done)]:
+        x = min(1, max(0, (tick - 32) / 17))
+        rate = 0.214 * exp(-0.064 * (tick - 1)) * (1 - x*x*(3 - 2*x))
+        assert max(abs(rate * z - target) for z, target in zip(state[2], state[6])) < 1e-6
+        check_projection(state)
+    assert max(after[6]) > max(last[6]) > max(done[6]) == 0
+    assert max(done[5]) > 0.1
+    replay, = run(PULSE, 21, 21, "--debug-view", "velocity")
+    assert replay == after
 
 
 reaction()
-expansion()
+rolling_cap(comparison())

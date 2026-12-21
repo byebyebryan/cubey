@@ -142,8 +142,8 @@ def prepare(src, out, install):
 
     film("fire-2d-last-flame", ["flame"], 67,
          "A crossdraft bends the flame. The last curl lifts away when the fuel stops.", entry="fire-2d")
-    film("explosion-2d-first-bloom", ["bloom"], 55,
-         "A warm pulse spreads in every direction before buoyancy lifts it.", entry="explosion-2d")
+    film("explosion-2d-first-bloom", ["bloom"], 20,
+         "The flash fades as dark smoke curls over the top of the rising cloud.", entry="explosion-2d")
     film("smoke-3d-bowed-plumes", ["plumes"], 90,
          "Two plumes approach at different depths and curl around each other.", entry="smoke-3d")
     film("fire-2d-fields", ["fuel", "heat", "burn"], 0,

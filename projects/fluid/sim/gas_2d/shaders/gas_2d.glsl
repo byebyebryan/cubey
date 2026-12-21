@@ -21,6 +21,10 @@ const ivec2 Y = ivec2(0, 1);
 ivec2 grid() { return ivec2(pc.grid.xy); }
 float scale() { return float(pc.grid.y) / 225.0; }
 bool flame() { return pc.stepInfo.w == 0u; }
+bool rollingCap() { return pc.stepInfo.w == 2u; }
+// Keep the requested and measured divergence views on the same fixed
+// scale throughout a run, including after the pulse ends.
+float peakExpansion() { return rollingCap() ? 0.214 : 0.155; }
 bool outside(ivec2 p) { return any(greaterThan(p, grid())); }
 bool edge(ivec2 p) { return any(lessThanEqual(p, ivec2(0))) || any(greaterThanEqual(p, grid())); }
 int at(ivec2 p) {

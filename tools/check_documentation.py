@@ -80,6 +80,25 @@ def shell_commands(text):
             yield start, tokens
 
 
+def has_template_exit(root, main):
+    entry = main.read_text()
+    if "run_configured_app" in entry:
+        return True
+    # The gas scenes forward argc and argv through one shared entry point.
+    # Check both ends before allowing a recipe to invoke the executable.
+    fluid = root / "projects/fluid"
+    if main.parent.parent != fluid or not re.search(
+        r"namespace gas = cubey::projects::fluid::gas;\s*"
+        r"return gas::run\(argc,\s*argv,\s*gas::make_(?:gas_2d|smoke_3d)\(", entry
+    ):
+        return False
+    launcher = fluid / "sim/gas/gas_app.cpp"
+    return launcher.is_file() and re.search(
+        r"int run\(int argc,\s*char\*\* argv,\s*std::unique_ptr<Scene> scene\)\s*\{"
+        r"[^{}]*return host::run_configured_app\(\s*argc,\s*argv,", launcher.read_text()
+    ) is not None
+
+
 def native_recipes(root, applications):
     apps = {(app["source"], Path(app["binary"]).name): app for app in applications}
     docs = {root / "README.md", root / "docs/getting-started.md"}
@@ -96,7 +115,7 @@ def native_recipes(root, applications):
             # this tool may execute it. Never infer safety from a binary name alone.
             app = apps[match[1], match[2]]
             main = root / app["source"] / "main.cpp"
-            if "run_configured_app" not in main.read_text():
+            if not has_template_exit(root, main):
                 raise ValueError(f"unqualified template early-exit: {main}")
             if any(token in {"|", "||", "&", "&&", ";", "<", ">", ">>", "<<"} or "$" in token or "`" in token
                    for token in tokens):

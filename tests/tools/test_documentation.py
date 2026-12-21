@@ -169,6 +169,25 @@ build/dev/projects/ocean/cubey_project_ocean_tests --test-only
             self.assertEqual(result, {"recipes_checked": 3, "recipes_selected": 3, "errors": []})
             self.assertFalse((root / "never-render.png").exists())
 
+    def test_gas_recipe_requires_the_shared_template_exit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            main = root / "projects/fluid/explosion_2d/main.cpp"
+            main.parent.mkdir(parents=True)
+            alias = "namespace gas = cubey::projects::fluid::gas;\n"
+            main.write_text(alias + "return gas::run(argc, argv, gas::make_gas_2d(args));")
+            launcher = root / "projects/fluid/sim/gas/gas_app.cpp"
+            launcher.parent.mkdir(parents=True)
+            self.assertFalse(check.has_template_exit(root, main))
+            signature = "int run(int argc, char** argv, std::unique_ptr<Scene> scene) {"
+            launcher.write_text(signature + "return start(); }\n"
+                                "int unrelated() { return host::run_configured_app(argc, argv, info); }")
+            self.assertFalse(check.has_template_exit(root, main))
+            launcher.write_text(signature + "return host::run_configured_app(argc, argv, info); }")
+            self.assertTrue(check.has_template_exit(root, main))
+            main.write_text(alias + "return gas::run(0, nullptr, gas::make_gas_2d(args));")
+            self.assertFalse(check.has_template_exit(root, main))
+
     def test_native_recipe_failures_are_not_silent_skips(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

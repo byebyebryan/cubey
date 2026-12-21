@@ -39,7 +39,7 @@ std::filesystem::path shader_path(const char* filename) {
     const VkPushConstantRange render_push_constant{
         .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT,
         .offset = 0,
-        .size = sizeof(float) * 4U,
+        .size = sizeof(Smoke2DRenderPushConstants),
     };
     return cubey::render::MaterialPassInfo{
         .label = "smoke_2d.render",

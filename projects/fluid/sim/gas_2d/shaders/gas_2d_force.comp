@@ -7,7 +7,8 @@ layout(local_size_x=8, local_size_y=8) in;
 vec2 tentative(ivec2 p) {
     if (pc.stepInfo.z == 1u) return velocity(p);
     float warm = 0.5 * (source[at(p)].matter.x + source[at(p-Y)].matter.x);
-    return source[at(p)].flow.xy + vec2(0, scale() * (flame() ? 0.087 : 0.029) * warm);
+    float lift = flame() ? 0.087 : (rollingCap() ? 0.012 : 0.029);
+    return source[at(p)].flow.xy + vec2(0, scale() * lift * warm);
 }
 
 void main() {

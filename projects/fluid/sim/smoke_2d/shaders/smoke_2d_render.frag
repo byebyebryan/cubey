@@ -5,6 +5,7 @@
 
 layout(push_constant) uniform RenderParams {
     vec4 grid_debug;
+    vec2 disc_scale;
 } params;
 
 struct Cell {
@@ -147,6 +148,25 @@ float dye_edge_strength(vec2 uv, uint width, uint height) {
     return smoothstep(0.035, 0.28, gradient);
 }
 
+// The disc gives the eye a fixed edge to follow through the translucent wakes.
+vec3 ink_on_paper(vec2 uv, vec3 dye, vec3 lit_dye) {
+    vec2 p = (uv - vec2(0.503, 0.5)) * params.disc_scale;
+    vec3 paper = mix(vec3(0.945, 0.914, 0.844), vec3(0.855, 0.827, 0.786),
+                     smoothstep(-0.48, 0.55, p.y + 0.18 * p.x));
+    vec3 navy = mix(vec3(0.137, 0.201, 0.283), vec3(0.037, 0.085, 0.152),
+                    smoothstep(-0.45, 0.46, p.y - 0.24 * p.x));
+    vec3 background = mix(paper, navy, 1.0 - smoothstep(0.378, 0.380, length(p)));
+
+    // Use dye strength for coverage, independent of the velocity and edge lighting.
+    // Thin dye retains its hue on the paper. Dense folds keep their original glow.
+    float strength = max(dye.r, max(dye.g, dye.b));
+    float coverage = 1.0 - exp(-5.7 * pow(max(strength, 0.0), 0.828));
+    vec3 hue = max(dye, vec3(0.0)) / max(0.00001, strength);
+    vec3 ink = pow(hue, vec3(0.79)) * vec3(0.745, 0.710, 0.74);
+    vec3 pigment = mix(ink, cubey_linear_to_srgb(lit_dye), smoothstep(0.014, 0.48, strength));
+    return cubey_srgb_to_linear(mix(background, pigment, coverage));
+}
+
 void main() {
     vec2 uv = frag_position * 0.5 + 0.5;
     uint width = uint(params.grid_debug.x);
@@ -188,5 +208,8 @@ void main() {
     vec3 velocity_tint =
         cubey_srgb_to_linear(vec3(0.04, 0.10, 0.16) + vec3(0.05, 0.12, 0.20) * speed);
     vec3 edge_tint = cubey_srgb_to_linear(vec3(0.16, 0.22, 0.28)) * dye_edge * 0.18;
-    out_color = vec4(clamp(dye + velocity_tint + edge_tint, vec3(0.0), vec3(1.0)), 1.0);
+    vec3 lit_dye = dye + edge_tint + velocity_tint;
+    vec3 color = params.disc_scale.x > 0.0 ? ink_on_paper(uv, cell.dye.rgb, lit_dye)
+                                           : clamp(lit_dye, vec3(0.0), vec3(1.0));
+    out_color = vec4(color, 1.0);
 }

@@ -66,6 +66,12 @@ A short dye-free rotational impulse turns the flow at contact. The dye then
 coasts and fades. Replay with `R` or **Reset**. Pause holds the fields and scene
 clock, and resetting while paused clears them until you resume.
 
+Follow the edge of the navy disc. You can see it through the thin tails,
+then it disappears under the dense fold. The renderer uses the strongest
+dye channel to set opacity against the disc and paper. The disc stays round
+when the window changes shape. It appears only in the Bowed Plumes dye view.
+Orbit and the diagnostic fields keep their plain backgrounds.
+
 The scene's choreography runs on simulated time. Its cues use the timing of
 the 30 fps capture, with each video frame integrating one 1/60-second solver
 step. The windowed scene advances with the time the solver integrates, so

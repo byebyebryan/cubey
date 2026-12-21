@@ -51,7 +51,7 @@ vec4 reaction(vec3 old, vec2 pos, float n, ivec2 p, out float plate) {
 
 vec4 pulse(vec3 old, vec2 pos, float n) {
     if (pc.stepInfo.x == 1u) {
-        // A single warm patch with a scalloped rim. No injected momentum.
+        // The two explosion profiles start with the same warm patch.
         vec2 d = pos - vec2(200, 91);
         float a = dot(d,d) > 0.0 ? atan(d.y,d.x) : 0.0;
         float r = 14.2 + 1.4*sin(a*7.0) + 1.5*sin(a*4.0+1.1) + cos(a*11.0) + 0.8*cos(a*17.0);
@@ -62,6 +62,24 @@ vec4 pulse(vec3 old, vec2 pos, float n) {
         old = vec3(z * heat, 0, z * (0.84 + 0.16 * thread));
     }
     return vec4(max(0.0, old.x * 0.986 - (n > 20.0 ? 0.0023 : 0.0)), 0, old.z * 0.996, 0);
+}
+
+// A short upward impulse rolls the top over. Small deterministic gusts
+// break up the symmetry and fade out while the hot gas is still rising.
+void stirCap(inout vec2 u, vec2 pos, float n, float tracer) {
+    if (n >= 55.0 || tracer <= 0.0) return;
+    float core = exp(-pow(abs(pos.x - 199.0) / (13.0 + 0.84*n), 2.0));
+    float push = smoothstep(1.0, 8.0, n) * (1.0 - smoothstep(17.0, 31.0, n));
+    u.y += scale() * tracer * push * 0.21 * core;
+
+    float vertical = sin(pos.x*0.29 + 0.3*n) * cos(pos.y*0.33 - 0.25*n)
+                   + 0.66*cos(pos.x*0.18 + 0.33*pos.y + 0.34*n)
+                   + 0.47*sin(pos.x*0.66 - 0.52*pos.y - 0.16*n);
+    float horizontal = cos(pos.x*0.41 + 0.26*n) * sin(pos.y*0.26 + 0.12*n)
+                     + 0.82*sin(pos.x*0.29 + 0.19*pos.y + 0.24*n)
+                     + 0.59*cos(pos.x*0.59 - 0.64*pos.y + 0.3*n);
+    u += scale() * 0.064 * vec2(horizontal, vertical) * smoothstep(0.0, 0.46, tracer)
+       * (1.0 - smoothstep(21.0, 55.0, n));
 }
 
 void main() {
@@ -78,10 +96,13 @@ void main() {
         vec2 f = confinement(p);
         u += 0.5 * (f + vec2(confinement(p-X).x, confinement(p-Y).y));
     }
+    float rate = pc.options.w * peakExpansion();
     if (flame()) {
         float wind = pc.options.z * scale() * (0.61 + 0.39 * sin(n*0.047) + 0.66 * sin(n*0.052));
         u.x = mix(u.x, wind, 0.023 * clamp((pos.y - 20.0) / 65.0, 0.0, 1.0));
+    } else if (rollingCap()) {
+        stirCap(u, pos, n, m.z);
+        rate = rate * exp(-0.064 * (n - 1.0)) * (1.0 - smoothstep(32.0, 49.0, n));
     }
-    float target = flame() ? 0.0 : pc.options.w * m.z;
-    source[at(p)] = Cell(m, vec4(u, target, plate));
+    source[at(p)] = Cell(m, vec4(u, rate * m.z, plate));
 }

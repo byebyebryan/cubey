@@ -15,9 +15,35 @@ const option = (key, flag) => {
   return args[args.indexOf(flag) + 1];
 };
 
+function checkProjectDigest({projectFiles, projectSha256}) {
+  const files = Object.fromEntries(Object.entries(projectFiles).sort(([a], [b]) => a < b ? -1 : 1));
+  assert.equal(sha(JSON.stringify(files)), projectSha256);
+}
+
+test('Bowed Plumes keeps the dye film, contact poster and gallery preview together', () => {
+  const capture = load('../media/receipts/smoke-2d-bowed-plumes.json');
+  const {nativeCapture, webFilm, poster, source, delivery} = capture;
+  const ids = media.selections['smoke-2d'];
+  checkProjectDigest(source);
+  assert.equal(capture.sourceRevision, 'sha256:' + source.projectSha256);
+  assert.equal(nativeCapture.view, 'dye');
+  assert.equal(nativeCapture.command[nativeCapture.command.indexOf('--smoke-scene') + 1], 'bowed-plumes');
+  assert.equal(Number(nativeCapture.streams[0].nb_frames) - webFilm.trimmedOpeningFrames,
+               Number(webFilm.streams[0].nb_frames));
+  assert.equal(poster.webFilmFrameIndex + webFilm.trimmedOpeningFrames, poster.nativeFrameIndex);
+  for (const id of [ids.film, ids.poster, ids.preview]) {
+    const asset = assets.get(id);
+    assert.equal(asset.sha256, delivery[id].sha256);
+    assert.equal(asset.bytes, delivery[id].bytes);
+    assert.equal(asset.provenance.sourceRevision, capture.sourceRevision);
+  }
+  assert.equal(assets.get(ids.film).sha256, webFilm.file.sha256);
+  assert.equal(assets.get(ids.poster).provenance.sourceSha256, poster.file.sha256);
+  assert.equal(assets.get(ids.poster).thumbnailSha256, delivery.thumbnail.sha256);
+});
+
 test('gas film deliveries retain their ordered native inputs and exact frame counts', () => {
-  const files = Object.fromEntries(Object.entries(source.projectFiles).sort(([a], [b]) => a < b ? -1 : 1));
-  assert.equal(sha(JSON.stringify(files)), source.projectSha256);
+  checkProjectDigest(source);
   const hashes = new Map([...Object.values(recordings), ...Object.values(delivery)].map(r => [r.output || r.file, r.sha256]));
   for (const [id, item] of Object.entries(delivery)) {
     const a = assets.get(id);
@@ -64,9 +90,32 @@ test('the burner compares the same stored state across three views after cutoff'
   assert.ok(samples.burner.peakHeat240 > 0.2);
 });
 
-test('the expanding patch starts with the same material and releases the target at step 21', () => {
+test('the rolling cap keeps spreading across the comparison cutoff', () => {
+  const poster = media.selections['explosion-2d'].poster;
+  assert.deepEqual(delivery[poster + '-film'].inputs, ['bloom.mp4']);
+  assert.equal(delivery[poster].frame, 20);
+  assert.equal(recordings.bloom.binarySha256, recordings.pulse.binarySha256);
+  assert.ok(!recordings.bloom.arguments.includes('--comparison'));
+  assert.ok(!recordings.bloom.arguments.includes('--no-expansion'));
+  for (const tick of [20, 21, 36]) {
+    assert.ok(recordings.bloom.rawFields[`grid-${tick}.f32`]);
+    assert.ok(samples.rollingCap[`tick${tick}`].requested > 0);
+  }
+  const {tick20, tick21, tick36} = samples.rollingCap;
+  assert.ok(tick21.outwardCellsPerTick > 0.9 * tick20.outwardCellsPerTick);
+  assert.ok(tick21.outwardCellsPerTick < tick20.outwardCellsPerTick);
+  assert.ok(tick36.meanRadiusCells > tick21.meanRadiusCells + 5);
+});
+
+test('the controlled pair starts with the same material and releases the target at step 21', () => {
   assert.deepEqual(delivery['explosion-2d-fields-film'].inputs, ['lift.mp4','pulse.mp4']);
   assert.equal(recordings.lift.binarySha256, recordings.pulse.binarySha256);
+  assert.ok(recordings.pulse.arguments.includes('--comparison'));
+  for (const tick of [20, 21]) {
+    const key = `grid-${tick}.f32`;
+    assert.ok(recordings.pulse.rawFields[key]);
+    assert.notEqual(recordings.pulse.rawFields[key], recordings.bloom.rawFields[key]);
+  }
   const normalize = key => recordings[key].arguments.filter(s => s !== '--no-expansion')
     .map(s => s === key ? 'fields' : s === key + '.mp4' ? 'recording' : s);
   assert.deepEqual(normalize('pulse'), normalize('lift'));

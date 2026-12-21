@@ -339,7 +339,7 @@
         "explosion-2d"
       ],
       "kind": "demo",
-      "boundary": "The burner starts warm. Its fuel feed ends at step 200. The plate retains some heat from each reaction. This visual model uses a threshold for ignition and a simplified fuel budget.",
+      "boundary": "The burner starts warm and stops feeding fuel after step 200. The plate retains some heat from each reaction. The shimmer exaggerates temperature differences between nearby cells. The model uses an ignition threshold and a simplified fuel budget.",
       "extensions": [],
       "asset_status": "selected-native-web-media",
       "planned_route": "/demos/simulation/last-flame/",
@@ -356,7 +356,7 @@
       "title": "Explosion 2D",
       "owner": "projects/fluid/explosion_2d",
       "dimension": "2D",
-      "summary": "A brief expansion pushes a warm patch outward before it rises.",
+      "summary": "A single flash gives way to a rolling cloud of smoke.",
       "cues": [
         "Expansion",
         "Pressure projection",
@@ -376,7 +376,7 @@
         "smoke-2d"
       ],
       "kind": "demo",
-      "boundary": "The grid starts with a single warm patch. We ask for local outflow through step 20 and zero net outflow per cell afterward. The model omits shock waves.",
+      "boundary": "The glow fades faster than the heat that lifts the smoke. A brief upward push and small gusts help the top curl over. The simulation prescribes expansion and omits shock waves.",
       "extensions": [],
       "asset_status": "selected-native-web-media",
       "planned_route": "/demos/simulation/first-bloom/",

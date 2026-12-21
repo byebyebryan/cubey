@@ -17,10 +17,6 @@
 namespace cubey::projects::fluid::smoke_2d {
 namespace {
 
-struct RenderPushConstants {
-    std::array<float, 4> grid_debug{};
-};
-
 struct SimulationPushConstants {
     std::array<float, 4> grid_dt_time{};
     std::array<float, 4> decay_options{};
@@ -28,7 +24,6 @@ struct SimulationPushConstants {
     std::array<float, 4> tuning_options{};
 };
 
-static_assert(sizeof(RenderPushConstants) == sizeof(float) * 4U);
 static_assert(sizeof(SimulationPushConstants) ==
               sizeof(float) * kSmoke2DSimulationPushConstantFloatCount);
 
@@ -244,7 +239,7 @@ void record_fullscreen_draw(VkCommandBuffer command_buffer, const Smoke2DGpuReso
                             cubey::vulkan::GpuTimestampProfiler* profiler,
                             std::uint32_t frame_slot_index) {
     const cubey::vulkan::CommandRecorder recorder(command_buffer);
-    const RenderPushConstants push_constants{
+    Smoke2DRenderPushConstants push_constants{
         .grid_debug =
             {
                 static_cast<float>(config.grid_width),
@@ -256,6 +251,13 @@ void record_fullscreen_draw(VkCommandBuffer command_buffer, const Smoke2DGpuReso
                     : 1.0F,
             },
     };
+
+    if (config.scene == Smoke2DScene::BowedPlumes && debug_view == Smoke2DDebugView::Dye) {
+        const auto [width, height] = color_target.extent;
+        const float side = static_cast<float>(std::min(width, height));
+        push_constants.disc_scale = {static_cast<float>(width) / side,
+                                     static_cast<float>(height) / side};
+    }
 
     cubey::vulkan::GpuTimestampScope profile_scope(profiler, command_buffer, frame_slot_index,
                                                    "render");

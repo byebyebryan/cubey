@@ -2,6 +2,8 @@
 
 A crossdraft catches the hot gas above a burner. Watch the foot of the flame at step 200, then follow the last hot curl as it leaves the plate. This native Vulkan scene uses a simplified ignition and fuel model.
 
+Pick a blue slat just above the flame. Its edge shimmers where temperature changes sharply across nearby cells. The renderer exaggerates this effect by shifting the background sample. The slats stay fixed, and the diagnostic views show the fields without the shimmer.
+
 ## Try it
 
 From a configured release build at the repository root, run

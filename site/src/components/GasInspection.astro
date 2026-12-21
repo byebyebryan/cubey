@@ -29,15 +29,15 @@ const {path, scene} = Astro.props;
     <header>
       <span class="eyebrow">Native velocity · One-third speed</span>
       <h2 id="pulse-title">Why does hot air move down?</h2>
-      <p>Both runs start with the same warm patch and the same lift. On the right, the hot region also expands for 20 steps.</p>
-      <p>Watch the arrows below the patch at the last push. Step forward once. The outward push ends, and the moving air starts to turn.</p>
+      <p>The film’s pulse tapers off. For this comparison we remove the extra upward push and gusts. Both patches feel the same lift, but only the one on the right expands.</p>
+      <p>Watch the arrows below the right patch. Switch from <strong>Last push</strong> to <strong>Pulse off</strong> to see what changes in one step.</p>
     </header>
     <GasRecording path={path} view="explosion-2d-fields">
       Each arrow samples the corrected velocity. Brighter, longer arrows mean faster flow. Both runs use the same scale.
     </GasRecording>
     <details class="plume-detail">
       <summary>What changed between the two runs?</summary>
-      <p>Both begin with heat and still air. On the right, the pressure solve lets more air leave each expanding cell than enters it. The extra flow escapes through the open edges.</p>
+      <p>Both patches start in still air. For the first 20 steps, the pressure solve on the right lets more air leave each expanding cell than enters it. The patch pushes the air beneath it down, even as buoyancy lifts the hot gas.</p>
       <p>From step 21 the target is zero net outflow in each cell. Air can still cross the cell if just as much enters elsewhere. The <a href={url(lessonPath('expansion',scene),path)}>expansion lesson</a> shows the calculation.</p>
     </details>
   </section>}

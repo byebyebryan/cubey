@@ -73,7 +73,7 @@ interface Film {
 export const films: Film[] = [
   {
     id: 'smoke-2d', family: 'Smoke', name: 'Bowed Plumes',
-    cue: 'Watch the two wakes meet. A brief twist at contact bends the seam between amber and cyan.',
+    cue: 'Watch amber and cyan twist together. The disc shows through the thin tails.',
     primary: 'flow', secondary: 'curl',
     controls: 'Space pauses. R restarts the two wakes. D cycles through the six field views.',
   },
@@ -85,7 +85,7 @@ export const films: Film[] = [
   },
   {
     id: 'fire-2d', family: 'Fire', name: 'Last flame',
-    cue: 'A draft bends the flame to the right. When the fuel stops, follow the last bright curl away from the burner.',
+    cue: 'Hot air makes the blue slats shimmer. Watch the last curl lift away.',
     primary: 'combustion', secondary: 'buoyancy',
     controls: 'Press Space to pause, D to change the field and V to toggle fuel. Set Last feed to zero for a continuous flame. R restarts the burner.',
   },
@@ -96,10 +96,10 @@ export const films: Film[] = [
     controls: 'Drag to orbit. Use the wheel to zoom, Space to pause and D to cycle through the fields. R restarts the selected burner.',
   },
   {
-    id: 'explosion-2d', family: 'Explosion', name: 'First bloom',
-    cue: 'Follow the lower rim. It moves down as the hot patch expands, then turns upward as the plume rises.',
+    id: 'explosion-2d', family: 'Explosion', name: 'Rolling cap',
+    cue: 'The flash fades. Smoke rolls over the rim and rises above the ridgeline.',
     primary: 'expansion', secondary: 'buoyancy',
-    controls: 'Press Space to pause and D to change the field. Press V to toggle expansion, then R to repeat the same warm start.',
+    controls: 'Press Space to pause and D to change the field. For the arrow study, select Comparison and press R to restart. Toggle expansion with V, then press R to repeat the run.',
   },
   {
     id: 'explosion-3d', family: 'Explosion', name: 'Two bursts at dusk',
