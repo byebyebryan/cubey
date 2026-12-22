@@ -49,6 +49,7 @@ struct Pyro3DProjectConfig {
     cubey::CloudEnvironmentOptions clouds{};
     Pyro3DPbrOptions pbr{};
     Pyro3DTerrainOptions terrain{};
+    bool plain_sky = false;
     Pyro3DConfig simulation{};
 };
 
@@ -182,6 +183,10 @@ pyro_3d_project_config_schema(Pyro3DProjectConfig& config, Pyro3DMode mode = Pyr
                                ValueType::Bool);
     ray_skipping.negative_cli_name = "--no-pyro-ray-skipping";
     builder
+        .bind(option("pyro.plain_sky", "--pyro-plain-sky", "Plain sky", "Pyro 3D",
+                     "Show the original atmosphere backdrop with the same lighting.",
+                     ValueType::Bool),
+              config.plain_sky)
         .bind(option("pyro.coarse_flow", "--pyro-coarse-flow", "Coarse flow", "Pyro 3D",
                      "Use half-resolution velocity, pressure and divergence on even material grid "
                      "dimensions.",

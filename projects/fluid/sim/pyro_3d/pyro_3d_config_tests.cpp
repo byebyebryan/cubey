@@ -993,6 +993,27 @@ int main() {
         }
         require(rejected_odd_flow, "half-resolution flow requires pairs of material voxels");
 
+        using Backdrop = pyro::Pyro3DBackdrop;
+        for (const auto mode : {pyro::Pyro3DMode::Fire, pyro::Pyro3DMode::Explosion}) {
+            const auto app = mode == pyro::Pyro3DMode::Fire ? "fire_3d" : "explosion_3d";
+            const auto defaults = parse_project({app}, mode);
+            const auto plain = parse_project({app, "--pyro-plain-sky"}, mode);
+            const auto scene = pyro::pyro_3d_backdrop(mode, true, false, defaults.plain_sky);
+            require(scene ==
+                        (mode == pyro::Pyro3DMode::Fire ? Backdrop::Studio : Backdrop::SoftSky),
+                    "each scene should use its own backdrop by default");
+            require(
+                pyro::pyro_3d_backdrop(mode, true, false, plain.plain_sky) == Backdrop::Sky &&
+                    pyro::pyro_3d_backdrop(mode, true, true, false) == Backdrop::Sky &&
+                    pyro::pyro_3d_backdrop(mode, false, false, true) == Backdrop::Static,
+                "plain sky, terrain and static lighting should retain their original backdrops");
+        }
+        require(pyro::pyro_3d_draws_sky(Backdrop::Sky) &&
+                    pyro::pyro_3d_draws_sky(Backdrop::SoftSky) &&
+                    !pyro::pyro_3d_draws_sky(Backdrop::Studio) &&
+                    !pyro::pyro_3d_draws_sky(Backdrop::Static),
+                "only visible sky backdrops should draw the atmosphere and moon");
+
         pyro::Pyro3DProjectConfig parity_fire;
         pyro::Pyro3DProjectConfig parity_explosion;
         const cubey::config::Schema fire_schema = pyro::pyro_3d_project_config_schema(parity_fire);

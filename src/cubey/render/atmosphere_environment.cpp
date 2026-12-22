@@ -465,7 +465,11 @@ AtmosphereEnvironmentFrameUniforms atmosphere_environment_frame_uniforms(
             {
                 static_cast<float>(static_cast<std::uint32_t>(config.ground_mode)),
                 config.render_celestial_content ? 1.0F : 0.0F,
-                0.0F,
+                inputs.render_view == AtmosphereEnvironmentRenderView::Final &&
+                        config.ground_mode ==
+                            AtmosphereEnvironmentGroundMode::SkyOnlyNoGroundOcclusion
+                    ? std::clamp(inputs.sky_horizon_softness, 0.0F, 1.0F)
+                    : 0.0F,
                 0.0F,
             },
         .celestial_render_options =

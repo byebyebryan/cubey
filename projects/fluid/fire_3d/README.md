@@ -9,12 +9,17 @@ The current visual overview is the
 [Fire 3D page](https://dev.byebyebryan.com/cubey/demos/simulation/fire-3d/);
 this guide owns the native simulation and renderer behavior.
 
-By default, the raymarch and shadow passes consume the shared procedural
-atmosphere for dynamic light direction, color, sky tint, and exposure; pass
-`--pbr-environment-source static` for the legacy fixed-light fallback.
+The cool studio backdrop is darkest behind the flame and lighter behind the
+smoke. The shared atmosphere still drives light direction, color, sky tint,
+and exposure. Adjust **Rendering → Backdrop** to change the studio brightness.
+Select **Rendering → Plain sky** or pass `--pyro-plain-sky` to see the original
+sky under the same lighting. Use `--pbr-environment-source static` for the
+legacy fixed-light fallback.
+
 Pass `--terrain-heightfield <field-or-directory>` to render the shared terrain
-behind the volume. The atmosphere, moon, and terrain first produce HDR scene
-color and depth; the fire raymarch then stops at that depth and composites once
+behind the volume. Terrain automatically restores the original sky. The
+atmosphere, moon, and terrain first produce HDR scene color and depth.
+The fire raymarch then stops at that depth and composites once
 in linear space. Terrain requires the procedural atmosphere environment.
 
 Useful controls:
@@ -108,7 +113,7 @@ Useful commands:
 
 ## Showcase highlight
 
-The [Rolling capture receipt](../../../site/media/receipts/fire-3d-rolling.json) records the master, poster and web film. The [showcase archive](../../../docs/media/showcase/README.md) retains the earlier Balanced clip.
+The [Wide Rolling capture receipt](../../../site/media/receipts/fire-3d-wide-rolling-20261221.json) records the studio master, poster and web film. The [showcase archive](../../../docs/media/showcase/README.md) retains the earlier Balanced clip.
 
 For headless video, `--capture-video-orbit-degrees N` authors an eased bounded
 move over the complete frame range; use `0` for a fixed camera or omit the

@@ -4,6 +4,7 @@
 #include "cubey/color_space.glsl"
 #include "cubey/environment_lighting.glsl"
 #include "fluid_ray_box.glsl"
+#include "pyro_3d_studio.glsl"
 
 layout(push_constant) uniform RenderParams {
     vec4 camera_position_steps;
@@ -320,15 +321,23 @@ void main() {
     float near_t = 0.0;
     float far_t = 0.0;
     bool external_background = external_background_enabled();
-    vec3 background =
-        external_background ? texture(scene_color_texture, frag_uv).rgb : background_color(screen_uv);
+    const int studio_flag = 1 << 14;
+    bool studio = (int(params.color_options.w) & studio_flag) != 0;
+    vec3 background;
+    if (studio) {
+        background = pyro_studio_radiance(screen_uv, cubey_env_exposure(environment_lighting),
+                                         params.style_options.y);
+    } else {
+        background = external_background ? texture(scene_color_texture, frag_uv).rgb
+                                         : background_color(screen_uv);
+    }
     if (!ray_box_intersection(pyro_world_to_uvw(origin), direction / pyro_domain_size(), near_t, far_t)) {
         out_color = vec4(clamp(display_transform(background), vec3(0.0), vec3(1.0)), 1.0);
         return;
     }
 
     near_t = max(near_t, 0.0);
-    if (external_background) {
+    if (external_background && !studio) {
         far_t = min(far_t, scene_ray_distance(direction));
     }
     if (far_t <= near_t) {

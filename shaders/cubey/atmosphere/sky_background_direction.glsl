@@ -26,4 +26,16 @@ vec3 sky_background_sample_direction(vec3 ray_direction, vec3 ray_origin, vec3 p
     float horizon_blend = 1.0 - smoothstep(0.0, 0.080, ray_up);
     return normalize(mix(ray_direction, mirrored_direction, horizon_blend));
 }
+
+// Round the fold at the horizon so a thin strip of sky isn't repeated across
+// the middle of a shot. Recover the true elevation near the poles, where the
+// horizontal direction is undefined.
+vec3 soft_sky_background_direction(vec3 direction, vec3 origin, vec3 center, float softness) {
+    vec3 up = atmosphere_camera_up(origin, center);
+    float h = dot(direction, up);
+    vec3 horizontal = direction - h * up;
+    float slope = sqrt(h * h + softness * softness);
+    float height = mix(length(horizontal) * slope, abs(h), smoothstep(0.65, 0.95, abs(h)));
+    return normalize(horizontal + height * up);
+}
 #endif

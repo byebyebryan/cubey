@@ -90,10 +90,10 @@ export const films: Film[] = [
     controls: 'Press Space to pause, D to change the field and V to toggle fuel. Set Last feed to zero for a continuous flame. R restarts the burner.',
   },
   {
-    id: 'fire-3d', family: 'Fire', name: 'Rolling at dusk',
+    id: 'fire-3d', family: 'Fire', name: 'Rolling flame',
     cue: 'Two feeds take turns. Follow a bright roll until the flame fades and only smoke keeps rising.',
     primary: 'combustion', secondary: 'buoyancy',
-    controls: 'Drag to orbit. Use the wheel to zoom, Space to pause and D to cycle through the fields. R restarts the selected burner.',
+    controls: 'Drag to orbit. Use the wheel to zoom, Space to pause and D to cycle through the fields. R restarts the burner. Select Plain sky under Rendering to see the sky that lights the smoke.',
   },
   {
     id: 'explosion-2d', family: 'Explosion', name: 'Rolling cap',
@@ -105,7 +105,7 @@ export const films: Film[] = [
     id: 'explosion-3d', family: 'Explosion', name: 'Two bursts at dusk',
     cue: 'Watch the second burst enter the wake of the first. The rising air pulls it up through the gap.',
     primary: 'expansion', secondary: 'curl',
-    controls: 'Drag to orbit, use Space to pause and press R to replay. The dusk recording uses its own burst cutoff.',
+    controls: 'Drag to orbit, use Space to pause and press R to replay. Select Plain sky under Rendering to restore the sharper horizon. In the recording, the source shuts off after the second burst.',
   },
 ];
 export const chapters = lessons.filter(l => !l.parent);

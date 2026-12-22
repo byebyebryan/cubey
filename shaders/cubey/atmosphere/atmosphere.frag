@@ -69,10 +69,13 @@ void main() {
     vec3 sun_direction = normalize(atmosphere.sun_direction_radius.xyz);
     CubeyAtmosphereMedium medium = atmosphere_medium(planet_center);
     bool ignore_ground_occlusion = atmosphere.render_options.x >= 1.5;
-    vec3 atmosphere_ray_direction =
-        ignore_ground_occlusion
-            ? sky_background_sample_direction(ray_direction, ray_origin, planet_center)
-            : ray_direction;
+    vec3 atmosphere_ray_direction = ray_direction;
+    if (ignore_ground_occlusion) {
+        float softness = atmosphere.render_options.z;
+        atmosphere_ray_direction = softness > 0.0
+            ? soft_sky_background_direction(ray_direction, ray_origin, planet_center, softness)
+            : sky_background_sample_direction(ray_direction, ray_origin, planet_center);
+    }
     vec3 celestial_ray_direction = ray_direction;
     CubeyAtmosphereRaySegment segment =
         ignore_ground_occlusion

@@ -135,7 +135,7 @@
       "title": "Fire 3D",
       "owner": "projects/fluid/fire_3d",
       "dimension": "3D",
-      "summary": "A rolling flame lights the folds of rising smoke at dusk.",
+      "summary": "Two fuel feeds take turns lighting the folds of rising smoke.",
       "cues": [
         "Dense-grid combustion",
         "Volumetric rendering",
@@ -161,8 +161,8 @@
       "variants_are": "Candidate capture/editorial views; expose only selected, useful native media in the public site",
       "selected_media": {
         "manifest": "site/media/manifest.json",
-        "poster": "fire-3d-wide-rolling-20261202",
-        "film": "fire-3d-wide-rolling-film-20261202"
+        "poster": "fire-3d-wide-rolling-20261221",
+        "film": "fire-3d-wide-rolling-film-20261221"
       }
     },
     {
@@ -197,8 +197,8 @@
       "variants_are": "Candidate capture/editorial views; expose only selected, useful native media in the public site",
       "selected_media": {
         "manifest": "site/media/manifest.json",
-        "poster": "explosion-3d-two-burst-dusk-20261202",
-        "film": "explosion-3d-two-burst-dusk-film-20261202"
+        "poster": "explosion-3d-two-burst-dusk-20261221",
+        "film": "explosion-3d-two-burst-dusk-film-20261221"
       }
     },
     {

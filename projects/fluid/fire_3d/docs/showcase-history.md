@@ -6,10 +6,12 @@
 
 The eight-second site film uses the Wide 256 study. It turns the Rolling feed
 inside a 1.5 × 2.5 × 1.5 world-unit box, with 384 × 640 × 384 material and
-192 × 320 × 192 airflow. It retains fixed 18:00 dusk, local firelight, and the
-camera and edit below. The frame-188 poster shows the thicker folds above the
-flame. The [capture receipt](../../../../site/media/receipts/fire-3d-wide-rolling-20261202.json)
-records the retained study binary, shader bank and exact media identities.
+192 × 320 × 192 airflow. The cool studio backdrop separates the smoke from the
+flame. The [studio capture](../../../../site/media/receipts/fire-3d-wide-rolling-20261221.json)
+keeps the [previous film’s](../../../../site/media/receipts/fire-3d-wide-rolling-20261202.json)
+18:00 sky lighting, local firelight, camera and edit. Only the rectangular
+raymarch shader changed in the study build. Fine wisps can vary between runs.
+The poster uses frame 188 of the edit.
 
 ### Original fixed dusk capture
 
@@ -24,7 +26,7 @@ the taller flame tongue lights the underside of the smoke.
     --grid-width 256 --grid-height 512 --grid-depth 256 --pyro-tall-domain \
     --pyro-coarse-flow --pyro-ray-skipping --capture-camera-distance 2.04 \
     --capture-target-height 1.03 --capture-video-orbit-degrees 0 --time-of-day-mode solar \
-    --time-hours 18 --time-speed-hours-per-second 0 --require-validation --output /tmp/fire-rolling-dusk.mp4
+    --time-hours 18 --time-speed-hours-per-second 0 --pyro-plain-sky --require-validation --output /tmp/fire-rolling-dusk.mp4
 ```
 
 The edit drops the first 180 frames, then keeps every second frame at 30 fps.

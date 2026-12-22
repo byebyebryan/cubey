@@ -54,7 +54,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
                             bool include_render_visibility_barrier = true,
                             cubey::vulkan::GpuTimestampProfiler* profiler = nullptr,
                             std::uint32_t frame_slot_index = 0,
-                            bool atmosphere_background_enabled = false);
+                            Pyro3DBackdrop backdrop = Pyro3DBackdrop::Static);
 
 void record_pyro_3d_draw(
     VkCommandBuffer command_buffer, const cubey::vulkan::Device& device,
@@ -63,6 +63,6 @@ void record_pyro_3d_draw(
     cubey::render::ColorTargetView color_target, Pyro3DRenderTargetMode target_mode,
     const Pyro3DFrameState& frame_state, cubey::TerrainBackdropRuntime* terrain = nullptr,
     cubey::vulkan::GpuTimestampProfiler* profiler = nullptr, std::uint32_t frame_slot_index = 0,
-    bool atmosphere_background_enabled = false, bool moon_body_enabled = false);
+    Pyro3DBackdrop backdrop = Pyro3DBackdrop::Static, bool moon_body_enabled = false);
 
 } // namespace cubey::projects::fluid::pyro_3d

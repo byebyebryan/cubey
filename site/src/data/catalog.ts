@@ -23,7 +23,7 @@ export const connections = design.connections;
 const publicScope: Record<string,string> = {
   'stanford-dragon': 'Forward hybrid transmission is a fixed-thickness scene-color approximation. Fixed-quality RT uses four spatial samples per frame without reconstruction. Sampled RT is diagnostic: one fresh sample while moving, with a 256-sample target after stopping. It is not optical ground truth; fine glass shimmer remains during motion. Shadows are disabled consistently across these three captures.',
   'water-3d': 'A tank-scale liquid experiment with a reconstructed surface and whitewater. The long tank is the rendering domain.',
-  'fire-3d': 'The film uses a turned Rolling feed in a wider simulation box at fixed dusk. The native demo also offers Compact Draft, Classic, and two spiral presets. The combustion model is a visual approximation.',
+  'fire-3d': 'A cool studio backdrop brings out the smoke above the flame. The film uses a turned Rolling feed in a wider box, with the sky lighting fixed at dusk. The native demo also offers Compact Draft, Classic, and two spiral presets. The combustion model is a visual approximation.',
   'explosion-3d': 'The dusk film records two bursts and the wake they leave in the shared Pyro solver. The airflow cube study below shows where the sparse solver updates air and smoke as the plume expands.',
   'water-2d': 'The native demo can switch between Striped Lightbox, Two-Ink Relief Print, Dye Ribbon and Classic while the same water keeps moving.',
   'smoke-2d': 'In Bowed Plumes, a brief rotational impulse at contact redirects the wakes. The two dyes trace how the resulting folds spread through the grid.',

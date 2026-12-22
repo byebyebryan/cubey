@@ -1,0 +1,149 @@
+{
+  "scene": "Wide Rolling against a cool studio backdrop",
+  "sourceStudy": "docs/evidence/pyro-3d-2026-12/reproduction.md",
+  "studyBaseRevision": "153428777c75e7ce740bc39180bd75b3156c5b11",
+  "sourceState": "Retained Wide 256 study executable and turned feed. The rectangular raymarch uses the studio function from this release. Fixed 18:00 lighting, local firelight and the edit are unchanged. Fine wisps can vary between captures.",
+  "parentReceipt": {
+    "file": "site/media/receipts/fire-3d-wide-rolling-20261202.json",
+    "sha256": "39930c341ef93745cf6b9e2d642a43cb218a0de7f6929d6915ffa32cfbf7e4cf"
+  },
+  "captureBinarySha256": "00c573abb386f4adb356e2848cb8d0f9d90dd22ce86a531a0ff23d67c9b1dc6c",
+  "shaderOverride": {
+    "path": "rectangular/pyro_3d_raymarch.frag.spv",
+    "source": "projects/fluid/sim/pyro_3d/shaders/pyro_3d_raymarch.frag",
+    "sourceSha256": "4f4ff5703b2e180ca46562df2bca647c2905bc1522e987cd4d4f28b75be54d93",
+    "dependencies": {
+      "projects/fluid/sim/pyro_3d/shaders/pyro_3d_studio.glsl": "a4a751229afb885fdcafb3778060339f1060eee53bed14ca88323644d6ed91c1",
+      "shaders/cubey/color_space.glsl": "206d711b35ad2375f1152e40af1958a88681d232a9fee56f775038b8c27b8832"
+    },
+    "defines": [
+      "-DPYRO_RECTANGULAR_DOMAIN=1"
+    ],
+    "patch": "--- a/projects/fluid/sim/pyro_3d/shaders/pyro_3d_raymarch.frag\n+++ b/projects/fluid/sim/pyro_3d/shaders/pyro_3d_raymarch.frag\n@@ -4,6 +4,7 @@\n #include \"cubey/color_space.glsl\"\n #include \"cubey/environment_lighting.glsl\"\n #include \"fluid_ray_box.glsl\"\n+#include \"pyro_3d_studio.glsl\"\n \n layout(push_constant) uniform RenderParams {\n     vec4 camera_position_steps;\n@@ -347,7 +348,7 @@\n     float far_t = 0.0;\n     bool external_background = external_background_enabled();\n     vec3 background =\n-        external_background ? texture(scene_color_texture, frag_uv).rgb : background_color(screen_uv);\n+        pyro_studio_radiance(screen_uv, cubey_env_exposure(environment_lighting), params.style_options.y);\n #ifdef PYRO_RECTANGULAR_DOMAIN\n     if (!ray_box_intersection(pyro_world_to_uvw(origin), direction / pyro_domain_size(), near_t, far_t)) {\n #else\n",
+    "beforeSha256": "422b1da7abbc093e32667704d1fd62c7cc91aa762636ce6cf76dfa9b24e6e204",
+    "afterSha256": "90a229da2f3d293e5df61f4c1cbf1cc5b0be57e8145b9364d623d819d65db283"
+  },
+  "capture": {
+    "device": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "620.85.02",
+    "validation": "Vulkan synchronization validation enabled",
+    "environment": {
+      "CUBEY_RETUNE_SHADER_DIR": "<copy of the turned feed shaders with shaderOverride applied>",
+      "CUBEY_DENSE_FIT_CASE": "matched"
+    },
+    "command": [
+      "--fps",
+      "60",
+      "--anti-aliasing",
+      "off",
+      "--fire-burner",
+      "rolling",
+      "--pyro-firelight",
+      "--grid-width",
+      "256",
+      "--grid-height",
+      "512",
+      "--grid-depth",
+      "256",
+      "--pyro-tall-domain",
+      "--pyro-coarse-flow",
+      "--pyro-ray-skipping",
+      "--capture-camera-distance",
+      "2.04",
+      "--capture-target-height",
+      "1.03",
+      "--capture-video-orbit-degrees",
+      "0",
+      "--time-of-day-mode",
+      "solar",
+      "--time-hours",
+      "18",
+      "--time-speed-hours-per-second",
+      "0",
+      "--headless",
+      "--capture",
+      "video",
+      "--frames",
+      "660",
+      "--width",
+      "1920",
+      "--height",
+      "1080",
+      "--require-validation",
+      "--output",
+      "fire-studio.mp4"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 660,
+    "fixedSolarTime": "18:00",
+    "worldSize": [
+      1.5,
+      2.5,
+      1.5
+    ],
+    "fineCellsPerUnit": 256,
+    "materialGrid": [
+      384,
+      640,
+      384
+    ],
+    "airflowGrid": [
+      192,
+      320,
+      192
+    ],
+    "shadowGrid": [
+      96,
+      160,
+      96
+    ],
+    "opticalStep": 0.0078125,
+    "masterSha256": "56e5d16fee204542fc57ed397ecdbafeae63fd819418fcb3183285bf83296fa0"
+  },
+  "delivery": {
+    "fps": 30,
+    "frames": 240,
+    "posterFrameZeroBased": 188,
+    "posterSourceSha256": "fb18b66e589f901e6d0ee162a2366a7454fe0c1e178b3ca193ddda4b392141b4",
+    "cameraPush": {
+      "startSeconds": 2.5,
+      "endSeconds": 7.5,
+      "endMagnification": 1.28,
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "easing": "smoothstep"
+    },
+    "droppedPrerollFrames": 180,
+    "frameStride": 2,
+    "commandsFrom": "site/media/receipts/fire-3d-rolling.json",
+    "commandsUsed": [
+      "delivery.commands.film",
+      "delivery.commands.posterSource"
+    ],
+    "input": "fire-studio.mp4",
+    "selection": {
+      "poster": "fire-3d-wide-rolling-20261221",
+      "film": "fire-3d-wide-rolling-film-20261221",
+      "preview": "preview-fire-3d-wide-rolling-20261221"
+    },
+    "assets": {
+      "fire-3d-wide-rolling-20261221": {
+        "filename": "/media/fire-3d-wide-rolling-20261221.webp",
+        "sha256": "edcf2216c18494e2ea91e98805a881a8b4356939dba613cbef1f4137b7e55124",
+        "thumbnailSha256": "25813c8867253c94cf5ea866f0fafa99b9f8cdf6f9593364c3cb444cfcde344d"
+      },
+      "fire-3d-wide-rolling-film-20261221": {
+        "filename": "/media/fire-3d-wide-rolling-film-20261221.mp4",
+        "sha256": "86f10252da75803ff7ab7ebbe02dc2f433bdd503599d19de654e2d71063f9b63"
+      },
+      "preview-fire-3d-wide-rolling-20261221": {
+        "filename": "/media/preview-fire-3d-wide-rolling-20261221.mp4",
+        "sha256": "4ca38fe25ce353e7c8c7a54889d41e781bfaf7a6cab453d7a3aa35ef62e3c56f"
+      }
+    }
+  }
+}

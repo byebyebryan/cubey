@@ -103,6 +103,7 @@ set(CUBEY_PYRO_3D_SHADER_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/sim/pyro_3d/shaders/pyro_3d_domain.glsl"
     "${CMAKE_CURRENT_SOURCE_DIR}/sim/pyro_3d/shaders/pyro_3d_flow_stencil.glsl"
     "${CMAKE_CURRENT_SOURCE_DIR}/sim/pyro_3d/shaders/pyro_3d_simulation.glsl"
+    "${CMAKE_CURRENT_SOURCE_DIR}/sim/pyro_3d/shaders/pyro_3d_studio.glsl"
     "${CMAKE_CURRENT_SOURCE_DIR}/sim/pyro_3d/shaders/pyro_3d_transport.glsl"
 )
 
@@ -153,6 +154,10 @@ if (BUILD_TESTING)
             cubey_project_warnings
     )
     add_test(NAME pyro_3d_config_tests COMMAND cubey_project_pyro_3d_tests)
+    add_test(NAME pyro_3d_backdrops COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/pyro_3d_backdrops.py"
+        "$<TARGET_FILE:cubey_project_fire_3d>" "$<TARGET_FILE:cubey_project_explosion_3d>")
+    set_tests_properties(pyro_3d_backdrops PROPERTIES TIMEOUT 240 SKIP_RETURN_CODE 77 LABELS "headless;gpu")
 endif()
 
 if (BUILD_TESTING)

@@ -140,6 +140,9 @@ struct AtmosphereEnvironmentFrameUniformInputs {
     AtmosphereEnvironmentRenderView render_view = AtmosphereEnvironmentRenderView::Final;
     math::Vec3 camera_position_km{0.0F, 0.0F, 0.0F};
     bool camera_position_km_explicit = false;
+    // Minimum sampling slope for a soft, mirrored sky-only backdrop. Zero keeps
+    // the usual horizon. This is a camera choice and never affects lighting.
+    float sky_horizon_softness = 0.0F;
 };
 
 struct AtmosphereEnvironmentLighting {

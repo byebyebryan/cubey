@@ -24,6 +24,7 @@ constexpr std::uint32_t kSkipEmptyShadowSamples = 1U;
 constexpr std::uint32_t kFixedShadowPitch = 2U;
 constexpr std::uint32_t kCullUnusedShadowReceivers = 4U;
 constexpr std::uint32_t kRefinedOpticsRenderFlag = 1U << 13U;
+constexpr std::uint32_t kStudioBackdropRenderFlag = 1U << 14U;
 
 constexpr std::uint32_t kExplosionDomainWidthTickFlagShift = 8U;
 
@@ -211,19 +212,20 @@ void record_initial_volume_layouts(VkCommandBuffer command_buffer,
                                                         Pyro3DDebugView debug_view,
                                                         const Pyro3DRenderCamera& camera,
                                                         VkExtent2D extent,
-                                                        bool atmosphere_background_enabled) {
+                                                        Pyro3DBackdrop backdrop) {
     const float aspect = extent.height == 0
                              ? 1.0F
                              : static_cast<float>(extent.width) / static_cast<float>(extent.height);
     const bool amber_burner = config.fire_burner != FireBurner::Classic;
     const std::uint32_t domain_width_flags =
         explosion_domain_width_render_flags(config.domain_width);
-    const auto render_flags =
-        (atmosphere_background_enabled ? 1U : 0U) | (config.ray_skipping ? 2U : 0U) |
-        (amber_burner ? 4U : 0U) | (amber_burner && config.firelight ? 8U : 0U) |
-        domain_width_flags |
-        (config.no_lateral_render_fade ? 32U : 0U) | (config.optical_step > 0.0F ? 64U : 0U) |
-        (config.refined_optics ? kRefinedOpticsRenderFlag : 0U);
+    const auto render_flags = (backdrop != Pyro3DBackdrop::Static ? 1U : 0U) |
+                              (config.ray_skipping ? 2U : 0U) | (amber_burner ? 4U : 0U) |
+                              (amber_burner && config.firelight ? 8U : 0U) | domain_width_flags |
+                              (config.no_lateral_render_fade ? 32U : 0U) |
+                              (config.optical_step > 0.0F ? 64U : 0U) |
+                              (config.refined_optics ? kRefinedOpticsRenderFlag : 0U) |
+                              (backdrop == Pyro3DBackdrop::Studio ? kStudioBackdropRenderFlag : 0U);
     return {
         .camera_position_steps =
             {
@@ -309,7 +311,7 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
                             const ProjectFrame& frame, std::span<const Pyro3DSourceGpu> sources,
                             Pyro3DFrameState& frame_state, bool include_render_visibility_barrier,
                             cubey::vulkan::GpuTimestampProfiler* profiler,
-                            std::uint32_t frame_slot_index, bool atmosphere_background_enabled) {
+                            std::uint32_t frame_slot_index, Pyro3DBackdrop backdrop) {
     const cubey::vulkan::CommandRecorder recorder(command_buffer);
     if (!frame_state.volumes_initialized) {
         record_initial_volume_layouts(command_buffer, resources);
@@ -318,14 +320,14 @@ void record_pyro_3d_compute(VkCommandBuffer command_buffer, Pyro3DGpuResources& 
     }
 
     // A cache built from the current smoke footprint is valid only for that frame.
-    // Rendering with the synthetic haze instead would also sample empty material.
+    // Only the static backdrop adds synthetic haze that samples empty material.
     const std::uint32_t shadow_interval = std::max(config.shadow_update_interval, 1U);
     const bool cull_shadow_receivers = config.refined_optics && config.ray_skipping &&
-                                      atmosphere_background_enabled && shadow_interval == 1U &&
-                                      config.obstacle_radius <= 0.0F &&
-                                      config.shadow_grid_width == config.grid_width &&
-                                      config.shadow_grid_height == config.grid_height &&
-                                      config.shadow_grid_depth == config.grid_depth;
+                                       backdrop != Pyro3DBackdrop::Static &&
+                                       shadow_interval == 1U && config.obstacle_radius <= 0.0F &&
+                                       config.shadow_grid_width == config.grid_width &&
+                                       config.shadow_grid_height == config.grid_height &&
+                                       config.shadow_grid_depth == config.grid_depth;
     const SimulationPushConstants push_constants =
         simulation_push_constants(config, frame, cull_shadow_receivers);
     const VkExtent3D material_extent = solver_extent(config);
@@ -544,10 +546,9 @@ void record_pyro_raymarch_pass(const cubey::vulkan::CommandRecorder& recorder,
                                Pyro3DDebugView debug_view, const Pyro3DRenderCamera& camera,
                                cubey::render::ColorTargetView color_target,
                                const Pyro3DFrameState& frame_state,
-                               cubey::render::FrameSlot frame_slot,
-                               bool atmosphere_background_enabled) {
-    const RenderPushConstants push_constants = render_push_constants(
-        config, debug_view, camera, color_target.extent, atmosphere_background_enabled);
+                               cubey::render::FrameSlot frame_slot, Pyro3DBackdrop backdrop) {
+    const RenderPushConstants push_constants =
+        render_push_constants(config, debug_view, camera, color_target.extent, backdrop);
     cubey::render::record_render_target_pass(
         recorder, cubey::render::render_target_view(color_target),
         cubey::render::RenderClearValues{
@@ -582,7 +583,7 @@ build_pyro_3d_render_graph(cubey::render::ColorTargetView color_target,
                            Pyro3DGpuResources& resources, const Pyro3DConfig& config,
                            Pyro3DDebugView debug_view, const Pyro3DRenderCamera& camera,
                            Pyro3DRenderTargetMode target_mode, const Pyro3DFrameState& frame_state,
-                           cubey::render::FrameSlot frame_slot, bool atmosphere_background_enabled,
+                           cubey::render::FrameSlot frame_slot, Pyro3DBackdrop backdrop,
                            bool moon_body_enabled, cubey::TerrainBackdropRuntime* terrain) {
     cubey::render::RenderGraphBuilder graph;
     const cubey::render::RenderGraphTextureState initial_state =
@@ -625,13 +626,13 @@ build_pyro_3d_render_graph(cubey::render::ColorTargetView color_target,
     if (terrain != nullptr) {
         scene_pass.read_texture(terrain_shadow_depth);
     }
-    scene_pass.execute([&resources, frame_slot, scene_color, scene_depth,
-                        atmosphere_background_enabled, moon_body_enabled,
+    scene_pass.execute([&resources, frame_slot, scene_color, scene_depth, backdrop,
+                        moon_body_enabled,
                         terrain](const cubey::render::RenderGraphExecutionContext& context) {
         record_pyro_scene_pass(context.recorder(), resources, frame_slot,
                                cubey::render::resolved_color_target_view(context, scene_color),
                                cubey::render::resolved_depth_target_view(context, scene_depth),
-                               atmosphere_background_enabled, moon_body_enabled, terrain);
+                               pyro_3d_draws_sky(backdrop), moon_body_enabled, terrain);
     });
 
     graph.add_pass("pyro raymarch", cubey::render::RenderGraphQueueDomain::Graphics)
@@ -639,12 +640,11 @@ build_pyro_3d_render_graph(cubey::render::ColorTargetView color_target,
         .read_texture(scene_depth)
         .write_color(backbuffer)
         .execute([&resources, &config, debug_view, camera, frame_state, frame_slot, backbuffer,
-                  atmosphere_background_enabled](
-                     const cubey::render::RenderGraphExecutionContext& context) {
+                  backdrop](const cubey::render::RenderGraphExecutionContext& context) {
             record_pyro_raymarch_pass(
                 context.recorder(), resources, config, debug_view, camera,
                 cubey::render::resolved_color_target_view(context, backbuffer), frame_state,
-                frame_slot, atmosphere_background_enabled);
+                frame_slot, backdrop);
         });
 
     return {
@@ -664,15 +664,15 @@ void record_pyro_3d_draw(VkCommandBuffer command_buffer, const cubey::vulkan::De
                          Pyro3DRenderTargetMode target_mode, const Pyro3DFrameState& frame_state,
                          cubey::TerrainBackdropRuntime* terrain,
                          cubey::vulkan::GpuTimestampProfiler* profiler,
-                         std::uint32_t frame_slot_index, bool atmosphere_background_enabled,
+                         std::uint32_t frame_slot_index, Pyro3DBackdrop backdrop,
                          bool moon_body_enabled) {
     const cubey::render::FrameSlot frame_slot{
         .index = frame_slot_index,
         .count = resources.frame_slot_count(),
     };
-    const Pyro3DRenderGraph render_graph = build_pyro_3d_render_graph(
-        color_target, resources, config, debug_view, camera, target_mode, frame_state, frame_slot,
-        atmosphere_background_enabled, moon_body_enabled, terrain);
+    const Pyro3DRenderGraph render_graph =
+        build_pyro_3d_render_graph(color_target, resources, config, debug_view, camera, target_mode,
+                                   frame_state, frame_slot, backdrop, moon_body_enabled, terrain);
     graph_executor.record(
         cubey::render::RenderGraphFrameRecordInfo{
             .device = &device,

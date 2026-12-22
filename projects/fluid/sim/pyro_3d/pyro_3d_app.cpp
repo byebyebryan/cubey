@@ -413,8 +413,14 @@ class Pyro3DApp {
                 &pyro_config_.raymarch_steps, 24U, pyro_config_.refined_optics ? 384U : 192U);
             cubey::host::imgui_slider_float("Exposure", &pyro_config_.render_exposure, -2.0F, 2.0F,
                                             "%.2f");
-            cubey::host::imgui_slider_float("Backdrop", &pyro_config_.render_background_lift, 0.0F,
-                                            1.0F, "%.2f");
+            if (use_atmosphere_environment_source() && !terrain_backdrop_visible()) {
+                cubey::host::imgui_checkbox("Plain sky", &config_.plain_sky,
+                                            "Show the original sky with the same lighting.");
+            }
+            if (!pyro_3d_draws_sky(backdrop())) {
+                cubey::host::imgui_slider_float("Backdrop", &pyro_config_.render_background_lift,
+                                                0.0F, 1.0F, "%.2f");
+            }
             cubey::host::imgui_slider_float("Absorption", &pyro_config_.absorption, 0.5F, 48.0F,
                                             "%.2f");
             cubey::host::imgui_slider_float("Light", &pyro_config_.emission, 0.1F, 4.0F, "%.2f");
@@ -468,8 +474,8 @@ class Pyro3DApp {
                     atmosphere_state_,
                     {.label = "Environment",
                      .default_open = false,
-                     .help = "Shared procedural atmosphere driving pyro light, shadows, backdrop, "
-                             "and exposure."})) {
+                     .help =
+                         "Shared procedural atmosphere driving light, shadows and exposure."})) {
                 refresh_atmosphere_environment();
             }
         }
@@ -579,6 +585,11 @@ class Pyro3DApp {
 
     [[nodiscard]] bool terrain_backdrop_rendered() const noexcept {
         return terrain_backdrop_visible() && debug_view_ == Pyro3DDebugView::Smoke;
+    }
+
+    [[nodiscard]] Pyro3DBackdrop backdrop() const {
+        return pyro_3d_backdrop(pyro_config_.mode, use_atmosphere_environment_source(),
+                                terrain_backdrop_visible(), config_.plain_sky);
     }
 
     void refresh_atmosphere_environment() {
@@ -696,16 +707,18 @@ class Pyro3DApp {
         cubey::render::AtmosphereEnvironmentConfig environment = atmosphere_state_.environment;
         environment.render_moon_disk = false;
         return cubey::render::atmosphere_environment_frame_uniforms(
-            environment, {
-                             .view_rays = view_rays,
-                             .render_view = cubey::render::AtmosphereEnvironmentRenderView::Final,
-                         });
+            environment,
+            {
+                .view_rays = view_rays,
+                .render_view = cubey::render::AtmosphereEnvironmentRenderView::Final,
+                .sky_horizon_softness = backdrop() == Pyro3DBackdrop::SoftSky ? 0.12F : 0.0F,
+            });
     }
 
     [[nodiscard]] bool moon_body_render_enabled() const {
         const cubey::render::AtmosphereEnvironmentConfig& environment =
             atmosphere_state_.environment;
-        return use_atmosphere_environment_source() && environment.render_celestial_content &&
+        return pyro_3d_draws_sky(backdrop()) && environment.render_celestial_content &&
                environment.render_moon_disk && environment.moon.enabled;
     }
 
@@ -914,6 +927,21 @@ class Pyro3DApp {
                         });
     }
 
+    void prepare_backdrop(cubey::render::FrameSlot slot, const Pyro3DRenderCamera& camera,
+                          VkExtent2D extent) {
+        // The volume and its shadows still need the sky light in the studio.
+        resources_.upload_environment_lighting(slot.index, environment_lighting_uniforms());
+        if (!pyro_3d_draws_sky(backdrop())) {
+            return;
+        }
+        const auto atmosphere = atmosphere_background_uniforms(camera, extent);
+        resources_.upload_atmosphere_background(slot.index, atmosphere);
+        prepare_terrain_backdrop(slot, camera, atmosphere);
+        if (moon_body_render_enabled()) {
+            resources_.upload_moon_body(slot.index, moon_body_frame_uniforms(extent));
+        }
+    }
+
     void record_frame(cubey::host::WindowedAppContext& context,
                       const cubey::host::WindowedRenderFrame& render_frame,
                       const ProjectFrame& frame) {
@@ -929,20 +957,7 @@ class Pyro3DApp {
         }
         const Pyro3DConfig draw_config = render_config();
         const Pyro3DRenderCamera camera = render_camera(render_frame.color_target.extent);
-        const bool atmosphere_background_enabled = atmosphere_background_bindings().has_value();
-        resources_.upload_environment_lighting(render_frame.frame_slot.index,
-                                               environment_lighting_uniforms());
-        if (atmosphere_background_enabled) {
-            const cubey::render::AtmosphereEnvironmentFrameUniforms atmosphere =
-                atmosphere_background_uniforms(camera, render_frame.color_target.extent);
-            resources_.upload_atmosphere_background(render_frame.frame_slot.index, atmosphere);
-            prepare_terrain_backdrop(render_frame.frame_slot, camera, atmosphere);
-            if (moon_body_render_enabled()) {
-                resources_.upload_moon_body(
-                    render_frame.frame_slot.index,
-                    moon_body_frame_uniforms(render_frame.color_target.extent));
-            }
-        }
+        prepare_backdrop(render_frame.frame_slot, camera, render_frame.color_target.extent);
         ProjectFrame simulation_frame = frame;
         apply_simulation_clock(simulation_frame, !paused_);
         if (!paused_) {
@@ -950,13 +965,12 @@ class Pyro3DApp {
         }
         record_pyro_3d_compute(render_frame.command_buffer, resources_, draw_config, paused_,
                                reset_requested_, simulation_frame, source_gpu_, frame_state_, true,
-                               profiler, render_frame.frame_slot.index, atmosphere_background_enabled);
+                               profiler, render_frame.frame_slot.index, backdrop());
         record_pyro_3d_draw(render_frame.command_buffer, context.device(), render_graph_executor_,
                             resources_, draw_config, debug_view_, camera, render_frame.color_target,
                             Pyro3DRenderTargetMode::Present, frame_state_,
                             terrain_backdrop_rendered() ? &terrain_runtime_ : nullptr, profiler,
-                            render_frame.frame_slot.index, atmosphere_background_enabled,
-                            moon_body_render_enabled());
+                            render_frame.frame_slot.index, backdrop(), moon_body_render_enabled());
         recorder.end("vkEndCommandBuffer pyro_3d");
     }
 
@@ -998,8 +1012,7 @@ class Pyro3DApp {
                     resources_.upload_environment_lighting(0, environment_lighting_uniforms());
                     record_pyro_3d_compute(commands.command_buffer(), resources_, draw_config,
                                            paused_, reset_requested_, simulation_frame, source_gpu_,
-                                           frame_state_, true, nullptr, 0,
-                                           atmosphere_background_bindings().has_value());
+                                           frame_state_, true, nullptr, 0, backdrop());
                     commands.submit_and_wait();
                 },
         }));
@@ -1057,22 +1070,12 @@ class Pyro3DApp {
                                           const cubey::host::HeadlessRenderTarget& target) {
             const Pyro3DConfig draw_config = render_config();
             const Pyro3DRenderCamera camera = render_camera(target.extent);
-            const bool atmosphere_background_enabled = atmosphere_background_bindings().has_value();
-            resources_.upload_environment_lighting(0, environment_lighting_uniforms());
-            if (atmosphere_background_enabled) {
-                const cubey::render::AtmosphereEnvironmentFrameUniforms atmosphere =
-                    atmosphere_background_uniforms(camera, target.extent);
-                resources_.upload_atmosphere_background(0, atmosphere);
-                prepare_terrain_backdrop({.index = 0U, .count = 1U}, camera, atmosphere);
-                if (moon_body_render_enabled()) {
-                    resources_.upload_moon_body(0, moon_body_frame_uniforms(target.extent));
-                }
-            }
+            prepare_backdrop({.index = 0U, .count = 1U}, camera, target.extent);
             record_pyro_3d_draw(command_buffer, context.device(), render_graph_executor_,
                                 resources_, draw_config, debug_view_, camera, target,
                                 Pyro3DRenderTargetMode::ColorAttachment, frame_state_,
                                 terrain_backdrop_rendered() ? &terrain_runtime_ : nullptr, nullptr,
-                                0, atmosphere_background_enabled, moon_body_render_enabled());
+                                0, backdrop(), moon_body_render_enabled());
         };
         callbacks.shutdown = [this](cubey::host::HeadlessPngContext&) {
             destroy_all_resources();

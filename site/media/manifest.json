@@ -520,6 +520,31 @@
       "thumbnailBytes": 4044
     },
     {
+      "id": "explosion-3d-two-burst-dusk-20261221",
+      "file": "/media/explosion-3d-two-burst-dusk-20261221.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f2c08e0c8b2086de4e6b4b8fe37a97a787f6ed1aee6999774bfe665636d216c9",
+      "bytes": 12522,
+      "caption": "Two lobes of smoke curl together against the soft dusk sky.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/fluid-3d-backdrop-release-FCNZ2xoi/media/explosion.png",
+        "sourceSha256": "a22a91748214c865632212db8ed85fbae5c3ca46c57befc6a4554a661d8d820d",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-3d-two-burst-dusk-20261221.json",
+        "note": "Dense cube study with a softened dusk sky. A capture-only source gate ends injection after the second burst."
+      },
+      "thumbnail": "/media/explosion-3d-two-burst-dusk-20261221-640.webp",
+      "thumbnailSha256": "443061dfe70efd194eb26adf0bd1fd7ad48b20e244b9b74fa4d31c0d03b719d8",
+      "thumbnailBytes": 3640
+    },
+    {
       "id": "explosion-3d-two-burst-dusk-film-20261202",
       "file": "/media/explosion-3d-two-burst-dusk-film-20261202.mp4",
       "kind": "video",
@@ -539,6 +564,28 @@
         "sourceRevision": null,
         "recipe": "site/media/receipts/explosion-3d-two-burst-dusk-20261202.json",
         "note": "Native dense cube study capture at fixed dusk. A capture-only source gate ends injection after the second burst."
+      }
+    },
+    {
+      "id": "explosion-3d-two-burst-dusk-film-20261221",
+      "file": "/media/explosion-3d-two-burst-dusk-film-20261221.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "c7d6b9f00731e5fd6c1678e08f86e0463a8e5cf5843bc07a9eec3f889e709d36",
+      "bytes": 303658,
+      "caption": "A second burst rises through the first and leaves a rolling cap of smoke at dusk.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/fluid-3d-backdrop-release-FCNZ2xoi/media/explosion.mp4",
+        "sourceSha256": "c7d6b9f00731e5fd6c1678e08f86e0463a8e5cf5843bc07a9eec3f889e709d36",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/explosion-3d-two-burst-dusk-20261221.json",
+        "note": "Dense cube study with a softened dusk sky. A capture-only source gate ends injection after the second burst."
       }
     },
     {
@@ -802,6 +849,31 @@
       "thumbnailBytes": 5240
     },
     {
+      "id": "fire-3d-wide-rolling-20261221",
+      "file": "/media/fire-3d-wide-rolling-20261221.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 720,
+      "sha256": "edcf2216c18494e2ea91e98805a881a8b4356939dba613cbef1f4137b7e55124",
+      "bytes": 18268,
+      "caption": "A bright flame rolls beneath a column of dark smoke against a cool blue backdrop.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/fluid-3d-backdrop-release-FCNZ2xoi/media/fire.png",
+        "sourceSha256": "fb18b66e589f901e6d0ee162a2366a7454fe0c1e178b3ca193ddda4b392141b4",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/fire-3d-wide-rolling-20261221.json",
+        "note": "Wide Rolling capture with a cool studio backdrop, fixed 18:00 sky lighting and local firelight."
+      },
+      "thumbnail": "/media/fire-3d-wide-rolling-20261221-640.webp",
+      "thumbnailSha256": "25813c8867253c94cf5ea866f0fafa99b9f8cdf6f9593364c3cb444cfcde344d",
+      "thumbnailBytes": 4982
+    },
+    {
       "id": "fire-3d-wide-rolling-film-20261202",
       "file": "/media/fire-3d-wide-rolling-film-20261202.mp4",
       "kind": "video",
@@ -821,6 +893,28 @@
         "sourceRevision": null,
         "recipe": "site/media/receipts/fire-3d-wide-rolling-20261202.json",
         "note": "Turned Rolling scene from the retained rectangular-grid study build, captured headlessly at fixed 18:00."
+      }
+    },
+    {
+      "id": "fire-3d-wide-rolling-film-20261221",
+      "file": "/media/fire-3d-wide-rolling-film-20261221.mp4",
+      "kind": "video",
+      "width": 1280,
+      "height": 720,
+      "sha256": "86f10252da75803ff7ab7ebbe02dc2f433bdd503599d19de654e2d71063f9b63",
+      "bytes": 756746,
+      "caption": "Two fuel feeds take turns lighting the folds of rising smoke.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "outputs/site/fluid-3d-backdrop-release-FCNZ2xoi/media/fire.mp4",
+        "sourceSha256": "86f10252da75803ff7ab7ebbe02dc2f433bdd503599d19de654e2d71063f9b63",
+        "sourceRevision": null,
+        "recipe": "site/media/receipts/fire-3d-wide-rolling-20261221.json",
+        "note": "Wide Rolling capture with a cool studio backdrop, fixed 18:00 sky lighting and local firelight."
       }
     },
     {
@@ -3113,6 +3207,29 @@
       }
     },
     {
+      "id": "preview-explosion-3d-two-burst-dusk-20261221",
+      "file": "/media/preview-explosion-3d-two-burst-dusk-20261221.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "8e3d5e4bd16402cbca8bd9635a633bcaadf840420021bd0ddf126d70a3a2e11e",
+      "bytes": 22080,
+      "caption": "Short silent preview. A second burst rises through the first and leaves a rolling cap of smoke at dusk.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/explosion-3d-two-burst-dusk-film-20261221.mp4",
+        "sourceSha256": "c7d6b9f00731e5fd6c1678e08f86e0463a8e5cf5843bc07a9eec3f889e709d36",
+        "sourceRevision": null,
+        "parentAsset": "explosion-3d-two-burst-dusk-film-20261221",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
       "id": "preview-fire-3d",
       "file": "/media/preview-fire-3d-capture-20261119.mp4",
       "kind": "video",
@@ -3177,6 +3294,29 @@
         "sourceSha256": "e36ae4fb0a9ed4e0327390f4367ed481501fbc967a5af22a23dce952f8e2e26c",
         "sourceRevision": null,
         "parentAsset": "fire-3d-wide-rolling-film-20261202",
+        "recipe": "site/media/receipts/hover-previews.json",
+        "note": "Silent video derivative of the selected web film; no native capture or render was made."
+      }
+    },
+    {
+      "id": "preview-fire-3d-wide-rolling-20261221",
+      "file": "/media/preview-fire-3d-wide-rolling-20261221.mp4",
+      "kind": "video",
+      "width": 640,
+      "height": 360,
+      "sha256": "4ca38fe25ce353e7c8c7a54889d41e781bfaf7a6cab453d7a3aa35ef62e3c56f",
+      "bytes": 60262,
+      "caption": "Short silent preview. Two fuel feeds take turns lighting the folds of rising smoke.",
+      "credit": {
+        "label": "Cubey original media · MIT",
+        "url": "https://github.com/byebyebryan/cubey/blob/main/LICENSE",
+        "author": "Bryan"
+      },
+      "provenance": {
+        "source": "site/public/media/fire-3d-wide-rolling-film-20261221.mp4",
+        "sourceSha256": "86f10252da75803ff7ab7ebbe02dc2f433bdd503599d19de654e2d71063f9b63",
+        "sourceRevision": null,
+        "parentAsset": "fire-3d-wide-rolling-film-20261221",
         "recipe": "site/media/receipts/hover-previews.json",
         "note": "Silent video derivative of the selected web film; no native capture or render was made."
       }
@@ -5304,9 +5444,9 @@
       "preview": "preview-water-3d-daylight"
     },
     "fire-3d": {
-      "poster": "fire-3d-wide-rolling-20261202",
-      "film": "fire-3d-wide-rolling-film-20261202",
-      "preview": "preview-fire-3d-wide-rolling-20261202"
+      "poster": "fire-3d-wide-rolling-20261221",
+      "film": "fire-3d-wide-rolling-film-20261221",
+      "preview": "preview-fire-3d-wide-rolling-20261221"
     },
     "terrain-water": {
       "poster": "terrain-water",
@@ -5337,9 +5477,9 @@
       "preview": "preview-csg-robot"
     },
     "explosion-3d": {
-      "poster": "explosion-3d-two-burst-dusk-20261202",
-      "film": "explosion-3d-two-burst-dusk-film-20261202",
-      "preview": "preview-explosion-3d-two-burst-dusk-20261202"
+      "poster": "explosion-3d-two-burst-dusk-20261221",
+      "film": "explosion-3d-two-burst-dusk-film-20261221",
+      "preview": "preview-explosion-3d-two-burst-dusk-20261221"
     },
     "water-2d": {
       "poster": "water-2d-striped-lightbox",

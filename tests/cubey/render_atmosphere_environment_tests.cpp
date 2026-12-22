@@ -119,6 +119,18 @@ void test_atmosphere_environment_packs_frame_uniforms() {
                     });
     require(no_ground_uniforms.render_options.x == 2.0F,
             "atmosphere environment should pack no-ground-occlusion sky policy");
+    require(no_ground_uniforms.render_options.z == 0.0F,
+            "the standard sky should keep its horizon by default");
+    const auto soft_sky = cubey::render::atmosphere_environment_frame_uniforms(
+        config, {.view_rays = view_rays, .sky_horizon_softness = 0.12F});
+    require(soft_sky.render_options.z == 0.12F &&
+                soft_sky.sun_direction_radius == no_ground_uniforms.sun_direction_radius,
+            "sky softness should affect only the backdrop sample direction");
+    const auto diagnostic = cubey::render::atmosphere_environment_frame_uniforms(
+        config, {.view_rays = view_rays,
+                 .render_view = cubey::render::AtmosphereEnvironmentRenderView::Transmittance,
+                 .sky_horizon_softness = 0.12F});
+    require(diagnostic.render_options.z == 0.0F, "diagnostics should sample the unmodified sky");
 
     const cubey::render::AtmosphereEnvironmentFrameUniforms explicit_camera_uniforms =
         cubey::render::atmosphere_environment_frame_uniforms(

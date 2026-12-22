@@ -27,6 +27,28 @@ enum class Pyro3DMode : std::uint32_t {
     Explosion = 1,
 };
 
+enum class Pyro3DBackdrop {
+    Static,
+    Sky,
+    Studio,
+    SoftSky,
+};
+
+[[nodiscard]] constexpr Pyro3DBackdrop pyro_3d_backdrop(Pyro3DMode mode, bool atmosphere,
+                                                        bool terrain_visible, bool plain_sky) {
+    if (!atmosphere) {
+        return Pyro3DBackdrop::Static;
+    }
+    if (terrain_visible || plain_sky) {
+        return Pyro3DBackdrop::Sky;
+    }
+    return mode == Pyro3DMode::Fire ? Pyro3DBackdrop::Studio : Pyro3DBackdrop::SoftSky;
+}
+
+[[nodiscard]] constexpr bool pyro_3d_draws_sky(Pyro3DBackdrop backdrop) {
+    return backdrop == Pyro3DBackdrop::Sky || backdrop == Pyro3DBackdrop::SoftSky;
+}
+
 enum class FireBurner : std::uint32_t {
     Classic = 0,
     Rolling = 1,

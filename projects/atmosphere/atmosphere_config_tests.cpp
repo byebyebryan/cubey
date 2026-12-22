@@ -1791,10 +1791,17 @@ int main() {
                      "common atmosphere helpers should reuse the shared backdrop policy");
     require_contains(sky_background_direction_source, "sky_background_sample_direction",
                      "shared backdrop helpers should clamp sky-only no-ground background rays");
-    require_contains(
-        shader_entry_source,
-        "? sky_background_sample_direction(ray_direction, ray_origin, planet_center)",
-        "atmosphere shader should remap no-ground sky-background rays near the horizon");
+    require_contains(shader_entry_source,
+                     "if (ignore_ground_occlusion) {\n"
+                     "        float softness = atmosphere.render_options.z",
+                     "horizon softness should apply only to the no-ground sky background");
+    require_contains(shader_entry_source,
+                     "? soft_sky_background_direction(ray_direction, ray_origin, planet_center, "
+                     "softness)",
+                     "a soft sky should round the mirrored horizon");
+    require_contains(shader_entry_source,
+                     ": sky_background_sample_direction(ray_direction, ray_origin, planet_center)",
+                     "the default sky should retain the original horizon mapping");
     require_contains(shader_entry_source,
                      "cubey_atmosphere_classify_sky_background_ray(\n"
                      "                  medium, ray_origin, atmosphere_ray_direction, -1.0)",

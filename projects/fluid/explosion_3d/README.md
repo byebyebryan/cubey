@@ -14,14 +14,19 @@ The showcase leads with two bursts at fixed 18:00 dusk. Its capture build
 ends injection after the second burst and keeps stepping the smoke as it
 rises. The separate [airflow cube study](../../../studies/explosion_3d/airflow_cube/README.md)
 contains the matched dense, sparse, and active-tile views. See the
-[dusk capture receipt](../../../site/media/receipts/explosion-3d-two-burst-dusk-20261202.json)
-for the capture-only change and media identities.
+[soft dusk capture receipt](../../../site/media/receipts/explosion-3d-two-burst-dusk-20261221.json)
+for the sky change and the [original recording](../../../site/media/receipts/explosion-3d-two-burst-dusk-20261202.json)
+for the two-burst gate.
 
-By default, the raymarch and shadow passes consume the shared procedural
-atmosphere for dynamic light direction, color, sky tint, and exposure; pass
-`--pbr-environment-source static` for the legacy fixed-light fallback.
+The shared atmosphere lights the volume and supplies the sky. Near the
+horizon, the camera samples a little higher in the sky to soften the bright
+band behind the rising smoke. Select **Rendering → Plain sky** or pass
+`--pyro-plain-sky` to restore the original horizon under the same lighting.
+Use `--pbr-environment-source static` for the legacy fixed-light fallback.
+
 The shared Pyro3D presentation also accepts
-`--terrain-heightfield <field-or-directory>`. Terrain contributes HDR scene
+`--terrain-heightfield <field-or-directory>`. Terrain restores the original
+horizon and contributes HDR scene
 color and depth before the explosion raymarch, so opaque terrain terminates the
 volume correctly. Terrain requires the procedural atmosphere environment.
 
