@@ -352,3 +352,17 @@ The implementation progress/evidence record is
 [here](../docs/notes/cubey-site-implementation-progress.md). The
 [implementation brief](../docs/notes/cubey-site-plan.md) and
 [structure](../docs/notes/cubey-site-structure.md) retain the reviewed intent.
+
+## Discovery and page counts
+
+[Public routes](src/lib/discovery.ts) define the sitemap, project-owned
+share posters and fixed page counters. Social JPEGs are encoded from the
+approved media ledger at build time. Running the verification command with
+`SITE_ORIGIN=https://dev.byebyebryan.com SITE_BASE=/cubey/` also checks the
+sitemap against generated pages and poster files.
+
+Old fluid lessons use their current canonical page and counter. The Guardian
+retirement notice remains available at its old URL and stays out of search.
+The [production counter](public/scripts/counts.js) sends a fixed page code
+without a URL, cookie, referrer or viewer ID. It skips previews, embeds, GPC
+and DNT. No hover, media playback, lesson step or simulation state is counted.

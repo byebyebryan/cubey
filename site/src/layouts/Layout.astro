@@ -1,8 +1,11 @@
 ---
+import { absolute, discover } from '../lib/discovery';
 import { url } from '../lib/urls';
 interface Props { title: string; description?: string; path: string; canonicalPath?: string }
 const {title,description='A personal graphics and simulation workshop, and the engine behind it. Explore rendering, fluids, landscapes, sky, materials and authored forms.',path,canonicalPath=path}=Astro.props;
-const canonical=Astro.site ? new URL((import.meta.env.BASE_URL+canonicalPath.replace(/^\//,'')).replace(/\/+/g,'/'),Astro.site) : undefined;
+const canonical = Astro.site ? absolute(canonicalPath, Astro.site) : undefined;
+const { code, image } = discover(canonicalPath);
+const poster = image && Astro.site ? absolute('/social/' + image.id + '.jpg', Astro.site) : undefined;
 const reading = canonicalPath.startsWith('/lessons/') || path === '/demos/sdf/inside-a-solid/';
 ---
 <!doctype html>
@@ -17,11 +20,24 @@ const reading = canonicalPath.startsWith('/lessons/') || path === '/demos/sdf/in
     {(canonical || path!==canonicalPath) && <link rel="canonical" href={canonical || url(canonicalPath, path)} />}
     <meta property="og:title" content={`${title} — Cubey`} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cubey" />
+    <meta property="og:type" content={reading && canonicalPath !== '/lessons/' ? 'article' : 'website'} />
+    {!image && <meta name="robots" content="noindex" />}
+    {poster && image && <>
+      <meta property="og:image" content={poster} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+      <meta property="og:image:alt" content={image.caption} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={poster} />
+      <meta name="twitter:image:alt" content={image.caption} />
+    </>}
     {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg',path)} />
     <link rel="stylesheet" href={url('/styles/site.css',path)} />
     <script is:inline defer src={url('/scripts/media.js',path)}></script>
+    <script is:inline defer src={url('/scripts/counts.js',path)} data-page={path} data-code={code}></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

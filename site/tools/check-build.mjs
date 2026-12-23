@@ -11,6 +11,36 @@ const dist=resolve(site,'dist');
 const files=readdirSync(dist,{recursive:true}).filter(p=>p.endsWith('.html'));
 const errors=[];let refs=0;const loadingBounds=[];
 const pages=new Map(files.map(p=>[p,readFileSync(resolve(dist,p),'utf8')]));
+// Check the actual publication output, including the six legacy lesson URLs.
+// The same content must still work under a local, arbitrary mount below.
+const sitemap = readFileSync(resolve(dist,'sitemap.xml'),'utf8');
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (!locations.length || new Set(locations).size !== locations.length) errors.push('Empty or duplicate sitemap entries');
+if (process.env.SITE_ORIGIN) {
+  const base = new URL((process.env.SITE_BASE || '/').replace(/\/?$/, '/'), process.env.SITE_ORIGIN);
+  const eligible = new Set();
+  const codes = new Map();
+  for (const [file,html] of pages) {
+    const page = new URL(file.replace(/index\.html$/, ''),base).href;
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    if (html.includes('name="robots" content="noindex"')) {
+      if (locations.includes(page)) errors.push(file + ': excluded page in sitemap');
+      continue;
+    }
+    const code = html.match(/data-code="([^"]+)"/)?.[1];
+    const poster = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    if (!canonical || !locations.includes(canonical)) errors.push(file + ': missing public canonical');
+    if (!code || (codes.has(code) && codes.get(code) !== canonical)) errors.push(file + ': ambiguous counter');
+    codes.set(code, canonical);
+    if (!poster || !poster.startsWith(base.href + 'social/') || !existsSync(resolve(dist, poster.slice(base.href.length)))) {
+      errors.push(file + ': missing share poster');
+    }
+    if (canonical === page) eligible.add(page);
+  }
+  if (eligible.size !== locations.length || locations.some(url => !eligible.has(url))) {
+    errors.push('Sitemap must contain only self-canonical public pages');
+  }
+}
 const prefix='/mounted/cubey/';
 for(const [name,html] of pages){
   const initialAssets=new Set();
